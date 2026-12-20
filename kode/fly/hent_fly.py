@@ -276,6 +276,11 @@ def main() -> int:
     gammel = lagring.les_json("fly.json") or {}
     ruter: dict = gammel.get("routes") or {}
     sist_sjekket: dict = gammel.get("lastChecked") or {}
+    # Nye mål i katalogen: enhetene må sjekkes på nytt selv om de ble sjekket i dag
+    maal_naa = sorted({m[0] for m in mal})
+    if not set(maal_naa) <= set(gammel.get("targets") or []):
+        print("Nye mål siden sist – sjekker alle enheter på nytt", flush=True)
+        sist_sjekket = {}
 
     enheter = [(o, m, l, idx) for o in opphav for idx, m in enumerate(mnder) for l in lengder]
     enheter = prioriter(enheter, sist_sjekket, i_dag)
@@ -344,6 +349,7 @@ def main() -> int:
         "origins": alle_opphav,
         "routes": dict(sorted(ruter.items())),
         "lastChecked": dict(sorted(sist_sjekket.items())),
+        "targets": maal_naa if not avbrutt else sorted(set(gammel.get("targets") or [])),
     }
     lagring.skriv_json("fly.json", ut, kompakt=True)
 
