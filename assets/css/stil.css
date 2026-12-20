@@ -552,6 +552,13 @@ body.eksempel .topp-status::before { content: ""; display: inline-block; width: 
 .kart-etikett.uten { font: 500 11px/1 var(--sans); color: var(--graa); border-color: var(--graa-2); padding: 2px 5px; }
 .kart-etikett.uten::after { background: var(--graa-2); }
 .leaflet-marker-icon:hover .kart-etikett, .leaflet-marker-icon:focus .kart-etikett { background: var(--blekk); color: var(--hvit); border-color: var(--blekk); z-index: 2; }
+.kart-etikett.prikk { padding: 0; width: 11px; height: 11px; border-radius: 50%; transform: translate(-50%, -50%); background: var(--hvit); }
+.kart-etikett.prikk.topp { background: var(--aksent); }
+.kart-etikett.prikk > span, .kart-etikett.prikk::after { display: none; }
+.leaflet-marker-icon:hover .kart-etikett.prikk, .leaflet-marker-icon:focus .kart-etikett.prikk {
+  width: max-content; height: auto; border-radius: 0; padding: 3px 7px 4px; transform: translate(-50%, -100%) translateY(-6px);
+}
+.leaflet-marker-icon:hover .kart-etikett.prikk > .kart-belop, .leaflet-marker-icon:focus .kart-etikett.prikk > .kart-belop { display: inline; }
 .leaflet-marker-icon:hover .kart-navn, .leaflet-marker-icon:focus .kart-navn { display: inline; }
 .leaflet-marker-icon:focus { outline: none; }
 .leaflet-marker-icon:focus-visible .kart-etikett { outline: 2px solid var(--aksent); outline-offset: 2px; }

@@ -13,6 +13,7 @@ let lasting = null;
 let kart = null;
 let lag = null;
 let sisteIds = "";
+let merker = []; // [{marker, rang}] i prisrekkefølge
 
 function lastLeaflet() {
   if (window.L) return Promise.resolve(window.L);
@@ -60,26 +61,46 @@ export async function visKart(el, treff, aapne) {
     // Musehjul zoomer først etter et klikk i kartet, så siden kan rulles forbi
     kart.on("click", () => kart.scrollWheelZoom.enable());
     kart.on("mouseout", () => kart.scrollWheelZoom.disable());
+    kart.on("zoomend moveend resize", rydd);
   }
   // Beholderen kan nettopp ha blitt synlig: mål størrelsen på nytt etter layout
   kart.invalidateSize();
   await new Promise((r) => requestAnimationFrame(r));
   kart.invalidateSize();
   lag.clearLayers();
+  merker = [];
   const med = treff.filter((t) => Number.isFinite(t.sted.lat) && Number.isFinite(t.sted.lon));
   const n = med.length;
   med.forEach((t, i) => {
     const ikon = L.divIcon({ className: "kart-merke", html: etikett(t, i), iconSize: [0, 0], iconAnchor: [0, 0] });
     const p = t.pakke;
     const tittel = `${t.sted.name}${p.total != null ? `: ${p.ca ? "ca. " : ""}${tall(p.total)} kr` : ""}`;
-    L.marker([t.sted.lat, t.sted.lon], { icon: ikon, title: tittel, alt: tittel, keyboard: true, riseOnHover: true, zIndexOffset: (n - i) * 10 })
+    const m = L.marker([t.sted.lat, t.sted.lon], { icon: ikon, title: tittel, alt: tittel, keyboard: true, riseOnHover: true, zIndexOffset: (n - i) * 10 })
       .on("click", () => aapne(t.sted.id))
       .addTo(lag);
+    merker.push(m);
   });
   const ids = med.map((t) => t.sted.id).sort().join(",");
   if (ids !== sisteIds && n) {
     sisteIds = ids;
     const grenser = L.latLngBounds(med.map((t) => [t.sted.lat, t.sted.lon]));
     kart.fitBounds(grenser, { padding: [40, 40], maxZoom: 6 });
+  }
+  rydd();
+}
+
+// Prislapper som ville dekket en billigere lapp vises som en prikk (full lapp ved hover/fokus).
+// merker er i prisrekkefølge, så de billigste beholder lappen.
+function rydd() {
+  if (!kart) return;
+  const plassert = [];
+  for (const m of merker) {
+    const el = m.getElement()?.querySelector(".kart-etikett");
+    if (!el) continue;
+    const pt = kart.latLngToContainerPoint(m.getLatLng());
+    const boks = { x1: pt.x - 38, x2: pt.x + 38, y1: pt.y - 30, y2: pt.y };
+    const kolliderer = plassert.some((b) => boks.x1 < b.x2 && boks.x2 > b.x1 && boks.y1 < b.y2 && boks.y2 > b.y1);
+    el.classList.toggle("prikk", kolliderer);
+    if (!kolliderer) plassert.push(boks);
   }
 }
