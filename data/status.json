@@ -14,23 +14,19 @@
   },
   "hotell": {
    "ok": true,
-   "cities": 0,
-   "checked": 0,
-   "noOffer": 0,
+   "cities": 7,
+   "checked": 210,
+   "noOffer": 17,
    "errors": 0,
-   "calls": 8,
-   "minutes": 3.6,
-   "fullRoundCalls": 288,
+   "calls": 237,
+   "minutes": 7.1,
+   "fullRoundCalls": 600,
    "missingCities": [
-    "barcelona",
-    "chamonix",
-    "dubrovnik",
-    "las-palmas",
-    "praha"
+    "dubrovnik"
    ],
    "stopped": false,
-   "at": "2026-12-20T12:27:59Z"
+   "at": "2026-12-20T12:41:53Z"
   }
  },
- "updated": "2026-12-20T12:33:18Z"
+ "updated": "2026-12-20T12:41:53Z"
 }

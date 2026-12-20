@@ -1,8 +1,1179 @@
 {
- "updated": "2026-12-20T12:27:59Z",
+ "updated": "2026-12-20T12:41:53Z",
  "currency": "NOK",
  "source": "Xotelo (TripAdvisor)",
  "starsSource": "OpenStreetMap (stars), koblet på hotellnavn og posisjon",
  "sample": "Fredag–søndag midt i måneden, 2 voksne, 1 rom, laveste pris blant bookingsidene",
- "cities": {}
+ "cities": {
+  "lisboa": {
+   "byStars": {
+    "2": {
+     "median": 882,
+     "min": 599,
+     "n": 2
+    },
+    "3": {
+     "median": 1129,
+     "min": 599,
+     "n": 2
+    },
+    "4": {
+     "median": 1391,
+     "min": 867,
+     "n": 2
+    },
+    "5": {
+     "median": 2739,
+     "min": 1744,
+     "n": 2
+    }
+   },
+   "months": {
+    "2027-01": {
+     "2": 668,
+     "3": 700,
+     "4": 1102,
+     "5": 2295
+    },
+    "2027-02": {
+     "2": 648,
+     "3": 808,
+     "4": 1188,
+     "5": 2194
+    },
+    "2027-03": {
+     "2": 888,
+     "3": 1220,
+     "4": 1653,
+     "5": 2632
+    },
+    "2027-04": {
+     "2": 990,
+     "3": 1396,
+     "4": 1904,
+     "5": 2761
+    },
+    "2027-05": {
+     "2": 1204,
+     "3": 1717,
+     "4": 2659,
+     "5": 3349
+    }
+   },
+   "checked": {
+    "2027-01": "2026-12-20",
+    "2027-02": "2026-12-20",
+    "2027-03": "2026-12-20",
+    "2027-04": "2026-12-20",
+    "2027-05": "2026-12-20"
+   },
+   "hotels": [
+    {
+     "name": "ibis Lisboa José Malhoa",
+     "stars": 2,
+     "rating": 4,
+     "reviews": 2680,
+     "price": 599,
+     "month": "2027-02",
+     "prices": {
+      "2027-01": 706,
+      "2027-02": 599,
+      "2027-03": 899,
+      "2027-04": 888,
+      "2027-05": 1134
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g189158-d206900-Reviews-Ibis_Lisboa_Jose_Malhoa-Lisbon_Lisbon_District_Central_Portugal.html"
+    },
+    {
+     "name": "ibis Lisboa Centro Saldanha",
+     "stars": 2,
+     "rating": 4.1,
+     "reviews": 2678,
+     "price": 631,
+     "month": "2027-01",
+     "prices": {
+      "2027-01": 631,
+      "2027-02": 696,
+      "2027-03": 877,
+      "2027-04": 1091,
+      "2027-05": 1273
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g189158-d206899-Reviews-Ibis_Lisboa_Centro_Saldanha-Lisbon_Lisbon_District_Central_Portugal.html"
+    },
+    {
+     "name": "Hotel Gat Rossio",
+     "stars": 3,
+     "rating": 4.1,
+     "reviews": 2173,
+     "price": 599,
+     "month": "2027-01",
+     "prices": {
+      "2027-01": 599,
+      "2027-02": 802,
+      "2027-03": 1081,
+      "2027-04": 1177,
+      "2027-05": 1348
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g189158-d1436583-Reviews-Hotel_Gat_Rossio-Lisbon_Lisbon_District_Central_Portugal.html"
+    },
+    {
+     "name": "My Story Hotel Tejo",
+     "stars": 3,
+     "rating": 4.3,
+     "reviews": 658,
+     "price": 802,
+     "month": "2027-01",
+     "prices": {
+      "2027-01": 802,
+      "2027-02": 813,
+      "2027-03": 1359,
+      "2027-04": 1616,
+      "2027-05": 2086
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g189158-d282996-Reviews-My_Story_Hotel_Tejo-Lisbon_Lisbon_District_Central_Portugal.html"
+    },
+    {
+     "name": "LX Boutique Hotel",
+     "stars": 4,
+     "rating": 4.5,
+     "reviews": 2264,
+     "price": 867,
+     "month": "2027-01",
+     "prices": {
+      "2027-01": 867,
+      "2027-02": 931,
+      "2027-03": 1252,
+      "2027-04": 1316,
+      "2027-05": 1723
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g189158-d1859127-Reviews-LX_Boutique_Hotel-Lisbon_Lisbon_District_Central_Portugal.html"
+    },
+    {
+     "name": "Pestana Rua Augusta Lisboa",
+     "stars": 4,
+     "rating": 4.8,
+     "reviews": 227,
+     "price": 1338,
+     "month": "2027-01",
+     "prices": {
+      "2027-01": 1338,
+      "2027-02": 1444,
+      "2027-03": 2054,
+      "2027-04": 2493,
+      "2027-05": 3595
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g189158-d26346340-Reviews-Pestana_Rua_Augusta_Lisboa-Lisbon_Lisbon_District_Central_Portugal.html"
+    },
+    {
+     "name": "Altis Avenida Hotel",
+     "stars": 5,
+     "rating": 4.6,
+     "reviews": 2261,
+     "price": 1744,
+     "month": "2027-01",
+     "prices": {
+      "2027-01": 1744,
+      "2027-02": 1755,
+      "2027-03": 2172,
+      "2027-04": 2472,
+      "2027-05": 3595
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g189158-d1740298-Reviews-Altis_Avenida_Hotel-Lisbon_Lisbon_District_Central_Portugal.html"
+    },
+    {
+     "name": "Hotel Avenida Palace",
+     "stars": 5,
+     "rating": 4.8,
+     "reviews": 5199,
+     "price": 2632,
+     "month": "2027-02",
+     "prices": {
+      "2027-01": 2846,
+      "2027-02": 2632,
+      "2027-03": 3092,
+      "2027-04": 3050,
+      "2027-05": 3103
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g189158-d195643-Reviews-Hotel_Avenida_Palace-Lisbon_Lisbon_District_Central_Portugal.html"
+    }
+   ]
+  },
+  "barcelona": {
+   "byStars": {
+    "2": {
+     "median": 1450,
+     "min": 1081,
+     "n": 2
+    },
+    "3": {
+     "median": 1375,
+     "min": 995,
+     "n": 2
+    },
+    "4": {
+     "median": 2001,
+     "min": 1541,
+     "n": 2
+    },
+    "5": {
+     "median": 3280,
+     "min": 1519,
+     "n": 2
+    }
+   },
+   "months": {
+    "2027-01": {
+     "2": 1140,
+     "3": 1118,
+     "4": 1584,
+     "5": 2424
+    },
+    "2027-02": {
+     "2": 1193,
+     "3": 1172,
+     "4": 1584,
+     "5": 2568
+    },
+    "2027-03": {
+     "2": 1450,
+     "3": 1375,
+     "4": 2001,
+     "5": 3071
+    },
+    "2027-04": {
+     "2": 1744,
+     "3": 1722,
+     "4": 2343,
+     "5": 3440
+    },
+    "2027-05": {
+     "2": 2429,
+     "3": 2263,
+     "4": 3248,
+     "5": 4226
+    }
+   },
+   "checked": {
+    "2027-01": "2026-12-20",
+    "2027-02": "2026-12-20",
+    "2027-03": "2026-12-20",
+    "2027-04": "2026-12-20",
+    "2027-05": "2026-12-20"
+   },
+   "hotels": [
+    {
+     "name": "Meson Castilla Atiram",
+     "stars": 2,
+     "rating": 4.1,
+     "reviews": 1468,
+     "price": 1081,
+     "month": "2027-01",
+     "prices": {
+      "2027-01": 1081,
+      "2027-02": 1188,
+      "2027-03": 1573,
+      "2027-04": 1862,
+      "2027-05": 2247
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g187497-d195260-Reviews-Meson_Castilla_Atiram-Barcelona_Catalonia.html"
+    },
+    {
+     "name": "Hotel Santa Marta",
+     "stars": 2,
+     "rating": 4.2,
+     "reviews": 621,
+     "price": 1198,
+     "month": "2027-01",
+     "prices": {
+      "2027-01": 1198,
+      "2027-02": 1198,
+      "2027-03": 1327,
+      "2027-04": 1626,
+      "2027-05": 2611
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g187497-d232783-Reviews-Hotel_Santa_Marta-Barcelona_Catalonia.html"
+    },
+    {
+     "name": "Andante Hotel",
+     "stars": 3,
+     "rating": 4.4,
+     "reviews": 3152,
+     "price": 995,
+     "month": "2027-01",
+     "prices": {
+      "2027-01": 995,
+      "2027-02": 1113,
+      "2027-03": 1295,
+      "2027-04": 1787,
+      "2027-05": 2589
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g187497-d2545026-Reviews-Andante_Hotel-Barcelona_Catalonia.html"
+    },
+    {
+     "name": "HCC Montblanc",
+     "stars": 3,
+     "rating": 4.1,
+     "reviews": 2505,
+     "price": 1230,
+     "month": "2027-02",
+     "prices": {
+      "2027-01": 1241,
+      "2027-02": 1230,
+      "2027-03": 1455,
+      "2027-04": 1658,
+      "2027-05": 1937
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g187497-d258755-Reviews-HCC_Montblanc-Barcelona_Catalonia.html"
+    },
+    {
+     "name": "Hotel Duquesa de Cardona Barcelona",
+     "stars": 4,
+     "rating": 4.7,
+     "reviews": 3360,
+     "price": 1541,
+     "month": "2027-02",
+     "prices": {
+      "2027-01": 1584,
+      "2027-02": 1541,
+      "2027-03": 2097,
+      "2027-04": 2482,
+      "2027-05": 3381
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g187497-d259360-Reviews-Hotel_Duquesa_de_Cardona_Barcelona-Barcelona_Catalonia.html"
+    },
+    {
+     "name": "H10 Cubik",
+     "stars": 4,
+     "rating": 4.8,
+     "reviews": 2244,
+     "price": 1584,
+     "month": "2027-01",
+     "prices": {
+      "2027-01": 1584,
+      "2027-02": 1626,
+      "2027-03": 1905,
+      "2027-04": 2204,
+      "2027-05": 3114
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g187497-d8778628-Reviews-H10_Cubik-Barcelona_Catalonia.html"
+    },
+    {
+     "name": "Eurostars Grand Marina",
+     "stars": 5,
+     "rating": 4,
+     "reviews": 3151,
+     "price": 1519,
+     "month": "2027-01",
+     "prices": {
+      "2027-01": 1519,
+      "2027-02": 1905,
+      "2027-03": 1969,
+      "2027-04": 2300,
+      "2027-05": 3991
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g187497-d240860-Reviews-Eurostars_Grand_Marina-Barcelona_Catalonia.html"
+    },
+    {
+     "name": "Majestic Hotel Barcelona",
+     "stars": 5,
+     "rating": 4.6,
+     "reviews": 5140,
+     "price": 3231,
+     "month": "2027-02",
+     "prices": {
+      "2027-01": 3328,
+      "2027-02": 3231,
+      "2027-03": 4173,
+      "2027-04": 4580,
+      "2027-05": 4462
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g187497-d190616-Reviews-Majestic_Hotel_Barcelona-Barcelona_Catalonia.html"
+    }
+   ]
+  },
+  "roma": {
+   "byStars": {
+    "2": {
+     "median": 888,
+     "min": 546,
+     "n": 2
+    },
+    "3": {
+     "median": 2643,
+     "min": 856,
+     "n": 2
+    },
+    "4": {
+     "median": 2600,
+     "min": 1744,
+     "n": 2
+    },
+    "5": {
+     "median": 3296,
+     "min": 1990,
+     "n": 2
+    }
+   },
+   "months": {
+    "2027-01": {
+     "2": 546,
+     "3": 1750,
+     "4": 2054,
+     "5": 2638
+    },
+    "2027-02": {
+     "2": 652,
+     "3": 2632,
+     "4": 2172,
+     "5": 2702
+    },
+    "2027-03": {
+     "2": 899,
+     "3": 2392,
+     "4": 2852,
+     "5": 4585
+    },
+    "2027-04": {
+     "2": 1204,
+     "3": 3183,
+     "4": 3644,
+     "5": 4430
+    },
+    "2027-05": {
+     "2": 1455,
+     "3": 2761
+    }
+   },
+   "checked": {
+    "2027-01": "2026-12-20",
+    "2027-02": "2026-12-20",
+    "2027-03": "2026-12-20",
+    "2027-04": "2026-12-20",
+    "2027-05": "2026-12-20"
+   },
+   "hotels": [
+    {
+     "name": "Hotel Sweet Home",
+     "stars": 2,
+     "rating": 4.2,
+     "reviews": 509,
+     "price": 546,
+     "month": "2027-01",
+     "prices": {
+      "2027-01": 546,
+      "2027-02": 642,
+      "2027-03": 1038,
+      "2027-04": 1391,
+      "2027-05": 1455
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g187791-d259001-Reviews-Hotel_Sweet_Home-Rome_Lazio.html"
+    },
+    {
+     "name": "Taormina Hotel",
+     "stars": 2,
+     "rating": 4,
+     "reviews": 763,
+     "price": 663,
+     "month": "2027-02",
+     "prices": {
+      "2027-02": 663,
+      "2027-03": 760,
+      "2027-04": 1016
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g187791-d283631-Reviews-Taormina_Hotel-Rome_Lazio.html"
+    },
+    {
+     "name": "Hotel Camelia",
+     "stars": 3,
+     "rating": 4.4,
+     "reviews": 1106,
+     "price": 856,
+     "month": "2027-01",
+     "prices": {
+      "2027-01": 856,
+      "2027-02": 984,
+      "2027-03": 1338,
+      "2027-04": 1776,
+      "2027-05": 2761
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g187791-d576558-Reviews-Hotel_Camelia-Rome_Lazio.html"
+    },
+    {
+     "name": "Hotel Abruzzi",
+     "stars": 3,
+     "rating": 4.6,
+     "reviews": 1428,
+     "price": 2643,
+     "month": "2027-01",
+     "prices": {
+      "2027-01": 2643,
+      "2027-02": 4280,
+      "2027-03": 3445,
+      "2027-04": 4590
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g187791-d236134-Reviews-Hotel_Abruzzi-Rome_Lazio.html"
+    },
+    {
+     "name": "Hotel Viminale",
+     "stars": 4,
+     "rating": 5,
+     "reviews": 706,
+     "price": 1744,
+     "month": "2027-01",
+     "prices": {
+      "2027-01": 1744,
+      "2027-02": 2204,
+      "2027-03": 2868,
+      "2027-04": 3456
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g187791-d231925-Reviews-Hotel_Viminale-Rome_Lazio.html"
+    },
+    {
+     "name": "Hotel Artemide",
+     "stars": 4,
+     "rating": 4.8,
+     "reviews": 9674,
+     "price": 2140,
+     "month": "2027-02",
+     "prices": {
+      "2027-01": 2365,
+      "2027-02": 2140,
+      "2027-03": 2836,
+      "2027-04": 3831
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g187791-d205044-Reviews-Hotel_Artemide-Rome_Lazio.html"
+    },
+    {
+     "name": "NH Collection Roma Palazzo Cinquecento",
+     "stars": 5,
+     "rating": 4.6,
+     "reviews": 2385,
+     "price": 1990,
+     "month": "2027-01",
+     "prices": {
+      "2027-01": 1990,
+      "2027-02": 2097,
+      "2027-03": 2910,
+      "2027-04": 3499
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g187791-d8865999-Reviews-NH_Collection_Roma_Palazzo_Cinquecento-Rome_Lazio.html"
+    },
+    {
+     "name": "InterContinental Rome Ambasciatori Palace by IHG",
+     "stars": 5,
+     "rating": 4.8,
+     "reviews": 422,
+     "price": 3285,
+     "month": "2027-01",
+     "prices": {
+      "2027-01": 3285,
+      "2027-02": 3306,
+      "2027-03": 6260,
+      "2027-04": 5361
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g187791-d203164-Reviews-InterContinental_Rome_Ambasciatori_Palace_by_IHG-Rome_Lazio.html"
+    }
+   ]
+  },
+  "paris": {
+   "byStars": {
+    "2": {
+     "median": 2284,
+     "min": 1894,
+     "n": 2
+    },
+    "3": {
+     "median": 2327,
+     "min": 1412,
+     "n": 2
+    },
+    "4": {
+     "median": 2627,
+     "min": 1273,
+     "n": 2
+    },
+    "5": {
+     "median": 7185,
+     "min": 2836,
+     "n": 2
+    }
+   },
+   "months": {
+    "2027-01": {
+     "2": 2413,
+     "3": 2450,
+     "4": 2760,
+     "5": 7950
+    },
+    "2027-02": {
+     "2": 1948,
+     "3": 1621,
+     "4": 2145,
+     "5": 6848
+    },
+    "2027-03": {
+     "2": 2526,
+     "3": 2472,
+     "4": 2338,
+     "5": 7126
+    },
+    "2027-04": {
+     "2": 2338,
+     "3": 2926,
+     "4": 2756,
+     "5": 7250
+    }
+   },
+   "checked": {
+    "2027-01": "2026-12-20",
+    "2027-02": "2026-12-20",
+    "2027-03": "2026-12-20",
+    "2027-04": "2026-12-20"
+   },
+   "hotels": [
+    {
+     "name": "Hôtel Adèle & Jules",
+     "stars": 2,
+     "rating": 4.8,
+     "reviews": 1129,
+     "price": 1894,
+     "month": "2027-02",
+     "prices": {
+      "2027-01": 2622,
+      "2027-02": 1894,
+      "2027-03": 2686,
+      "2027-04": 2675
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g187147-d280085-Reviews-Hotel_Adele_Jules-Paris_Ile_de_France.html"
+    },
+    {
+     "name": "Paris France Hotel",
+     "stars": 2,
+     "rating": 4.3,
+     "reviews": 1115,
+     "price": 2001,
+     "month": "2027-02",
+     "prices": {
+      "2027-01": 2204,
+      "2027-02": 2001,
+      "2027-03": 2365,
+      "2027-04": 2001
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g187147-d290407-Reviews-Paris_France_Hotel-Paris_Ile_de_France.html"
+    },
+    {
+     "name": "Hotel Europe Saint Severin",
+     "stars": 3,
+     "rating": 4.5,
+     "reviews": 3270,
+     "price": 1412,
+     "month": "2027-02",
+     "prices": {
+      "2027-01": 2022,
+      "2027-02": 1412,
+      "2027-03": 2129,
+      "2027-04": 2525
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g187147-d250927-Reviews-Hotel_Europe_Saint_Severin-Paris_Ile_de_France.html"
+    },
+    {
+     "name": "Hotel Britannique",
+     "stars": 3,
+     "rating": 4.7,
+     "reviews": 3034,
+     "price": 1830,
+     "month": "2027-02",
+     "prices": {
+      "2027-01": 2878,
+      "2027-02": 1830,
+      "2027-03": 2814,
+      "2027-04": 3328
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g187147-d198174-Reviews-Hotel_Britannique-Paris_Ile_de_France.html"
+    },
+    {
+     "name": "Hôtel Maison Mère",
+     "stars": 4,
+     "rating": 4.9,
+     "reviews": 2116,
+     "price": 1273,
+     "month": "2027-02",
+     "prices": {
+      "2027-01": 2076,
+      "2027-02": 1273,
+      "2027-03": 1830,
+      "2027-04": 2408
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g187147-d228757-Reviews-Hotel_Maison_Mere-Paris_Ile_de_France.html"
+    },
+    {
+     "name": "Hôtel Astra Opéra - Astotel",
+     "stars": 4,
+     "rating": 5,
+     "reviews": 1049,
+     "price": 2846,
+     "month": "2027-03",
+     "prices": {
+      "2027-01": 3445,
+      "2027-02": 3017,
+      "2027-03": 2846,
+      "2027-04": 3103
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g187147-d229968-Reviews-Hotel_Astra_Opera_Astotel-Paris_Ile_de_France.html"
+    },
+    {
+     "name": "L'Hôtel Du Collectionneur Paris",
+     "stars": 5,
+     "rating": 4.4,
+     "reviews": 458,
+     "price": 2836,
+     "month": "2027-02",
+     "prices": {
+      "2027-01": 2868,
+      "2027-02": 2836,
+      "2027-03": 3285,
+      "2027-04": 3510
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g187147-d291544-Reviews-L_Hotel_Du_Collectionneur_Paris-Paris_Ile_de_France.html"
+    },
+    {
+     "name": "Le Royal Monceau - Raffles Paris",
+     "stars": 5,
+     "rating": 4.7,
+     "reviews": 1932,
+     "price": 10860,
+     "month": "2027-02",
+     "prices": {
+      "2027-01": 13033,
+      "2027-02": 10860,
+      "2027-03": 10968,
+      "2027-04": 10989
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g187147-d197528-Reviews-Le_Royal_Monceau_Raffles_Paris-Paris_Ile_de_France.html"
+    }
+   ]
+  },
+  "praha": {
+   "byStars": {
+    "3": {
+     "median": 760,
+     "min": 546,
+     "n": 2
+    },
+    "4": {
+     "median": 1407,
+     "min": 974,
+     "n": 2
+    },
+    "5": {
+     "median": 1846,
+     "min": 877,
+     "n": 2
+    }
+   },
+   "months": {
+    "2027-01": {
+     "3": 685,
+     "4": 1177,
+     "5": 1637
+    },
+    "2027-02": {
+     "3": 653,
+     "4": 1150,
+     "5": 1380
+    },
+    "2027-03": {
+     "3": 802,
+     "4": 1530,
+     "5": 1830
+    },
+    "2027-04": {
+     "3": 1092,
+     "4": 1883,
+     "5": 2242
+    }
+   },
+   "checked": {
+    "2027-01": "2026-12-20",
+    "2027-02": "2026-12-20",
+    "2027-03": "2026-12-20",
+    "2027-04": "2026-12-20"
+   },
+   "hotels": [
+    {
+     "name": "B&b Hotel Prague-city",
+     "stars": 3,
+     "rating": 4.1,
+     "reviews": 723,
+     "price": 546,
+     "month": "2027-02",
+     "prices": {
+      "2027-01": 610,
+      "2027-02": 546,
+      "2027-03": 760,
+      "2027-04": 1059
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g274707-d4555569-Reviews-B_b_Hotel_Prague_city-Prague_Bohemia.html"
+    },
+    {
+     "name": "AXA Hotel",
+     "stars": 3,
+     "rating": 4,
+     "reviews": 1037,
+     "price": 760,
+     "month": "2027-01",
+     "prices": {
+      "2027-01": 760,
+      "2027-02": 760,
+      "2027-03": 845,
+      "2027-04": 1124
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g274707-d275509-Reviews-AXA_Hotel-Prague_Bohemia.html"
+    },
+    {
+     "name": "Grand Majestic Hotel Prague",
+     "stars": 4,
+     "rating": 4.5,
+     "reviews": 5058,
+     "price": 974,
+     "month": "2027-02",
+     "prices": {
+      "2027-01": 1198,
+      "2027-02": 974,
+      "2027-03": 1487,
+      "2027-04": 1787
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g274707-d1533333-Reviews-Grand_Majestic_Hotel_Prague-Prague_Bohemia.html"
+    },
+    {
+     "name": "The Manes Boutique Hotel Prague",
+     "stars": 4,
+     "rating": 5,
+     "reviews": 1850,
+     "price": 1156,
+     "month": "2027-01",
+     "prices": {
+      "2027-01": 1156,
+      "2027-02": 1327,
+      "2027-03": 1573,
+      "2027-04": 1979
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g274707-d25397629-Reviews-The_Manes_Boutique_Hotel_Prague-Prague_Bohemia.html"
+    },
+    {
+     "name": "Hilton Prague Atrium",
+     "stars": 5,
+     "rating": 4.2,
+     "reviews": 7162,
+     "price": 877,
+     "month": "2027-01",
+     "prices": {
+      "2027-01": 877,
+      "2027-02": 942,
+      "2027-03": 1498,
+      "2027-04": 1872
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g274707-d276540-Reviews-Hilton_Prague_Atrium-Prague_Bohemia.html"
+    },
+    {
+     "name": "Kings Court Prague Deluxe Hotel",
+     "stars": 5,
+     "rating": 4.6,
+     "reviews": 3981,
+     "price": 1819,
+     "month": "2027-02",
+     "prices": {
+      "2027-01": 2397,
+      "2027-02": 1819,
+      "2027-03": 2161,
+      "2027-04": 2611
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g274707-d1485015-Reviews-Kings_Court_Prague_Deluxe_Hotel-Prague_Bohemia.html"
+    }
+   ]
+  },
+  "las-palmas": {
+   "byStars": {
+    "3": {
+     "median": 984,
+     "min": 813,
+     "n": 1
+    },
+    "4": {
+     "median": 1830,
+     "min": 952,
+     "n": 2
+    },
+    "5": {
+     "median": 2290,
+     "min": 1883,
+     "n": 1
+    }
+   },
+   "months": {
+    "2027-01": {
+     "3": 1016,
+     "4": 2734,
+     "5": 2600
+    },
+    "2027-02": {
+     "4": 2054,
+     "5": 2429
+    },
+    "2027-03": {
+     "3": 984,
+     "4": 1894,
+     "5": 2151
+    },
+    "2027-04": {
+     "3": 813,
+     "4": 1471,
+     "5": 1883
+    }
+   },
+   "checked": {
+    "2027-01": "2026-12-20",
+    "2027-02": "2026-12-20",
+    "2027-03": "2026-12-20",
+    "2027-04": "2026-12-20"
+   },
+   "hotels": [
+    {
+     "name": "URBANSEA Atlanta",
+     "stars": 3,
+     "rating": 4.3,
+     "reviews": 233,
+     "price": 813,
+     "month": "2027-04",
+     "prices": {
+      "2027-01": 1016,
+      "2027-03": 984,
+      "2027-04": 813
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g187472-d237096-Reviews-URBANSEA_Atlanta-Las_Palmas_de_Gran_Canaria_Gran_Canaria_Canary_Islands.html"
+    },
+    {
+     "name": "NH Imperial Playa",
+     "stars": 4,
+     "rating": 4.1,
+     "reviews": 1274,
+     "price": 952,
+     "month": "2027-04",
+     "prices": {
+      "2027-01": 1338,
+      "2027-02": 1669,
+      "2027-03": 1455,
+      "2027-04": 952
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g187472-d234398-Reviews-NH_Imperial_Playa-Las_Palmas_de_Gran_Canaria_Gran_Canaria_Canary_Islands.html"
+    },
+    {
+     "name": "Bull Reina Isabel & Spa",
+     "stars": 4,
+     "rating": 4.3,
+     "reviews": 1723,
+     "price": 1990,
+     "month": "2027-04",
+     "prices": {
+      "2027-01": 4130,
+      "2027-02": 2440,
+      "2027-03": 2333,
+      "2027-04": 1990
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g187472-d231610-Reviews-Bull_Reina_Isabel_Spa-Las_Palmas_de_Gran_Canaria_Gran_Canaria_Canary_Islands.html"
+    },
+    {
+     "name": "Santa Catalina, a Royal Hideaway Hotel",
+     "stars": 5,
+     "rating": 4.6,
+     "reviews": 2190,
+     "price": 1883,
+     "month": "2027-04",
+     "prices": {
+      "2027-01": 2600,
+      "2027-02": 2429,
+      "2027-03": 2151,
+      "2027-04": 1883
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g187472-d228489-Reviews-Santa_Catalina_a_Royal_Hideaway_Hotel-Las_Palmas_de_Gran_Canaria_Gran_Canaria_Canary_Is.html"
+    }
+   ]
+  },
+  "chamonix": {
+   "byStars": {
+    "2": {
+     "median": 1487,
+     "min": 813,
+     "n": 2
+    },
+    "3": {
+     "median": 1691,
+     "min": 1016,
+     "n": 2
+    },
+    "4": {
+     "median": 1878,
+     "min": 984,
+     "n": 2
+    },
+    "5": {
+     "median": 5264,
+     "min": 2461,
+     "n": 2
+    }
+   },
+   "months": {
+    "2027-01": {
+     "2": 1455,
+     "3": 1728,
+     "4": 5752
+    },
+    "2027-02": {
+     "2": 2054,
+     "3": 1819,
+     "4": 3846
+    },
+    "2027-03": {
+     "2": 1755,
+     "3": 1851,
+     "4": 5928
+    },
+    "2027-04": {
+     "2": 990,
+     "3": 1016,
+     "4": 1230,
+     "5": 5264
+    },
+    "2027-05": {
+     "2": 1519,
+     "3": 1338,
+     "4": 1552,
+     "5": 3862
+    }
+   },
+   "checked": {
+    "2027-01": "2026-12-20",
+    "2027-02": "2026-12-20",
+    "2027-03": "2026-12-20",
+    "2027-04": "2026-12-20",
+    "2027-05": "2026-12-20"
+   },
+   "hotels": [
+    {
+     "name": "Hotel Les Lanchers",
+     "stars": 2,
+     "rating": 4.5,
+     "reviews": 475,
+     "price": 813,
+     "month": "2027-04",
+     "prices": {
+      "2027-04": 813,
+      "2027-05": 1519
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g187261-d1913926-Reviews-Hotel_Les_Lanchers-Chamonix_Haute_Savoie_Auvergne_Rhone_Alpes.html"
+    },
+    {
+     "name": "Le Dahu Hotel",
+     "stars": 2,
+     "rating": 4.4,
+     "reviews": 203,
+     "price": 1166,
+     "month": "2027-04",
+     "prices": {
+      "2027-01": 1455,
+      "2027-02": 2054,
+      "2027-03": 1755,
+      "2027-04": 1166
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g1234266-d1475517-Reviews-Le_Dahu_Hotel-Argentiere_Chamonix_Haute_Savoie_Auvergne_Rhone_Alpes.html"
+    },
+    {
+     "name": "Hôtel De La Couronne",
+     "stars": 3,
+     "rating": 4.2,
+     "reviews": 271,
+     "price": 1016,
+     "month": "2027-04",
+     "prices": {
+      "2027-01": 1765,
+      "2027-02": 1819,
+      "2027-03": 1562,
+      "2027-04": 1016
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g1234266-d2042039-Reviews-Hotel_De_La_Couronne-Argentiere_Chamonix_Haute_Savoie_Auvergne_Rhone_Alpes.html"
+    },
+    {
+     "name": "Le Labrador Hotel",
+     "stars": 3,
+     "rating": 4,
+     "reviews": 237,
+     "price": 1338,
+     "month": "2027-05",
+     "prices": {
+      "2027-01": 1691,
+      "2027-03": 2140,
+      "2027-05": 1338
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g187261-d264860-Reviews-Le_Labrador_Hotel-Chamonix_Haute_Savoie_Auvergne_Rhone_Alpes.html"
+    },
+    {
+     "name": "Big Sky Hotel",
+     "stars": 4,
+     "rating": 4.3,
+     "reviews": 59,
+     "price": 984,
+     "month": "2027-04",
+     "prices": {
+      "2027-01": 1862,
+      "2027-02": 3103,
+      "2027-03": 1894,
+      "2027-04": 984,
+      "2027-05": 1370
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g187261-d25147646-Reviews-Big_Sky_Hotel-Chamonix_Haute_Savoie_Auvergne_Rhone_Alpes.html"
+    },
+    {
+     "name": "Heliopic Hotel & Spa",
+     "stars": 4,
+     "rating": 4.5,
+     "reviews": 1929,
+     "price": 1477,
+     "month": "2027-04",
+     "prices": {
+      "2027-01": 9641,
+      "2027-02": 4590,
+      "2027-03": 9962,
+      "2027-04": 1477,
+      "2027-05": 1733
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g187261-d4589796-Reviews-Heliopic_Hotel_Spa-Chamonix_Haute_Savoie_Auvergne_Rhone_Alpes.html"
+    },
+    {
+     "name": "Le Hameau Albert 1er",
+     "stars": 5,
+     "rating": 4.6,
+     "reviews": 548,
+     "price": 2461,
+     "month": "2027-05",
+     "prices": {
+      "2027-05": 2461
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g187261-d197875-Reviews-Le_Hameau_Albert_1er-Chamonix_Haute_Savoie_Auvergne_Rhone_Alpes.html"
+    },
+    {
+     "name": "Hotel Mont-Blanc",
+     "stars": 5,
+     "rating": 4.7,
+     "reviews": 675,
+     "price": 5264,
+     "month": "2027-04",
+     "prices": {
+      "2027-04": 5264,
+      "2027-05": 5264
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g187261-d195591-Reviews-Hotel_Mont_Blanc-Chamonix_Haute_Savoie_Auvergne_Rhone_Alpes.html"
+    }
+   ]
+  }
+ }
 }
