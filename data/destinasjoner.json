@@ -1002,8 +1002,7 @@
      "credit": "bryan...",
      "license": "CC BY-SA 2.0",
      "source": "https://commons.wikimedia.org/wiki/File:Calton_Hill_Edinburgh_Dn_ideann_Scotland_Alba_UK_(27347191938).jpg",
-     "alt": "Hustak i New Town i kveldssol, sett fra Calton Hill",
-     "file": "File:Calton Hill Edinburgh Dn ideann Scotland Alba UK (27347191938).jpg"
+     "alt": "Hustak i New Town i kveldssol, sett fra Calton Hill"
     }
    ]
   },
@@ -1289,8 +1288,7 @@
      "credit": "Myrabella",
      "license": "CC BY-SA 3.0",
      "source": "https://commons.wikimedia.org/wiki/File:01_vue_Paris_depuis_Notre-Dame.jpg",
-     "alt": "Seinen og Île de la Cité sett fra Notre-Dame, med Eiffeltårnet i bakgrunnen",
-     "file": "File:01 vue Paris depuis Notre-Dame.jpg"
+     "alt": "Seinen og Île de la Cité sett fra Notre-Dame, med Eiffeltårnet i bakgrunnen"
     }
    ]
   },
@@ -6147,8 +6145,7 @@
      "credit": "Marie-Lan Nguyen",
      "license": "CC BY 2.5",
      "source": "https://commons.wikimedia.org/wiki/File:Grand_Harbour_seen_from_Triq_Girolamo_Cassar_n02.jpg",
-     "alt": "Grand Harbour med festningsbyen Vittoriosa",
-     "file": "File:Grand Harbour seen from Triq Girolamo Cassar n02.jpg"
+     "alt": "Grand Harbour med festningsbyen Vittoriosa"
     }
    ]
   },
@@ -7148,8 +7145,7 @@
      "credit": "dronepicr",
      "license": "CC BY 2.0",
      "source": "https://commons.wikimedia.org/wiki/File:Riva_promenade_in_Split,_Croatia_(48693340418).jpg",
-     "alt": "Palmepromenaden Riva langs havnen i Split",
-     "file": "File:Riva promenade in Split, Croatia (48693340418).jpg"
+     "alt": "Palmepromenaden Riva langs havnen i Split"
     }
    ]
   },
@@ -7294,8 +7290,7 @@
      "credit": "User:Ggia",
      "license": "CC BY-SA 3.0",
      "source": "https://commons.wikimedia.org/wiki/File:20090719_Crkva_Gospa_od_Zdravlja_Kotor_Bay_Montenegro.jpg",
-     "alt": "Kotorbukta sett fra stien opp til festningen",
-     "file": "File:20090719 Crkva Gospa od Zdravlja Kotor Bay Montenegro.jpg"
+     "alt": "Kotorbukta sett fra stien opp til festningen"
     }
    ]
   },
@@ -7584,6 +7579,5722 @@
      "alt": "Den gamle havnen i Kaleiçi"
     }
    ]
+  },
+  {
+   "id": "helsinki",
+   "name": "Helsinki",
+   "country": "Finland",
+   "countryCode": "FI",
+   "region": "Norden",
+   "lat": 60.17,
+   "lon": 24.94,
+   "airports": [
+    "HEL"
+   ],
+   "types": [
+    "storby",
+    "kultur"
+   ],
+   "tripLengths": [
+    "helg"
+   ],
+   "tagline": "Suomenlinna med ferje fra torget, badstuer ved havet og designdistriktet.",
+   "about": "Festningsøya Suomenlinna ligger 15 minutter med ferje fra torget Kauppatori og står på UNESCOs verdensarvliste. Offentlige badstuer som Löyly og Allas Sea Pool ligger ved havnen. Toget fra flyplassen til sentrum tar rundt 30 minutter.",
+   "highlights": [
+    "Suomenlinna",
+    "Löyly og Allas Sea Pool",
+    "Designdistriktet",
+    "Temppeliaukio-kirken",
+    "Tallinn (dagstur med ferje)"
+   ],
+   "season": {
+    "1": 1,
+    "2": 1,
+    "3": 1,
+    "4": 2,
+    "5": 3,
+    "6": 3,
+    "7": 3,
+    "8": 3,
+    "9": 2,
+    "10": 1,
+    "11": 1,
+    "12": 2
+   },
+   "climate": {
+    "1": {
+     "tmax": -1.4,
+     "tmin": -7.1,
+     "rainDays": 16,
+     "sunHours": 1.3,
+     "sea": null
+    },
+    "2": {
+     "tmax": -0.3,
+     "tmin": -5.6,
+     "rainDays": 13,
+     "sunHours": 2.8,
+     "sea": null
+    },
+    "3": {
+     "tmax": 1.9,
+     "tmin": -4.3,
+     "rainDays": 9,
+     "sunHours": 6.6,
+     "sea": null
+    },
+    "4": {
+     "tmax": 6.7,
+     "tmin": -0.4,
+     "rainDays": 10,
+     "sunHours": 9.5,
+     "sea": null
+    },
+    "5": {
+     "tmax": 14.0,
+     "tmin": 5.5,
+     "rainDays": 7,
+     "sunHours": 13.3,
+     "sea": null
+    },
+    "6": {
+     "tmax": 19.5,
+     "tmin": 11.6,
+     "rainDays": 9,
+     "sunHours": 15.3,
+     "sea": null
+    },
+    "7": {
+     "tmax": 20.5,
+     "tmin": 14.0,
+     "rainDays": 15,
+     "sunHours": 13.2,
+     "sea": null
+    },
+    "8": {
+     "tmax": 20.9,
+     "tmin": 14.4,
+     "rainDays": 13,
+     "sunHours": 11.2,
+     "sea": null
+    },
+    "9": {
+     "tmax": 16.4,
+     "tmin": 10.5,
+     "rainDays": 10,
+     "sunHours": 8.8,
+     "sea": null
+    },
+    "10": {
+     "tmax": 9.8,
+     "tmin": 4.9,
+     "rainDays": 12,
+     "sunHours": 4.8,
+     "sea": null
+    },
+    "11": {
+     "tmax": 4.1,
+     "tmin": 0.6,
+     "rainDays": 14,
+     "sunHours": 1.6,
+     "sea": null
+    },
+    "12": {
+     "tmax": 0.3,
+     "tmin": -4.2,
+     "rainDays": 16,
+     "sunHours": 0.9,
+     "sea": null
+    }
+   },
+   "dailySpend": {
+    "low": 770,
+    "mid": 1380
+   },
+   "images": [
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/Suomen_Ilmakuva_-_Aerial_photograph_from_the_center_of_Helsinki_to_the_sea_in_2015.jpg/1280px-Suomen_Ilmakuva_-_Aerial_photograph_from_the_center_of_Helsinki_to_the_sea_in_2015.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/Suomen_Ilmakuva_-_Aerial_photograph_from_the_center_of_Helsinki_to_the_sea_in_2015.jpg/960px-Suomen_Ilmakuva_-_Aerial_photograph_from_the_center_of_Helsinki_to_the_sea_in_2015.jpg",
+     "credit": "Suomen Ilmakuva Oy, Valokuvaaja 2015",
+     "license": "CC BY 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Suomen_Ilmakuva_-_Aerial_photograph_from_the_center_of_Helsinki_to_the_sea_in_2015.jpg",
+     "alt": "Sentrum av Helsinki og havnen sett fra lufta"
+    }
+   ]
+  },
+  {
+   "id": "rovaniemi",
+   "name": "Rovaniemi",
+   "country": "Finland",
+   "countryCode": "FI",
+   "region": "Norden",
+   "lat": 66.5,
+   "lon": 25.73,
+   "airports": [
+    "RVN"
+   ],
+   "types": [
+    "natur"
+   ],
+   "tripLengths": [
+    "helg",
+    "uke"
+   ],
+   "tagline": "Ved polarsirkelen, med nordlys fra september til mars og hundeslede.",
+   "about": "Byen ligger rett sør for polarsirkelen, og flyplassen er 10 minutter fra sentrum. Julenissens landsby ligger ved selve sirkelen, 8 km nord for byen. Hundeslede, reinsdyrfarm og snøscooter bookes som halvdagsturer fra sentrum.",
+   "highlights": [
+    "Arktikum",
+    "Julenissens landsby",
+    "Hundeslede og reinsdyrfarm",
+    "Nordlys",
+    "Ounasvaara"
+   ],
+   "season": {
+    "1": 3,
+    "2": 3,
+    "3": 3,
+    "4": 2,
+    "5": 1,
+    "6": 1,
+    "7": 2,
+    "8": 2,
+    "9": 2,
+    "10": 1,
+    "11": 1,
+    "12": 3
+   },
+   "climate": {
+    "1": {
+     "tmax": -5.7,
+     "tmin": -11.3,
+     "rainDays": 11,
+     "sunHours": 0.3,
+     "sea": null
+    },
+    "2": {
+     "tmax": -5.0,
+     "tmin": -10.1,
+     "rainDays": 10,
+     "sunHours": 1.7,
+     "sea": null
+    },
+    "3": {
+     "tmax": -1.4,
+     "tmin": -8.2,
+     "rainDays": 9,
+     "sunHours": 5.7,
+     "sea": null
+    },
+    "4": {
+     "tmax": 3.8,
+     "tmin": -4.8,
+     "rainDays": 9,
+     "sunHours": 8.8,
+     "sea": null
+    },
+    "5": {
+     "tmax": 12.5,
+     "tmin": 2.1,
+     "rainDays": 8,
+     "sunHours": 12.5,
+     "sea": null
+    },
+    "6": {
+     "tmax": 19.4,
+     "tmin": 10.1,
+     "rainDays": 12,
+     "sunHours": 14.5,
+     "sea": null
+    },
+    "7": {
+     "tmax": 20.2,
+     "tmin": 12.4,
+     "rainDays": 16,
+     "sunHours": 11.3,
+     "sea": null
+    },
+    "8": {
+     "tmax": 19.7,
+     "tmin": 11.8,
+     "rainDays": 14,
+     "sunHours": 9.9,
+     "sea": null
+    },
+    "9": {
+     "tmax": 13.4,
+     "tmin": 7.3,
+     "rainDays": 13,
+     "sunHours": 5.2,
+     "sea": null
+    },
+    "10": {
+     "tmax": 4.1,
+     "tmin": -0.6,
+     "rainDays": 12,
+     "sunHours": 3.2,
+     "sea": null
+    },
+    "11": {
+     "tmax": -1.9,
+     "tmin": -6.2,
+     "rainDays": 8,
+     "sunHours": 0.4,
+     "sea": null
+    },
+    "12": {
+     "tmax": -5.0,
+     "tmin": -10.2,
+     "rainDays": 13,
+     "sunHours": 0.0,
+     "sea": null
+    }
+   },
+   "dailySpend": {
+    "low": 850,
+    "mid": 1510
+   },
+   "images": [
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/Santa_Claus_Village.jpg/1280px-Santa_Claus_Village.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/Santa_Claus_Village.jpg/960px-Santa_Claus_Village.jpg",
+     "credit": "Floppyjb",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Santa_Claus_Village.jpg",
+     "alt": "Julenissens landsby ved polarsirkelen i Rovaniemi"
+    }
+   ]
+  },
+  {
+   "id": "levi",
+   "name": "Levi",
+   "country": "Finland",
+   "countryCode": "FI",
+   "region": "Norden",
+   "lat": 67.8,
+   "lon": 24.81,
+   "airports": [
+    "KTT"
+   ],
+   "types": [
+    "ski",
+    "natur"
+   ],
+   "tripLengths": [
+    "uke",
+    "helg"
+   ],
+   "tagline": "Finlands største skisted, 15 minutter fra Kittilä lufthavn.",
+   "about": "Levi har 43 nedfarter og rundt 230 km preparerte langrennsløyper. Det går charterfly til Kittilä i sesongen, og landsbyen ligger ved foten av bakkene. I desember og januar er dagslyset kort, mens mars og april har lange, lyse dager.",
+   "highlights": [
+    "Alpinbakkene på Levitunturi",
+    "Langrennsløypene",
+    "Hundeslede og reinsdyr",
+    "Nordlys",
+    "Pallas-Yllästunturi nasjonalpark"
+   ],
+   "season": {
+    "1": 2,
+    "2": 3,
+    "3": 3,
+    "4": 3,
+    "5": 1,
+    "6": 0,
+    "7": 1,
+    "8": 1,
+    "9": 2,
+    "10": 0,
+    "11": 1,
+    "12": 2
+   },
+   "climate": {
+    "1": {
+     "tmax": -7.2,
+     "tmin": -13.8,
+     "rainDays": 10,
+     "sunHours": 0.2,
+     "sea": null
+    },
+    "2": {
+     "tmax": -6.4,
+     "tmin": -11.9,
+     "rainDays": 11,
+     "sunHours": 1.7,
+     "sea": null
+    },
+    "3": {
+     "tmax": -2.6,
+     "tmin": -10.6,
+     "rainDays": 9,
+     "sunHours": 5.8,
+     "sea": null
+    },
+    "4": {
+     "tmax": 2.4,
+     "tmin": -6.5,
+     "rainDays": 9,
+     "sunHours": 8.7,
+     "sea": null
+    },
+    "5": {
+     "tmax": 10.6,
+     "tmin": 0.2,
+     "rainDays": 10,
+     "sunHours": 12.2,
+     "sea": null
+    },
+    "6": {
+     "tmax": 17.3,
+     "tmin": 8.2,
+     "rainDays": 12,
+     "sunHours": 13.7,
+     "sea": null
+    },
+    "7": {
+     "tmax": 18.6,
+     "tmin": 10.6,
+     "rainDays": 15,
+     "sunHours": 11.4,
+     "sea": null
+    },
+    "8": {
+     "tmax": 17.9,
+     "tmin": 9.6,
+     "rainDays": 14,
+     "sunHours": 9.5,
+     "sea": null
+    },
+    "9": {
+     "tmax": 11.4,
+     "tmin": 4.5,
+     "rainDays": 11,
+     "sunHours": 5.6,
+     "sea": null
+    },
+    "10": {
+     "tmax": 2.3,
+     "tmin": -3.4,
+     "rainDays": 11,
+     "sunHours": 3.2,
+     "sea": null
+    },
+    "11": {
+     "tmax": -3.6,
+     "tmin": -9.0,
+     "rainDays": 9,
+     "sunHours": 0.5,
+     "sea": null
+    },
+    "12": {
+     "tmax": -7.0,
+     "tmin": -13.4,
+     "rainDays": 13,
+     "sunHours": 0.0,
+     "sea": null
+    }
+   },
+   "dailySpend": {
+    "low": 850,
+    "mid": 1510
+   },
+   "images": [
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Levi_-_panoramio.jpg/1280px-Levi_-_panoramio.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Levi_-_panoramio.jpg/960px-Levi_-_panoramio.jpg",
+     "credit": "Oleg Krivolapov",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Levi_-_panoramio.jpg",
+     "alt": "Utsikt fra Levitunturi over snødekt skog og fjell"
+    }
+   ],
+   "liftPass": 690
+  },
+  {
+   "id": "saariselka",
+   "name": "Saariselkä",
+   "country": "Finland",
+   "countryCode": "FI",
+   "region": "Norden",
+   "lat": 68.42,
+   "lon": 27.41,
+   "airports": [
+    "IVL"
+   ],
+   "types": [
+    "natur",
+    "ski"
+   ],
+   "tripLengths": [
+    "uke"
+   ],
+   "tagline": "Fjellandsby ved Urho Kekkonens nasjonalpark, 25 minutter fra Ivalo.",
+   "about": "Saariselkä ligger rundt 250 km nord for polarsirkelen. Alpinbakkene er små, så stedet passer best for langrenn, truger, hundeslede og nordlys. Urho Kekkonens nasjonalpark begynner rett utenfor landsbyen.",
+   "highlights": [
+    "Urho Kekkonens nasjonalpark",
+    "Kaunispää",
+    "Langrenn",
+    "Glasshytter for nordlys",
+    "Inari og Siida-museet"
+   ],
+   "season": {
+    "1": 3,
+    "2": 3,
+    "3": 3,
+    "4": 3,
+    "5": 1,
+    "6": 1,
+    "7": 2,
+    "8": 2,
+    "9": 3,
+    "10": 1,
+    "11": 1,
+    "12": 2
+   },
+   "climate": {
+    "1": {
+     "tmax": -7.2,
+     "tmin": -12.6,
+     "rainDays": 12,
+     "sunHours": 0.1,
+     "sea": null
+    },
+    "2": {
+     "tmax": -6.5,
+     "tmin": -11.4,
+     "rainDays": 10,
+     "sunHours": 1.5,
+     "sea": null
+    },
+    "3": {
+     "tmax": -3.6,
+     "tmin": -9.9,
+     "rainDays": 8,
+     "sunHours": 5.3,
+     "sea": null
+    },
+    "4": {
+     "tmax": 1.1,
+     "tmin": -5.7,
+     "rainDays": 11,
+     "sunHours": 8.1,
+     "sea": null
+    },
+    "5": {
+     "tmax": 8.7,
+     "tmin": -0.1,
+     "rainDays": 13,
+     "sunHours": 11.4,
+     "sea": null
+    },
+    "6": {
+     "tmax": 16.0,
+     "tmin": 7.7,
+     "rainDays": 13,
+     "sunHours": 14.0,
+     "sea": null
+    },
+    "7": {
+     "tmax": 18.0,
+     "tmin": 10.9,
+     "rainDays": 17,
+     "sunHours": 11.9,
+     "sea": null
+    },
+    "8": {
+     "tmax": 17.4,
+     "tmin": 9.9,
+     "rainDays": 15,
+     "sunHours": 10.1,
+     "sea": null
+    },
+    "9": {
+     "tmax": 10.6,
+     "tmin": 4.9,
+     "rainDays": 14,
+     "sunHours": 5.2,
+     "sea": null
+    },
+    "10": {
+     "tmax": 1.7,
+     "tmin": -2.7,
+     "rainDays": 13,
+     "sunHours": 3.0,
+     "sea": null
+    },
+    "11": {
+     "tmax": -3.5,
+     "tmin": -8.6,
+     "rainDays": 9,
+     "sunHours": 0.4,
+     "sea": null
+    },
+    "12": {
+     "tmax": -7.2,
+     "tmin": -12.5,
+     "rainDays": 14,
+     "sunHours": 0.0,
+     "sea": null
+    }
+   },
+   "dailySpend": {
+    "low": 850,
+    "mid": 1510
+   },
+   "images": [
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/Huippu-ravintola.JPG/1280px-Huippu-ravintola.JPG",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/Huippu-ravintola.JPG/960px-Huippu-ravintola.JPG",
+     "credit": "Birit Schenk ( Birit )",
+     "license": "CC BY 2.5",
+     "source": "https://commons.wikimedia.org/wiki/File:Huippu-ravintola.JPG",
+     "alt": "Frostdekt kafé på toppen av Kaunispää i Saariselkä"
+    }
+   ],
+   "liftPass": 520
+  },
+  {
+   "id": "ruka",
+   "name": "Ruka (Kuusamo)",
+   "country": "Finland",
+   "countryCode": "FI",
+   "region": "Norden",
+   "lat": 66.17,
+   "lon": 29.14,
+   "airports": [
+    "KAO"
+   ],
+   "types": [
+    "ski",
+    "natur"
+   ],
+   "tripLengths": [
+    "uke",
+    "helg"
+   ],
+   "tagline": "Skisted med sesong fra oktober til mai, 25 minutter fra Kuusamo.",
+   "about": "Ruka har rundt 40 nedfarter og en av de lengste skisesongene i Finland. Oulanka nasjonalpark med vandreruta Karhunkierros ligger 30 km nord. Kuusamo lufthavn har direktefly fra Helsinki.",
+   "highlights": [
+    "Rukatunturi",
+    "Oulanka nasjonalpark",
+    "Karhunkierros",
+    "Langrenn",
+    "Hundeslede"
+   ],
+   "season": {
+    "1": 2,
+    "2": 3,
+    "3": 3,
+    "4": 3,
+    "5": 1,
+    "6": 1,
+    "7": 2,
+    "8": 2,
+    "9": 3,
+    "10": 1,
+    "11": 2,
+    "12": 2
+   },
+   "climate": {
+    "1": {
+     "tmax": -7.1,
+     "tmin": -12.2,
+     "rainDays": 11,
+     "sunHours": 0.4,
+     "sea": null
+    },
+    "2": {
+     "tmax": -6.3,
+     "tmin": -10.8,
+     "rainDays": 11,
+     "sunHours": 1.5,
+     "sea": null
+    },
+    "3": {
+     "tmax": -2.8,
+     "tmin": -8.9,
+     "rainDays": 9,
+     "sunHours": 5.2,
+     "sea": null
+    },
+    "4": {
+     "tmax": 1.9,
+     "tmin": -5.4,
+     "rainDays": 11,
+     "sunHours": 8.1,
+     "sea": null
+    },
+    "5": {
+     "tmax": 10.3,
+     "tmin": 0.9,
+     "rainDays": 8,
+     "sunHours": 11.5,
+     "sea": null
+    },
+    "6": {
+     "tmax": 17.1,
+     "tmin": 9.1,
+     "rainDays": 15,
+     "sunHours": 13.9,
+     "sea": null
+    },
+    "7": {
+     "tmax": 18.5,
+     "tmin": 11.9,
+     "rainDays": 18,
+     "sunHours": 10.7,
+     "sea": null
+    },
+    "8": {
+     "tmax": 18.2,
+     "tmin": 11.4,
+     "rainDays": 12,
+     "sunHours": 10.5,
+     "sea": null
+    },
+    "9": {
+     "tmax": 11.9,
+     "tmin": 7.3,
+     "rainDays": 14,
+     "sunHours": 5.2,
+     "sea": null
+    },
+    "10": {
+     "tmax": 2.8,
+     "tmin": -0.6,
+     "rainDays": 12,
+     "sunHours": 2.6,
+     "sea": null
+    },
+    "11": {
+     "tmax": -2.9,
+     "tmin": -6.4,
+     "rainDays": 7,
+     "sunHours": 0.5,
+     "sea": null
+    },
+    "12": {
+     "tmax": -6.2,
+     "tmin": -10.4,
+     "rainDays": 14,
+     "sunHours": 0.0,
+     "sea": null
+    }
+   },
+   "dailySpend": {
+    "low": 810,
+    "mid": 1440
+   },
+   "images": [
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Kuusamo%2C_Finland_-_panoramio_%2832%29.jpg/1280px-Kuusamo%2C_Finland_-_panoramio_%2832%29.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Kuusamo%2C_Finland_-_panoramio_%2832%29.jpg/960px-Kuusamo%2C_Finland_-_panoramio_%2832%29.jpg",
+     "credit": "Tatiana Bashinskaya",
+     "license": "CC BY 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Kuusamo,_Finland_-_panoramio_(32).jpg",
+     "alt": "Snødekt skog og hoppbakken i Ruka"
+    }
+   ],
+   "liftPass": 690
+  },
+  {
+   "id": "salen",
+   "name": "Sälen",
+   "country": "Sverige",
+   "countryCode": "SE",
+   "region": "Norden",
+   "lat": 61.15,
+   "lon": 12.95,
+   "airports": [
+    "SCR"
+   ],
+   "types": [
+    "ski",
+    "natur"
+   ],
+   "tripLengths": [
+    "helg",
+    "uke"
+   ],
+   "tagline": "Fire skiområder på ett heiskort, med fly til bakken eller fire timer med bil.",
+   "about": "Scandinavian Mountains Airport åpnet i 2019 og ligger like ved bakkene. Lindvallen, Högfjället, Tandådalen og Hundfjället har til sammen rundt 100 nedfarter, de fleste korte og familievennlige. Vasaloppet starter i Berga ved Sälen første søndag i mars.",
+   "highlights": [
+    "Lindvallen",
+    "Högfjället",
+    "Tandådalen og Hundfjället",
+    "Kläppen",
+    "Vasaloppet-starten i Berga"
+   ],
+   "season": {
+    "1": 3,
+    "2": 3,
+    "3": 3,
+    "4": 2,
+    "5": 0,
+    "6": 1,
+    "7": 2,
+    "8": 2,
+    "9": 1,
+    "10": 0,
+    "11": 0,
+    "12": 2
+   },
+   "climate": {
+    "1": {
+     "tmax": -4.1,
+     "tmin": -9.4,
+     "rainDays": 12,
+     "sunHours": 1.8,
+     "sea": null
+    },
+    "2": {
+     "tmax": -2.9,
+     "tmin": -8.4,
+     "rainDays": 10,
+     "sunHours": 3.7,
+     "sea": null
+    },
+    "3": {
+     "tmax": -0.0,
+     "tmin": -7.1,
+     "rainDays": 9,
+     "sunHours": 6.8,
+     "sea": null
+    },
+    "4": {
+     "tmax": 3.7,
+     "tmin": -4.4,
+     "rainDays": 11,
+     "sunHours": 8.8,
+     "sea": null
+    },
+    "5": {
+     "tmax": 12.9,
+     "tmin": 2.3,
+     "rainDays": 9,
+     "sunHours": 12.7,
+     "sea": null
+    },
+    "6": {
+     "tmax": 17.3,
+     "tmin": 7.4,
+     "rainDays": 13,
+     "sunHours": 13.4,
+     "sea": null
+    },
+    "7": {
+     "tmax": 16.2,
+     "tmin": 8.2,
+     "rainDays": 20,
+     "sunHours": 10.7,
+     "sea": null
+    },
+    "8": {
+     "tmax": 16.1,
+     "tmin": 8.2,
+     "rainDays": 19,
+     "sunHours": 9.3,
+     "sea": null
+    },
+    "9": {
+     "tmax": 11.9,
+     "tmin": 4.9,
+     "rainDays": 13,
+     "sunHours": 6.6,
+     "sea": null
+    },
+    "10": {
+     "tmax": 5.1,
+     "tmin": -0.4,
+     "rainDays": 11,
+     "sunHours": 4.3,
+     "sea": null
+    },
+    "11": {
+     "tmax": -0.9,
+     "tmin": -5.0,
+     "rainDays": 13,
+     "sunHours": 1.5,
+     "sea": null
+    },
+    "12": {
+     "tmax": -5.2,
+     "tmin": -10.7,
+     "rainDays": 10,
+     "sunHours": 1.3,
+     "sea": null
+    }
+   },
+   "dailySpend": {
+    "low": 630,
+    "mid": 1120
+   },
+   "images": [
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/S%C3%A4len_2019.jpg/1280px-S%C3%A4len_2019.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/S%C3%A4len_2019.jpg/960px-S%C3%A4len_2019.jpg",
+     "credit": "Carl Månsson",
+     "license": "CC BY 2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:S%C3%A4len_2019.jpg",
+     "alt": "Skibakker og fjell i Sälen om vinteren"
+    }
+   ],
+   "liftPass": 600
+  },
+  {
+   "id": "goteborg",
+   "name": "Göteborg",
+   "country": "Sverige",
+   "countryCode": "SE",
+   "region": "Norden",
+   "lat": 57.71,
+   "lon": 11.97,
+   "airports": [
+    "GOT"
+   ],
+   "types": [
+    "storby",
+    "kultur"
+   ],
+   "tripLengths": [
+    "helg"
+   ],
+   "tagline": "Skjærgård med trikk og ferje, Liseberg og sjømat i Feskekörka.",
+   "about": "Skjærgården sør for byen nås med trikk og ferje på vanlig kollektivbillett. Fornøyelsesparken Liseberg holder åpent om sommeren og har julemarked fra november. Haga og Linnéstaden er bydeler med kafeer og bruktbutikker.",
+   "highlights": [
+    "Liseberg",
+    "Den sørlige skjærgården",
+    "Haga",
+    "Feskekörka",
+    "Slottsskogen"
+   ],
+   "season": {
+    "1": 1,
+    "2": 1,
+    "3": 1,
+    "4": 2,
+    "5": 3,
+    "6": 3,
+    "7": 3,
+    "8": 3,
+    "9": 2,
+    "10": 1,
+    "11": 1,
+    "12": 2
+   },
+   "climate": {
+    "1": {
+     "tmax": 3.5,
+     "tmin": -1.1,
+     "rainDays": 15,
+     "sunHours": 2.6,
+     "sea": null
+    },
+    "2": {
+     "tmax": 4.8,
+     "tmin": 0.1,
+     "rainDays": 16,
+     "sunHours": 4.0,
+     "sea": null
+    },
+    "3": {
+     "tmax": 7.0,
+     "tmin": -0.6,
+     "rainDays": 12,
+     "sunHours": 6.6,
+     "sea": null
+    },
+    "4": {
+     "tmax": 10.8,
+     "tmin": 1.9,
+     "rainDays": 11,
+     "sunHours": 10.0,
+     "sea": null
+    },
+    "5": {
+     "tmax": 17.4,
+     "tmin": 8.0,
+     "rainDays": 11,
+     "sunHours": 12.6,
+     "sea": null
+    },
+    "6": {
+     "tmax": 19.5,
+     "tmin": 11.7,
+     "rainDays": 14,
+     "sunHours": 13.4,
+     "sea": null
+    },
+    "7": {
+     "tmax": 19.3,
+     "tmin": 13.3,
+     "rainDays": 21,
+     "sunHours": 12.1,
+     "sea": null
+    },
+    "8": {
+     "tmax": 20.1,
+     "tmin": 13.6,
+     "rainDays": 17,
+     "sunHours": 10.2,
+     "sea": null
+    },
+    "9": {
+     "tmax": 18.1,
+     "tmin": 11.1,
+     "rainDays": 10,
+     "sunHours": 8.9,
+     "sea": null
+    },
+    "10": {
+     "tmax": 12.1,
+     "tmin": 7.6,
+     "rainDays": 18,
+     "sunHours": 4.9,
+     "sea": null
+    },
+    "11": {
+     "tmax": 6.9,
+     "tmin": 2.7,
+     "rainDays": 12,
+     "sunHours": 2.6,
+     "sea": null
+    },
+    "12": {
+     "tmax": 3.4,
+     "tmin": -0.9,
+     "rainDays": 17,
+     "sunHours": 1.6,
+     "sea": null
+    }
+   },
+   "dailySpend": {
+    "low": 660,
+    "mid": 1180
+   },
+   "images": [
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/G%C3%B6teborg_2503_stitch_%2828573994096%29.jpg/1280px-G%C3%B6teborg_2503_stitch_%2828573994096%29.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/G%C3%B6teborg_2503_stitch_%2828573994096%29.jpg/960px-G%C3%B6teborg_2503_stitch_%2828573994096%29.jpg",
+     "credit": "Bengt Nyman from Vaxholm, Sweden",
+     "license": "CC BY 2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:G%C3%B6teborg_2503_stitch_(28573994096).jpg",
+     "alt": "Stora Hamnkanalen i sentrum av Göteborg"
+    }
+   ]
+  },
+  {
+   "id": "inverness",
+   "name": "Inverness og høylandet",
+   "country": "Storbritannia",
+   "countryCode": "GB",
+   "region": "Britiske øyer",
+   "lat": 57.48,
+   "lon": -4.22,
+   "airports": [
+    "INV"
+   ],
+   "types": [
+    "natur",
+    "kultur"
+   ],
+   "tripLengths": [
+    "uke",
+    "helg"
+   ],
+   "tagline": "Utgangspunkt for Loch Ness, Isle of Skye og whiskydestilleriene i Speyside.",
+   "about": "Inverness ligger der elva Ness renner ut i Moray Firth. Loch Ness begynner 10 km sørvest for byen, og Isle of Skye er rundt to og en halv time med bil. Leiebil gjør det enklest, siden bussene går sjelden utenfor byene.",
+   "highlights": [
+    "Loch Ness og Urquhart Castle",
+    "Isle of Skye",
+    "Speyside-destilleriene",
+    "Culloden",
+    "Cairngorms nasjonalpark"
+   ],
+   "season": {
+    "1": 1,
+    "2": 1,
+    "3": 1,
+    "4": 2,
+    "5": 3,
+    "6": 3,
+    "7": 3,
+    "8": 3,
+    "9": 3,
+    "10": 2,
+    "11": 1,
+    "12": 1
+   },
+   "climate": {
+    "1": {
+     "tmax": 6.9,
+     "tmin": 2.2,
+     "rainDays": 15,
+     "sunHours": 2.8,
+     "sea": null
+    },
+    "2": {
+     "tmax": 8.1,
+     "tmin": 2.8,
+     "rainDays": 18,
+     "sunHours": 4.1,
+     "sea": null
+    },
+    "3": {
+     "tmax": 9.5,
+     "tmin": 1.7,
+     "rainDays": 14,
+     "sunHours": 7.1,
+     "sea": null
+    },
+    "4": {
+     "tmax": 11.5,
+     "tmin": 3.6,
+     "rainDays": 13,
+     "sunHours": 7.2,
+     "sea": null
+    },
+    "5": {
+     "tmax": 16.1,
+     "tmin": 8.1,
+     "rainDays": 14,
+     "sunHours": 9.0,
+     "sea": null
+    },
+    "6": {
+     "tmax": 18.2,
+     "tmin": 10.1,
+     "rainDays": 12,
+     "sunHours": 10.6,
+     "sea": null
+    },
+    "7": {
+     "tmax": 18.7,
+     "tmin": 11.3,
+     "rainDays": 17,
+     "sunHours": 9.1,
+     "sea": null
+    },
+    "8": {
+     "tmax": 18.6,
+     "tmin": 11.7,
+     "rainDays": 15,
+     "sunHours": 9.5,
+     "sea": null
+    },
+    "9": {
+     "tmax": 16.7,
+     "tmin": 9.8,
+     "rainDays": 15,
+     "sunHours": 7.2,
+     "sea": null
+    },
+    "10": {
+     "tmax": 12.9,
+     "tmin": 7.7,
+     "rainDays": 15,
+     "sunHours": 4.9,
+     "sea": null
+    },
+    "11": {
+     "tmax": 9.3,
+     "tmin": 3.8,
+     "rainDays": 16,
+     "sunHours": 3.3,
+     "sea": null
+    },
+    "12": {
+     "tmax": 6.4,
+     "tmin": 1.7,
+     "rainDays": 19,
+     "sunHours": 2.0,
+     "sea": null
+    }
+   },
+   "dailySpend": {
+    "low": 710,
+    "mid": 1260
+   },
+   "images": [
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/Urquhart_Castle_Tower_House_2.jpg/1280px-Urquhart_Castle_Tower_House_2.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/Urquhart_Castle_Tower_House_2.jpg/960px-Urquhart_Castle_Tower_House_2.jpg",
+     "credit": "Wknight94",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Urquhart_Castle_Tower_House_2.jpg",
+     "alt": "Ruinene av Urquhart Castle ved Loch Ness"
+    }
+   ]
+  },
+  {
+   "id": "brussel",
+   "name": "Brussel og Brugge",
+   "country": "Belgia",
+   "countryCode": "BE",
+   "region": "Vest-Europa",
+   "lat": 50.85,
+   "lon": 4.35,
+   "airports": [
+    "BRU",
+    "CRL"
+   ],
+   "types": [
+    "storby",
+    "kultur"
+   ],
+   "tripLengths": [
+    "helg"
+   ],
+   "tagline": "Grand-Place, belgisk øl og en time med tog til Brugge.",
+   "about": "Grand-Place er omkranset av laugshus fra slutten av 1600-tallet. Toget til Brugge og Gent går flere ganger i timen og tar en time eller mindre. Atomium ligger nord i byen, rundt 30 minutter med T-bane fra sentrum.",
+   "highlights": [
+    "Grand-Place",
+    "Brugge (dagstur)",
+    "Gent (dagstur)",
+    "Atomium",
+    "Magritte-museet"
+   ],
+   "season": {
+    "1": 1,
+    "2": 1,
+    "3": 2,
+    "4": 2,
+    "5": 3,
+    "6": 3,
+    "7": 3,
+    "8": 3,
+    "9": 3,
+    "10": 2,
+    "11": 1,
+    "12": 2
+   },
+   "climate": {
+    "1": {
+     "tmax": 6.7,
+     "tmin": 1.8,
+     "rainDays": 11,
+     "sunHours": 3.6,
+     "sea": null
+    },
+    "2": {
+     "tmax": 9.7,
+     "tmin": 3.6,
+     "rainDays": 12,
+     "sunHours": 4.4,
+     "sea": null
+    },
+    "3": {
+     "tmax": 12.1,
+     "tmin": 4.1,
+     "rainDays": 14,
+     "sunHours": 6.6,
+     "sea": null
+    },
+    "4": {
+     "tmax": 13.8,
+     "tmin": 5.6,
+     "rainDays": 14,
+     "sunHours": 8.4,
+     "sea": null
+    },
+    "5": {
+     "tmax": 19.0,
+     "tmin": 9.6,
+     "rainDays": 12,
+     "sunHours": 10.4,
+     "sea": null
+    },
+    "6": {
+     "tmax": 22.4,
+     "tmin": 12.6,
+     "rainDays": 8,
+     "sunHours": 11.8,
+     "sea": null
+    },
+    "7": {
+     "tmax": 23.1,
+     "tmin": 14.0,
+     "rainDays": 12,
+     "sunHours": 11.5,
+     "sea": null
+    },
+    "8": {
+     "tmax": 24.3,
+     "tmin": 15.1,
+     "rainDays": 11,
+     "sunHours": 10.8,
+     "sea": null
+    },
+    "9": {
+     "tmax": 20.9,
+     "tmin": 12.5,
+     "rainDays": 14,
+     "sunHours": 8.9,
+     "sea": null
+    },
+    "10": {
+     "tmax": 17.2,
+     "tmin": 10.3,
+     "rainDays": 12,
+     "sunHours": 6.4,
+     "sea": null
+    },
+    "11": {
+     "tmax": 10.7,
+     "tmin": 5.7,
+     "rainDays": 16,
+     "sunHours": 3.9,
+     "sea": null
+    },
+    "12": {
+     "tmax": 7.6,
+     "tmin": 3.2,
+     "rainDays": 15,
+     "sunHours": 2.5,
+     "sea": null
+    }
+   },
+   "dailySpend": {
+    "low": 710,
+    "mid": 1260
+   },
+   "images": [
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/Grand-Place%2C_Brussels_-_panorama%2C_June_2018.jpg/1280px-Grand-Place%2C_Brussels_-_panorama%2C_June_2018.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/Grand-Place%2C_Brussels_-_panorama%2C_June_2018.jpg/960px-Grand-Place%2C_Brussels_-_panorama%2C_June_2018.jpg",
+     "credit": "Celuici",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Grand-Place,_Brussels_-_panorama,_June_2018.jpg",
+     "alt": "Grand-Place i Brussel"
+    }
+   ]
+  },
+  {
+   "id": "bordeaux",
+   "name": "Bordeaux",
+   "country": "Frankrike",
+   "countryCode": "FR",
+   "region": "Vest-Europa",
+   "lat": 44.84,
+   "lon": -0.58,
+   "airports": [
+    "BOD"
+   ],
+   "types": [
+    "storby",
+    "kultur"
+   ],
+   "tripLengths": [
+    "helg",
+    "uke"
+   ],
+   "tagline": "Vinbyen ved Garonne, med Saint-Émilion og Médoc innen en time.",
+   "about": "Sentrum med Place de la Bourse og vannspeilet Miroir d'eau står på UNESCOs verdensarvliste. La Cité du Vin har utstillinger og vinsmaking. Saint-Émilion er 35 minutter med tog, og Arcachon og Dune du Pilat ved Atlanterhavet rundt en time unna.",
+   "highlights": [
+    "Place de la Bourse og Miroir d'eau",
+    "La Cité du Vin",
+    "Saint-Émilion",
+    "Médoc",
+    "Dune du Pilat"
+   ],
+   "season": {
+    "1": 1,
+    "2": 1,
+    "3": 2,
+    "4": 3,
+    "5": 3,
+    "6": 3,
+    "7": 3,
+    "8": 3,
+    "9": 3,
+    "10": 2,
+    "11": 1,
+    "12": 1
+   },
+   "climate": {
+    "1": {
+     "tmax": 10.1,
+     "tmin": 3.0,
+     "rainDays": 9,
+     "sunHours": 5.0,
+     "sea": null
+    },
+    "2": {
+     "tmax": 12.9,
+     "tmin": 4.2,
+     "rainDays": 9,
+     "sunHours": 6.1,
+     "sea": null
+    },
+    "3": {
+     "tmax": 15.7,
+     "tmin": 6.8,
+     "rainDays": 14,
+     "sunHours": 7.3,
+     "sea": null
+    },
+    "4": {
+     "tmax": 17.7,
+     "tmin": 8.1,
+     "rainDays": 12,
+     "sunHours": 9.1,
+     "sea": null
+    },
+    "5": {
+     "tmax": 21.7,
+     "tmin": 11.8,
+     "rainDays": 12,
+     "sunHours": 11.3,
+     "sea": null
+    },
+    "6": {
+     "tmax": 25.3,
+     "tmin": 15.7,
+     "rainDays": 14,
+     "sunHours": 11.2,
+     "sea": null
+    },
+    "7": {
+     "tmax": 27.5,
+     "tmin": 16.4,
+     "rainDays": 7,
+     "sunHours": 12.3,
+     "sea": null
+    },
+    "8": {
+     "tmax": 28.4,
+     "tmin": 17.3,
+     "rainDays": 7,
+     "sunHours": 11.4,
+     "sea": null
+    },
+    "9": {
+     "tmax": 24.5,
+     "tmin": 14.5,
+     "rainDays": 12,
+     "sunHours": 9.8,
+     "sea": null
+    },
+    "10": {
+     "tmax": 22.0,
+     "tmin": 12.8,
+     "rainDays": 13,
+     "sunHours": 7.1,
+     "sea": null
+    },
+    "11": {
+     "tmax": 15.4,
+     "tmin": 8.1,
+     "rainDays": 16,
+     "sunHours": 5.6,
+     "sea": null
+    },
+    "12": {
+     "tmax": 11.4,
+     "tmin": 4.9,
+     "rainDays": 12,
+     "sunHours": 4.6,
+     "sea": null
+    }
+   },
+   "dailySpend": {
+    "low": 680,
+    "mid": 1200
+   },
+   "images": [
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ed/Bordeaux_100_74.jpg/1280px-Bordeaux_100_74.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ed/Bordeaux_100_74.jpg/960px-Bordeaux_100_74.jpg",
+     "credit": "FrDr",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Bordeaux_100_74.jpg",
+     "alt": "Place de la Bourse med fontenen De tre gratier i Bordeaux"
+    }
+   ]
+  },
+  {
+   "id": "lyon",
+   "name": "Lyon",
+   "country": "Frankrike",
+   "countryCode": "FR",
+   "region": "Vest-Europa",
+   "lat": 45.76,
+   "lon": 4.83,
+   "airports": [
+    "LYS"
+   ],
+   "types": [
+    "storby",
+    "kultur"
+   ],
+   "tripLengths": [
+    "helg"
+   ],
+   "tagline": "Bouchons i gamlebyen, skjulte passasjer og to elver gjennom sentrum.",
+   "about": "Vieux Lyon har smale passasjer, traboules, gjennom bygårdene fra renessansen. De små restaurantene kalt bouchons serverer lokal mat. Lysfestivalen Fête des Lumières holdes i dagene rundt 8. desember.",
+   "highlights": [
+    "Vieux Lyon",
+    "Fourvière",
+    "Les Halles Paul Bocuse",
+    "Croix-Rousse",
+    "Fête des Lumières"
+   ],
+   "season": {
+    "1": 1,
+    "2": 1,
+    "3": 2,
+    "4": 3,
+    "5": 3,
+    "6": 3,
+    "7": 2,
+    "8": 2,
+    "9": 3,
+    "10": 2,
+    "11": 1,
+    "12": 2
+   },
+   "climate": {
+    "1": {
+     "tmax": 7.1,
+     "tmin": 0.8,
+     "rainDays": 11,
+     "sunHours": 4.5,
+     "sea": null
+    },
+    "2": {
+     "tmax": 11.1,
+     "tmin": 2.1,
+     "rainDays": 7,
+     "sunHours": 6.5,
+     "sea": null
+    },
+    "3": {
+     "tmax": 14.6,
+     "tmin": 4.7,
+     "rainDays": 13,
+     "sunHours": 8.4,
+     "sea": null
+    },
+    "4": {
+     "tmax": 16.5,
+     "tmin": 6.8,
+     "rainDays": 10,
+     "sunHours": 9.2,
+     "sea": null
+    },
+    "5": {
+     "tmax": 21.9,
+     "tmin": 11.9,
+     "rainDays": 11,
+     "sunHours": 10.7,
+     "sea": null
+    },
+    "6": {
+     "tmax": 26.8,
+     "tmin": 16.1,
+     "rainDays": 10,
+     "sunHours": 12.0,
+     "sea": null
+    },
+    "7": {
+     "tmax": 29.1,
+     "tmin": 17.4,
+     "rainDays": 6,
+     "sunHours": 13.2,
+     "sea": null
+    },
+    "8": {
+     "tmax": 29.9,
+     "tmin": 18.0,
+     "rainDays": 6,
+     "sunHours": 11.8,
+     "sea": null
+    },
+    "9": {
+     "tmax": 23.9,
+     "tmin": 13.6,
+     "rainDays": 10,
+     "sunHours": 10.0,
+     "sea": null
+    },
+    "10": {
+     "tmax": 20.7,
+     "tmin": 12.0,
+     "rainDays": 10,
+     "sunHours": 7.7,
+     "sea": null
+    },
+    "11": {
+     "tmax": 12.5,
+     "tmin": 5.8,
+     "rainDays": 13,
+     "sunHours": 5.3,
+     "sea": null
+    },
+    "12": {
+     "tmax": 8.2,
+     "tmin": 2.3,
+     "rainDays": 11,
+     "sunHours": 4.3,
+     "sea": null
+    }
+   },
+   "dailySpend": {
+    "low": 680,
+    "mid": 1200
+   },
+   "images": [
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Lyon_St_Jean_Basilica_Notre_Dame_de_Fourviere.jpg/1280px-Lyon_St_Jean_Basilica_Notre_Dame_de_Fourviere.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Lyon_St_Jean_Basilica_Notre_Dame_de_Fourviere.jpg/960px-Lyon_St_Jean_Basilica_Notre_Dame_de_Fourviere.jpg",
+     "credit": "Nicolai Schäfer ( de )",
+     "license": "CC BY-SA 2.5",
+     "source": "https://commons.wikimedia.org/wiki/File:Lyon_St_Jean_Basilica_Notre_Dame_de_Fourviere.jpg",
+     "alt": "Gamlebyen i Lyon ved Saône, med Fourvière-basilikaen over"
+    }
+   ]
+  },
+  {
+   "id": "korsika",
+   "name": "Korsika (Ajaccio)",
+   "country": "Frankrike",
+   "countryCode": "FR",
+   "region": "Vest-Europa",
+   "lat": 41.92,
+   "lon": 8.74,
+   "airports": [
+    "AJA",
+    "BIA"
+   ],
+   "types": [
+    "strand",
+    "natur"
+   ],
+   "tripLengths": [
+    "uke"
+   ],
+   "tagline": "Fjell rett opp fra havet, Calanques de Piana og Bonifacio på klippene.",
+   "about": "Ajaccio er Napoleons fødeby og den største byen på øya. De røde klippene Calanques de Piana ligger rundt to timer nord, og fotturen GR20 krysser fjellene. Bonifacio og strendene ved Porto-Vecchio i sør er rundt tre timer med bil fra Ajaccio.",
+   "highlights": [
+    "Bonifacio",
+    "Calanques de Piana",
+    "Îles Sanguinaires",
+    "GR20",
+    "Porto-Vecchio"
+   ],
+   "season": {
+    "1": 0,
+    "2": 0,
+    "3": 1,
+    "4": 2,
+    "5": 3,
+    "6": 3,
+    "7": 3,
+    "8": 3,
+    "9": 3,
+    "10": 2,
+    "11": 1,
+    "12": 0
+   },
+   "climate": {
+    "1": {
+     "tmax": 13.4,
+     "tmin": 5.4,
+     "rainDays": 11,
+     "sunHours": 7.2,
+     "sea": null
+    },
+    "2": {
+     "tmax": 14.5,
+     "tmin": 5.2,
+     "rainDays": 9,
+     "sunHours": 8.2,
+     "sea": null
+    },
+    "3": {
+     "tmax": 16.2,
+     "tmin": 6.6,
+     "rainDays": 12,
+     "sunHours": 9.2,
+     "sea": null
+    },
+    "4": {
+     "tmax": 18.6,
+     "tmin": 7.9,
+     "rainDays": 11,
+     "sunHours": 10.8,
+     "sea": null
+    },
+    "5": {
+     "tmax": 22.7,
+     "tmin": 12.8,
+     "rainDays": 10,
+     "sunHours": 11.9,
+     "sea": null
+    },
+    "6": {
+     "tmax": 28.9,
+     "tmin": 17.3,
+     "rainDays": 8,
+     "sunHours": 13.3,
+     "sea": null
+    },
+    "7": {
+     "tmax": 31.9,
+     "tmin": 20.4,
+     "rainDays": 0,
+     "sunHours": 13.9,
+     "sea": null
+    },
+    "8": {
+     "tmax": 31.2,
+     "tmin": 20.0,
+     "rainDays": 6,
+     "sunHours": 12.4,
+     "sea": null
+    },
+    "9": {
+     "tmax": 26.5,
+     "tmin": 16.4,
+     "rainDays": 11,
+     "sunHours": 10.2,
+     "sea": null
+    },
+    "10": {
+     "tmax": 23.8,
+     "tmin": 14.2,
+     "rainDays": 13,
+     "sunHours": 8.8,
+     "sea": null
+    },
+    "11": {
+     "tmax": 18.2,
+     "tmin": 9.8,
+     "rainDays": 12,
+     "sunHours": 7.4,
+     "sea": null
+    },
+    "12": {
+     "tmax": 15.1,
+     "tmin": 6.3,
+     "rainDays": 12,
+     "sunHours": 6.9,
+     "sea": null
+    }
+   },
+   "dailySpend": {
+    "low": 780,
+    "mid": 1380
+   },
+   "images": [
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Corsica_Lucciana_Bonifacio_citadelle_port_de_plaisance.jpg/1280px-Corsica_Lucciana_Bonifacio_citadelle_port_de_plaisance.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Corsica_Lucciana_Bonifacio_citadelle_port_de_plaisance.jpg/960px-Corsica_Lucciana_Bonifacio_citadelle_port_de_plaisance.jpg",
+     "credit": "Isiwal",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Corsica_Lucciana_Bonifacio_citadelle_port_de_plaisance.jpg",
+     "alt": "Småbåthavnen og citadellet i Bonifacio sør på Korsika"
+    }
+   ]
+  },
+  {
+   "id": "munchen",
+   "name": "München",
+   "country": "Tyskland",
+   "countryCode": "DE",
+   "region": "Sentral-Europa",
+   "lat": 48.14,
+   "lon": 11.58,
+   "airports": [
+    "MUC"
+   ],
+   "types": [
+    "storby",
+    "kultur"
+   ],
+   "tripLengths": [
+    "helg"
+   ],
+   "tagline": "Ølhaller, Englischer Garten og Alpene en time unna med tog.",
+   "about": "Englischer Garten er en av de største byparkene i Europa, og i kanalen Eisbach surfes det på en stående bølge. Oktoberfest starter i andre halvdel av september og varer til første søndag i oktober. Slottet Neuschwanstein og Garmisch-Partenkirchen er dagsturer med tog.",
+   "highlights": [
+    "Marienplatz",
+    "Englischer Garten og Eisbach",
+    "Viktualienmarkt",
+    "Neuschwanstein (dagstur)",
+    "Oktoberfest"
+   ],
+   "season": {
+    "1": 1,
+    "2": 1,
+    "3": 2,
+    "4": 2,
+    "5": 3,
+    "6": 3,
+    "7": 3,
+    "8": 3,
+    "9": 3,
+    "10": 2,
+    "11": 1,
+    "12": 2
+   },
+   "climate": {
+    "1": {
+     "tmax": 5.1,
+     "tmin": -2.0,
+     "rainDays": 13,
+     "sunHours": 4.3,
+     "sea": null
+    },
+    "2": {
+     "tmax": 8.5,
+     "tmin": 0.7,
+     "rainDays": 12,
+     "sunHours": 6.2,
+     "sea": null
+    },
+    "3": {
+     "tmax": 11.8,
+     "tmin": 1.1,
+     "rainDays": 11,
+     "sunHours": 7.9,
+     "sea": null
+    },
+    "4": {
+     "tmax": 13.0,
+     "tmin": 3.3,
+     "rainDays": 17,
+     "sunHours": 7.8,
+     "sea": null
+    },
+    "5": {
+     "tmax": 18.8,
+     "tmin": 8.8,
+     "rainDays": 15,
+     "sunHours": 10.1,
+     "sea": null
+    },
+    "6": {
+     "tmax": 23.5,
+     "tmin": 13.1,
+     "rainDays": 15,
+     "sunHours": 11.8,
+     "sea": null
+    },
+    "7": {
+     "tmax": 25.2,
+     "tmin": 14.6,
+     "rainDays": 15,
+     "sunHours": 11.7,
+     "sea": null
+    },
+    "8": {
+     "tmax": 25.1,
+     "tmin": 14.7,
+     "rainDays": 14,
+     "sunHours": 10.4,
+     "sea": null
+    },
+    "9": {
+     "tmax": 19.9,
+     "tmin": 10.5,
+     "rainDays": 15,
+     "sunHours": 8.6,
+     "sea": null
+    },
+    "10": {
+     "tmax": 17.5,
+     "tmin": 8.2,
+     "rainDays": 12,
+     "sunHours": 6.7,
+     "sea": null
+    },
+    "11": {
+     "tmax": 9.0,
+     "tmin": 1.9,
+     "rainDays": 17,
+     "sunHours": 4.9,
+     "sea": null
+    },
+    "12": {
+     "tmax": 5.3,
+     "tmin": -1.1,
+     "rainDays": 14,
+     "sunHours": 3.8,
+     "sea": null
+    }
+   },
+   "dailySpend": {
+    "low": 690,
+    "mid": 1230
+   },
+   "images": [
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Neues_Rathaus_in_M%C3%BCnchen_-_Panorama.jpg/1280px-Neues_Rathaus_in_M%C3%BCnchen_-_Panorama.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Neues_Rathaus_in_M%C3%BCnchen_-_Panorama.jpg/960px-Neues_Rathaus_in_M%C3%BCnchen_-_Panorama.jpg",
+     "credit": "Guido Radig",
+     "license": "CC BY 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Neues_Rathaus_in_M%C3%BCnchen_-_Panorama.jpg",
+     "alt": "Marienplatz og rådhuset i München"
+    }
+   ]
+  },
+  {
+   "id": "hamburg",
+   "name": "Hamburg",
+   "country": "Tyskland",
+   "countryCode": "DE",
+   "region": "Sentral-Europa",
+   "lat": 53.55,
+   "lon": 9.99,
+   "airports": [
+    "HAM"
+   ],
+   "types": [
+    "storby",
+    "kultur"
+   ],
+   "tripLengths": [
+    "helg"
+   ],
+   "tagline": "Elbphilharmonie, Speicherstadt og fiskemarked søndag morgen.",
+   "about": "Speicherstadt er et lagerhusdistrikt fra 1880-tallet bygget på eikestolper og står på UNESCOs verdensarvliste. Utsiktsplattformen på Elbphilharmonie er gratis, men krever billett med klokkeslett. Fischmarkt i St. Pauli holder åpent søndager fra tidlig morgen.",
+   "highlights": [
+    "Elbphilharmonie",
+    "Speicherstadt",
+    "Miniatur Wunderland",
+    "Fischmarkt",
+    "Havnerundtur"
+   ],
+   "season": {
+    "1": 1,
+    "2": 1,
+    "3": 2,
+    "4": 2,
+    "5": 3,
+    "6": 3,
+    "7": 3,
+    "8": 3,
+    "9": 2,
+    "10": 1,
+    "11": 1,
+    "12": 2
+   },
+   "climate": {
+    "1": {
+     "tmax": 5.8,
+     "tmin": 1.5,
+     "rainDays": 13,
+     "sunHours": 2.7,
+     "sea": null
+    },
+    "2": {
+     "tmax": 8.1,
+     "tmin": 2.2,
+     "rainDays": 16,
+     "sunHours": 4.1,
+     "sea": null
+    },
+    "3": {
+     "tmax": 10.4,
+     "tmin": 2.0,
+     "rainDays": 12,
+     "sunHours": 7.1,
+     "sea": null
+    },
+    "4": {
+     "tmax": 12.8,
+     "tmin": 3.9,
+     "rainDays": 13,
+     "sunHours": 9.0,
+     "sea": null
+    },
+    "5": {
+     "tmax": 19.1,
+     "tmin": 9.2,
+     "rainDays": 10,
+     "sunHours": 11.5,
+     "sea": null
+    },
+    "6": {
+     "tmax": 22.3,
+     "tmin": 12.1,
+     "rainDays": 10,
+     "sunHours": 12.5,
+     "sea": null
+    },
+    "7": {
+     "tmax": 22.6,
+     "tmin": 13.6,
+     "rainDays": 15,
+     "sunHours": 11.6,
+     "sea": null
+    },
+    "8": {
+     "tmax": 23.8,
+     "tmin": 14.3,
+     "rainDays": 11,
+     "sunHours": 10.9,
+     "sea": null
+    },
+    "9": {
+     "tmax": 20.2,
+     "tmin": 11.8,
+     "rainDays": 10,
+     "sunHours": 9.2,
+     "sea": null
+    },
+    "10": {
+     "tmax": 15.3,
+     "tmin": 8.8,
+     "rainDays": 13,
+     "sunHours": 6.0,
+     "sea": null
+    },
+    "11": {
+     "tmax": 8.5,
+     "tmin": 3.8,
+     "rainDays": 15,
+     "sunHours": 3.3,
+     "sea": null
+    },
+    "12": {
+     "tmax": 5.6,
+     "tmin": 1.7,
+     "rainDays": 18,
+     "sunHours": 1.7,
+     "sea": null
+    }
+   },
+   "dailySpend": {
+    "low": 630,
+    "mid": 1120
+   },
+   "images": [
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/Speicherstadt_abends.jpg/1280px-Speicherstadt_abends.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/Speicherstadt_abends.jpg/960px-Speicherstadt_abends.jpg",
+     "credit": "Thomas Wolf , www.foto-tw.de",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Speicherstadt_abends.jpg",
+     "alt": "Lagerhusene i Speicherstadt i Hamburg"
+    }
+   ]
+  },
+  {
+   "id": "salzburg",
+   "name": "Salzburg",
+   "country": "Østerrike",
+   "countryCode": "AT",
+   "region": "Sentral-Europa",
+   "lat": 47.8,
+   "lon": 13.04,
+   "airports": [
+    "SZG"
+   ],
+   "types": [
+    "kultur",
+    "natur"
+   ],
+   "tripLengths": [
+    "helg"
+   ],
+   "tagline": "Mozarts fødeby, festningen Hohensalzburg og Alpene rett utenfor.",
+   "about": "Gamlebyen ligger mellom elva Salzach og byfjellet Mönchsberg, med festningen Hohensalzburg over. Salzburgfestspillene holdes i juli og august. Hallstatt og innsjøene i Salzkammergut er dagsturer med buss eller leiebil.",
+   "highlights": [
+    "Hohensalzburg",
+    "Getreidegasse og Mozarts fødested",
+    "Mirabell-hagen",
+    "Hallstatt (dagstur)",
+    "Untersberg"
+   ],
+   "season": {
+    "1": 1,
+    "2": 1,
+    "3": 2,
+    "4": 2,
+    "5": 3,
+    "6": 3,
+    "7": 3,
+    "8": 3,
+    "9": 3,
+    "10": 2,
+    "11": 1,
+    "12": 2
+   },
+   "climate": {
+    "1": {
+     "tmax": 5.8,
+     "tmin": -2.7,
+     "rainDays": 15,
+     "sunHours": 4.2,
+     "sea": null
+    },
+    "2": {
+     "tmax": 9.3,
+     "tmin": -0.6,
+     "rainDays": 12,
+     "sunHours": 5.8,
+     "sea": null
+    },
+    "3": {
+     "tmax": 12.9,
+     "tmin": 1.2,
+     "rainDays": 11,
+     "sunHours": 7.9,
+     "sea": null
+    },
+    "4": {
+     "tmax": 13.7,
+     "tmin": 3.2,
+     "rainDays": 17,
+     "sunHours": 7.7,
+     "sea": null
+    },
+    "5": {
+     "tmax": 19.5,
+     "tmin": 9.1,
+     "rainDays": 17,
+     "sunHours": 9.8,
+     "sea": null
+    },
+    "6": {
+     "tmax": 24.0,
+     "tmin": 13.1,
+     "rainDays": 14,
+     "sunHours": 11.5,
+     "sea": null
+    },
+    "7": {
+     "tmax": 25.6,
+     "tmin": 15.0,
+     "rainDays": 17,
+     "sunHours": 11.5,
+     "sea": null
+    },
+    "8": {
+     "tmax": 25.3,
+     "tmin": 15.1,
+     "rainDays": 15,
+     "sunHours": 10.0,
+     "sea": null
+    },
+    "9": {
+     "tmax": 20.4,
+     "tmin": 10.5,
+     "rainDays": 14,
+     "sunHours": 8.5,
+     "sea": null
+    },
+    "10": {
+     "tmax": 18.9,
+     "tmin": 8.5,
+     "rainDays": 12,
+     "sunHours": 7.5,
+     "sea": null
+    },
+    "11": {
+     "tmax": 9.9,
+     "tmin": 1.4,
+     "rainDays": 16,
+     "sunHours": 5.2,
+     "sea": null
+    },
+    "12": {
+     "tmax": 6.4,
+     "tmin": -1.7,
+     "rainDays": 15,
+     "sunHours": 4.2,
+     "sea": null
+    }
+   },
+   "dailySpend": {
+    "low": 690,
+    "mid": 1230
+   },
+   "images": [
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/Salzburg_-_Festung_Hohensalzburg.JPG/1280px-Salzburg_-_Festung_Hohensalzburg.JPG",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/Salzburg_-_Festung_Hohensalzburg.JPG/960px-Salzburg_-_Festung_Hohensalzburg.JPG",
+     "credit": "C.Stadler/Bwag",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Salzburg_-_Festung_Hohensalzburg.JPG",
+     "alt": "Festningen Hohensalzburg over Salzburg"
+    }
+   ]
+  },
+  {
+   "id": "innsbruck",
+   "name": "Innsbruck og Tyrol",
+   "country": "Østerrike",
+   "countryCode": "AT",
+   "region": "Sentral-Europa",
+   "lat": 47.27,
+   "lon": 11.39,
+   "airports": [
+    "INN",
+    "MUC"
+   ],
+   "types": [
+    "ski",
+    "natur",
+    "storby"
+   ],
+   "tripLengths": [
+    "helg",
+    "uke"
+   ],
+   "tagline": "Alpeby der taubanen går fra sentrum til over 2000 meter på Nordkette.",
+   "about": "Nordkettenbahnen går fra sentrum til Hafelekar på 2256 meter på rundt 20 minutter. Heiskortet Ski plus City Pass dekker over ti skiområder rundt byen og bussene dit. Flyplassen ligger 4 km fra sentrum.",
+   "highlights": [
+    "Nordkette",
+    "Gamlebyen og Goldenes Dachl",
+    "Stubaier Gletscher",
+    "Axamer Lizum",
+    "Hall in Tirol"
+   ],
+   "season": {
+    "1": 3,
+    "2": 3,
+    "3": 3,
+    "4": 2,
+    "5": 1,
+    "6": 2,
+    "7": 3,
+    "8": 3,
+    "9": 2,
+    "10": 1,
+    "11": 1,
+    "12": 2
+   },
+   "climate": {
+    "1": {
+     "tmax": 6.6,
+     "tmin": -2.8,
+     "rainDays": 13,
+     "sunHours": 5.4,
+     "sea": null
+    },
+    "2": {
+     "tmax": 9.4,
+     "tmin": -0.9,
+     "rainDays": 11,
+     "sunHours": 6.3,
+     "sea": null
+    },
+    "3": {
+     "tmax": 13.0,
+     "tmin": 2.1,
+     "rainDays": 14,
+     "sunHours": 8.3,
+     "sea": null
+    },
+    "4": {
+     "tmax": 14.5,
+     "tmin": 4.0,
+     "rainDays": 18,
+     "sunHours": 8.3,
+     "sea": null
+    },
+    "5": {
+     "tmax": 20.0,
+     "tmin": 9.4,
+     "rainDays": 20,
+     "sunHours": 9.6,
+     "sea": null
+    },
+    "6": {
+     "tmax": 24.9,
+     "tmin": 12.8,
+     "rainDays": 16,
+     "sunHours": 11.6,
+     "sea": null
+    },
+    "7": {
+     "tmax": 26.6,
+     "tmin": 15.1,
+     "rainDays": 17,
+     "sunHours": 12.1,
+     "sea": null
+    },
+    "8": {
+     "tmax": 26.5,
+     "tmin": 15.1,
+     "rainDays": 15,
+     "sunHours": 10.6,
+     "sea": null
+    },
+    "9": {
+     "tmax": 21.7,
+     "tmin": 10.6,
+     "rainDays": 14,
+     "sunHours": 9.1,
+     "sea": null
+    },
+    "10": {
+     "tmax": 19.6,
+     "tmin": 8.8,
+     "rainDays": 12,
+     "sunHours": 7.7,
+     "sea": null
+    },
+    "11": {
+     "tmax": 10.6,
+     "tmin": 1.3,
+     "rainDays": 13,
+     "sunHours": 5.5,
+     "sea": null
+    },
+    "12": {
+     "tmax": 6.6,
+     "tmin": -1.8,
+     "rainDays": 13,
+     "sunHours": 4.5,
+     "sea": null
+    }
+   },
+   "dailySpend": {
+    "low": 660,
+    "mid": 1170
+   },
+   "images": [
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/Innsbruck_Panorama_Nordkette_3.jpg/1280px-Innsbruck_Panorama_Nordkette_3.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/Innsbruck_Panorama_Nordkette_3.jpg/960px-Innsbruck_Panorama_Nordkette_3.jpg",
+     "credit": "böhringer friedrich",
+     "license": "CC BY-SA 2.5",
+     "source": "https://commons.wikimedia.org/wiki/File:Innsbruck_Panorama_Nordkette_3.jpg",
+     "alt": "Innsbruck og Nordkette sett fra hoppbakken Bergisel"
+    }
+   ],
+   "liftPass": 700
+  },
+  {
+   "id": "ljubljana",
+   "name": "Ljubljana og Bled",
+   "country": "Slovenia",
+   "countryCode": "SI",
+   "region": "Sentral-Europa",
+   "lat": 46.05,
+   "lon": 14.51,
+   "airports": [
+    "LJU",
+    "VCE",
+    "ZAG"
+   ],
+   "types": [
+    "storby",
+    "kultur",
+    "natur"
+   ],
+   "tripLengths": [
+    "helg",
+    "uke"
+   ],
+   "tagline": "Bilfritt sentrum langs Ljubljanica, med Bled og Julian-Alpene en time unna.",
+   "about": "Sentrum langs elva Ljubljanica er bilfritt, og flere av broene er tegnet av arkitekten Jože Plečnik. Bled med øya i innsjøen ligger 55 km nordvest. Ljubljana har få direkteruter, så mange flyr via en annen by.",
+   "highlights": [
+    "Prešeren-plassen og Trippelbroen",
+    "Ljubljana slott",
+    "Bled",
+    "Bohinj",
+    "Postojna-grotta"
+   ],
+   "season": {
+    "1": 1,
+    "2": 1,
+    "3": 2,
+    "4": 3,
+    "5": 3,
+    "6": 3,
+    "7": 3,
+    "8": 3,
+    "9": 3,
+    "10": 2,
+    "11": 1,
+    "12": 1
+   },
+   "climate": {
+    "1": {
+     "tmax": 6.2,
+     "tmin": -3.3,
+     "rainDays": 8,
+     "sunHours": 4.8,
+     "sea": null
+    },
+    "2": {
+     "tmax": 9.9,
+     "tmin": -1.7,
+     "rainDays": 5,
+     "sunHours": 6.5,
+     "sea": null
+    },
+    "3": {
+     "tmax": 12.9,
+     "tmin": 0.5,
+     "rainDays": 10,
+     "sunHours": 8.1,
+     "sea": null
+    },
+    "4": {
+     "tmax": 15.7,
+     "tmin": 3.6,
+     "rainDays": 8,
+     "sunHours": 9.2,
+     "sea": null
+    },
+    "5": {
+     "tmax": 20.5,
+     "tmin": 10.0,
+     "rainDays": 16,
+     "sunHours": 9.8,
+     "sea": null
+    },
+    "6": {
+     "tmax": 26.3,
+     "tmin": 14.2,
+     "rainDays": 12,
+     "sunHours": 12.3,
+     "sea": null
+    },
+    "7": {
+     "tmax": 29.1,
+     "tmin": 16.5,
+     "rainDays": 10,
+     "sunHours": 12.8,
+     "sea": null
+    },
+    "8": {
+     "tmax": 28.3,
+     "tmin": 16.3,
+     "rainDays": 9,
+     "sunHours": 11.3,
+     "sea": null
+    },
+    "9": {
+     "tmax": 22.2,
+     "tmin": 11.5,
+     "rainDays": 11,
+     "sunHours": 9.1,
+     "sea": null
+    },
+    "10": {
+     "tmax": 19.1,
+     "tmin": 9.0,
+     "rainDays": 9,
+     "sunHours": 7.2,
+     "sea": null
+    },
+    "11": {
+     "tmax": 10.7,
+     "tmin": 1.9,
+     "rainDays": 10,
+     "sunHours": 5.1,
+     "sea": null
+    },
+    "12": {
+     "tmax": 6.6,
+     "tmin": -1.0,
+     "rainDays": 11,
+     "sunHours": 3.6,
+     "sea": null
+    }
+   },
+   "dailySpend": {
+    "low": 500,
+    "mid": 880
+   },
+   "images": [
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/62/Sunrise_at_Lake_Bled.jpg/1280px-Sunrise_at_Lake_Bled.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/62/Sunrise_at_Lake_Bled.jpg/960px-Sunrise_at_Lake_Bled.jpg",
+     "credit": "Kemalcan",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Sunrise_at_Lake_Bled.jpg",
+     "alt": "Soloppgang over Bled med kirken på øya i innsjøen"
+    }
+   ]
+  },
+  {
+   "id": "riga",
+   "name": "Riga",
+   "country": "Latvia",
+   "countryCode": "LV",
+   "region": "Øst-Europa",
+   "lat": 56.95,
+   "lon": 24.11,
+   "airports": [
+    "RIX"
+   ],
+   "types": [
+    "storby",
+    "kultur"
+   ],
+   "tripLengths": [
+    "helg"
+   ],
+   "tagline": "Jugendstil-gater, sentralmarked i zeppelinhangarer og gamlebyen.",
+   "about": "Rundt en tredjedel av bygningene i sentrum er i jugendstil, og Alberta iela er den mest kjente gata. Sentralmarkedet holder til i fem tidligere zeppelinhangarer. Strendene i Jūrmala er rundt 30 minutter med tog.",
+   "highlights": [
+    "Gamlebyen",
+    "Alberta iela",
+    "Sentralmarkedet",
+    "Jūrmala",
+    "Mežaparks"
+   ],
+   "season": {
+    "1": 1,
+    "2": 1,
+    "3": 1,
+    "4": 2,
+    "5": 3,
+    "6": 3,
+    "7": 3,
+    "8": 3,
+    "9": 2,
+    "10": 1,
+    "11": 1,
+    "12": 2
+   },
+   "climate": {
+    "1": {
+     "tmax": 0.4,
+     "tmin": -4.3,
+     "rainDays": 15,
+     "sunHours": 1.8,
+     "sea": null
+    },
+    "2": {
+     "tmax": 2.6,
+     "tmin": -2.2,
+     "rainDays": 13,
+     "sunHours": 3.5,
+     "sea": null
+    },
+    "3": {
+     "tmax": 6.2,
+     "tmin": -1.7,
+     "rainDays": 10,
+     "sunHours": 7.4,
+     "sea": null
+    },
+    "4": {
+     "tmax": 11.2,
+     "tmin": 2.4,
+     "rainDays": 10,
+     "sunHours": 9.1,
+     "sea": null
+    },
+    "5": {
+     "tmax": 17.5,
+     "tmin": 6.7,
+     "rainDays": 8,
+     "sunHours": 12.8,
+     "sea": null
+    },
+    "6": {
+     "tmax": 22.0,
+     "tmin": 12.2,
+     "rainDays": 13,
+     "sunHours": 13.4,
+     "sea": null
+    },
+    "7": {
+     "tmax": 22.3,
+     "tmin": 14.0,
+     "rainDays": 18,
+     "sunHours": 12.8,
+     "sea": null
+    },
+    "8": {
+     "tmax": 23.4,
+     "tmin": 14.8,
+     "rainDays": 13,
+     "sunHours": 11.6,
+     "sea": null
+    },
+    "9": {
+     "tmax": 18.7,
+     "tmin": 10.6,
+     "rainDays": 10,
+     "sunHours": 9.8,
+     "sea": null
+    },
+    "10": {
+     "tmax": 11.6,
+     "tmin": 6.0,
+     "rainDays": 15,
+     "sunHours": 5.0,
+     "sea": null
+    },
+    "11": {
+     "tmax": 4.8,
+     "tmin": 1.0,
+     "rainDays": 12,
+     "sunHours": 2.2,
+     "sea": null
+    },
+    "12": {
+     "tmax": 1.1,
+     "tmin": -2.9,
+     "rainDays": 17,
+     "sunHours": 1.2,
+     "sea": null
+    }
+   },
+   "dailySpend": {
+    "low": 450,
+    "mid": 800
+   },
+   "images": [
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/03/House_of_Blackheads_at_Dusk_3%2C_Riga%2C_Latvia_-_Diliff.jpg/1280px-House_of_Blackheads_at_Dusk_3%2C_Riga%2C_Latvia_-_Diliff.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/03/House_of_Blackheads_at_Dusk_3%2C_Riga%2C_Latvia_-_Diliff.jpg/960px-House_of_Blackheads_at_Dusk_3%2C_Riga%2C_Latvia_-_Diliff.jpg",
+     "credit": "Diliff",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:House_of_Blackheads_at_Dusk_3,_Riga,_Latvia_-_Diliff.jpg",
+     "alt": "Schwarzhäupterhaus på rådhusplassen i Riga"
+    }
+   ]
+  },
+  {
+   "id": "vilnius",
+   "name": "Vilnius",
+   "country": "Litauen",
+   "countryCode": "LT",
+   "region": "Øst-Europa",
+   "lat": 54.69,
+   "lon": 25.28,
+   "airports": [
+    "VNO"
+   ],
+   "types": [
+    "storby",
+    "kultur"
+   ],
+   "tripLengths": [
+    "helg"
+   ],
+   "tagline": "Barokk gamleby, kunstnerrepublikken Užupis og øyborgen i Trakai.",
+   "about": "Gamlebyen er en av de største i Øst-Europa og står på UNESCOs verdensarvliste. Bydelen Užupis erklærte seg som egen republikk i 1997, med grunnloven hengt opp på en vegg. Øyborgen i Trakai ligger 30 km vest.",
+   "highlights": [
+    "Gamlebyen",
+    "Užupis",
+    "Gediminas-tårnet",
+    "Trakai",
+    "Katedralplassen"
+   ],
+   "season": {
+    "1": 1,
+    "2": 1,
+    "3": 1,
+    "4": 2,
+    "5": 3,
+    "6": 3,
+    "7": 3,
+    "8": 3,
+    "9": 2,
+    "10": 1,
+    "11": 1,
+    "12": 2
+   },
+   "climate": {
+    "1": {
+     "tmax": 0.4,
+     "tmin": -4.3,
+     "rainDays": 18,
+     "sunHours": 1.8,
+     "sea": null
+    },
+    "2": {
+     "tmax": 3.1,
+     "tmin": -2.0,
+     "rainDays": 15,
+     "sunHours": 3.3,
+     "sea": null
+    },
+    "3": {
+     "tmax": 7.1,
+     "tmin": -1.2,
+     "rainDays": 7,
+     "sunHours": 7.3,
+     "sea": null
+    },
+    "4": {
+     "tmax": 12.1,
+     "tmin": 3.2,
+     "rainDays": 13,
+     "sunHours": 7.5,
+     "sea": null
+    },
+    "5": {
+     "tmax": 18.3,
+     "tmin": 7.2,
+     "rainDays": 9,
+     "sunHours": 12.2,
+     "sea": null
+    },
+    "6": {
+     "tmax": 23.1,
+     "tmin": 12.5,
+     "rainDays": 12,
+     "sunHours": 12.5,
+     "sea": null
+    },
+    "7": {
+     "tmax": 23.3,
+     "tmin": 14.3,
+     "rainDays": 14,
+     "sunHours": 11.9,
+     "sea": null
+    },
+    "8": {
+     "tmax": 25.3,
+     "tmin": 15.3,
+     "rainDays": 9,
+     "sunHours": 11.9,
+     "sea": null
+    },
+    "9": {
+     "tmax": 19.7,
+     "tmin": 10.8,
+     "rainDays": 8,
+     "sunHours": 9.4,
+     "sea": null
+    },
+    "10": {
+     "tmax": 12.0,
+     "tmin": 5.8,
+     "rainDays": 13,
+     "sunHours": 4.9,
+     "sea": null
+    },
+    "11": {
+     "tmax": 4.6,
+     "tmin": 0.7,
+     "rainDays": 12,
+     "sunHours": 1.9,
+     "sea": null
+    },
+    "12": {
+     "tmax": 1.1,
+     "tmin": -2.3,
+     "rainDays": 17,
+     "sunHours": 1.0,
+     "sea": null
+    }
+   },
+   "dailySpend": {
+    "low": 450,
+    "mid": 800
+   },
+   "images": [
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Vilnius_old_town_by_Augustas_Didzgalvis.jpg/1280px-Vilnius_old_town_by_Augustas_Didzgalvis.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Vilnius_old_town_by_Augustas_Didzgalvis.jpg/960px-Vilnius_old_town_by_Augustas_Didzgalvis.jpg",
+     "credit": "BigHead",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Vilnius_old_town_by_Augustas_Didzgalvis.jpg",
+     "alt": "Takene i gamlebyen i Vilnius sett ovenfra"
+    }
+   ]
+  },
+  {
+   "id": "warszawa",
+   "name": "Warszawa",
+   "country": "Polen",
+   "countryCode": "PL",
+   "region": "Øst-Europa",
+   "lat": 52.23,
+   "lon": 21.01,
+   "airports": [
+    "WAW",
+    "WMI"
+   ],
+   "types": [
+    "storby",
+    "kultur"
+   ],
+   "tripLengths": [
+    "helg"
+   ],
+   "tagline": "Gjenreist gamleby, Kulturpalasset og Chopin-konserter i Łazienki-parken.",
+   "about": "Gamlebyen ble nesten helt ødelagt i 1944 og bygget opp igjen etter gamle malerier og tegninger. Museet for Warszawa-oppstanden forteller historien. Om sommeren er det gratis Chopin-konserter i Łazienki-parken på søndager.",
+   "highlights": [
+    "Gamlebyen",
+    "Museet for Warszawa-oppstanden",
+    "Łazienki-parken",
+    "Kulturpalasset",
+    "POLIN"
+   ],
+   "season": {
+    "1": 1,
+    "2": 1,
+    "3": 2,
+    "4": 2,
+    "5": 3,
+    "6": 3,
+    "7": 3,
+    "8": 3,
+    "9": 3,
+    "10": 2,
+    "11": 1,
+    "12": 2
+   },
+   "climate": {
+    "1": {
+     "tmax": 3.1,
+     "tmin": -1.5,
+     "rainDays": 16,
+     "sunHours": 2.2,
+     "sea": null
+    },
+    "2": {
+     "tmax": 6.1,
+     "tmin": 0.1,
+     "rainDays": 15,
+     "sunHours": 3.7,
+     "sea": null
+    },
+    "3": {
+     "tmax": 9.3,
+     "tmin": -0.1,
+     "rainDays": 11,
+     "sunHours": 7.3,
+     "sea": null
+    },
+    "4": {
+     "tmax": 13.0,
+     "tmin": 4.1,
+     "rainDays": 13,
+     "sunHours": 8.3,
+     "sea": null
+    },
+    "5": {
+     "tmax": 20.2,
+     "tmin": 8.9,
+     "rainDays": 6,
+     "sunHours": 11.8,
+     "sea": null
+    },
+    "6": {
+     "tmax": 24.2,
+     "tmin": 13.5,
+     "rainDays": 10,
+     "sunHours": 12.4,
+     "sea": null
+    },
+    "7": {
+     "tmax": 25.5,
+     "tmin": 15.3,
+     "rainDays": 13,
+     "sunHours": 11.7,
+     "sea": null
+    },
+    "8": {
+     "tmax": 26.1,
+     "tmin": 16.1,
+     "rainDays": 12,
+     "sunHours": 10.7,
+     "sea": null
+    },
+    "9": {
+     "tmax": 21.3,
+     "tmin": 11.4,
+     "rainDays": 7,
+     "sunHours": 9.3,
+     "sea": null
+    },
+    "10": {
+     "tmax": 14.7,
+     "tmin": 7.0,
+     "rainDays": 11,
+     "sunHours": 5.9,
+     "sea": null
+    },
+    "11": {
+     "tmax": 6.4,
+     "tmin": 1.5,
+     "rainDays": 10,
+     "sunHours": 3.2,
+     "sea": null
+    },
+    "12": {
+     "tmax": 3.4,
+     "tmin": -0.7,
+     "rainDays": 13,
+     "sunHours": 1.7,
+     "sea": null
+    }
+   },
+   "dailySpend": {
+    "low": 400,
+    "mid": 720
+   },
+   "images": [
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Rynek_Starego_Miasta_w_Warszawie_Strona_Dekerta_2020a.jpg/1280px-Rynek_Starego_Miasta_w_Warszawie_Strona_Dekerta_2020a.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Rynek_Starego_Miasta_w_Warszawie_Strona_Dekerta_2020a.jpg/960px-Rynek_Starego_Miasta_w_Warszawie_Strona_Dekerta_2020a.jpg",
+     "credit": "Adrian Grycuk",
+     "license": "CC BY-SA 3.0 pl",
+     "source": "https://commons.wikimedia.org/wiki/File:Rynek_Starego_Miasta_w_Warszawie_Strona_Dekerta_2020a.jpg",
+     "alt": "Torget i gamlebyen i Warszawa"
+    }
+   ]
+  },
+  {
+   "id": "gdansk",
+   "name": "Gdańsk",
+   "country": "Polen",
+   "countryCode": "PL",
+   "region": "Øst-Europa",
+   "lat": 54.35,
+   "lon": 18.65,
+   "airports": [
+    "GDN"
+   ],
+   "types": [
+    "storby",
+    "kultur",
+    "strand"
+   ],
+   "tripLengths": [
+    "helg"
+   ],
+   "tagline": "Hansabyen ved Motława, Westerplatte og stranden i Sopot.",
+   "about": "Hovedgata Długi Targ og kaia langs Motława ble bygget opp igjen etter andre verdenskrig. Krigen begynte på Westerplatte 1. september 1939, og Museet for andre verdenskrig ligger i sentrum. Sopot med den lange brygga er 20 minutter med lokaltog.",
+   "highlights": [
+    "Długi Targ",
+    "Kranen ved Motława",
+    "Museet for andre verdenskrig",
+    "Westerplatte",
+    "Sopot"
+   ],
+   "season": {
+    "1": 1,
+    "2": 1,
+    "3": 1,
+    "4": 2,
+    "5": 3,
+    "6": 3,
+    "7": 3,
+    "8": 3,
+    "9": 2,
+    "10": 1,
+    "11": 1,
+    "12": 1
+   },
+   "climate": {
+    "1": {
+     "tmax": 3.9,
+     "tmin": -0.2,
+     "rainDays": 13,
+     "sunHours": 2.5,
+     "sea": null
+    },
+    "2": {
+     "tmax": 5.9,
+     "tmin": 0.7,
+     "rainDays": 15,
+     "sunHours": 4.5,
+     "sea": null
+    },
+    "3": {
+     "tmax": 8.2,
+     "tmin": 0.3,
+     "rainDays": 9,
+     "sunHours": 7.8,
+     "sea": null
+    },
+    "4": {
+     "tmax": 11.0,
+     "tmin": 3.7,
+     "rainDays": 10,
+     "sunHours": 9.2,
+     "sea": null
+    },
+    "5": {
+     "tmax": 17.6,
+     "tmin": 8.4,
+     "rainDays": 8,
+     "sunHours": 12.4,
+     "sea": null
+    },
+    "6": {
+     "tmax": 21.6,
+     "tmin": 12.7,
+     "rainDays": 13,
+     "sunHours": 13.1,
+     "sea": null
+    },
+    "7": {
+     "tmax": 22.8,
+     "tmin": 14.3,
+     "rainDays": 16,
+     "sunHours": 12.7,
+     "sea": null
+    },
+    "8": {
+     "tmax": 23.8,
+     "tmin": 16.0,
+     "rainDays": 10,
+     "sunHours": 11.5,
+     "sea": null
+    },
+    "9": {
+     "tmax": 19.9,
+     "tmin": 12.3,
+     "rainDays": 10,
+     "sunHours": 9.3,
+     "sea": null
+    },
+    "10": {
+     "tmax": 14.3,
+     "tmin": 8.0,
+     "rainDays": 9,
+     "sunHours": 6.0,
+     "sea": null
+    },
+    "11": {
+     "tmax": 7.0,
+     "tmin": 2.8,
+     "rainDays": 11,
+     "sunHours": 3.1,
+     "sea": null
+    },
+    "12": {
+     "tmax": 4.2,
+     "tmin": 0.6,
+     "rainDays": 13,
+     "sunHours": 1.8,
+     "sea": null
+    }
+   },
+   "dailySpend": {
+    "low": 400,
+    "mid": 720
+   },
+   "images": [
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/Calle_Dlugie_Pobrzeze%2C_Gdansk%2C_Polonia%2C_2013-05-20%2C_DD_06.jpg/1280px-Calle_Dlugie_Pobrzeze%2C_Gdansk%2C_Polonia%2C_2013-05-20%2C_DD_06.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/Calle_Dlugie_Pobrzeze%2C_Gdansk%2C_Polonia%2C_2013-05-20%2C_DD_06.jpg/960px-Calle_Dlugie_Pobrzeze%2C_Gdansk%2C_Polonia%2C_2013-05-20%2C_DD_06.jpg",
+     "credit": "Diego Delso",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Calle_Dlugie_Pobrzeze,_Gdansk,_Polonia,_2013-05-20,_DD_06.jpg",
+     "alt": "Kaia Długie Pobrzeże langs Motława i Gdańsk"
+    }
+   ]
+  },
+  {
+   "id": "bratislava",
+   "name": "Bratislava",
+   "country": "Slovakia",
+   "countryCode": "SK",
+   "region": "Øst-Europa",
+   "lat": 48.14,
+   "lon": 17.11,
+   "airports": [
+    "VIE",
+    "BTS"
+   ],
+   "types": [
+    "storby",
+    "kultur"
+   ],
+   "tripLengths": [
+    "helg"
+   ],
+   "tagline": "Liten gamleby ved Donau, slottet på høyden og Wien en time unna.",
+   "about": "Gamlebyen er kompakt og kan gås gjennom på en ettermiddag. Wien lufthavn ligger 50 km unna og har flere ruter enn flyplassen i Bratislava. Båten på Donau mellom Bratislava og Wien tar rundt en time og et kvarter.",
+   "highlights": [
+    "Bratislava slott",
+    "Gamlebyen",
+    "Devín slott",
+    "UFO-tårnet på Most SNP",
+    "Båt til Wien"
+   ],
+   "season": {
+    "1": 1,
+    "2": 1,
+    "3": 2,
+    "4": 3,
+    "5": 3,
+    "6": 3,
+    "7": 2,
+    "8": 2,
+    "9": 3,
+    "10": 2,
+    "11": 1,
+    "12": 2
+   },
+   "climate": {
+    "1": {
+     "tmax": 5.5,
+     "tmin": -0.8,
+     "rainDays": 12,
+     "sunHours": 4.6,
+     "sea": null
+    },
+    "2": {
+     "tmax": 9.6,
+     "tmin": 1.8,
+     "rainDays": 9,
+     "sunHours": 6.6,
+     "sea": null
+    },
+    "3": {
+     "tmax": 12.7,
+     "tmin": 2.5,
+     "rainDays": 6,
+     "sunHours": 8.4,
+     "sea": null
+    },
+    "4": {
+     "tmax": 15.2,
+     "tmin": 5.7,
+     "rainDays": 11,
+     "sunHours": 9.2,
+     "sea": null
+    },
+    "5": {
+     "tmax": 21.6,
+     "tmin": 11.6,
+     "rainDays": 9,
+     "sunHours": 11.2,
+     "sea": null
+    },
+    "6": {
+     "tmax": 25.8,
+     "tmin": 15.9,
+     "rainDays": 12,
+     "sunHours": 12.0,
+     "sea": null
+    },
+    "7": {
+     "tmax": 28.4,
+     "tmin": 18.0,
+     "rainDays": 7,
+     "sunHours": 12.5,
+     "sea": null
+    },
+    "8": {
+     "tmax": 28.1,
+     "tmin": 18.0,
+     "rainDays": 7,
+     "sunHours": 11.2,
+     "sea": null
+    },
+    "9": {
+     "tmax": 22.3,
+     "tmin": 13.3,
+     "rainDays": 11,
+     "sunHours": 8.9,
+     "sea": null
+    },
+    "10": {
+     "tmax": 17.5,
+     "tmin": 9.3,
+     "rainDays": 7,
+     "sunHours": 7.2,
+     "sea": null
+    },
+    "11": {
+     "tmax": 9.4,
+     "tmin": 2.9,
+     "rainDays": 10,
+     "sunHours": 4.7,
+     "sea": null
+    },
+    "12": {
+     "tmax": 5.3,
+     "tmin": -0.2,
+     "rainDays": 10,
+     "sunHours": 3.7,
+     "sea": null
+    }
+   },
+   "dailySpend": {
+    "low": 450,
+    "mid": 800
+   },
+   "images": [
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/Bratislava_-_Burg_%28b%29.JPG/1280px-Bratislava_-_Burg_%28b%29.JPG",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/Bratislava_-_Burg_%28b%29.JPG/960px-Bratislava_-_Burg_%28b%29.JPG",
+     "credit": "C.Stadler/Bwag",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Bratislava_-_Burg_(b).JPG",
+     "alt": "Bratislava slott over Donau"
+    }
+   ]
+  },
+  {
+   "id": "madrid",
+   "name": "Madrid",
+   "country": "Spania",
+   "countryCode": "ES",
+   "region": "Iberia",
+   "lat": 40.42,
+   "lon": -3.7,
+   "airports": [
+    "MAD"
+   ],
+   "types": [
+    "storby",
+    "kultur"
+   ],
+   "tripLengths": [
+    "helg"
+   ],
+   "tagline": "Prado, Retiro-parken og middag som sjelden starter før klokka ni.",
+   "about": "Prado, Reina Sofía og Thyssen-Bornemisza ligger langs samme gate, Paseo del Prado. Spanjoler spiser middag sent, og mange restauranter åpner ikke kjøkkenet før klokka åtte eller ni. Toledo og Segovia er dagsturer med hurtigtog.",
+   "highlights": [
+    "Prado",
+    "Retiro-parken",
+    "El Rastro på søndag",
+    "Mercado de San Miguel",
+    "Toledo (dagstur)"
+   ],
+   "season": {
+    "1": 1,
+    "2": 2,
+    "3": 3,
+    "4": 3,
+    "5": 3,
+    "6": 2,
+    "7": 1,
+    "8": 1,
+    "9": 3,
+    "10": 3,
+    "11": 2,
+    "12": 1
+   },
+   "climate": {
+    "1": {
+     "tmax": 11.0,
+     "tmin": 1.2,
+     "rainDays": 6,
+     "sunHours": 7.1,
+     "sea": null
+    },
+    "2": {
+     "tmax": 14.3,
+     "tmin": 2.2,
+     "rainDays": 5,
+     "sunHours": 8.3,
+     "sea": null
+    },
+    "3": {
+     "tmax": 16.0,
+     "tmin": 5.3,
+     "rainDays": 12,
+     "sunHours": 8.1,
+     "sea": null
+    },
+    "4": {
+     "tmax": 20.8,
+     "tmin": 7.3,
+     "rainDays": 4,
+     "sunHours": 11.3,
+     "sea": null
+    },
+    "5": {
+     "tmax": 24.9,
+     "tmin": 11.5,
+     "rainDays": 6,
+     "sunHours": 12.5,
+     "sea": null
+    },
+    "6": {
+     "tmax": 29.4,
+     "tmin": 16.3,
+     "rainDays": 7,
+     "sunHours": 12.6,
+     "sea": null
+    },
+    "7": {
+     "tmax": 35.4,
+     "tmin": 20.4,
+     "rainDays": 0,
+     "sunHours": 13.7,
+     "sea": null
+    },
+    "8": {
+     "tmax": 34.6,
+     "tmin": 20.4,
+     "rainDays": 3,
+     "sunHours": 12.6,
+     "sea": null
+    },
+    "9": {
+     "tmax": 26.0,
+     "tmin": 14.4,
+     "rainDays": 7,
+     "sunHours": 10.5,
+     "sea": null
+    },
+    "10": {
+     "tmax": 22.1,
+     "tmin": 11.8,
+     "rainDays": 12,
+     "sunHours": 8.1,
+     "sea": null
+    },
+    "11": {
+     "tmax": 15.4,
+     "tmin": 6.9,
+     "rainDays": 7,
+     "sunHours": 6.8,
+     "sea": null
+    },
+    "12": {
+     "tmax": 11.2,
+     "tmin": 3.0,
+     "rainDays": 8,
+     "sunHours": 6.0,
+     "sea": null
+    }
+   },
+   "dailySpend": {
+    "low": 550,
+    "mid": 970
+   },
+   "images": [
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Madrid_Plaza_Mayor_%2848733706273%29.jpg/1280px-Madrid_Plaza_Mayor_%2848733706273%29.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Madrid_Plaza_Mayor_%2848733706273%29.jpg/960px-Madrid_Plaza_Mayor_%2848733706273%29.jpg",
+     "credit": "Jorge Franganillo",
+     "license": "CC BY 2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Madrid_Plaza_Mayor_(48733706273).jpg",
+     "alt": "Plaza Mayor i Madrid"
+    }
+   ]
+  },
+  {
+   "id": "valencia",
+   "name": "Valencia",
+   "country": "Spania",
+   "countryCode": "ES",
+   "region": "Iberia",
+   "lat": 39.47,
+   "lon": -0.38,
+   "airports": [
+    "VLC"
+   ],
+   "types": [
+    "storby",
+    "strand",
+    "kultur"
+   ],
+   "tripLengths": [
+    "helg",
+    "uke"
+   ],
+   "tagline": "Paellaens hjemby, et gammelt elveleie som park og bystrand med trikk.",
+   "about": "Elva Turia ble lagt om etter flommen i 1957, og det gamle elveleiet er i dag en 9 km lang park. Ciudad de las Artes y las Ciencias ligger i enden av parken. Stranden Malvarrosa er rundt 20 minutter med trikk fra sentrum.",
+   "highlights": [
+    "Turia-parken",
+    "Ciudad de las Artes y las Ciencias",
+    "Mercado Central",
+    "Malvarrosa",
+    "Albufera og paella"
+   ],
+   "season": {
+    "1": 2,
+    "2": 2,
+    "3": 3,
+    "4": 3,
+    "5": 3,
+    "6": 3,
+    "7": 2,
+    "8": 2,
+    "9": 3,
+    "10": 3,
+    "11": 2,
+    "12": 2
+   },
+   "climate": {
+    "1": {
+     "tmax": 16.5,
+     "tmin": 6.8,
+     "rainDays": 3,
+     "sunHours": 7.9,
+     "sea": null
+    },
+    "2": {
+     "tmax": 17.1,
+     "tmin": 7.2,
+     "rainDays": 3,
+     "sunHours": 8.4,
+     "sea": null
+    },
+    "3": {
+     "tmax": 19.1,
+     "tmin": 9.9,
+     "rainDays": 10,
+     "sunHours": 8.3,
+     "sea": null
+    },
+    "4": {
+     "tmax": 21.0,
+     "tmin": 10.9,
+     "rainDays": 4,
+     "sunHours": 10.7,
+     "sea": null
+    },
+    "5": {
+     "tmax": 23.7,
+     "tmin": 14.6,
+     "rainDays": 5,
+     "sunHours": 12.4,
+     "sea": null
+    },
+    "6": {
+     "tmax": 28.0,
+     "tmin": 19.3,
+     "rainDays": 4,
+     "sunHours": 13.0,
+     "sea": null
+    },
+    "7": {
+     "tmax": 30.7,
+     "tmin": 22.4,
+     "rainDays": 3,
+     "sunHours": 13.0,
+     "sea": null
+    },
+    "8": {
+     "tmax": 31.9,
+     "tmin": 22.9,
+     "rainDays": 1,
+     "sunHours": 12.4,
+     "sea": null
+    },
+    "9": {
+     "tmax": 27.8,
+     "tmin": 19.2,
+     "rainDays": 8,
+     "sunHours": 10.4,
+     "sea": null
+    },
+    "10": {
+     "tmax": 25.1,
+     "tmin": 16.4,
+     "rainDays": 5,
+     "sunHours": 8.7,
+     "sea": null
+    },
+    "11": {
+     "tmax": 21.4,
+     "tmin": 12.7,
+     "rainDays": 4,
+     "sunHours": 7.9,
+     "sea": null
+    },
+    "12": {
+     "tmax": 17.9,
+     "tmin": 8.5,
+     "rainDays": 4,
+     "sunHours": 7.2,
+     "sea": null
+    }
+   },
+   "dailySpend": {
+    "low": 520,
+    "mid": 930
+   },
+   "images": [
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/El_Palau_de_les_Arts_Reina_Sof%C3%ADa%2C_Valencia_-_Jan_2007.jpg/1280px-El_Palau_de_les_Arts_Reina_Sof%C3%ADa%2C_Valencia_-_Jan_2007.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/El_Palau_de_les_Arts_Reina_Sof%C3%ADa%2C_Valencia_-_Jan_2007.jpg/960px-El_Palau_de_les_Arts_Reina_Sof%C3%ADa%2C_Valencia_-_Jan_2007.jpg",
+     "credit": "Diliff",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:El_Palau_de_les_Arts_Reina_Sof%C3%ADa,_Valencia_-_Jan_2007.jpg",
+     "alt": "Operahuset Palau de les Arts i Ciudad de las Artes y las Ciencias"
+    }
+   ]
+  },
+  {
+   "id": "ibiza",
+   "name": "Ibiza",
+   "country": "Spania",
+   "countryCode": "ES",
+   "region": "Iberia",
+   "lat": 38.91,
+   "lon": 1.43,
+   "airports": [
+    "IBZ"
+   ],
+   "types": [
+    "strand"
+   ],
+   "tripLengths": [
+    "uke",
+    "helg"
+   ],
+   "tagline": "Klubbene i sør, gamlebyen Dalt Vila og rolige viker nord på øya.",
+   "about": "Ibiza by har en befestet gamleby, Dalt Vila, på UNESCOs verdensarvliste. De store klubbene holder åpent fra mai til oktober. Nord på øya ligger mindre viker, og Formentera er rundt 30 minutter med hurtigbåt.",
+   "highlights": [
+    "Dalt Vila",
+    "Formentera",
+    "Cala Comte",
+    "Solnedgang i Sant Antoni",
+    "Hippiemarkedet i Es Canar"
+   ],
+   "season": {
+    "1": 0,
+    "2": 0,
+    "3": 1,
+    "4": 2,
+    "5": 3,
+    "6": 3,
+    "7": 3,
+    "8": 3,
+    "9": 3,
+    "10": 2,
+    "11": 0,
+    "12": 0
+   },
+   "climate": {
+    "1": {
+     "tmax": 15.6,
+     "tmin": 10.0,
+     "rainDays": 2,
+     "sunHours": 8.3,
+     "sea": null
+    },
+    "2": {
+     "tmax": 16.2,
+     "tmin": 10.0,
+     "rainDays": 4,
+     "sunHours": 8.8,
+     "sea": null
+    },
+    "3": {
+     "tmax": 17.6,
+     "tmin": 12.1,
+     "rainDays": 9,
+     "sunHours": 9.5,
+     "sea": null
+    },
+    "4": {
+     "tmax": 19.6,
+     "tmin": 13.1,
+     "rainDays": 6,
+     "sunHours": 11.0,
+     "sea": null
+    },
+    "5": {
+     "tmax": 23.2,
+     "tmin": 16.3,
+     "rainDays": 7,
+     "sunHours": 12.4,
+     "sea": null
+    },
+    "6": {
+     "tmax": 27.7,
+     "tmin": 20.5,
+     "rainDays": 3,
+     "sunHours": 13.3,
+     "sea": null
+    },
+    "7": {
+     "tmax": 31.1,
+     "tmin": 23.8,
+     "rainDays": 1,
+     "sunHours": 13.6,
+     "sea": null
+    },
+    "8": {
+     "tmax": 31.3,
+     "tmin": 24.3,
+     "rainDays": 2,
+     "sunHours": 12.5,
+     "sea": null
+    },
+    "9": {
+     "tmax": 27.9,
+     "tmin": 21.7,
+     "rainDays": 8,
+     "sunHours": 10.7,
+     "sea": null
+    },
+    "10": {
+     "tmax": 25.2,
+     "tmin": 19.2,
+     "rainDays": 4,
+     "sunHours": 9.6,
+     "sea": null
+    },
+    "11": {
+     "tmax": 20.8,
+     "tmin": 15.7,
+     "rainDays": 5,
+     "sunHours": 8.5,
+     "sea": null
+    },
+    "12": {
+     "tmax": 17.3,
+     "tmin": 12.1,
+     "rainDays": 4,
+     "sunHours": 7.9,
+     "sea": null
+    }
+   },
+   "dailySpend": {
+    "low": 680,
+    "mid": 1210
+   },
+   "images": [
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Platges_de_Comte-Ibiza_Spain-Andres_Larin.jpg/1280px-Platges_de_Comte-Ibiza_Spain-Andres_Larin.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Platges_de_Comte-Ibiza_Spain-Andres_Larin.jpg/960px-Platges_de_Comte-Ibiza_Spain-Andres_Larin.jpg",
+     "credit": "Saaremees",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Platges_de_Comte-Ibiza_Spain-Andres_Larin.jpg",
+     "alt": "Stranden ved Cala Comte på Ibiza"
+    }
+   ]
+  },
+  {
+   "id": "menorca",
+   "name": "Menorca",
+   "country": "Spania",
+   "countryCode": "ES",
+   "region": "Iberia",
+   "lat": 39.89,
+   "lon": 4.26,
+   "airports": [
+    "MAH"
+   ],
+   "types": [
+    "strand",
+    "natur"
+   ],
+   "tripLengths": [
+    "uke"
+   ],
+   "tagline": "Turkise viker i sør og en kyststi på 185 km rundt hele øya.",
+   "about": "Hele øya er biosfærereservat, og kyststien Camí de Cavalls går rundt 185 km langs kysten. Vikene i sør, som Macarella og Turqueta, nås til fots eller med båt. Ciutadella i vest og Maó i øst er de to byene.",
+   "highlights": [
+    "Cala Macarella",
+    "Cala Turqueta",
+    "Camí de Cavalls",
+    "Ciutadella",
+    "Havnen i Maó"
+   ],
+   "season": {
+    "1": 0,
+    "2": 0,
+    "3": 1,
+    "4": 2,
+    "5": 3,
+    "6": 3,
+    "7": 3,
+    "8": 3,
+    "9": 3,
+    "10": 2,
+    "11": 0,
+    "12": 0
+   },
+   "climate": {
+    "1": {
+     "tmax": 14.4,
+     "tmin": 9.6,
+     "rainDays": 7,
+     "sunHours": 7.8,
+     "sea": null
+    },
+    "2": {
+     "tmax": 14.9,
+     "tmin": 9.6,
+     "rainDays": 6,
+     "sunHours": 8.5,
+     "sea": null
+    },
+    "3": {
+     "tmax": 16.4,
+     "tmin": 11.6,
+     "rainDays": 9,
+     "sunHours": 9.7,
+     "sea": null
+    },
+    "4": {
+     "tmax": 18.0,
+     "tmin": 12.5,
+     "rainDays": 7,
+     "sunHours": 10.8,
+     "sea": null
+    },
+    "5": {
+     "tmax": 21.6,
+     "tmin": 16.1,
+     "rainDays": 7,
+     "sunHours": 12.0,
+     "sea": null
+    },
+    "6": {
+     "tmax": 26.3,
+     "tmin": 20.6,
+     "rainDays": 4,
+     "sunHours": 12.9,
+     "sea": null
+    },
+    "7": {
+     "tmax": 29.7,
+     "tmin": 23.4,
+     "rainDays": 0,
+     "sunHours": 13.5,
+     "sea": null
+    },
+    "8": {
+     "tmax": 29.9,
+     "tmin": 23.7,
+     "rainDays": 5,
+     "sunHours": 12.3,
+     "sea": null
+    },
+    "9": {
+     "tmax": 26.5,
+     "tmin": 21.3,
+     "rainDays": 6,
+     "sunHours": 10.2,
+     "sea": null
+    },
+    "10": {
+     "tmax": 24.3,
+     "tmin": 19.4,
+     "rainDays": 5,
+     "sunHours": 9.5,
+     "sea": null
+    },
+    "11": {
+     "tmax": 19.7,
+     "tmin": 15.2,
+     "rainDays": 7,
+     "sunHours": 7.8,
+     "sea": null
+    },
+    "12": {
+     "tmax": 16.6,
+     "tmin": 11.5,
+     "rainDays": 6,
+     "sunHours": 7.5,
+     "sea": null
+    }
+   },
+   "dailySpend": {
+    "low": 570,
+    "mid": 1020
+   },
+   "images": [
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/Cala_Macarella_2.jpg/1280px-Cala_Macarella_2.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/Cala_Macarella_2.jpg/960px-Cala_Macarella_2.jpg",
+     "credit": "Marcelsala007",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Cala_Macarella_2.jpg",
+     "alt": "Viken Cala Macarella på Menorca"
+    }
+   ]
+  },
+  {
+   "id": "lanzarote",
+   "name": "Lanzarote",
+   "country": "Spania",
+   "countryCode": "ES",
+   "region": "Atlanterhavsøyene",
+   "lat": 28.92,
+   "lon": -13.67,
+   "airports": [
+    "ACE"
+   ],
+   "types": [
+    "strand",
+    "natur"
+   ],
+   "tripLengths": [
+    "uke"
+   ],
+   "tagline": "Vulkanlandskapet i Timanfaya, César Manrique og sol hele året.",
+   "about": "En fjerdedel av øya ble dekket av lava under utbruddene 1730–1736, og området er i dag Timanfaya nasjonalpark. Kunstneren César Manrique formet flere av severdighetene, blant dem Jameos del Agua. Puerto del Carmen og Playa Blanca har flest hoteller.",
+   "highlights": [
+    "Timanfaya",
+    "Jameos del Agua",
+    "Papagayo-strendene",
+    "Vinområdet La Geria",
+    "La Graciosa"
+   ],
+   "season": {
+    "1": 2,
+    "2": 2,
+    "3": 3,
+    "4": 3,
+    "5": 3,
+    "6": 3,
+    "7": 3,
+    "8": 3,
+    "9": 3,
+    "10": 3,
+    "11": 2,
+    "12": 2
+   },
+   "climate": {
+    "1": {
+     "tmax": 21.7,
+     "tmin": 15.3,
+     "rainDays": 2,
+     "sunHours": 9.3,
+     "sea": null
+    },
+    "2": {
+     "tmax": 22.0,
+     "tmin": 15.5,
+     "rainDays": 4,
+     "sunHours": 9.9,
+     "sea": null
+    },
+    "3": {
+     "tmax": 23.0,
+     "tmin": 15.5,
+     "rainDays": 4,
+     "sunHours": 11.0,
+     "sea": null
+    },
+    "4": {
+     "tmax": 24.6,
+     "tmin": 16.7,
+     "rainDays": 1,
+     "sunHours": 12.0,
+     "sea": null
+    },
+    "5": {
+     "tmax": 24.9,
+     "tmin": 17.6,
+     "rainDays": 1,
+     "sunHours": 12.3,
+     "sea": null
+    },
+    "6": {
+     "tmax": 25.9,
+     "tmin": 19.4,
+     "rainDays": 1,
+     "sunHours": 12.6,
+     "sea": null
+    },
+    "7": {
+     "tmax": 28.3,
+     "tmin": 20.7,
+     "rainDays": 0,
+     "sunHours": 12.1,
+     "sea": null
+    },
+    "8": {
+     "tmax": 29.3,
+     "tmin": 21.5,
+     "rainDays": 0,
+     "sunHours": 11.7,
+     "sea": null
+    },
+    "9": {
+     "tmax": 27.4,
+     "tmin": 20.5,
+     "rainDays": 2,
+     "sunHours": 11.0,
+     "sea": null
+    },
+    "10": {
+     "tmax": 28.1,
+     "tmin": 20.4,
+     "rainDays": 2,
+     "sunHours": 10.3,
+     "sea": null
+    },
+    "11": {
+     "tmax": 26.1,
+     "tmin": 18.6,
+     "rainDays": 2,
+     "sunHours": 9.7,
+     "sea": null
+    },
+    "12": {
+     "tmax": 22.5,
+     "tmin": 16.4,
+     "rainDays": 3,
+     "sunHours": 9.1,
+     "sea": null
+    }
+   },
+   "dailySpend": {
+    "low": 520,
+    "mid": 930
+   },
+   "images": [
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Timanfaya_National_Park_landscape.jpg/1280px-Timanfaya_National_Park_landscape.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Timanfaya_National_Park_landscape.jpg/960px-Timanfaya_National_Park_landscape.jpg",
+     "credit": "MiljenkoSuljic",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Timanfaya_National_Park_landscape.jpg",
+     "alt": "Vulkanlandskap i Timanfaya på Lanzarote"
+    }
+   ]
+  },
+  {
+   "id": "fuerteventura",
+   "name": "Fuerteventura",
+   "country": "Spania",
+   "countryCode": "ES",
+   "region": "Atlanterhavsøyene",
+   "lat": 28.73,
+   "lon": -13.87,
+   "airports": [
+    "FUE"
+   ],
+   "types": [
+    "strand",
+    "natur"
+   ],
+   "tripLengths": [
+    "uke"
+   ],
+   "tagline": "Lange sandstrender, sanddyner ved Corralejo og vind for surfing.",
+   "about": "Sanddynene i Corralejo naturpark strekker seg rundt 10 km langs østkysten nord på øya. Vinden gjør øya populær for vind- og kitesurfing, særlig om sommeren. Isla de Lobos er 15 minutter med båt fra Corralejo.",
+   "highlights": [
+    "Dynene i Corralejo",
+    "Isla de Lobos",
+    "Sotavento",
+    "Cofete",
+    "Betancuria"
+   ],
+   "season": {
+    "1": 2,
+    "2": 2,
+    "3": 3,
+    "4": 3,
+    "5": 3,
+    "6": 3,
+    "7": 3,
+    "8": 3,
+    "9": 3,
+    "10": 3,
+    "11": 2,
+    "12": 2
+   },
+   "climate": {
+    "1": {
+     "tmax": 21.6,
+     "tmin": 16.0,
+     "rainDays": 2,
+     "sunHours": 9.3,
+     "sea": null
+    },
+    "2": {
+     "tmax": 21.6,
+     "tmin": 16.0,
+     "rainDays": 4,
+     "sunHours": 10.0,
+     "sea": null
+    },
+    "3": {
+     "tmax": 22.1,
+     "tmin": 15.9,
+     "rainDays": 4,
+     "sunHours": 11.0,
+     "sea": null
+    },
+    "4": {
+     "tmax": 23.4,
+     "tmin": 16.9,
+     "rainDays": 2,
+     "sunHours": 12.0,
+     "sea": null
+    },
+    "5": {
+     "tmax": 24.1,
+     "tmin": 18.0,
+     "rainDays": 3,
+     "sunHours": 12.3,
+     "sea": null
+    },
+    "6": {
+     "tmax": 25.3,
+     "tmin": 19.9,
+     "rainDays": 2,
+     "sunHours": 12.5,
+     "sea": null
+    },
+    "7": {
+     "tmax": 27.4,
+     "tmin": 20.9,
+     "rainDays": 1,
+     "sunHours": 12.1,
+     "sea": null
+    },
+    "8": {
+     "tmax": 28.2,
+     "tmin": 21.6,
+     "rainDays": 1,
+     "sunHours": 11.6,
+     "sea": null
+    },
+    "9": {
+     "tmax": 26.7,
+     "tmin": 21.1,
+     "rainDays": 3,
+     "sunHours": 11.1,
+     "sea": null
+    },
+    "10": {
+     "tmax": 26.8,
+     "tmin": 20.5,
+     "rainDays": 2,
+     "sunHours": 10.4,
+     "sea": null
+    },
+    "11": {
+     "tmax": 25.5,
+     "tmin": 19.1,
+     "rainDays": 1,
+     "sunHours": 9.8,
+     "sea": null
+    },
+    "12": {
+     "tmax": 22.6,
+     "tmin": 17.2,
+     "rainDays": 3,
+     "sunHours": 9.2,
+     "sea": null
+    }
+   },
+   "dailySpend": {
+    "low": 520,
+    "mid": 930
+   },
+   "images": [
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/Blick_auf_Morro_Jable.jpg/1280px-Blick_auf_Morro_Jable.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/Blick_auf_Morro_Jable.jpg/960px-Blick_auf_Morro_Jable.jpg",
+     "credit": "User:Yoshi",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Blick_auf_Morro_Jable.jpg",
+     "alt": "Stranden ved Morro Jable sør på Fuerteventura"
+    }
+   ]
+  },
+  {
+   "id": "milano",
+   "name": "Milano",
+   "country": "Italia",
+   "countryCode": "IT",
+   "region": "Italia og Malta",
+   "lat": 45.46,
+   "lon": 9.19,
+   "airports": [
+    "MXP",
+    "LIN",
+    "BGY"
+   ],
+   "types": [
+    "storby",
+    "kultur"
+   ],
+   "tripLengths": [
+    "helg"
+   ],
+   "tagline": "Domkirken med gangvei på taket, «Nattverden» og aperitivo i Navigli.",
+   "about": "Fra taket på Duomo går man mellom spirene høyt over plassen. Leonardos «Nattverden» i Santa Maria delle Grazie må bestilles uker i forveien. Comosjøen er rundt en time med tog.",
+   "highlights": [
+    "Duomo og taket",
+    "Nattverden",
+    "Galleria Vittorio Emanuele II",
+    "Navigli",
+    "Brera"
+   ],
+   "season": {
+    "1": 1,
+    "2": 1,
+    "3": 2,
+    "4": 3,
+    "5": 3,
+    "6": 2,
+    "7": 2,
+    "8": 1,
+    "9": 3,
+    "10": 3,
+    "11": 1,
+    "12": 2
+   },
+   "climate": {
+    "1": {
+     "tmax": 7.9,
+     "tmin": -0.1,
+     "rainDays": 6,
+     "sunHours": 5.4,
+     "sea": null
+    },
+    "2": {
+     "tmax": 12.1,
+     "tmin": 2.3,
+     "rainDays": 6,
+     "sunHours": 7.1,
+     "sea": null
+    },
+    "3": {
+     "tmax": 14.8,
+     "tmin": 4.7,
+     "rainDays": 9,
+     "sunHours": 8.4,
+     "sea": null
+    },
+    "4": {
+     "tmax": 18.3,
+     "tmin": 7.3,
+     "rainDays": 7,
+     "sunHours": 10.2,
+     "sea": null
+    },
+    "5": {
+     "tmax": 22.6,
+     "tmin": 13.2,
+     "rainDays": 17,
+     "sunHours": 10.2,
+     "sea": null
+    },
+    "6": {
+     "tmax": 27.7,
+     "tmin": 17.7,
+     "rainDays": 11,
+     "sunHours": 12.4,
+     "sea": null
+    },
+    "7": {
+     "tmax": 30.6,
+     "tmin": 20.5,
+     "rainDays": 11,
+     "sunHours": 13.2,
+     "sea": null
+    },
+    "8": {
+     "tmax": 30.5,
+     "tmin": 20.3,
+     "rainDays": 9,
+     "sunHours": 12.1,
+     "sea": null
+    },
+    "9": {
+     "tmax": 24.3,
+     "tmin": 15.3,
+     "rainDays": 11,
+     "sunHours": 9.5,
+     "sea": null
+    },
+    "10": {
+     "tmax": 20.3,
+     "tmin": 12.6,
+     "rainDays": 13,
+     "sunHours": 6.9,
+     "sea": null
+    },
+    "11": {
+     "tmax": 12.4,
+     "tmin": 4.6,
+     "rainDays": 9,
+     "sunHours": 5.9,
+     "sea": null
+    },
+    "12": {
+     "tmax": 8.1,
+     "tmin": 1.5,
+     "rainDays": 8,
+     "sunHours": 4.3,
+     "sea": null
+    }
+   },
+   "dailySpend": {
+    "low": 670,
+    "mid": 1200
+   },
+   "images": [
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/View_west_along_Duomo_roof%2C_Milan.jpg/1280px-View_west_along_Duomo_roof%2C_Milan.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/View_west_along_Duomo_roof%2C_Milan.jpg/960px-View_west_along_Duomo_roof%2C_Milan.jpg",
+     "credit": "Daniel Case",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:View_west_along_Duomo_roof,_Milan.jpg",
+     "alt": "Spirene på taket av domkirken i Milano"
+    }
+   ]
+  },
+  {
+   "id": "bologna",
+   "name": "Bologna",
+   "country": "Italia",
+   "countryCode": "IT",
+   "region": "Italia og Malta",
+   "lat": 44.49,
+   "lon": 11.34,
+   "airports": [
+    "BLQ"
+   ],
+   "types": [
+    "storby",
+    "kultur"
+   ],
+   "tripLengths": [
+    "helg"
+   ],
+   "tagline": "Buegangene i sentrum, tortellini og Modena og Parma en kort togtur unna.",
+   "about": "Sentrum har rundt 40 km buegang, portici, som står på UNESCOs verdensarvliste. Byen er kjent for mat som tortellini, mortadella og ragù. Modena er under 30 minutter og Parma rundt en time med tog.",
+   "highlights": [
+    "Piazza Maggiore",
+    "De to tårnene",
+    "Quadrilatero-markedet",
+    "Buegangen opp til San Luca",
+    "Modena og Parma (dagstur)"
+   ],
+   "season": {
+    "1": 1,
+    "2": 1,
+    "3": 2,
+    "4": 3,
+    "5": 3,
+    "6": 2,
+    "7": 1,
+    "8": 1,
+    "9": 3,
+    "10": 3,
+    "11": 1,
+    "12": 1
+   },
+   "climate": {
+    "1": {
+     "tmax": 8.4,
+     "tmin": 0.7,
+     "rainDays": 8,
+     "sunHours": 5.5,
+     "sea": null
+    },
+    "2": {
+     "tmax": 12.4,
+     "tmin": 3.4,
+     "rainDays": 5,
+     "sunHours": 7.5,
+     "sea": null
+    },
+    "3": {
+     "tmax": 15.4,
+     "tmin": 5.3,
+     "rainDays": 8,
+     "sunHours": 8.8,
+     "sea": null
+    },
+    "4": {
+     "tmax": 17.9,
+     "tmin": 7.7,
+     "rainDays": 10,
+     "sunHours": 10.4,
+     "sea": null
+    },
+    "5": {
+     "tmax": 22.5,
+     "tmin": 13.3,
+     "rainDays": 14,
+     "sunHours": 10.3,
+     "sea": null
+    },
+    "6": {
+     "tmax": 28.8,
+     "tmin": 17.9,
+     "rainDays": 9,
+     "sunHours": 12.6,
+     "sea": null
+    },
+    "7": {
+     "tmax": 32.8,
+     "tmin": 21.1,
+     "rainDays": 5,
+     "sunHours": 13.6,
+     "sea": null
+    },
+    "8": {
+     "tmax": 31.7,
+     "tmin": 20.3,
+     "rainDays": 7,
+     "sunHours": 12.1,
+     "sea": null
+    },
+    "9": {
+     "tmax": 25.7,
+     "tmin": 16.2,
+     "rainDays": 9,
+     "sunHours": 9.7,
+     "sea": null
+    },
+    "10": {
+     "tmax": 22.4,
+     "tmin": 13.6,
+     "rainDays": 7,
+     "sunHours": 7.4,
+     "sea": null
+    },
+    "11": {
+     "tmax": 13.5,
+     "tmin": 6.0,
+     "rainDays": 8,
+     "sunHours": 6.4,
+     "sea": null
+    },
+    "12": {
+     "tmax": 9.4,
+     "tmin": 2.6,
+     "rainDays": 9,
+     "sunHours": 4.7,
+     "sea": null
+    }
+   },
+   "dailySpend": {
+    "low": 610,
+    "mid": 1090
+   },
+   "images": [
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/03/Piazza_Maggiore%2C_World_Food_Day_2015.jpg/1280px-Piazza_Maggiore%2C_World_Food_Day_2015.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/03/Piazza_Maggiore%2C_World_Food_Day_2015.jpg/960px-Piazza_Maggiore%2C_World_Food_Day_2015.jpg",
+     "credit": "Ugeorge",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Piazza_Maggiore,_World_Food_Day_2015.jpg",
+     "alt": "Piazza Maggiore i Bologna"
+    }
+   ]
+  },
+  {
+   "id": "sardinia",
+   "name": "Sardinia (Olbia)",
+   "country": "Italia",
+   "countryCode": "IT",
+   "region": "Italia og Malta",
+   "lat": 40.92,
+   "lon": 9.5,
+   "airports": [
+    "OLB",
+    "CAG"
+   ],
+   "types": [
+    "strand",
+    "natur"
+   ],
+   "tripLengths": [
+    "uke"
+   ],
+   "tagline": "Costa Smeralda, La Maddalena og klart vann nordøst på Sardinia.",
+   "about": "Olbia er inngangen til nordøst-Sardinia, med Costa Smeralda 20–30 km nord. Båtturer til øygruppen La Maddalena går fra Palau. Leiebil trengs for å nå de fleste strendene.",
+   "highlights": [
+    "La Maddalena",
+    "Costa Smeralda",
+    "La Cinta ved San Teodoro",
+    "Tavolara",
+    "Cala Brandinchi"
+   ],
+   "season": {
+    "1": 0,
+    "2": 0,
+    "3": 1,
+    "4": 2,
+    "5": 3,
+    "6": 3,
+    "7": 3,
+    "8": 3,
+    "9": 3,
+    "10": 2,
+    "11": 0,
+    "12": 0
+   },
+   "climate": {
+    "1": {
+     "tmax": 14.3,
+     "tmin": 7.5,
+     "rainDays": 8,
+     "sunHours": 7.3,
+     "sea": null
+    },
+    "2": {
+     "tmax": 16.1,
+     "tmin": 7.0,
+     "rainDays": 5,
+     "sunHours": 8.4,
+     "sea": null
+    },
+    "3": {
+     "tmax": 17.2,
+     "tmin": 8.8,
+     "rainDays": 7,
+     "sunHours": 9.6,
+     "sea": null
+    },
+    "4": {
+     "tmax": 19.6,
+     "tmin": 10.7,
+     "rainDays": 5,
+     "sunHours": 11.5,
+     "sea": null
+    },
+    "5": {
+     "tmax": 23.9,
+     "tmin": 14.7,
+     "rainDays": 9,
+     "sunHours": 11.8,
+     "sea": null
+    },
+    "6": {
+     "tmax": 30.1,
+     "tmin": 19.6,
+     "rainDays": 5,
+     "sunHours": 13.0,
+     "sea": null
+    },
+    "7": {
+     "tmax": 34.3,
+     "tmin": 22.8,
+     "rainDays": 1,
+     "sunHours": 13.8,
+     "sea": null
+    },
+    "8": {
+     "tmax": 32.8,
+     "tmin": 22.4,
+     "rainDays": 5,
+     "sunHours": 12.4,
+     "sea": null
+    },
+    "9": {
+     "tmax": 28.3,
+     "tmin": 19.0,
+     "rainDays": 6,
+     "sunHours": 10.6,
+     "sea": null
+    },
+    "10": {
+     "tmax": 25.3,
+     "tmin": 16.2,
+     "rainDays": 7,
+     "sunHours": 9.0,
+     "sea": null
+    },
+    "11": {
+     "tmax": 19.4,
+     "tmin": 12.1,
+     "rainDays": 9,
+     "sunHours": 7.4,
+     "sea": null
+    },
+    "12": {
+     "tmax": 16.5,
+     "tmin": 8.4,
+     "rainDays": 7,
+     "sunHours": 7.3,
+     "sea": null
+    }
+   },
+   "dailySpend": {
+    "low": 700,
+    "mid": 1250
+   },
+   "images": [
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Costa_Smeralda_1.jpg/1280px-Costa_Smeralda_1.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Costa_Smeralda_1.jpg/960px-Costa_Smeralda_1.jpg",
+     "credit": "Alistair Wettin",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Costa_Smeralda_1.jpg",
+     "alt": "Bukt med båter på Costa Smeralda"
+    }
+   ]
+  },
+  {
+   "id": "palermo",
+   "name": "Palermo",
+   "country": "Italia",
+   "countryCode": "IT",
+   "region": "Italia og Malta",
+   "lat": 38.12,
+   "lon": 13.36,
+   "airports": [
+    "PMO"
+   ],
+   "types": [
+    "storby",
+    "kultur",
+    "strand"
+   ],
+   "tripLengths": [
+    "helg",
+    "uke"
+   ],
+   "tagline": "Gatemat på markedene, normanniske mosaikker og stranden i Mondello.",
+   "about": "Markedene Ballarò og Vucciria selger gatemat som arancine og panelle. Cappella Palatina og katedralen i Monreale har gullmosaikker fra 1100-tallet. Stranden Mondello ligger rundt 12 km nord for sentrum.",
+   "highlights": [
+    "Ballarò-markedet",
+    "Cappella Palatina",
+    "Monreale",
+    "Mondello",
+    "Cefalù (dagstur)"
+   ],
+   "season": {
+    "1": 1,
+    "2": 1,
+    "3": 2,
+    "4": 3,
+    "5": 3,
+    "6": 3,
+    "7": 2,
+    "8": 2,
+    "9": 3,
+    "10": 3,
+    "11": 2,
+    "12": 1
+   },
+   "climate": {
+    "1": {
+     "tmax": 14.8,
+     "tmin": 9.1,
+     "rainDays": 13,
+     "sunHours": 7.6,
+     "sea": null
+    },
+    "2": {
+     "tmax": 15.3,
+     "tmin": 8.8,
+     "rainDays": 7,
+     "sunHours": 8.7,
+     "sea": null
+    },
+    "3": {
+     "tmax": 16.9,
+     "tmin": 9.9,
+     "rainDays": 10,
+     "sunHours": 9.8,
+     "sea": null
+    },
+    "4": {
+     "tmax": 19.0,
+     "tmin": 11.8,
+     "rainDays": 7,
+     "sunHours": 10.5,
+     "sea": null
+    },
+    "5": {
+     "tmax": 22.7,
+     "tmin": 15.4,
+     "rainDays": 11,
+     "sunHours": 11.3,
+     "sea": null
+    },
+    "6": {
+     "tmax": 27.7,
+     "tmin": 20.4,
+     "rainDays": 5,
+     "sunHours": 13.0,
+     "sea": null
+    },
+    "7": {
+     "tmax": 31.9,
+     "tmin": 23.9,
+     "rainDays": 1,
+     "sunHours": 13.6,
+     "sea": null
+    },
+    "8": {
+     "tmax": 31.0,
+     "tmin": 23.7,
+     "rainDays": 5,
+     "sunHours": 12.5,
+     "sea": null
+    },
+    "9": {
+     "tmax": 28.5,
+     "tmin": 21.2,
+     "rainDays": 9,
+     "sunHours": 10.9,
+     "sea": null
+    },
+    "10": {
+     "tmax": 25.7,
+     "tmin": 18.3,
+     "rainDays": 7,
+     "sunHours": 9.5,
+     "sea": null
+    },
+    "11": {
+     "tmax": 20.6,
+     "tmin": 14.5,
+     "rainDays": 13,
+     "sunHours": 8.0,
+     "sea": null
+    },
+    "12": {
+     "tmax": 17.2,
+     "tmin": 11.5,
+     "rainDays": 9,
+     "sunHours": 7.4,
+     "sea": null
+    }
+   },
+   "dailySpend": {
+    "low": 610,
+    "mid": 1090
+   },
+   "images": [
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Palermo_Cathedral_Facade.jpg/1280px-Palermo_Cathedral_Facade.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Palermo_Cathedral_Facade.jpg/960px-Palermo_Cathedral_Facade.jpg",
+     "credit": "Julian Lupyan",
+     "license": "CC0",
+     "source": "https://commons.wikimedia.org/wiki/File:Palermo_Cathedral_Facade.jpg",
+     "alt": "Katedralen i Palermo"
+    }
+   ]
+  },
+  {
+   "id": "como",
+   "name": "Comosjøen",
+   "country": "Italia",
+   "countryCode": "IT",
+   "region": "Italia og Malta",
+   "lat": 45.81,
+   "lon": 9.08,
+   "airports": [
+    "MXP",
+    "LIN",
+    "BGY"
+   ],
+   "types": [
+    "natur",
+    "kultur"
+   ],
+   "tripLengths": [
+    "helg",
+    "uke"
+   ],
+   "tagline": "Innsjø mellom fjell, med ferjer mellom Como, Bellagio og Varenna.",
+   "about": "Sjøen er formet som en omvendt Y og er rundt 46 km lang. Ferjene mellom Bellagio, Varenna og Menaggio går ofte, så det er enkelt å besøke flere landsbyer på én dag. Fra Milano tar toget til Como eller Varenna rundt en time.",
+   "highlights": [
+    "Bellagio",
+    "Varenna",
+    "Villa del Balbianello",
+    "Taubanen til Brunate",
+    "Villa Carlotta"
+   ],
+   "season": {
+    "1": 1,
+    "2": 1,
+    "3": 2,
+    "4": 3,
+    "5": 3,
+    "6": 3,
+    "7": 3,
+    "8": 3,
+    "9": 3,
+    "10": 2,
+    "11": 1,
+    "12": 1
+   },
+   "climate": {
+    "1": {
+     "tmax": 9.7,
+     "tmin": 1.8,
+     "rainDays": 5,
+     "sunHours": 6.3,
+     "sea": null
+    },
+    "2": {
+     "tmax": 12.2,
+     "tmin": 3.3,
+     "rainDays": 6,
+     "sunHours": 7.4,
+     "sea": null
+    },
+    "3": {
+     "tmax": 14.0,
+     "tmin": 5.1,
+     "rainDays": 10,
+     "sunHours": 7.8,
+     "sea": null
+    },
+    "4": {
+     "tmax": 17.0,
+     "tmin": 7.4,
+     "rainDays": 8,
+     "sunHours": 9.6,
+     "sea": null
+    },
+    "5": {
+     "tmax": 21.5,
+     "tmin": 13.0,
+     "rainDays": 20,
+     "sunHours": 9.9,
+     "sea": null
+    },
+    "6": {
+     "tmax": 26.1,
+     "tmin": 17.2,
+     "rainDays": 15,
+     "sunHours": 12.1,
+     "sea": null
+    },
+    "7": {
+     "tmax": 29.3,
+     "tmin": 20.3,
+     "rainDays": 11,
+     "sunHours": 13.1,
+     "sea": null
+    },
+    "8": {
+     "tmax": 29.3,
+     "tmin": 20.5,
+     "rainDays": 10,
+     "sunHours": 11.8,
+     "sea": null
+    },
+    "9": {
+     "tmax": 23.1,
+     "tmin": 15.9,
+     "rainDays": 13,
+     "sunHours": 9.2,
+     "sea": null
+    },
+    "10": {
+     "tmax": 19.9,
+     "tmin": 13.3,
+     "rainDays": 11,
+     "sunHours": 6.7,
+     "sea": null
+    },
+    "11": {
+     "tmax": 13.2,
+     "tmin": 6.3,
+     "rainDays": 8,
+     "sunHours": 6.5,
+     "sea": null
+    },
+    "12": {
+     "tmax": 9.8,
+     "tmin": 3.2,
+     "rainDays": 6,
+     "sunHours": 5.5,
+     "sea": null
+    }
+   },
+   "dailySpend": {
+    "low": 770,
+    "mid": 1360
+   },
+   "images": [
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/Sentiero_del_Viandante_DSC_6340_%2814020554463%29.jpg/1280px-Sentiero_del_Viandante_DSC_6340_%2814020554463%29.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/Sentiero_del_Viandante_DSC_6340_%2814020554463%29.jpg/960px-Sentiero_del_Viandante_DSC_6340_%2814020554463%29.jpg",
+     "credit": "Luca Casartelli",
+     "license": "CC BY-SA 2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Sentiero_del_Viandante_DSC_6340_(14020554463).jpg",
+     "alt": "Comosjøen mellom fjellene, sett fra Sentiero del Viandante"
+    }
+   ]
+  },
+  {
+   "id": "puglia",
+   "name": "Puglia (Polignano a Mare)",
+   "country": "Italia",
+   "countryCode": "IT",
+   "region": "Italia og Malta",
+   "lat": 41.0,
+   "lon": 17.22,
+   "airports": [
+    "BRI",
+    "BDS"
+   ],
+   "types": [
+    "strand",
+    "kultur"
+   ],
+   "tripLengths": [
+    "uke"
+   ],
+   "tagline": "Trullihus i Alberobello, hvite Ostuni og bading fra klippene.",
+   "about": "Polignano a Mare ligger på klipper over havet, rundt 40 km sørøst for Bari lufthavn. Trullihusene med kjegleformede tak i Alberobello står på UNESCOs verdensarvliste. Ostuni, Monopoli og Lecce nås med tog eller leiebil.",
+   "highlights": [
+    "Polignano a Mare",
+    "Alberobello",
+    "Ostuni",
+    "Monopoli",
+    "Lecce"
+   ],
+   "season": {
+    "1": 0,
+    "2": 1,
+    "3": 1,
+    "4": 2,
+    "5": 3,
+    "6": 3,
+    "7": 3,
+    "8": 3,
+    "9": 3,
+    "10": 2,
+    "11": 1,
+    "12": 0
+   },
+   "climate": {
+    "1": {
+     "tmax": 13.8,
+     "tmin": 7.8,
+     "rainDays": 11,
+     "sunHours": 7.0,
+     "sea": null
+    },
+    "2": {
+     "tmax": 15.0,
+     "tmin": 8.1,
+     "rainDays": 6,
+     "sunHours": 8.4,
+     "sea": null
+    },
+    "3": {
+     "tmax": 16.3,
+     "tmin": 8.7,
+     "rainDays": 12,
+     "sunHours": 9.3,
+     "sea": null
+    },
+    "4": {
+     "tmax": 19.3,
+     "tmin": 11.2,
+     "rainDays": 11,
+     "sunHours": 10.6,
+     "sea": null
+    },
+    "5": {
+     "tmax": 24.6,
+     "tmin": 16.2,
+     "rainDays": 10,
+     "sunHours": 11.8,
+     "sea": null
+    },
+    "6": {
+     "tmax": 29.9,
+     "tmin": 21.1,
+     "rainDays": 8,
+     "sunHours": 13.1,
+     "sea": null
+    },
+    "7": {
+     "tmax": 33.5,
+     "tmin": 24.2,
+     "rainDays": 2,
+     "sunHours": 13.7,
+     "sea": null
+    },
+    "8": {
+     "tmax": 31.9,
+     "tmin": 23.4,
+     "rainDays": 6,
+     "sunHours": 12.5,
+     "sea": null
+    },
+    "9": {
+     "tmax": 28.2,
+     "tmin": 20.0,
+     "rainDays": 8,
+     "sunHours": 10.7,
+     "sea": null
+    },
+    "10": {
+     "tmax": 24.5,
+     "tmin": 16.9,
+     "rainDays": 5,
+     "sunHours": 9.2,
+     "sea": null
+    },
+    "11": {
+     "tmax": 18.8,
+     "tmin": 12.2,
+     "rainDays": 11,
+     "sunHours": 7.2,
+     "sea": null
+    },
+    "12": {
+     "tmax": 15.7,
+     "tmin": 9.5,
+     "rainDays": 8,
+     "sunHours": 6.8,
+     "sea": null
+    }
+   },
+   "dailySpend": {
+    "low": 610,
+    "mid": 1090
+   },
+   "images": [
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/70044_Polignano_A_Mare_BA%2C_Italy_-_panoramio_%284%29.jpg/1280px-70044_Polignano_A_Mare_BA%2C_Italy_-_panoramio_%284%29.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/70044_Polignano_A_Mare_BA%2C_Italy_-_panoramio_%284%29.jpg/960px-70044_Polignano_A_Mare_BA%2C_Italy_-_panoramio_%284%29.jpg",
+     "credit": "Luca Margheriti",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:70044_Polignano_A_Mare_BA,_Italy_-_panoramio_(4).jpg",
+     "alt": "Polignano a Mare på klippene over Adriaterhavet"
+    }
+   ]
+  },
+  {
+   "id": "korfu",
+   "name": "Korfu",
+   "country": "Hellas",
+   "countryCode": "GR",
+   "region": "Hellas og Kypros",
+   "lat": 39.62,
+   "lon": 19.92,
+   "airports": [
+    "CFU"
+   ],
+   "types": [
+    "strand",
+    "kultur",
+    "natur"
+   ],
+   "tripLengths": [
+    "uke"
+   ],
+   "tagline": "Venetiansk gamleby, grønne åser og strender på vestkysten.",
+   "about": "Gamlebyen i Kerkyra ble formet av venetianerne og står på UNESCOs verdensarvliste. Øya er grønnere enn de fleste greske øyer, med olivenlunder og sypresser. Paleokastritsa og strendene på vestkysten er under en time fra byen.",
+   "highlights": [
+    "Gamlebyen i Kerkyra",
+    "Paleokastritsa",
+    "Achilleion",
+    "Canal d'Amour i Sidari",
+    "Pantokrator"
+   ],
+   "season": {
+    "1": 0,
+    "2": 0,
+    "3": 1,
+    "4": 2,
+    "5": 3,
+    "6": 3,
+    "7": 3,
+    "8": 3,
+    "9": 3,
+    "10": 2,
+    "11": 0,
+    "12": 0
+   },
+   "climate": {
+    "1": {
+     "tmax": 13.6,
+     "tmin": 8.9,
+     "rainDays": 13,
+     "sunHours": 7.2,
+     "sea": null
+    },
+    "2": {
+     "tmax": 14.4,
+     "tmin": 9.1,
+     "rainDays": 7,
+     "sunHours": 8.6,
+     "sea": null
+    },
+    "3": {
+     "tmax": 15.2,
+     "tmin": 9.7,
+     "rainDays": 12,
+     "sunHours": 9.7,
+     "sea": null
+    },
+    "4": {
+     "tmax": 18.7,
+     "tmin": 12.5,
+     "rainDays": 11,
+     "sunHours": 11.0,
+     "sea": null
+    },
+    "5": {
+     "tmax": 23.2,
+     "tmin": 16.6,
+     "rainDays": 12,
+     "sunHours": 11.4,
+     "sea": null
+    },
+    "6": {
+     "tmax": 29.7,
+     "tmin": 21.9,
+     "rainDays": 3,
+     "sunHours": 13.4,
+     "sea": null
+    },
+    "7": {
+     "tmax": 33.7,
+     "tmin": 24.8,
+     "rainDays": 1,
+     "sunHours": 13.7,
+     "sea": null
+    },
+    "8": {
+     "tmax": 32.2,
+     "tmin": 24.4,
+     "rainDays": 4,
+     "sunHours": 12.6,
+     "sea": null
+    },
+    "9": {
+     "tmax": 26.8,
+     "tmin": 21.0,
+     "rainDays": 11,
+     "sunHours": 10.5,
+     "sea": null
+    },
+    "10": {
+     "tmax": 23.7,
+     "tmin": 18.0,
+     "rainDays": 7,
+     "sunHours": 9.5,
+     "sea": null
+    },
+    "11": {
+     "tmax": 18.7,
+     "tmin": 13.8,
+     "rainDays": 15,
+     "sunHours": 7.2,
+     "sea": null
+    },
+    "12": {
+     "tmax": 15.5,
+     "tmin": 11.4,
+     "rainDays": 14,
+     "sunHours": 6.6,
+     "sea": null
+    }
+   },
+   "dailySpend": {
+    "low": 540,
+    "mid": 960
+   },
+   "images": [
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Bay_of_Palaiokastritsa_from_Bellavista.JPG/1280px-Bay_of_Palaiokastritsa_from_Bellavista.JPG",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Bay_of_Palaiokastritsa_from_Bellavista.JPG/960px-Bay_of_Palaiokastritsa_from_Bellavista.JPG",
+     "credit": "Ukjent fotograf",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Bay_of_Palaiokastritsa_from_Bellavista.JPG",
+     "alt": "Buktene ved Paleokastritsa på Korfu"
+    }
+   ]
+  },
+  {
+   "id": "zakynthos",
+   "name": "Zakynthos",
+   "country": "Hellas",
+   "countryCode": "GR",
+   "region": "Hellas og Kypros",
+   "lat": 37.78,
+   "lon": 20.9,
+   "airports": [
+    "ZTH"
+   ],
+   "types": [
+    "strand",
+    "natur"
+   ],
+   "tripLengths": [
+    "uke"
+   ],
+   "tagline": "Skipsvraket i Navagio, havskilpadder og blå grotter langs nordkysten.",
+   "about": "Navagio-bukta med skipsvraket sees fra båt eller fra utsiktspunktet på klippen over. Havskilpadder legger egg på strendene i Laganas-bukta om sommeren, og deler av stranden er stengt om natta. De blå grottene ved Kapp Skinari besøkes med småbåt.",
+   "highlights": [
+    "Navagio",
+    "Blå grotter",
+    "Laganas-bukta og skilpaddene",
+    "Gerakas",
+    "Keri"
+   ],
+   "season": {
+    "1": 0,
+    "2": 0,
+    "3": 1,
+    "4": 2,
+    "5": 3,
+    "6": 3,
+    "7": 3,
+    "8": 3,
+    "9": 3,
+    "10": 2,
+    "11": 0,
+    "12": 0
+   },
+   "climate": {
+    "1": {
+     "tmax": 14.5,
+     "tmin": 9.4,
+     "rainDays": 12,
+     "sunHours": 8.0,
+     "sea": null
+    },
+    "2": {
+     "tmax": 15.2,
+     "tmin": 9.2,
+     "rainDays": 8,
+     "sunHours": 8.9,
+     "sea": null
+    },
+    "3": {
+     "tmax": 16.2,
+     "tmin": 10.0,
+     "rainDays": 12,
+     "sunHours": 9.9,
+     "sea": null
+    },
+    "4": {
+     "tmax": 20.5,
+     "tmin": 12.7,
+     "rainDays": 7,
+     "sunHours": 11.3,
+     "sea": null
+    },
+    "5": {
+     "tmax": 24.5,
+     "tmin": 16.0,
+     "rainDays": 8,
+     "sunHours": 11.5,
+     "sea": null
+    },
+    "6": {
+     "tmax": 31.8,
+     "tmin": 21.9,
+     "rainDays": 3,
+     "sunHours": 13.3,
+     "sea": null
+    },
+    "7": {
+     "tmax": 35.7,
+     "tmin": 24.8,
+     "rainDays": 0,
+     "sunHours": 13.6,
+     "sea": null
+    },
+    "8": {
+     "tmax": 33.8,
+     "tmin": 24.2,
+     "rainDays": 3,
+     "sunHours": 12.7,
+     "sea": null
+    },
+    "9": {
+     "tmax": 28.6,
+     "tmin": 21.2,
+     "rainDays": 8,
+     "sunHours": 11.0,
+     "sea": null
+    },
+    "10": {
+     "tmax": 25.2,
+     "tmin": 18.0,
+     "rainDays": 4,
+     "sunHours": 10.1,
+     "sea": null
+    },
+    "11": {
+     "tmax": 20.1,
+     "tmin": 14.5,
+     "rainDays": 13,
+     "sunHours": 7.9,
+     "sea": null
+    },
+    "12": {
+     "tmax": 16.7,
+     "tmin": 11.7,
+     "rainDays": 12,
+     "sunHours": 7.3,
+     "sea": null
+    }
+   },
+   "dailySpend": {
+    "low": 540,
+    "mid": 960
+   },
+   "images": [
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Navagio%2C_Zante_02.jpg/1280px-Navagio%2C_Zante_02.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Navagio%2C_Zante_02.jpg/960px-Navagio%2C_Zante_02.jpg",
+     "credit": "Wilnel José Verdú Guerrero",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Navagio,_Zante_02.jpg",
+     "alt": "Navagio-bukta med skipsvraket på Zakynthos"
+    }
+   ]
+  },
+  {
+   "id": "bodrum",
+   "name": "Bodrum",
+   "country": "Tyrkia",
+   "countryCode": "TR",
+   "region": "Balkan og Tyrkia",
+   "lat": 37.03,
+   "lon": 27.43,
+   "airports": [
+    "BJV"
+   ],
+   "types": [
+    "strand",
+    "kultur"
+   ],
+   "tripLengths": [
+    "uke"
+   ],
+   "tagline": "Hvite hus rundt marinaen, borgen St. Peter og båtturer i Egeerhavet.",
+   "about": "Borgen St. Peter ble bygget av johanitterridderne på 1400-tallet og har et museum for undervannsarkeologi. Mausoleet i Halikarnassos, et av antikkens sju underverker, sto her. Halvøya har mange små badebyer, som Gümüşlük og Yalıkavak.",
+   "highlights": [
+    "Borgen St. Peter",
+    "Gümüşlük",
+    "Yalıkavak",
+    "Båttur til buktene",
+    "Kos (dagstur med ferje)"
+   ],
+   "season": {
+    "1": 0,
+    "2": 1,
+    "3": 1,
+    "4": 2,
+    "5": 3,
+    "6": 3,
+    "7": 3,
+    "8": 3,
+    "9": 3,
+    "10": 3,
+    "11": 1,
+    "12": 0
+   },
+   "climate": {
+    "1": {
+     "tmax": 14.4,
+     "tmin": 9.1,
+     "rainDays": 11,
+     "sunHours": 7.8,
+     "sea": null
+    },
+    "2": {
+     "tmax": 15.1,
+     "tmin": 8.7,
+     "rainDays": 7,
+     "sunHours": 8.7,
+     "sea": null
+    },
+    "3": {
+     "tmax": 16.6,
+     "tmin": 9.6,
+     "rainDays": 9,
+     "sunHours": 10.0,
+     "sea": null
+    },
+    "4": {
+     "tmax": 21.7,
+     "tmin": 14.0,
+     "rainDays": 4,
+     "sunHours": 11.3,
+     "sea": null
+    },
+    "5": {
+     "tmax": 25.7,
+     "tmin": 17.1,
+     "rainDays": 6,
+     "sunHours": 12.4,
+     "sea": null
+    },
+    "6": {
+     "tmax": 31.7,
+     "tmin": 22.6,
+     "rainDays": 2,
+     "sunHours": 13.5,
+     "sea": null
+    },
+    "7": {
+     "tmax": 35.6,
+     "tmin": 25.3,
+     "rainDays": 0,
+     "sunHours": 13.6,
+     "sea": null
+    },
+    "8": {
+     "tmax": 33.3,
+     "tmin": 24.7,
+     "rainDays": 1,
+     "sunHours": 12.7,
+     "sea": null
+    },
+    "9": {
+     "tmax": 30.3,
+     "tmin": 21.9,
+     "rainDays": 1,
+     "sunHours": 11.6,
+     "sea": null
+    },
+    "10": {
+     "tmax": 26.4,
+     "tmin": 17.9,
+     "rainDays": 1,
+     "sunHours": 10.3,
+     "sea": null
+    },
+    "11": {
+     "tmax": 20.6,
+     "tmin": 13.6,
+     "rainDays": 11,
+     "sunHours": 8.3,
+     "sea": null
+    },
+    "12": {
+     "tmax": 17.2,
+     "tmin": 11.9,
+     "rainDays": 13,
+     "sunHours": 7.6,
+     "sea": null
+    }
+   },
+   "dailySpend": {
+    "low": 390,
+    "mid": 700
+   },
+   "images": [
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Bodrum_Castle_-_panoramio.jpg/1280px-Bodrum_Castle_-_panoramio.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Bodrum_Castle_-_panoramio.jpg/960px-Bodrum_Castle_-_panoramio.jpg",
+     "credit": "Mehmet Cankaya",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Bodrum_Castle_-_panoramio.jpg",
+     "alt": "Borgen St. Peter og marinaen i Bodrum"
+    }
+   ]
+  },
+  {
+   "id": "tirana",
+   "name": "Tirana",
+   "country": "Albania",
+   "countryCode": "AL",
+   "region": "Balkan og Tyrkia",
+   "lat": 41.33,
+   "lon": 19.82,
+   "airports": [
+    "TIA"
+   ],
+   "types": [
+    "storby",
+    "kultur"
+   ],
+   "tripLengths": [
+    "helg"
+   ],
+   "tagline": "Fargerike blokker, museer i atombunkere og taubane opp på Dajti.",
+   "about": "Bunk'Art 1 og 2 er museer i atombunkere fra Enver Hoxhas tid. Taubanen Dajti Ekspres går fra utkanten av byen til rundt 1000 meter på Dajti på 15 minutter. Prisnivået er blant de laveste i Europa.",
+   "highlights": [
+    "Skanderbeg-plassen",
+    "Bunk'Art",
+    "Blloku",
+    "Dajti Ekspres",
+    "Krujë (dagstur)"
+   ],
+   "season": {
+    "1": 1,
+    "2": 1,
+    "3": 2,
+    "4": 3,
+    "5": 3,
+    "6": 3,
+    "7": 2,
+    "8": 2,
+    "9": 3,
+    "10": 3,
+    "11": 2,
+    "12": 1
+   },
+   "climate": {
+    "1": {
+     "tmax": 12.4,
+     "tmin": 3.2,
+     "rainDays": 11,
+     "sunHours": 6.7,
+     "sea": null
+    },
+    "2": {
+     "tmax": 14.3,
+     "tmin": 4.0,
+     "rainDays": 7,
+     "sunHours": 8.5,
+     "sea": null
+    },
+    "3": {
+     "tmax": 15.8,
+     "tmin": 5.7,
+     "rainDays": 12,
+     "sunHours": 9.2,
+     "sea": null
+    },
+    "4": {
+     "tmax": 19.2,
+     "tmin": 9.0,
+     "rainDays": 11,
+     "sunHours": 10.1,
+     "sea": null
+    },
+    "5": {
+     "tmax": 24.5,
+     "tmin": 14.0,
+     "rainDays": 14,
+     "sunHours": 11.8,
+     "sea": null
+    },
+    "6": {
+     "tmax": 29.9,
+     "tmin": 19.0,
+     "rainDays": 6,
+     "sunHours": 13.0,
+     "sea": null
+    },
+    "7": {
+     "tmax": 33.9,
+     "tmin": 21.5,
+     "rainDays": 2,
+     "sunHours": 13.6,
+     "sea": null
+    },
+    "8": {
+     "tmax": 32.8,
+     "tmin": 20.8,
+     "rainDays": 6,
+     "sunHours": 12.6,
+     "sea": null
+    },
+    "9": {
+     "tmax": 27.5,
+     "tmin": 17.1,
+     "rainDays": 10,
+     "sunHours": 10.4,
+     "sea": null
+    },
+    "10": {
+     "tmax": 23.9,
+     "tmin": 13.7,
+     "rainDays": 7,
+     "sunHours": 9.2,
+     "sea": null
+    },
+    "11": {
+     "tmax": 17.4,
+     "tmin": 8.7,
+     "rainDays": 13,
+     "sunHours": 6.8,
+     "sea": null
+    },
+    "12": {
+     "tmax": 14.5,
+     "tmin": 6.0,
+     "rainDays": 12,
+     "sunHours": 6.2,
+     "sea": null
+    }
+   },
+   "dailySpend": {
+    "low": 340,
+    "mid": 610
+   },
+   "images": [
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Skanderbeg_square_from_the_Municipality_building_rooftop.jpeg/1280px-Skanderbeg_square_from_the_Municipality_building_rooftop.jpeg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Skanderbeg_square_from_the_Municipality_building_rooftop.jpeg/960px-Skanderbeg_square_from_the_Municipality_building_rooftop.jpeg",
+     "credit": "Leeturtle",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Skanderbeg_square_from_the_Municipality_building_rooftop.jpeg",
+     "alt": "Skanderbeg-plassen i Tirana sett fra rådhustaket"
+    }
+   ]
+  },
+  {
+   "id": "sarande",
+   "name": "Sarandë og Ksamil",
+   "country": "Albania",
+   "countryCode": "AL",
+   "region": "Balkan og Tyrkia",
+   "lat": 39.87,
+   "lon": 20.0,
+   "airports": [
+    "CFU",
+    "TIA"
+   ],
+   "types": [
+    "strand",
+    "kultur"
+   ],
+   "tripLengths": [
+    "uke"
+   ],
+   "tagline": "Den albanske rivieraen, ruinbyen Butrint og hurtigbåt fra Korfu.",
+   "about": "Sarandë ligger rett overfor Korfu, og hurtigbåten tar rundt 30 minutter, så de fleste flyr til Korfu. Ruinbyen Butrint, 20 km sør, står på UNESCOs verdensarvliste. Ksamil har små øyer rett utenfor stranden.",
+   "highlights": [
+    "Butrint",
+    "Ksamil",
+    "Blue Eye (Syri i Kaltër)",
+    "Himarë",
+    "Lëkurësi-borgen"
+   ],
+   "season": {
+    "1": 0,
+    "2": 0,
+    "3": 1,
+    "4": 2,
+    "5": 3,
+    "6": 3,
+    "7": 3,
+    "8": 3,
+    "9": 3,
+    "10": 2,
+    "11": 0,
+    "12": 0
+   },
+   "climate": {
+    "1": {
+     "tmax": 13.6,
+     "tmin": 4.9,
+     "rainDays": 11,
+     "sunHours": 7.1,
+     "sea": null
+    },
+    "2": {
+     "tmax": 14.6,
+     "tmin": 5.0,
+     "rainDays": 6,
+     "sunHours": 8.5,
+     "sea": null
+    },
+    "3": {
+     "tmax": 15.6,
+     "tmin": 6.4,
+     "rainDays": 12,
+     "sunHours": 9.6,
+     "sea": null
+    },
+    "4": {
+     "tmax": 19.0,
+     "tmin": 9.8,
+     "rainDays": 10,
+     "sunHours": 10.7,
+     "sea": null
+    },
+    "5": {
+     "tmax": 23.7,
+     "tmin": 14.4,
+     "rainDays": 12,
+     "sunHours": 11.4,
+     "sea": null
+    },
+    "6": {
+     "tmax": 30.0,
+     "tmin": 19.8,
+     "rainDays": 3,
+     "sunHours": 13.3,
+     "sea": null
+    },
+    "7": {
+     "tmax": 33.6,
+     "tmin": 22.3,
+     "rainDays": 1,
+     "sunHours": 13.7,
+     "sea": null
+    },
+    "8": {
+     "tmax": 32.4,
+     "tmin": 21.6,
+     "rainDays": 4,
+     "sunHours": 12.6,
+     "sea": null
+    },
+    "9": {
+     "tmax": 27.5,
+     "tmin": 17.9,
+     "rainDays": 9,
+     "sunHours": 10.5,
+     "sea": null
+    },
+    "10": {
+     "tmax": 24.1,
+     "tmin": 14.4,
+     "rainDays": 7,
+     "sunHours": 9.4,
+     "sea": null
+    },
+    "11": {
+     "tmax": 18.5,
+     "tmin": 9.9,
+     "rainDays": 14,
+     "sunHours": 7.1,
+     "sea": null
+    },
+    "12": {
+     "tmax": 15.6,
+     "tmin": 7.3,
+     "rainDays": 12,
+     "sunHours": 6.5,
+     "sea": null
+    }
+   },
+   "dailySpend": {
+    "low": 340,
+    "mid": 610
+   },
+   "images": [
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/Ksamil_Albania_-_panoramio_%288%29.jpg/1280px-Ksamil_Albania_-_panoramio_%288%29.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/Ksamil_Albania_-_panoramio_%288%29.jpg/960px-Ksamil_Albania_-_panoramio_%288%29.jpg",
+     "credit": "czernik.jerzy",
+     "license": "CC BY 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Ksamil_Albania_-_panoramio_(8).jpg",
+     "alt": "Badeplass og båter i Ksamil"
+    }
+   ]
+  },
+  {
+   "id": "bansko",
+   "name": "Bansko",
+   "country": "Bulgaria",
+   "countryCode": "BG",
+   "region": "Balkan og Tyrkia",
+   "lat": 41.84,
+   "lon": 23.49,
+   "airports": [
+    "SOF"
+   ],
+   "types": [
+    "ski",
+    "natur"
+   ],
+   "tripLengths": [
+    "uke"
+   ],
+   "tagline": "Skisted under Pirin-fjellene, med gondol rett fra byen.",
+   "about": "Sofia lufthavn ligger rundt 160 km unna, to og en halv time med transfer. Gondolbanen går fra byen opp til Banderishka Polyana, og skiområdet har rundt 75 km nedfarter. Gamlebyen har steinhus og tradisjonelle restauranter, mehanas.",
+   "highlights": [
+    "Pirin nasjonalpark",
+    "Todorka",
+    "Gamlebyen",
+    "Rila-klosteret",
+    "Dobrinishte"
+   ],
+   "season": {
+    "1": 3,
+    "2": 3,
+    "3": 3,
+    "4": 1,
+    "5": 1,
+    "6": 2,
+    "7": 3,
+    "8": 3,
+    "9": 2,
+    "10": 1,
+    "11": 0,
+    "12": 2
+   },
+   "climate": {
+    "1": {
+     "tmax": 6.6,
+     "tmin": -3.4,
+     "rainDays": 9,
+     "sunHours": 6.3,
+     "sea": null
+    },
+    "2": {
+     "tmax": 9.1,
+     "tmin": -2.6,
+     "rainDays": 6,
+     "sunHours": 7.6,
+     "sea": null
+    },
+    "3": {
+     "tmax": 10.1,
+     "tmin": -1.8,
+     "rainDays": 12,
+     "sunHours": 8.5,
+     "sea": null
+    },
+    "4": {
+     "tmax": 15.1,
+     "tmin": 2.6,
+     "rainDays": 12,
+     "sunHours": 9.8,
+     "sea": null
+    },
+    "5": {
+     "tmax": 18.8,
+     "tmin": 6.8,
+     "rainDays": 11,
+     "sunHours": 10.9,
+     "sea": null
+    },
+    "6": {
+     "tmax": 24.4,
+     "tmin": 11.5,
+     "rainDays": 8,
+     "sunHours": 13.1,
+     "sea": null
+    },
+    "7": {
+     "tmax": 27.6,
+     "tmin": 13.4,
+     "rainDays": 4,
+     "sunHours": 13.5,
+     "sea": null
+    },
+    "8": {
+     "tmax": 27.1,
+     "tmin": 13.5,
+     "rainDays": 5,
+     "sunHours": 12.1,
+     "sea": null
+    },
+    "9": {
+     "tmax": 22.2,
+     "tmin": 9.7,
+     "rainDays": 6,
+     "sunHours": 10.3,
+     "sea": null
+    },
+    "10": {
+     "tmax": 19.2,
+     "tmin": 6.3,
+     "rainDays": 3,
+     "sunHours": 9.1,
+     "sea": null
+    },
+    "11": {
+     "tmax": 12.2,
+     "tmin": 1.6,
+     "rainDays": 11,
+     "sunHours": 6.6,
+     "sea": null
+    },
+    "12": {
+     "tmax": 8.9,
+     "tmin": -0.7,
+     "rainDays": 12,
+     "sunHours": 5.7,
+     "sea": null
+    }
+   },
+   "dailySpend": {
+    "low": 380,
+    "mid": 670
+   },
+   "images": [
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/Bansko_ski_resort_%2823917454674%29.jpg/1280px-Bansko_ski_resort_%2823917454674%29.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/Bansko_ski_resort_%2823917454674%29.jpg/960px-Bansko_ski_resort_%2823917454674%29.jpg",
+     "credit": "www.bdmundo.com",
+     "license": "CC BY-SA 2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Bansko_ski_resort_(23917454674).jpg",
+     "alt": "Bansko om vinteren med Pirin-fjellene bak"
+    }
+   ],
+   "liftPass": 700
   }
  ]
 }

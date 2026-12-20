@@ -17,11 +17,15 @@ Hotellutvalg og prisnivå (se også kode/SPESIFIKASJON.md):
 Plan for hver kjøring:
   1. Klargjør byer som mangler stedsnøkkel eller har eldre hotell-liste enn 30 dager.
      Bare Xotelo /list (2 kall per by). Høyst 25 % av tidsbudsjettet.
-  2. Prissjekk: én prøvehelg (fredag–søndag midt i måneden) per by og måned, de neste 12 månedene.
-     Per by-måned sjekkes 2 hoteller per prisnivå, pluss opptil 4 hoteller som ikke har fått pris
-     ennå (slik får nye hoteller et nivå). By-månedene tas i rekkefølge «aldri sjekket» ->
-     «eldst sjekket»; gamle verdier beholdes med dato (kode/hotell/observasjoner.json).
-  3. Skriver data/hotell.json, historikk (hotels: by|YYYY-MM|nivå) og status.
+  2. Prissjekk, de neste 12 månedene, to prøver per by og måned:
+       helg:    fredag–søndag midt i måneden (første fredag fra og med den 13.)
+       hverdag: tirsdag–torsdag samme uke (fredagen + 4 dager)
+     Helg: per by-måned sjekkes 2 hoteller per prisnivå, pluss opptil 4 hoteller som ikke har fått
+     pris ennå (slik får nye hoteller et nivå). Hverdag: 2 hoteller per prisnivå (nivåene kommer fra
+     helgeprisene; byer uten nivå ennå venter). Alle by-måneder (begge prøvetyper) tas i rekkefølge
+     «aldri sjekket» -> «eldst sjekket»; gamle verdier beholdes med dato
+     (kode/hotell/observasjoner.json og observasjoner_hverdag.json).
+  3. Skriver data/hotell.json, historikk (hotels: by|YYYY-MM|nivå og by|YYYY-MM|nivå|hverdag) og status.
 
 Alle kall har kort tidsgrense, kilden gir opp etter få feil på rad, og ingen kall startes etter
 --maks-minutter (også under klargjøringen).
@@ -54,7 +58,8 @@ import kilder  # noqa: E402
 import koble  # noqa: E402
 
 CACHE = HER / "cache.json"
-OBS = HER / "observasjoner.json"
+OBS = HER / "observasjoner.json"            # helgeprøver (fre–søn)
+OBS_HV = HER / "observasjoner_hverdag.json"  # hverdagsprøver (tir–tor), samme format
 
 FORMAT = 2                  # cache-format; byer med eldre format (stjerner) klargjøres på nytt
 NIVAAER = ("budsjett", "middels", "hoy")
@@ -97,6 +102,48 @@ MANUELLE_STEDER: dict[str, str] = {
     "val-thorens": "g196716",   # Val Thorens (0,4 km)
     "are": "g670155",           # Åre inkl. Duved (4 km)
     "kotor": "g295381",         # Kotor by (0,6 km); «Kotor Municipality» g2558165 er hele kommunen
+    # Nye steder 2026-12-20 (runde 2). Nøkkel fra TripAdvisor-URL-er (LocalMaps/Hotels-g…) eller Wikidata P3134,
+    # sjekket mot Xotelo /list: antall i lista, median avstand fra katalogens koordinat, og hotellnavn.
+    "helsinki": "g189934",      # Helsinki (1,0 km), 240 steder
+    "rovaniemi": "g189922",     # Rovaniemi (1,2 km), 188 steder
+    "levi": "g677549",          # Levi (1,2 km), 76 steder – Break Sokos Levi, Levi Hotel Spa
+    "saariselka": "g667560",    # Saariselkä (0,7 km), 54 steder – Star Arctic Hotel
+    "ruka": "g2535598",         # Ruka (1,3 km), bare 15 steder; Kuusamo by ligger 25 km sør
+    "salen": "g729753",         # Sälen (13,6 km: TripAdvisor legger byen i dalen, bakkene ligger vest), 31 steder
+    "goteborg": "g189894",      # Göteborg (1,8 km), 167 steder (Wikidata-ID-ene g615423/g237675 er tomme)
+    "inverness": "g186543",     # Inverness (0,9 km), 412 steder
+    "brussel": "g188644",       # Brussel (0,9 km), 849 steder
+    "bordeaux": "g187079",      # Bordeaux (2,9 km), 561 steder
+    "lyon": "g187265",          # Lyon (1,6 km), 362 steder
+    "korsika": "g187140",       # Ajaccio (2,0 km), 78 steder
+    "munchen": "g187309",       # München (1,7 km), 771 steder
+    "hamburg": "g187331",       # Hamburg (1,6 km), 787 steder
+    "salzburg": "g190441",      # Salzburg (1,3 km), 344 steder
+    "innsbruck": "g190445",     # Innsbruck (1,4 km), 184 steder (g190438 er et annet sted)
+    "ljubljana": "g274873",     # Ljubljana (0,9 km), 571 steder
+    "riga": "g274967",          # Riga (0,8 km), 604 steder
+    "vilnius": "g274951",       # Vilnius (1,5 km), 502 steder
+    "warszawa": "g274856",      # Warszawa (1,7 km), 1578 steder
+    "gdansk": "g274725",        # Gdańsk (0,7 km), 1219 steder
+    "bratislava": "g274924",    # Bratislava (1,1 km), 339 steder
+    "madrid": "g187514",        # Madrid (1,1 km), 2525 steder
+    "valencia": "g187529",      # Valencia (1,7 km), 1067 steder
+    "ibiza": "g187460",         # Ibiza-øya (12,8 km; hele øya, 25 km-grensen tar bort det fjerneste), 827 steder
+    "menorca": "g642211",       # Maó (0,7 km), 29 steder
+    "lanzarote": "g187477",     # Lanzarote-øya (12,4 km fra Puerto del Carmen), 889 steder
+    "fuerteventura": "g580322", # Corralejo (1,0 km), 216 steder
+    "milano": "g187849",        # Milano (2,5 km), 2043 steder
+    "bologna": "g187801",       # Bologna (1,4 km), 1142 steder
+    "sardinia": "g187883",      # Olbia (0,8 km), 465 steder
+    "palermo": "g187890",       # Palermo (0,6 km), 2052 steder
+    "como": "g187835",          # Como by (0,7 km), 308 steder
+    "puglia": "g635875",        # Polignano a Mare (0,6 km), 360 steder
+    "korfu": "g189458",         # Korfu-øya (9,8 km fra Kerkyra), 2822 steder
+    "zakynthos": "g189462",     # Zakynthos-øya (5,4 km), 1617 steder
+    "bodrum": "g298658",        # Bodrum by (1,1 km), 605 steder
+    "tirana": "g294446",        # Tirana (1,0 km), 992 steder
+    "sarande": "g303165",       # Sarandë (1,9 km), 2220 steder
+    "bansko": "g318870",        # Bansko (1,5 km), 494 steder
 }
 
 TESTBYER = [
@@ -155,6 +202,12 @@ def prove_helg(aar: int, mnd: int) -> date:
     """Første fredag fra og med den 13. i måneden (alltid 13.–19.)."""
     d = date(aar, mnd, 13)
     return d + timedelta(days=(4 - d.weekday()) % 7)
+
+
+def prove_datoer(fre: date, typ: str) -> tuple[date, date]:
+    """Inn- og utsjekk for prøven: helg = fre–søn, hverdag = tir–tor samme uke (17.–23., alltid samme måned)."""
+    inn = fre if typ == "helg" else fre + timedelta(days=4)
+    return inn, inn + timedelta(days=2)
 
 
 def maaneder(idag: date, antall: int = 12) -> list[tuple[str, date]]:
@@ -329,6 +382,22 @@ def velg_hoteller(pool: list[dict], nivaa: dict[str, str], mob: dict, m: str, pe
     return valgt
 
 
+def velg_hverdag(pool: list[dict], nivaa: dict[str, str], mob_hv: dict, mob_helg: dict, m: str,
+                 per_nivaa: int) -> list[dict]:
+    """Hoteller for hverdagsprøven én by-måned: per_nivaa per prisnivå. Nivåene kommer fra helgeprisene.
+    Hoteller med helgepris samme måned går først (da kan siden blande helg og hverdag for samme hotell),
+    så de som er eldst sjekket på hverdag. Byer uten nivå ennå får ingen hverdagsprøve."""
+    p_hv = mob_hv.get(m, {}).get("p", {})
+    p_helg = mob_helg.get(m, {}).get("p", {})
+    valgt = []
+    for nv in NIVAAER:
+        i_nivaa = [h for h in pool if nivaa.get(h["key"]) == nv]
+        i_nivaa.sort(key=lambda h: ((p_helg.get(h["key"]) or [None])[0] is None,
+                                    p_hv.get(h["key"], [None, ""])[1], h["rank"]))
+        valgt += i_nivaa[:per_nivaa]
+    return valgt
+
+
 def main() -> int:
     try:
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -338,7 +407,9 @@ def main() -> int:
     ap.add_argument("--maks-kall", type=int, default=2000, help="maks pris-kall mot Xotelo per kjøring")
     ap.add_argument("--maks-minutter", type=float, default=35, help="tidsbudsjett for hele kjøringen")
     ap.add_argument("--maks-nye-byer", type=int, default=60, help="maks byer som klargjøres per kjøring")
-    ap.add_argument("--per-nivaa", type=int, default=2, help="hoteller per prisnivå per by-måned")
+    ap.add_argument("--per-nivaa", type=int, default=2, help="hoteller per prisnivå per by-måned (helg)")
+    ap.add_argument("--per-nivaa-hverdag", type=int, default=2,
+                    help="hoteller per prisnivå per by-måned for hverdagsprøven (0 = ingen hverdagsprøver)")
     ap.add_argument("--parallell", type=int, default=3, help="samtidige kall mot Xotelo")
     ap.add_argument("--pause", type=float, default=0.4, help="sekunder mellom hvert kall som startes")
     ap.add_argument("--test", action="store_true", help="bruk 8 innebygde testbyer")
@@ -349,17 +420,18 @@ def main() -> int:
 
     if a.utdata:
         # Kopierer inn dagens filer så testen bygger videre på dem, men data/ og kode/hotell/ røres ikke.
-        global OBS, CACHE
+        global OBS, OBS_HV, CACHE
         ut = Path(a.utdata).resolve()
         ut.mkdir(parents=True, exist_ok=True)
         for navn in ("destinasjoner.json", "hotell.json", "historikk.json", "status.json"):
             if (lagring.DATA / navn).exists() and not (ut / navn).exists():
                 shutil.copyfile(lagring.DATA / navn, ut / navn)
-        for sti in (OBS, CACHE):
+        for sti in (OBS, OBS_HV, CACHE):
             if sti.exists() and not (ut / sti.name).exists():
                 shutil.copyfile(sti, ut / sti.name)
         lagring.DATA = ut
         OBS = ut / OBS.name
+        OBS_HV = ut / OBS_HV.name
         CACHE = ut / CACHE.name
         logg(f"Testmodus: skriver til {ut}")
 
@@ -383,6 +455,8 @@ def main() -> int:
 
     cache = les(CACHE, {})
     obs = les(OBS, {})
+    obs_hv = les(OBS_HV, {})
+    obs_typ = {"helg": obs, "hverdag": obs_hv}
 
     prep_frist = start + a.maks_minutter * 60 * 0.25
     xo = kilder.Klient("xotelo", pause=a.pause, maks_feil_paa_rad=8, tidsavbrudd=20, frist=prep_frist)
@@ -420,51 +494,62 @@ def main() -> int:
     logg(f"Klargjort {klargjort} av {len(ko)} byer på {(time.monotonic() - start) / 60:.1f} min "
          f"(Xotelo {xo.kall} kall, Wikidata {wd.kall})")
 
-    # 2) Prissjekk
+    # 2) Prissjekk: helg (fre–søn) og hverdag (tir–tor) per by-måned
     xo.frist = frist
     mnd_liste = maaneder(idag)
     gyldige = {m for m, _ in mnd_liste}
-    for by_id in list(obs):
-        for m in list(obs[by_id]):
-            if m not in gyldige:
-                del obs[by_id][m]
+    for ob in obs_typ.values():
+        for by_id in list(ob):
+            for m in list(ob[by_id]):
+                if m not in gyldige:
+                    del ob[by_id][m]
 
+    typer = ("helg", "hverdag") if a.per_nivaa_hverdag > 0 else ("helg",)
     jobber = []
     for i, b in enumerate(byer):
         pool = cache.get(b["id"], {}).get("hoteller") or []
         if not pool or cache.get(b["id"], {}).get("format") != FORMAT:
             continue
         for mi, (m, fre) in enumerate(mnd_liste):
-            sist = obs.get(b["id"], {}).get(m, {}).get("checked", "")
-            # aldri sjekket først, så eldst sjekket, så nærmeste måned; byene roteres per dag
-            jobber.append(((sist, mi, (i + idag.toordinal()) % len(byer)), b, m, fre, pool))
+            for ti, typ in enumerate(typer):
+                sist = obs_typ[typ].get(b["id"], {}).get(m, {}).get("checked", "")
+                # aldri sjekket først, så eldst sjekket, så nærmeste måned (helg før hverdag); byene roteres per dag
+                jobber.append(((sist, mi, ti, (i + idag.toordinal()) % len(byer)), b, m, fre, typ, pool))
     jobber.sort(key=lambda j: j[0])
 
     nivaa_per_by: dict[str, dict[str, str]] = {}
     forsok_nye: dict[str, dict[str, int]] = {}
     oppgaver = []
-    for _, b, m, fre, pool in jobber:
+    for _, b, m, fre, typ, pool in jobber:
         if b["id"] not in nivaa_per_by:
             pmap = {h["key"]: h for h in pool}
             nivaa_per_by[b["id"]] = beregn_nivaaer(priser_per_hotell(pmap, obs.get(b["id"], {})))[0]
-        for h in velg_hoteller(pool, nivaa_per_by[b["id"]], obs.get(b["id"], {}), m, a.per_nivaa,
-                               forsok_nye.setdefault(b["id"], {})):
-            oppgaver.append((b["id"], m, fre, h))
+        if typ == "helg":
+            valgte = velg_hoteller(pool, nivaa_per_by[b["id"]], obs.get(b["id"], {}), m, a.per_nivaa,
+                                   forsok_nye.setdefault(b["id"], {}))
+        else:
+            valgte = velg_hverdag(pool, nivaa_per_by[b["id"]], obs_hv.get(b["id"], {}), obs.get(b["id"], {}), m,
+                                  a.per_nivaa_hverdag)
+        for h in valgte:
+            oppgaver.append((b["id"], m, fre, typ, h))
         if len(oppgaver) >= a.maks_kall:
             break
     oppgaver = oppgaver[: a.maks_kall]
     eur = valuta.kurs("EUR")
-    logg(f"Prissjekk: {len(oppgaver)} kall planlagt ({len(jobber)} by-måneder totalt), EUR = {eur:.3f} NOK")
+    n_hv = sum(1 for o in oppgaver if o[3] == "hverdag")
+    logg(f"Prissjekk: {len(oppgaver)} kall planlagt ({len(oppgaver) - n_hv} helg, {n_hv} hverdag; "
+         f"{len(jobber)} by-måneder × prøvetyper totalt), EUR = {eur:.3f} NOK")
 
     resultat = []
     pris_start = time.monotonic()
 
     def kjor(o):
-        by_id, m, fre, h = o
+        by_id, m, fre, typ, h = o
         if time.monotonic() > frist or xo.stoppet:
             return None
+        inn, ut = prove_datoer(fre, typ)
         try:
-            r = kilder.xotelo_pris(xo, h["key"], fre.isoformat(), (fre + timedelta(days=2)).isoformat())
+            r = kilder.xotelo_pris(xo, h["key"], inn.isoformat(), ut.isoformat())
         except kilder.KildeStoppet:
             return None
         return (o, r)
@@ -488,29 +573,34 @@ def main() -> int:
     tiden_ute = time.monotonic() > frist
 
     ok = tomme = feil = 0
-    endret: set[tuple[str, str]] = set()
-    for (by_id, m, fre, h), r in resultat:
+    ok_typ = {"helg": 0, "hverdag": 0}
+    endret: set[tuple[str, str, str]] = set()
+    for (by_id, m, fre, typ, h), r in resultat:
         if r is False:
             feil += 1
             continue
-        mo = obs.setdefault(by_id, {}).setdefault(m, {"p": {}})
-        mo.update(checked=iso, inn=fre.isoformat(), ut=(fre + timedelta(days=2)).isoformat())
+        inn, ut = prove_datoer(fre, typ)
+        mo = obs_typ[typ].setdefault(by_id, {}).setdefault(m, {"p": {}})
+        mo.update(checked=iso, inn=inn.isoformat(), ut=ut.isoformat())
         pris = r[0]
         if pris is None:
             tomme += 1
             mo["p"][h["key"]] = [None, iso]
         else:
             ok += 1
+            ok_typ[typ] += 1
             mo["p"][h["key"]] = [round(pris * eur), iso]
-            endret.add((by_id, m))
+            endret.add((typ, by_id, m))
     # gamle enkeltpriser som ikke er sjekket på lenge, fjernes
-    for by_id in obs:
-        for m, mo in obs[by_id].items():
-            mo["p"] = {k: v for k, v in mo["p"].items() if dager_siden(v[1], idag) <= OBS_MAKS_ALDER}
+    for ob in obs_typ.values():
+        for by_id in ob:
+            for m, mo in ob[by_id].items():
+                mo["p"] = {k: v for k, v in mo["p"].items() if dager_siden(v[1], idag) <= OBS_MAKS_ALDER}
     skriv_linjevis(OBS, obs)
+    skriv_linjevis(OBS_HV, obs_hv)
     pris_tid = time.monotonic() - pris_start
-    logg(f"Priser: {ok} med pris, {tomme} uten tilbud, {feil} feil på {pris_tid / 60:.1f} min"
-         f"{' (tidsbudsjettet brukt opp)' if tiden_ute else ''}")
+    logg(f"Priser: {ok} med pris ({ok_typ['helg']} helg, {ok_typ['hverdag']} hverdag), {tomme} uten tilbud, "
+         f"{feil} feil på {pris_tid / 60:.1f} min{' (tidsbudsjettet brukt opp)' if tiden_ute else ''}")
 
     # 3) Utdata
     alle_ider = [b["id"] for b in (lagring.les_json("destinasjoner.json") or {}).get("destinations", [])] or [b["id"] for b in byer]
@@ -529,30 +619,49 @@ def main() -> int:
         if not priser:
             continue
         nivaa, indeks = beregn_nivaaer(priser)
-        months, checked = {}, {}
-        alle = {nv: [] for nv in NIVAAER}
-        for m in sorted(mob):
-            per = {nv: [] for nv in NIVAAER}
-            for k, pr in priser.items():
-                if m in pr:
-                    per[nivaa[k]].append(pr[m])
-                    alle[nivaa[k]].append(pr[m])
-            rad = {nv: round(statistics.median(v)) for nv, v in per.items() if v}
-            if rad:
-                months[m] = rad
-                checked[m] = mob[m]["checked"]
-                if mob[m]["checked"] == iso and (by_id, m) in endret:
-                    for nv, v in rad.items():
-                        historikk[f"{by_id}|{m}|{nv}"] = v
+        # hverdagspriser bare for hoteller som har nivå (dvs. helgepris)
+        mob_hv = obs_hv.get(by_id, {})
+        priser_hv = {k: pr for k, pr in priser_per_hotell(pool, mob_hv).items() if k in nivaa}
+
+        def per_maaned(pr_dict: dict, mo_dict: dict, typ: str):
+            months, checked = {}, {}
+            alle = {nv: [] for nv in NIVAAER}
+            for m in sorted(mo_dict):
+                per = {nv: [] for nv in NIVAAER}
+                for k, pr in pr_dict.items():
+                    if m in pr:
+                        per[nivaa[k]].append(pr[m])
+                        alle[nivaa[k]].append(pr[m])
+                rad = {nv: round(statistics.median(v)) for nv, v in per.items() if v}
+                if rad:
+                    months[m] = rad
+                    checked[m] = mo_dict[m]["checked"]
+                    if mo_dict[m]["checked"] == iso and (typ, by_id, m) in endret:
+                        for nv, v in rad.items():
+                            historikk[f"{by_id}|{m}|{nv}" + ("|hverdag" if typ == "hverdag" else "")] = v
+            return months, checked, alle
+
+        months, checked, alle = per_maaned(priser, mob, "helg")
+        months_hv, checked_hv, _ = per_maaned(priser_hv, mob_hv, "hverdag")
         by_level = {nv: {"median": round(statistics.median(v)), "min": min(v),
                          "n": sum(1 for k in priser if nivaa[k] == nv)}
                     for nv, v in alle.items() if v}
-        hotels = [{"name": pool[k]["name"], "level": nivaa[k], "index": round(indeks[k], 2),
-                   "rating": pool[k]["rating"], "reviews": pool[k]["reviews"], "url": pool[k]["url"],
-                   "prices": dict(sorted(pr.items()))}
-                  for k, pr in priser.items()]
+        # hverdag/helg for samme hotell og måned; medianen brukes der et hotell mangler hverdagspris
+        forhold = [p / priser[k][m] for k, pr in priser_hv.items() for m, p in pr.items() if m in priser[k]]
+        hotels = []
+        for k, pr in priser.items():
+            h = {"name": pool[k]["name"], "level": nivaa[k], "index": round(indeks[k], 2),
+                 "rating": pool[k]["rating"], "reviews": pool[k]["reviews"], "url": pool[k]["url"],
+                 "prices": dict(sorted(pr.items()))}
+            if k in priser_hv:
+                h["pricesWeekday"] = dict(sorted(priser_hv[k].items()))
+            hotels.append(h)
         hotels.sort(key=lambda h: (NIVAAER.index(h["level"]), h["index"]))
-        byer_ut[by_id] = {"byLevel": by_level, "months": months, "checked": checked, "hotels": hotels}
+        byer_ut[by_id] = {"byLevel": by_level, "months": months, "checked": checked,
+                          "monthsWeekday": months_hv, "checkedWeekday": checked_hv,
+                          "weekdayFactor": round(statistics.median(forhold), 2) if len(forhold) >= 3 else None,
+                          "weekdayPairs": len(forhold),
+                          "hotels": hotels}
 
     gammel = lagring.les_json("hotell.json") or {}
     if not byer_ut and gammel.get("cities"):
@@ -566,6 +675,7 @@ def main() -> int:
             "levelMethod": "Tertiler av hotellets prisindeks i byen: hotellets pris delt på medianen blant byens "
                            "utvalgte hoteller samme måned, median over månedene. Utvalg: TripAdvisor-vurdering ≥ 4,0.",
             "sample": "Fredag–søndag midt i måneden, 2 voksne, 1 rom, laveste pris blant bookingsidene",
+            "sampleWeekday": "Tirsdag–torsdag samme uke, 2 voksne, 1 rom, laveste pris blant bookingsidene",
             "cities": byer_ut,
         })
     if historikk:
@@ -583,11 +693,16 @@ def main() -> int:
         else:
             mangler[b["id"]] = "ingen pris funnet ennå"
     full_runde = sum(min(len(cache.get(b["id"], {}).get("hoteller") or []), a.per_nivaa * 3)
+                     + min(len(cache.get(b["id"], {}).get("hoteller") or []), a.per_nivaa_hverdag * 3)
                      for b in byer) * len(mnd_liste)
+    dekning_hv = sum(len(c["monthsWeekday"]) for c in byer_ut.values())
     lagring.oppdater_status("hotell", {
         "ok": (ok > 0 or not oppgaver) and not xo.stoppet,
         "cities": len(byer_ut),
         "checked": ok,
+        "checkedWeekend": ok_typ["helg"],
+        "checkedWeekday": ok_typ["hverdag"],
+        "cityMonthsWeekday": dekning_hv,
         "noOffer": tomme,
         "errors": feil + xo.feil,
         "calls": xo.kall,
@@ -600,8 +715,9 @@ def main() -> int:
     })
     for by_id, grunn in sorted(mangler.items()):
         logg(f"  mangler {by_id}: {grunn}")
-    logg(f"Ferdig på {(time.monotonic() - start) / 60:.1f} min: {len(byer_ut)} byer i hotell.json, "
-         f"{len(historikk)} historikkpunkter. Full runde ≈ {full_runde} kall.")
+    logg(f"Ferdig på {(time.monotonic() - start) / 60:.1f} min: {len(byer_ut)} byer i hotell.json "
+         f"({dekning_hv} by-måneder med hverdagspris), {len(historikk)} historikkpunkter. "
+         f"Full runde ≈ {full_runde} kall.")
     return 0 if (ok > 0 or not oppgaver) else 1
 
 

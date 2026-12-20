@@ -29,9 +29,9 @@
   },
   "katalog": {
    "ok": true,
-   "destinations": 53,
-   "withImages": 53,
-   "withClimate": 53,
+   "destinations": 93,
+   "withImages": 93,
+   "withClimate": 93,
    "climateYears": [
     2022,
     2023,
@@ -39,8 +39,8 @@
    ],
    "climateFetched": 0,
    "errors": 0,
-   "at": "2026-12-20T13:02:46Z"
+   "at": "2026-12-20T20:03:12Z"
   }
  },
- "updated": "2026-12-20T19:25:34Z"
+ "updated": "2026-12-20T20:03:12Z"
 }

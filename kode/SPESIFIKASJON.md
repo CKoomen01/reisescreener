@@ -6,7 +6,7 @@ Alle agenter/skript følger den. Endringer i formatet skal skrives inn her førs
 ## Brukerens valg (låst)
 
 - Avreise: alle store norske flyplasser – `OSL`, `BGO`, `SVG`, `TRD`, `TOS`. Velges i filter.
-- Reisemål: **bare Europa** (inkl. Kanariøyene, Madeira, Azorene, Kypros, Island). Rundt 50 steder i første versjon (flere kan legges til senere).
+- Reisemål: **bare Europa** (inkl. Kanariøyene, Madeira, Azorene, Kypros, Island). Rundt 50 steder i første versjon, 93 fra 2026-12-20 (runde 2, bl.a. Finland om vinteren).
 - Første versjon (kuttet 2026-12-20 for fart): ett bilde per sted, `sea` = null, ingen graf for prisutvikling ennå.
 - Antall reisende og rom velges i siden (1–6 voksne, 1–3 rom). Standard: 2 voksne, 1 rom.
 - Hotell: ingen stjerner (droppet 2026-12-20). Filter «Hotell: Budsjett / Middels / Høy» (standard Middels). Totalen bruker et konkret hotell: billigste med TripAdvisor-vurdering ≥ 4,0 i valgt prisnivå som har pris for måneden.
@@ -112,7 +112,7 @@ Pris er **per person, tur–retur, NOK**, økonomi, 1 håndbagasje.
 {
   "updated": "2026-12-20T05:10:00Z",
   "currency": "NOK",
-  "source": "Google Flights",
+  "source": "Kiwi.com",
   "origins": ["OSL", "BGO", "SVG", "TRD", "TOS"],
   "routes": {
     "OSL-LIS": {
@@ -132,13 +132,54 @@ Pris er **per person, tur–retur, NOK**, økonomi, 1 håndbagasje.
 
 - Ruten er nøkkel `ORIGIN-DEST` med destinasjonens primære flyplass (`airports[0]`).
 - `months` dekker de neste 12 månedene der data finnes. Manglende måned = ikke sjekket ennå.
-- `level`: `lav` / `normal` / `høy` eller `null` (Google sitt prisnivå for siste søk).
+- `level`: `lav` / `normal` / `høy` eller `null` (dagens pris mot egen historikk, se over).
 - `checked`: dato prisen sist ble bekreftet. Siden viser alder.
+- `stops`: største antall stopp på én av veiene (0, 1 eller 2). Vanlig søk er maks 1 stopp per vei.
+  Mål som ikke fikk treff i en enhet (avreise × måned × turlengde) søkes på nytt med maks 2 stopp per vei,
+  og treffet lagres som vanlig (da med `stops` = 2, eller 1). **Siden skjuler `stops` ≥ 2 som standard**
+  og viser dem bare når bryteren «Tillat 2 stopp» er på (URL `stopp2=1`). Uten bryteren regnes ruten som «ingen pris».
+- Kjøretid: hver kjøring stopper pent etter `--maks-minutter` (75 i `daglig.py`) og tar enhetene i prioritert
+  rekkefølge (eldst sjekket først, OSL/BGO og nære måneder foran). Med ~90 mål trengs ≈ 2400 kall ≈ 100 min
+  for alt; jobben går 2× i døgnet, så resten tas i neste kjøring. `--uten-2stopp` dropper ekstrasøket.
+
+## data/bagasje.json  (skrives for hånd, kode/fly/)
+
+Pris for **én innsjekket koffert (20–23 kg) per person per vei, NOK**, fra flyselskapenes egne sider.
+Brukes bare som filter/tillegg i siden («Med innsjekket bagasje»), ikke i standard totalpris.
+
+```json
+{
+  "oppdatert": "2026-12-20",
+  "selskaper": [
+    {"selskap": "Norwegian", "matcher": ["Norwegian"], "fra": 299, "typisk": 399, "valuta": "NOK",
+     "per": "person per vei", "notat": "…", "kilde": "https://…", "sjekket": "2026-12-20"}
+  ]
+}
+```
+
+- `matcher`: navn slik de står i `airline` i fly.json (et ruteflyselskap «SAS + KLM» matcher flere; bruk det dyreste).
+- `fra`/`typisk` er `null` når selskapet ikke oppgir tall (se `notat`); da vises «bagasjepris ukjent».
+- Ekstra felter: `til` (høyeste publiserte forhåndspris), `original` (beløp i selskapets valuta + kurs fra Norges Bank),
+  `kildegrunnlag` (lest direkte på siden, eller søkemotorens utdrag av selskapets side når siden blokkerer automatisk lesing).
+- Lages av et engangsskript ut fra selskapenes sider; oppdateres for hånd (prisene endres sjelden).
+
+## Fersk flypris og felles liste (Cloudflare Worker `reisescreener-api`)
+
+URL i `assets/js/config.js` (`export const WORKER_URL = "…"`).
+
+- `GET /fly?fra=BGO&til=LIS&ut=2027-03-12&hjem=2027-03-14&maksStopp=1` → søker Kiwi for nøyaktig de datoene
+  (1 voksen, 1 håndbagasje, NOK) og gir `{"price","out","back","stops","airline","durationMin","checked","source"}`
+  eller `{"error": "…"}` (HTTP 404 hvis ingen reise). `maksStopp` 0–2 (standard 1). Svar caches 10 min.
+- `GET /liste/:id` → `{"ids": [...], "updated": ISO}` (tom liste hvis ukjent). `PUT /liste/:id` med `{"ids": [...]}`
+  lagrer (Workers KV). `id`: 12–32 tegn `[a-z0-9]`; maks 200 id-er à ≤ 40 tegn `[a-z0-9_-]`.
+- CORS: `https://ckoomen01.github.io`, `http://localhost:*`, `http://127.0.0.1:*`. Maks 30 kall per minutt per IP.
 
 ## data/hotell.json  (skrives av kode/hotell/)
 
 Pris er **per rom per natt, NOK**, for 2 voksne, laveste pris blant bookingsidene (Xotelo).
-Prøvehelg: fredag–søndag midt i måneden (første fredag fra og med den 13.).
+To prøver per by og måned:
+- **Helg**: fredag–søndag midt i måneden (første fredag fra og med den 13.). Feltene `prices`, `months`, `checked`.
+- **Hverdag**: tirsdag–torsdag samme uke (fredagen + 4 dager, altså 17.–23.). Feltene `pricesWeekday`, `monthsWeekday`, `checkedWeekday`.
 
 ```json
 {
@@ -155,9 +196,15 @@ Prøvehelg: fredag–søndag midt i måneden (første fredag fra og med den 13.)
       },
       "months":  {"2027-03": {"budsjett": 690, "middels": 990, "hoy": 1580}},
       "checked": {"2027-03": "2026-12-20"},
+      "monthsWeekday":  {"2027-03": {"budsjett": 560, "middels": 820, "hoy": 1390}},
+      "checkedWeekday": {"2027-03": "2026-12-21"},
+      "weekdayFactor": 0.86,
+      "weekdayPairs": 41,
       "hotels": [
         {"name": "…", "level": "budsjett", "index": 0.71, "rating": 4.5, "reviews": 1234,
-         "url": "https://www.tripadvisor.com/Hotel_Review-…", "prices": {"2027-03": 640, "2027-04": 700}}
+         "url": "https://www.tripadvisor.com/Hotel_Review-…",
+         "prices": {"2027-03": 640, "2027-04": 700},
+         "pricesWeekday": {"2027-03": 540}}
       ]
     }
   }
@@ -185,12 +232,21 @@ Prisnivå (`level`: `budsjett` / `middels` / `hoy`, vises som Budsjett / Middels
 
 Felter:
 
-- `hotels`: alle pool-hoteller med minst én pris. `prices`: pris per måned der sjekket.
-- `months[måned][nivå]`: median av hotellprisene i nivået den måneden.
-- `byLevel[nivå]`: median og laveste pris over alle måneder, `n` = antall hoteller i nivået.
+- `hotels`: alle pool-hoteller med minst én helgepris. `prices`: helgepris (fre–søn) per måned der sjekket.
+- `pricesWeekday`: hverdagspris (tir–tor) per måned der sjekket. Valgfritt felt: mangler når hotellet ikke er sjekket
+  på hverdag ennå. Bare hoteller med helgepris (og dermed nivå) får hverdagspris; nivået regnes bare fra helgepriser.
+- `months[måned][nivå]`: median av helgeprisene i nivået den måneden. `monthsWeekday`: det samme for hverdagspriser.
+- `checked` / `checkedWeekday`: dato hver måned sist ble sjekket for helg / hverdag.
+- `weekdayFactor`: median av (hverdagspris / helgepris) for samme hotell og måned i byen, eller `null` når det finnes
+  færre enn 3 slike par (`weekdayPairs` = antall par). Under 1 = hverdag billigere enn helg (typisk feriested),
+  over 1 = hverdag dyrere (typisk forretningsby).
+- `byLevel[nivå]`: median og laveste helgepris over alle måneder, `n` = antall hoteller i nivået.
 
-Prissjekk per kjøring: per by-måned 2 hoteller per nivå + opptil 4 hoteller uten pris ennå. By-månedene tas i rekkefølge
-«aldri sjekket» → «eldst sjekket». Alle kall har kort tidsgrense (20 s), kilden gir opp etter 8 feil på rad, og ingen kall
+Prissjekk per kjøring: per by-måned 2 hoteller per nivå + opptil 4 hoteller uten pris ennå (helg), og 2 hoteller per nivå
+på hverdag (hoteller med helgepris samme måned først). By-månedene for begge prøvetypene tas i én felles kø i rekkefølge
+«aldri sjekket» → «eldst sjekket» (så nærmeste måned, helg før hverdag). En full runde (93 steder × 12 måneder × 2 prøver,
+rundt 12 000 kall) tar 6–7 kjøringer, altså rundt 3–4 døgn med to kjøringer i døgnet; hver by-måned blir dermed sjekket
+omtrent hvert 3.–4. døgn. Alle kall har kort tidsgrense (20 s), kilden gir opp etter 8 feil på rad, og ingen kall
 startes etter `--maks-minutter` (standard 35), heller ikke under klargjøringen (høyst 25 % av tiden).
 By uten egnede hoteller får «ingen hoteller funnet» i `status.json` (`sources.hotell.missingReasons`).
 
@@ -204,7 +260,8 @@ By uten egnede hoteller får «ingen hoteller funnet» i `status.json` (`sources
 }
 ```
 
-Én verdi per nøkkel per dag (laveste observerte). Hotellnøkkel: `by|YYYY-MM|nivå` (nivå `budsjett`/`middels`/`hoy`; nøkler med stjerner `…|2`–`…|5` fra før 2026-12-20 ligger igjen, men brukes ikke). Siden bruker dette til «billigst å bestille»-graf når det finnes ≥ 14 dager.
+Én verdi per nøkkel per dag (laveste observerte). Hotellnøkkel: `by|YYYY-MM|nivå` for helg og `by|YYYY-MM|nivå|hverdag`
+for hverdag (nivå `budsjett`/`middels`/`hoy`; nøkler med stjerner `…|2`–`…|5` fra før 2026-12-20 ligger igjen, men brukes ikke). Siden bruker dette til «billigst å bestille»-graf når det finnes ≥ 14 dager.
 
 ## data/status.json
 
@@ -217,7 +274,7 @@ By uten egnede hoteller får «ingen hoteller funnet» i `status.json` (`sources
 ```
 reisende = R, rom = K, netter = N, dager = N + 1
 fly       = flypris(rute, måned, turlengde) × R
-hotell    = nattpris(konkret hotell for by, måned, prisnivå) × N × K
+hotell    = nattpris(konkret hotell for by, måned, prisnivå, turlengde) × N × K
 opphold   = dailySpend[nivå] × R × dager
 total     = fly + hotell + opphold
 ```
@@ -228,6 +285,24 @@ Hotellet i totalen: billigste hotell med vurdering ≥ 4,0 i valgt prisnivå som
 (vises som «Hotellet i prisen», med 1–2 alternativer i samme nivå). Finnes ingen slik pris, brukes nivåets median
 (nærmeste måned med pris, ellers `byLevel.median`), merket «ca.», og hoteller i nivået vises som eksempler.
 Mangler nivået helt i byen, brukes nærmeste nivå (middels → budsjett → høy osv.), merket «nærmeste nivå i byen».
+Nattpris etter turlengde (helg = helgepris `prices`, hv = hverdagspris `pricesWeekday`, samme hotell og måned):
+
+| Turlengde              | Netter | Nattpris                        |
+|------------------------|--------|---------------------------------|
+| `helg` (fre–søn)       | 2      | helg                            |
+| `helg-tor` (tor–søn)   | 3      | (2 × helg + 1 × hv) / 3         |
+| `helg-man` (fre–man)   | 3      | (2 × helg + 1 × hv) / 3         |
+| `uke` (7 netter)       | 7      | (2 × helg + 5 × hv) / 7         |
+| to uker (14 netter)    | 14     | (2 × helg + 5 × hv) / 7         |
+
+- Mangler hotellet `pricesWeekday` for måneden: hv = helg × byens `weekdayFactor`; er den `null`, hv = helg
+  (da er hele nattprisen lik helgeprisen). Vis «hverdagspris anslått» når hv er regnet slik.
+- Konkret hotell for blandede turlengder: blant hotellene i nivået som har helgepris for måneden, velg det med lavest
+  blandet nattpris (ikke lavest helgepris), så hotellet i prisen kan være et annet enn for en ren helg.
+- Når nivåets median brukes («ca.», ingen hotellpris for måneden): helg = `months[m][nivå]` (osv. som over) og
+  hv = `monthsWeekday[m][nivå]` om den finnes, ellers helg × `weekdayFactor` (eller helg).
+- Totalen rundes til hele kroner etter at nattprisen er ganget med N × K.
+
 URL: `hotell=budsjett|middels|hoy` (standard middels). Gamle lenker med `stj=2–5`: 2 → budsjett, 3 → middels, 4–5 → hoy.
 
 ## Tekst

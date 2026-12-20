@@ -34,6 +34,19 @@ VALG: dict[str, str] = {
     "malta": "File:Grand Harbour seen from Triq Girolamo Cassar n02.jpg",
     "split": "File:Riva promenade in Split, Croatia (48693340418).jpg",
     "edinburgh": "File:Calton Hill Edinburgh Dn ideann Scotland Alba UK (27347191938).jpg",
+    # nye steder 2026-12-20 (runde 2), valgt etter visuell kontroll
+    "innsbruck": "File:Innsbruck Panorama Nordkette 3.jpg",  # automatisk valg var en husfasade
+    "salen": "File:Sälen 2019.jpg",  # automatisk valg var solnedgang uten bakker
+    "ruka": "File:Kuusamo, Finland - panoramio (32).jpg",
+    "bodrum": "File:Bodrum Castle - panoramio.jpg",  # automatisk valg var en annen borg (Silifke)
+    "sarande": "File:Ksamil Albania - panoramio (8).jpg",  # automatisk valg var lukkede parasoller
+    # artiklene under ga ingen brukbare bilder automatisk; valgt fra søk på Commons
+    "korsika": "File:Corsica Lucciana Bonifacio citadelle port de plaisance.jpg",
+    "gdansk": "File:Calle Dlugie Pobrzeze, Gdansk, Polonia, 2013-05-20, DD 06.jpg",
+    "ibiza": "File:Platges de Comte-Ibiza Spain-Andres Larin.jpg",
+    "menorca": "File:Cala Macarella 2.jpg",
+    "fuerteventura": "File:Blick auf Morro Jable.jpg",
+    "sardinia": "File:Costa Smeralda 1.jpg",
 }
 
 # Filer som aldri skal velges (funnet ved kontroll).

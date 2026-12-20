@@ -21,7 +21,7 @@ URL = "https://archive-api.open-meteo.com/v1/archive"
 AAR = [2024, 2023, 2022]
 CACHE = Path(__file__).resolve().parent / "cache" / "klima"
 PAUSE = 3.0  # sekunder mellom kall, holder oss under 600 vektede kall/min
-HODE = {"User-Agent": "Reisescreener/1.0 (privat hobbyprosjekt)"}
+HODE = {"User-Agent": "Reisescreener/1.0 (https://github.com/CKoomen01/reisescreener; hobbyprosjekt)"}
 
 
 class GrenseNaadd(Exception):
