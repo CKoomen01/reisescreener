@@ -1,6 +1,6 @@
 // Regelbasert pakkeregning – se kode/SPESIFIKASJON.md, «Pakkeregning i siden».
 //   fly     = flypris(rute, måned, turlengde) × reisende
-//   hotell  = hotellpris(by, måned, stjerner) × netter × rom
+//   hotell  = nattpris for konkret hotell (by, måned, prisnivå) × netter × rom
 //   opphold = dailySpend[nivå] × reisende × (netter + 1)   (bare når «med opphold» er valgt)
 
 import { mndNokkel, delMnd, dagerMellom, leggTilDager, isoDato } from "./format.js";
@@ -147,40 +147,52 @@ function hotellRabatter(sted, delHotell, rabatter, idag) {
   return { trukket, info };
 }
 
-export function hotellPris(hotell, sted, mnd, stjerner) {
+// Prisnivå for hotell (data/hotell.json: tertiler av hotellets prisindeks i byen).
+export const HOTELLNIVAA = {
+  budsjett: { navn: "Budsjett" },
+  middels: { navn: "Middels" },
+  hoy: { navn: "Høy" },
+};
+const NIVAA_REKKE = {
+  budsjett: ["budsjett", "middels", "hoy"],
+  middels: ["middels", "budsjett", "hoy"],
+  hoy: ["hoy", "middels", "budsjett"],
+};
+
+// Hotellprisen i totalen. Først et konkret hotell: billigste med vurdering ≥ 4,0 i valgt
+// prisnivå som har pris for måneden. Finnes ingen, brukes nivåets median (nærmeste måned,
+// ellers alle måneder), merket «ca.». Mangler nivået helt i byen, brukes nærmeste nivå.
+export function hotellPris(hotell, sted, mnd, nivaa) {
   const by = hotell?.cities?.[sted.id];
   if (!by) return null;
-  const s = String(stjerner);
-  const funn = naermeste(by.months, mnd, (m) => m[s] != null);
-  if (funn) return { pris: funn.verdi[s], ca: !funn.eksakt, mndBrukt: funn.key, stjerner };
-  if (by.byStars?.[s]?.median != null) return { pris: by.byStars[s].median, ca: true, mndBrukt: null, stjerner };
-  // Mangler klassen helt: bruk nærmeste stjerneklasse som finnes, merket ca.
-  const naere = [stjerner - 1, stjerner + 1, stjerner - 2, stjerner + 2, stjerner - 3, stjerner + 3].filter((x) => x >= 2 && x <= 5);
-  for (const alt of naere) {
-    const m = by.byStars?.[String(alt)]?.median;
-    if (m != null) return { pris: m, ca: true, mndBrukt: null, stjerner: alt, annenKlasse: true };
+  const rekke = NIVAA_REKKE[nivaa] ?? NIVAA_REKKE.middels;
+  const gode = (by.hotels ?? []).filter((h) => (h.rating ?? 0) >= 4);
+  for (const nv of rekke) {
+    const medPris = gode
+      .filter((h) => h.level === nv && h.prices?.[mnd] != null)
+      .map((h) => ({ ...h, pris: h.prices[mnd] }))
+      .sort((a, b) => a.pris - b.pris);
+    if (medPris.length) {
+      return { pris: medPris[0].pris, ca: false, mndBrukt: mnd, nivaa: nv, annetNivaa: nv !== rekke[0],
+               hotell: medPris[0], alternativer: medPris.slice(1, 3) };
+    }
+    const funn = naermeste(by.months, mnd, (m) => m[nv] != null);
+    const pris = funn ? funn.verdi[nv] : by.byLevel?.[nv]?.median;
+    if (pris != null) {
+      // Eksempler i nivået, med pris fra nærmeste måned hotellet har
+      const eksempler = gode
+        .filter((h) => h.level === nv && h.prices && Object.keys(h.prices).length)
+        .map((h) => {
+          const f = naermeste(h.prices, mnd);
+          return { ...h, pris: f.verdi, prisMnd: f.key };
+        })
+        .sort((a, b) => mndAvstand(a.prisMnd, mnd) - mndAvstand(b.prisMnd, mnd) || a.pris - b.pris)
+        .slice(0, 3);
+      return { pris, ca: true, mndBrukt: funn?.key ?? null, nivaa: nv, annetNivaa: nv !== rekke[0],
+               hotell: null, alternativer: eksempler };
+    }
   }
-  // Ingen hoteller med stjerner (f.eks. Lofoten): klassen «uten stjerner» (0)
-  const f0 = naermeste(by.months, mnd, (m) => m["0"] != null);
-  if (f0) return { pris: f0.verdi["0"], ca: !f0.eksakt, mndBrukt: f0.key, stjerner: 0, annenKlasse: true };
-  if (by.byStars?.["0"]?.median != null) return { pris: by.byStars["0"].median, ca: true, mndBrukt: null, stjerner: 0, annenKlasse: true };
   return null;
-}
-
-// Konkret hotellforslag: billigste med vurdering ≥ 4,0 i valgt klasse, helst samme måned.
-export function hotellForslag(hotell, sted, mnd, stjerner) {
-  const liste = hotell?.cities?.[sted.id]?.hotels ?? [];
-  const god = liste.filter((h) => (h.rating ?? 0) >= 4 && h.price != null);
-  const kandidater = god.filter((h) => h.stars === stjerner);
-  let pool = kandidater.length ? kandidater : god.filter((h) => h.stars && Math.abs(h.stars - stjerner) === 1);
-  if (!pool.length && !god.some((h) => h.stars >= 2)) pool = god.filter((h) => !h.stars);
-  return pool
-    .slice()
-    .sort((a, b) => {
-      const da = a.month ? mndAvstand(a.month, mnd) : 6, db = b.month ? mndAvstand(b.month, mnd) : 6;
-      return (da > 1) - (db > 1) || a.price - b.price;
-    })
-    .slice(0, 3);
 }
 
 // Hele pakken for ett sted i én måned. Helgetur prøver de valgte helgevariantene
@@ -243,7 +255,7 @@ function regnEn(sted, mnd, sok, data, helg, laan) {
     }
   }
 
-  const h = hotellPris(data.hotell, sted, mnd, sok.stjerner);
+  const h = hotellPris(data.hotell, sted, mnd, sok.hotell);
   const nivaa = sok.nivaa === "low" ? "low" : "mid";
   const dag = sted.dailySpend?.[nivaa] ?? null;
 
@@ -287,7 +299,7 @@ function regnEn(sted, mnd, sok, data, helg, laan) {
     total: sum,
     perPerson: sum != null ? sum / R : null,
     hotellMangler: delHotell == null,
-    ca: !!fly && (fly.ca || laant),
+    ca: !!fly && (fly.ca || laant || !!h?.ca),
     sesong: Number(sted.season?.[String(delMnd(mnd).mnd)] ?? 1),
     klima: sted.climate?.[String(delMnd(mnd).mnd)] ?? null,
   };

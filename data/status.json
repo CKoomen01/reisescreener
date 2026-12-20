@@ -14,30 +14,18 @@
   },
   "hotell": {
    "ok": true,
-   "cities": 40,
-   "checked": 1406,
-   "noOffer": 151,
+   "cities": 53,
+   "checked": 1333,
+   "noOffer": 361,
    "errors": 0,
-   "calls": 1561,
-   "minutes": 40.0,
-   "fullRoundCalls": 2832,
-   "missingCities": [
-    "are",
-    "athen",
-    "cinque-terre",
-    "dolomittene",
-    "gran-canaria",
-    "interlaken",
-    "istanbul",
-    "kotor",
-    "lofoten",
-    "provence",
-    "st-anton",
-    "val-thorens",
-    "zermatt"
-   ],
+   "calls": 1798,
+   "minutes": 35.0,
+   "fullRoundCalls": 3816,
+   "missingCities": [],
+   "missingReasons": {},
    "stopped": false,
-   "at": "2026-12-20T16:21:44Z"
+   "timeUp": true,
+   "at": "2026-12-20T19:15:57Z"
   },
   "katalog": {
    "ok": true,
@@ -54,5 +42,5 @@
    "at": "2026-12-20T13:02:46Z"
   }
  },
- "updated": "2026-12-20T16:21:44Z"
+ "updated": "2026-12-20T19:25:34Z"
 }

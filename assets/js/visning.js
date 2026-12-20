@@ -1,7 +1,7 @@
 // HTML for forside, kort og detaljvisning.
 
-import { esc, kr, tall, desimal, periode, ukedag, alder, mndLang, delMnd, varighet, tidspunkt } from "./format.js";
-import { FLYPLASSER, LENGDER, AARSTIDER, egneDatoer, hotellForslag } from "./pakke.js";
+import { esc, kr, tall, desimal, periode, ukedag, alder, mndLang, mndKort, delMnd, varighet, tidspunkt } from "./format.js";
+import { FLYPLASSER, LENGDER, AARSTIDER, HOTELLNIVAA, egneDatoer } from "./pakke.js";
 import { aarsgraf } from "./graf.js";
 
 const TYPENAVN = { storby: "Storby", strand: "Strand", natur: "Natur", ski: "Ski", kultur: "Kultur" };
@@ -126,17 +126,31 @@ function flyLinje(p, sted, sok) {
   </div>`;
 }
 
-function hotellLinje(p, sted, sok, data) {
+const hotellInfo = (x) => `${desimal(x.rating, 1)}/5 på TripAdvisor${x.reviews ? ` · ${tall(x.reviews)} omtaler` : ""}`;
+
+function hotellRad(x, mnd) {
+  const annenMnd = x.prisMnd && x.prisMnd !== mnd ? ` (${mndKort(delMnd(x.prisMnd).mnd)})` : "";
+  return `<li><a href="${esc(x.url)}" target="_blank" rel="noopener"><span class="h-navn">${esc(x.name)}</span><span class="h-info">${hotellInfo(x)}</span><span class="h-pris">${kr(x.pris)}/natt${annenMnd}</span></a></li>`;
+}
+
+function hotellLinje(p, sted, sok) {
   const h = p.hotell;
   if (!h) return `<div class="post"><div class="post-hode"><h4>Hotell</h4><span class="post-sum mangler-pris">mangler pris</span></div><p class="post-info">Hotell mangler pris. Totalen er ${p.medOpphold ? "fly + opphold" : "bare fly"}.</p></div>`;
-  const forslag = hotellForslag(data.hotell, sted, p.mnd, sok.stjerner);
-  const liste = forslag.length
-    ? `<ul class="hoteller">${forslag.map((x) => `<li><a href="${esc(x.url)}" target="_blank" rel="noopener"><span class="h-navn">${esc(x.name)}</span><span class="h-info">${x.stars ? "★".repeat(x.stars) : "uten stjerner"} · ${desimal(x.rating, 1)}/5${x.reviews ? ` · ${tall(x.reviews)} omtaler` : ""}</span><span class="h-pris">${kr(x.price)}/natt</span></a></li>`).join("")}</ul>`
+  const nivaaTekst = `${HOTELLNIVAA[h.nivaa]?.navn ?? ""}${h.annetNivaa ? " (nærmeste nivå i byen)" : ""}`;
+  const valgt = h.hotell
+    ? `<p class="h-etikett">Hotellet i prisen</p><ul class="hoteller hotell-valgt">${hotellRad(h.hotell, p.mnd)}</ul>`
     : "";
+  const alt = h.alternativer?.length
+    ? `<p class="h-etikett">${h.hotell ? "Alternativer i samme nivå" : "Eksempler i nivået"}</p><ul class="hoteller">${h.alternativer.map((x) => hotellRad(x, p.mnd)).join("")}</ul>`
+    : "";
+  const regn = h.hotell
+    ? `${kr(h.pris)} per natt × ${p.netter} netter × ${sok.rom} rom · billigste med vurdering 4,0+ i nivået, ${mndLang(delMnd(p.mnd).mnd)}`
+    : `ca. ${kr(h.pris)} per natt × ${p.netter} netter × ${sok.rom} rom · typisk pris i nivået${h.mndBrukt && h.mndBrukt !== p.mnd ? `, ${mndLang(delMnd(h.mndBrukt).mnd)}` : ""} (ingen hotellpris for denne måneden ennå)`;
   return `<div class="post">
-    <div class="post-hode"><h4>Hotell <span>${h.stjerner ? `${h.stjerner}★${h.annenKlasse ? " (nærmeste klasse)" : ""}` : "uten stjerneklasse"}</span></h4><span class="post-sum">${h.ca ? "ca. " : ""}${tall(p.deler.hotell)}</span></div>
-    <p class="post-regn">${kr(h.pris)} per natt × ${p.netter} netter × ${sok.rom} rom · typisk pris i klassen</p>
-    ${liste}
+    <div class="post-hode"><h4>Hotell <span>${esc(nivaaTekst)}</span></h4><span class="post-sum">${h.ca ? "ca. " : ""}${tall(p.deler.hotell)}</span></div>
+    <p class="post-regn">${regn}</p>
+    ${valgt}
+    ${alt}
   </div>`;
 }
 
@@ -276,7 +290,7 @@ export function detalj(sted, p, aar, sok, data, lagret) {
     <aside class="pakken" aria-label="Pakken">
       <p class="pakken-hode"><span>Pakken</span><span>${m} ${aarTall} · ${sok.reisende} ${sok.reisende === 1 ? "person" : "pers."} · ${sok.rom} rom · ${p.netter} netter</span></p>
       ${flyLinje(p, sted, sok)}
-      ${hotellLinje(p, sted, sok, data)}
+      ${hotellLinje(p, sted, sok)}
       ${oppholdLinje(p, sok)}
       ${rabattBlokk(p, sok)}
       <div class="pakken-total">

@@ -386,6 +386,9 @@ button:hover > .pil.tilbake { transform: rotate(180deg) translateX(3px); }
 .hoteller a { display: grid; grid-template-columns: 1fr auto; gap: 0 12px; padding: 8px 10px; margin: 0 -10px; text-decoration: none; font-size: 14px; transition: background .15s; }
 .hoteller a:hover { background: var(--papir); }
 .h-navn { font-weight: 600; }
+.h-etikett { margin-top: 10px; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--graa); }
+.hotell-valgt { margin-top: 4px; }
+.hotell-valgt a { background: var(--papir); }
 .h-info { grid-row: 2; color: var(--graa); font-size: 12.5px; }
 .h-pris { grid-row: 1 / 3; grid-column: 2; align-self: center; font-variant-numeric: tabular-nums; color: var(--aksent); font-weight: 600; }
 .nivaa { display: flex; gap: 6px; margin-top: 10px; }

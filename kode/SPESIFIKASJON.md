@@ -9,7 +9,7 @@ Alle agenter/skript følger den. Endringer i formatet skal skrives inn her førs
 - Reisemål: **bare Europa** (inkl. Kanariøyene, Madeira, Azorene, Kypros, Island). Rundt 50 steder i første versjon (flere kan legges til senere).
 - Første versjon (kuttet 2026-12-20 for fart): ett bilde per sted, `sea` = null, ingen graf for prisutvikling ennå.
 - Antall reisende og rom velges i siden (1–6 voksne, 1–3 rom). Standard: 2 voksne, 1 rom.
-- Hotellstandard: filter 2–5 stjerner. Standardvalg: billigste hotell med god vurdering (≥ 4,0 av 5).
+- Hotell: ingen stjerner (droppet 2026-12-20). Filter «Hotell: Budsjett / Middels / Høy» (standard Middels). Totalen bruker et konkret hotell: billigste med TripAdvisor-vurdering ≥ 4,0 i valgt prisnivå som har pris for måneden.
 - Flypriser: **uten API-nøkler/kontoer**. Kilde: Kiwi.com sin åpne MCP-server (Google Flights krever signatur siden aug. 2026). `level`/`typicalRange` regnes av oss fra egen historikk (`level` er null de første 14 dagene). Fly må kjøres før hotell, ikke parallelt (felles historikk.json).
 - Ferier: årstider + egne datoer. Vinter = des–feb, vår = mar–mai, sommer = jun–aug, høst = sep–nov.
 - Pakker: regelbasert (ingen AI i siden).
@@ -137,33 +137,62 @@ Pris er **per person, tur–retur, NOK**, økonomi, 1 håndbagasje.
 
 ## data/hotell.json  (skrives av kode/hotell/)
 
-Pris er **per rom per natt, NOK**, for 2 voksne.
+Pris er **per rom per natt, NOK**, for 2 voksne, laveste pris blant bookingsidene (Xotelo).
+Prøvehelg: fredag–søndag midt i måneden (første fredag fra og med den 13.).
 
 ```json
 {
   "updated": "2026-12-20T05:40:00Z",
   "currency": "NOK",
   "source": "Xotelo (TripAdvisor)",
+  "levels": {"budsjett": "nederste tredjedel", "middels": "midterste tredjedel", "hoy": "øverste tredjedel"},
   "cities": {
     "lisboa": {
-      "byStars": {
-        "2": {"median": 620, "min": 480, "n": 8},
-        "3": {"median": 890, "min": 640, "n": 14},
-        "4": {"median": 1350, "min": 950, "n": 12},
-        "5": {"median": 2900, "min": 2100, "n": 5}
+      "byLevel": {
+        "budsjett": {"median": 720, "min": 560, "n": 4},
+        "middels":  {"median": 1050, "min": 820, "n": 4},
+        "hoy":      {"median": 1650, "min": 1200, "n": 4}
       },
-      "months": {"2027-03": {"2": 600, "3": 860, "4": 1290, "5": 2800}},
+      "months":  {"2027-03": {"budsjett": 690, "middels": 990, "hoy": 1580}},
+      "checked": {"2027-03": "2026-12-20"},
       "hotels": [
-        {"name": "…", "stars": 3, "rating": 4.5, "reviews": 1234, "price": 780, "month": "2027-03", "url": "https://www.tripadvisor.com/Hotel_Review-…"}
+        {"name": "…", "level": "budsjett", "index": 0.71, "rating": 4.5, "reviews": 1234,
+         "url": "https://www.tripadvisor.com/Hotel_Review-…", "prices": {"2027-03": 640, "2027-04": 700}}
       ]
     }
   }
 }
 ```
 
-- Klasse `"0"` = hoteller uten stjerneklasse i OpenStreetMap. Hentes bare der færre enn 3 hoteller har 2–5 stjerner (f.eks. Lofoten), og brukes i siden bare når ingen stjerneklasse finnes.
-- `byStars`: siste kjente nivå på tvers av måneder. `months`: median per stjerneklasse per måned der sjekket.
-- `hotels`: opptil 15 konkrete hoteller med god vurdering, brukes i pakkeforslaget.
+Hotellutvalg (kode/hotell/hent_hotell.py):
+
+- Kilde for hotell-lista: Xotelo `/list` for byens TripAdvisor-sted (`MANUELLE_STEDER`, ellers Wikidata P3134). OpenStreetMap brukes ikke.
+- Egnet hotell: vurdering (`review_summary.rating`) ≥ 4,0, minst 30 anmeldelser (10 der færre enn 6 hoteller klarer 30),
+  ikke hostel/leilighet/camping, innen 25 km fra stedets koordinat.
+- Pool: opptil 12 egnede hoteller per by (hoteller med priser fra før først, så Xotelos rekkefølge «best_value»).
+
+Prisnivå (`level`: `budsjett` / `middels` / `hoy`, vises som Budsjett / Middels / Høy):
+
+- Regnes fra egne observerte priser, aldri gjettet. Xotelo `/list` har ikke prisområder (`price_ranges` mangler i svaret).
+- For hver måned deles hvert hotells pris på medianen blant byens pool-hoteller med pris samme måned.
+  Hotellets **prisindeks** (`index`) er medianen av disse forholdstallene (har hotellet bare pris i måneder der det er alene:
+  snittpris delt på byens median over alle måneder).
+- Hotellene sorteres på indeks og deles i tertiler: nederste tredjedel = `budsjett`, midterste = `middels`, øverste = `hoy`.
+  Med færre enn 3 hoteller med pris i byen kan nivåene ikke skilles; da er alle `middels`.
+- Nivåene regnes på nytt ved hver kjøring, så et hotell kan flytte nivå når nye priser kommer inn.
+- Avvik tas ut før alt dette: nattpris over 30 000 kr, eller over 4 × medianen av de andre hotellenes pris samme måned
+  (typisk suite eller minimumsopphold, ikke en vanlig helg).
+
+Felter:
+
+- `hotels`: alle pool-hoteller med minst én pris. `prices`: pris per måned der sjekket.
+- `months[måned][nivå]`: median av hotellprisene i nivået den måneden.
+- `byLevel[nivå]`: median og laveste pris over alle måneder, `n` = antall hoteller i nivået.
+
+Prissjekk per kjøring: per by-måned 2 hoteller per nivå + opptil 4 hoteller uten pris ennå. By-månedene tas i rekkefølge
+«aldri sjekket» → «eldst sjekket». Alle kall har kort tidsgrense (20 s), kilden gir opp etter 8 feil på rad, og ingen kall
+startes etter `--maks-minutter` (standard 35), heller ikke under klargjøringen (høyst 25 % av tiden).
+By uten egnede hoteller får «ingen hoteller funnet» i `status.json` (`sources.hotell.missingReasons`).
 
 ## data/historikk.json  (oppdateres daglig, legges til – aldri slettes)
 
@@ -171,11 +200,11 @@ Pris er **per rom per natt, NOK**, for 2 voksne.
 {
   "since": "2026-12-20",
   "flights": {"OSL-LIS|2027-03|helg": [["2026-12-20", 1890], ["2026-12-21", 1950]]},
-  "hotels":  {"lisboa|2027-03|3": [["2026-12-20", 860]]}
+  "hotels":  {"lisboa|2027-03|middels": [["2026-12-20", 860]]}
 }
 ```
 
-Én verdi per nøkkel per dag (laveste observerte). Siden bruker dette til «billigst å bestille»-graf når det finnes ≥ 14 dager.
+Én verdi per nøkkel per dag (laveste observerte). Hotellnøkkel: `by|YYYY-MM|nivå` (nivå `budsjett`/`middels`/`hoy`; nøkler med stjerner `…|2`–`…|5` fra før 2026-12-20 ligger igjen, men brukes ikke). Siden bruker dette til «billigst å bestille»-graf når det finnes ≥ 14 dager.
 
 ## data/status.json
 
@@ -188,12 +217,18 @@ Pris er **per rom per natt, NOK**, for 2 voksne.
 ```
 reisende = R, rom = K, netter = N, dager = N + 1
 fly       = flypris(rute, måned, turlengde) × R
-hotell    = hotellpris(by, måned, stjerner) × N × K
+hotell    = nattpris(konkret hotell for by, måned, prisnivå) × N × K
 opphold   = dailySpend[nivå] × R × dager
 total     = fly + hotell + opphold
 ```
 
 Billigste avreiseflyplass blant de valgte vises, med de andre som alternativ.
+
+Hotellet i totalen: billigste hotell med vurdering ≥ 4,0 i valgt prisnivå som har pris for akkurat den måneden
+(vises som «Hotellet i prisen», med 1–2 alternativer i samme nivå). Finnes ingen slik pris, brukes nivåets median
+(nærmeste måned med pris, ellers `byLevel.median`), merket «ca.», og hoteller i nivået vises som eksempler.
+Mangler nivået helt i byen, brukes nærmeste nivå (middels → budsjett → høy osv.), merket «nærmeste nivå i byen».
+URL: `hotell=budsjett|middels|hoy` (standard middels). Gamle lenker med `stj=2–5`: 2 → budsjett, 3 → middels, 4–5 → hoy.
 
 ## Tekst
 

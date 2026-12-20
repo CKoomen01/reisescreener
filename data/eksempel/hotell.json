@@ -4,1794 +4,1745 @@
  "source": "Xotelo (TripAdvisor)",
  "cities": {
   "lisboa": {
-   "byStars": {
-    "2": {
-     "median": 610,
-     "min": 450,
-     "n": 6
-    },
-    "3": {
-     "median": 900,
-     "min": 670,
-     "n": 6
-    },
-    "4": {
-     "median": 1350,
-     "min": 1010,
-     "n": 11
-    },
-    "5": {
-     "median": 2790,
-     "min": 2090,
-     "n": 10
-    }
-   },
    "months": {
     "2026-12": {
-     "2": 620,
-     "3": 1000,
-     "4": 1570,
-     "5": 2830
+     "budsjett": 620,
+     "middels": 1000,
+     "hoy": 1570
     },
     "2027-01": {
-     "2": 620,
-     "3": 970,
-     "4": 1400,
-     "5": 2770
+     "budsjett": 620,
+     "middels": 970,
+     "hoy": 1400
     },
     "2027-04": {
-     "2": 730,
-     "3": 1010,
-     "4": 1750,
-     "5": 3680
+     "budsjett": 730,
+     "middels": 1010,
+     "hoy": 1750
     },
     "2027-05": {
-     "2": 670,
-     "3": 1010,
-     "4": 1480,
-     "5": 3240
+     "budsjett": 670,
+     "middels": 1010,
+     "hoy": 1480
     },
     "2027-08": {
-     "2": 650,
-     "3": 1030,
-     "4": 1510,
-     "5": 2920
+     "budsjett": 650,
+     "middels": 1030,
+     "hoy": 1510
     },
     "2027-09": {
-     "2": 730,
-     "3": 1050,
-     "4": 1560,
-     "5": 3050
+     "budsjett": 730,
+     "middels": 1050,
+     "hoy": 1560
     },
     "2027-10": {
-     "2": 800,
-     "3": 990,
-     "4": 1620,
-     "5": 3430
+     "budsjett": 800,
+     "middels": 990,
+     "hoy": 1620
     },
     "2027-11": {
-     "2": 610,
-     "3": 910,
-     "4": 1360,
-     "5": 2910
+     "budsjett": 610,
+     "middels": 910,
+     "hoy": 1360
     }
    },
    "hotels": [
     {
      "name": "Lisboa Casa",
-     "stars": 3,
+     "level": "middels",
      "rating": 5.0,
      "reviews": 3596,
-     "price": 890,
-     "month": "2027-07",
-     "url": "https://www.tripadvisor.com/Search?q=Lisboa+Casa"
+     "url": "https://www.tripadvisor.com/Search?q=Lisboa+Casa",
+     "prices": {
+      "2027-07": 890
+     }
     },
     {
      "name": "Hotel Centro Lisboa",
-     "stars": 2,
+     "level": "budsjett",
      "rating": 4.0,
      "reviews": 3026,
-     "price": 590,
-     "month": "2027-03",
-     "url": "https://www.tripadvisor.com/Search?q=Hotel+Centro+Lisboa"
+     "url": "https://www.tripadvisor.com/Search?q=Hotel+Centro+Lisboa",
+     "prices": {
+      "2027-03": 590
+     }
     },
     {
      "name": "Lisboa Residence",
-     "stars": 5,
+     "level": "hoy",
      "rating": 5.0,
      "reviews": 2126,
-     "price": 2090,
-     "month": "2027-08",
-     "url": "https://www.tripadvisor.com/Search?q=Lisboa+Residence"
+     "url": "https://www.tripadvisor.com/Search?q=Lisboa+Residence",
+     "prices": {
+      "2027-08": 2090
+     }
     },
     {
      "name": "Harbour Inn Lisboa",
-     "stars": 3,
+     "level": "middels",
      "rating": 4.5,
      "reviews": 4102,
-     "price": 790,
-     "month": "2027-09",
-     "url": "https://www.tripadvisor.com/Search?q=Harbour+Inn+Lisboa"
+     "url": "https://www.tripadvisor.com/Search?q=Harbour+Inn+Lisboa",
+     "prices": {
+      "2027-09": 790
+     }
     },
     {
      "name": "Lisboa Grand",
-     "stars": 5,
+     "level": "hoy",
      "rating": 4.0,
      "reviews": 742,
-     "price": 2520,
-     "month": "2027-02",
-     "url": "https://www.tripadvisor.com/Search?q=Lisboa+Grand"
+     "url": "https://www.tripadvisor.com/Search?q=Lisboa+Grand",
+     "prices": {
+      "2027-02": 2520
+     }
     },
     {
      "name": "Studio Lisboa",
-     "stars": 4,
+     "level": "hoy",
      "rating": 5.0,
      "reviews": 3076,
-     "price": 1290,
-     "month": "2027-02",
-     "url": "https://www.tripadvisor.com/Search?q=Studio+Lisboa"
+     "url": "https://www.tripadvisor.com/Search?q=Studio+Lisboa",
+     "prices": {
+      "2027-02": 1290
+     }
     },
     {
      "name": "Lisboa Garden Rooms",
-     "stars": 5,
+     "level": "hoy",
      "rating": 4.0,
      "reviews": 3302,
-     "price": 2120,
-     "month": "2027-08",
-     "url": "https://www.tripadvisor.com/Search?q=Lisboa+Garden+Rooms"
+     "url": "https://www.tripadvisor.com/Search?q=Lisboa+Garden+Rooms",
+     "prices": {
+      "2027-08": 2120
+     }
     },
     {
      "name": "Old Town Suites Lisboa",
-     "stars": 5,
+     "level": "hoy",
      "rating": 4.0,
      "reviews": 3887,
-     "price": 2120,
-     "month": "2027-03",
-     "url": "https://www.tripadvisor.com/Search?q=Old+Town+Suites+Lisboa"
+     "url": "https://www.tripadvisor.com/Search?q=Old+Town+Suites+Lisboa",
+     "prices": {
+      "2027-03": 2120
+     }
     }
-   ]
+   ],
+   "byLevel": {
+    "budsjett": {
+     "median": 610,
+     "min": 450,
+     "n": 6
+    },
+    "middels": {
+     "median": 900,
+     "min": 670,
+     "n": 6
+    },
+    "hoy": {
+     "median": 1350,
+     "min": 1010,
+     "n": 11
+    }
+   }
   },
   "barcelona": {
-   "byStars": {
-    "2": {
-     "median": 880,
-     "min": 660,
-     "n": 15
-    },
-    "3": {
-     "median": 1300,
-     "min": 970,
-     "n": 4
-    },
-    "4": {
-     "median": 1950,
-     "min": 1460,
-     "n": 12
-    },
-    "5": {
-     "median": 4030,
-     "min": 3020,
-     "n": 13
-    }
-   },
    "months": {
     "2027-01": {
-     "2": 750,
-     "3": 1290,
-     "4": 1700,
-     "5": 3380
+     "budsjett": 750,
+     "middels": 1290,
+     "hoy": 1700
     },
     "2027-03": {
-     "2": 1020,
-     "3": 1240,
-     "4": 2070,
-     "5": 4290
+     "budsjett": 1020,
+     "middels": 1240,
+     "hoy": 2070
     },
     "2027-04": {
-     "2": 980,
-     "3": 1550,
-     "4": 2260,
-     "5": 5150
+     "budsjett": 980,
+     "middels": 1550,
+     "hoy": 2260
     },
     "2027-05": {
-     "2": 1140,
-     "3": 1490,
-     "4": 2200,
-     "5": 5020
+     "budsjett": 1140,
+     "middels": 1490,
+     "hoy": 2200
     },
     "2027-06": {
-     "2": 970,
-     "3": 1600,
-     "4": 2140,
-     "5": 5110
+     "budsjett": 970,
+     "middels": 1600,
+     "hoy": 2140
     },
     "2027-07": {
-     "2": 990,
-     "3": 1420,
-     "4": 2010,
-     "5": 4210
+     "budsjett": 990,
+     "middels": 1420,
+     "hoy": 2010
     },
     "2027-08": {
-     "2": 1010,
-     "3": 1270,
-     "4": 2240,
-     "5": 3890
+     "budsjett": 1010,
+     "middels": 1270,
+     "hoy": 2240
     },
     "2027-10": {
-     "2": 1140,
-     "3": 1560,
-     "4": 2280,
-     "5": 5200
+     "budsjett": 1140,
+     "middels": 1560,
+     "hoy": 2280
     }
    },
    "hotels": [
     {
      "name": "Barcelona Casa",
-     "stars": 3,
+     "level": "middels",
      "rating": 4.5,
      "reviews": 3210,
-     "price": 1240,
-     "month": "2027-03",
-     "url": "https://www.tripadvisor.com/Search?q=Barcelona+Casa"
+     "url": "https://www.tripadvisor.com/Search?q=Barcelona+Casa",
+     "prices": {
+      "2027-03": 1240
+     }
     },
     {
      "name": "Hotel Centro Barcelona",
-     "stars": 4,
+     "level": "hoy",
      "rating": 4.0,
      "reviews": 2502,
-     "price": 1650,
-     "month": "2027-11",
-     "url": "https://www.tripadvisor.com/Search?q=Hotel+Centro+Barcelona"
+     "url": "https://www.tripadvisor.com/Search?q=Hotel+Centro+Barcelona",
+     "prices": {
+      "2027-11": 1650
+     }
     },
     {
      "name": "Barcelona Residence",
-     "stars": 3,
+     "level": "middels",
      "rating": 4.5,
      "reviews": 3159,
-     "price": 1100,
-     "month": "2027-08",
-     "url": "https://www.tripadvisor.com/Search?q=Barcelona+Residence"
+     "url": "https://www.tripadvisor.com/Search?q=Barcelona+Residence",
+     "prices": {
+      "2027-08": 1100
+     }
     },
     {
      "name": "Harbour Inn Barcelona",
-     "stars": 3,
+     "level": "middels",
      "rating": 4.5,
      "reviews": 1173,
-     "price": 1200,
-     "month": "2027-08",
-     "url": "https://www.tripadvisor.com/Search?q=Harbour+Inn+Barcelona"
+     "url": "https://www.tripadvisor.com/Search?q=Harbour+Inn+Barcelona",
+     "prices": {
+      "2027-08": 1200
+     }
     },
     {
      "name": "Barcelona Grand",
-     "stars": 3,
+     "level": "middels",
      "rating": 4.5,
      "reviews": 3745,
-     "price": 1240,
-     "month": "2027-06",
-     "url": "https://www.tripadvisor.com/Search?q=Barcelona+Grand"
+     "url": "https://www.tripadvisor.com/Search?q=Barcelona+Grand",
+     "prices": {
+      "2027-06": 1240
+     }
     },
     {
      "name": "Studio Barcelona",
-     "stars": 4,
+     "level": "hoy",
      "rating": 4.0,
      "reviews": 3211,
-     "price": 1870,
-     "month": "2027-04",
-     "url": "https://www.tripadvisor.com/Search?q=Studio+Barcelona"
+     "url": "https://www.tripadvisor.com/Search?q=Studio+Barcelona",
+     "prices": {
+      "2027-04": 1870
+     }
     },
     {
      "name": "Barcelona Garden Rooms",
-     "stars": 5,
+     "level": "hoy",
      "rating": 4.0,
      "reviews": 758,
-     "price": 4200,
-     "month": "2027-10",
-     "url": "https://www.tripadvisor.com/Search?q=Barcelona+Garden+Rooms"
+     "url": "https://www.tripadvisor.com/Search?q=Barcelona+Garden+Rooms",
+     "prices": {
+      "2027-10": 4200
+     }
     },
     {
      "name": "Old Town Suites Barcelona",
-     "stars": 4,
+     "level": "hoy",
      "rating": 4.5,
      "reviews": 1547,
-     "price": 1550,
-     "month": "2027-06",
-     "url": "https://www.tripadvisor.com/Search?q=Old+Town+Suites+Barcelona"
+     "url": "https://www.tripadvisor.com/Search?q=Old+Town+Suites+Barcelona",
+     "prices": {
+      "2027-06": 1550
+     }
     }
-   ]
+   ],
+   "byLevel": {
+    "budsjett": {
+     "median": 880,
+     "min": 660,
+     "n": 15
+    },
+    "middels": {
+     "median": 1300,
+     "min": 970,
+     "n": 4
+    },
+    "hoy": {
+     "median": 1950,
+     "min": 1460,
+     "n": 12
+    }
+   }
   },
   "roma": {
-   "byStars": {
-    "2": {
-     "median": 810,
-     "min": 600,
-     "n": 8
-    },
-    "3": {
-     "median": 1200,
-     "min": 900,
-     "n": 6
-    },
-    "4": {
-     "median": 1800,
-     "min": 1350,
-     "n": 7
-    },
-    "5": {
-     "median": 3720,
-     "min": 2790,
-     "n": 6
-    }
-   },
    "months": {
     "2026-12": {
-     "2": 890,
-     "3": 1350,
-     "4": 1950,
-     "5": 3730
+     "budsjett": 890,
+     "middels": 1350,
+     "hoy": 1950
     },
     "2027-02": {
-     "2": 740,
-     "3": 1160,
-     "4": 1530,
-     "5": 3680
+     "budsjett": 740,
+     "middels": 1160,
+     "hoy": 1530
     },
     "2027-03": {
-     "2": 920,
-     "3": 1370,
-     "4": 1910,
-     "5": 3580
+     "budsjett": 920,
+     "middels": 1370,
+     "hoy": 1910
     },
     "2027-04": {
-     "2": 960,
-     "3": 1540,
-     "4": 2050,
-     "5": 4180
+     "budsjett": 960,
+     "middels": 1540,
+     "hoy": 2050
     },
     "2027-05": {
-     "2": 940,
-     "3": 1340,
-     "4": 2100,
-     "5": 4540
+     "budsjett": 940,
+     "middels": 1340,
+     "hoy": 2100
     },
     "2027-07": {
-     "2": 740,
-     "3": 1120,
-     "4": 1550,
-     "5": 3620
+     "budsjett": 740,
+     "middels": 1120,
+     "hoy": 1550
     },
     "2027-08": {
-     "2": 810,
-     "3": 1070,
-     "4": 1750,
-     "5": 3380
+     "budsjett": 810,
+     "middels": 1070,
+     "hoy": 1750
     },
     "2027-09": {
-     "2": 880,
-     "3": 1540,
-     "4": 2350,
-     "5": 4450
+     "budsjett": 880,
+     "middels": 1540,
+     "hoy": 2350
     },
     "2027-10": {
-     "2": 970,
-     "3": 1450,
-     "4": 1950,
-     "5": 4880
+     "budsjett": 970,
+     "middels": 1450,
+     "hoy": 1950
     }
    },
    "hotels": [
     {
      "name": "Roma Casa",
-     "stars": 3,
+     "level": "middels",
      "rating": 4.0,
      "reviews": 1145,
-     "price": 1090,
-     "month": "2027-03",
-     "url": "https://www.tripadvisor.com/Search?q=Roma+Casa"
+     "url": "https://www.tripadvisor.com/Search?q=Roma+Casa",
+     "prices": {
+      "2027-03": 1090
+     }
     },
     {
      "name": "Hotel Centro Roma",
-     "stars": 2,
+     "level": "budsjett",
      "rating": 4.0,
      "reviews": 2982,
-     "price": 780,
-     "month": "2027-01",
-     "url": "https://www.tripadvisor.com/Search?q=Hotel+Centro+Roma"
+     "url": "https://www.tripadvisor.com/Search?q=Hotel+Centro+Roma",
+     "prices": {
+      "2027-01": 780
+     }
     },
     {
      "name": "Roma Residence",
-     "stars": 3,
+     "level": "middels",
      "rating": 4.5,
      "reviews": 2728,
-     "price": 1100,
-     "month": "2027-01",
-     "url": "https://www.tripadvisor.com/Search?q=Roma+Residence"
+     "url": "https://www.tripadvisor.com/Search?q=Roma+Residence",
+     "prices": {
+      "2027-01": 1100
+     }
     },
     {
      "name": "Harbour Inn Roma",
-     "stars": 4,
+     "level": "hoy",
      "rating": 4.5,
      "reviews": 541,
-     "price": 1530,
-     "month": "2027-04",
-     "url": "https://www.tripadvisor.com/Search?q=Harbour+Inn+Roma"
+     "url": "https://www.tripadvisor.com/Search?q=Harbour+Inn+Roma",
+     "prices": {
+      "2027-04": 1530
+     }
     },
     {
      "name": "Roma Grand",
-     "stars": 2,
+     "level": "budsjett",
      "rating": 4.0,
      "reviews": 624,
-     "price": 720,
-     "month": "2027-03",
-     "url": "https://www.tripadvisor.com/Search?q=Roma+Grand"
+     "url": "https://www.tripadvisor.com/Search?q=Roma+Grand",
+     "prices": {
+      "2027-03": 720
+     }
     },
     {
      "name": "Studio Roma",
-     "stars": 4,
+     "level": "hoy",
      "rating": 4.5,
      "reviews": 570,
-     "price": 1410,
-     "month": "2027-09",
-     "url": "https://www.tripadvisor.com/Search?q=Studio+Roma"
+     "url": "https://www.tripadvisor.com/Search?q=Studio+Roma",
+     "prices": {
+      "2027-09": 1410
+     }
     },
     {
      "name": "Roma Garden Rooms",
-     "stars": 3,
+     "level": "middels",
      "rating": 4.5,
      "reviews": 1051,
-     "price": 1200,
-     "month": "2027-03",
-     "url": "https://www.tripadvisor.com/Search?q=Roma+Garden+Rooms"
+     "url": "https://www.tripadvisor.com/Search?q=Roma+Garden+Rooms",
+     "prices": {
+      "2027-03": 1200
+     }
     },
     {
      "name": "Old Town Suites Roma",
-     "stars": 3,
+     "level": "middels",
      "rating": 4.5,
      "reviews": 3177,
-     "price": 1040,
-     "month": "2027-11",
-     "url": "https://www.tripadvisor.com/Search?q=Old+Town+Suites+Roma"
+     "url": "https://www.tripadvisor.com/Search?q=Old+Town+Suites+Roma",
+     "prices": {
+      "2027-11": 1040
+     }
     }
-   ]
-  },
-  "praha": {
-   "byStars": {
-    "2": {
-     "median": 540,
-     "min": 400,
-     "n": 13
-    },
-    "3": {
-     "median": 800,
+   ],
+   "byLevel": {
+    "budsjett": {
+     "median": 810,
      "min": 600,
-     "n": 13
+     "n": 8
     },
-    "4": {
+    "middels": {
      "median": 1200,
      "min": 900,
-     "n": 10
+     "n": 6
     },
-    "5": {
-     "median": 2480,
-     "min": 1860,
-     "n": 9
+    "hoy": {
+     "median": 1800,
+     "min": 1350,
+     "n": 7
     }
-   },
+   }
+  },
+  "praha": {
    "months": {
     "2026-12": {
-     "2": 590,
-     "3": 810,
-     "4": 1230,
-     "5": 2840
+     "budsjett": 590,
+     "middels": 810,
+     "hoy": 1230
     },
     "2027-03": {
-     "2": 560,
-     "3": 780,
-     "4": 1320,
-     "5": 2570
+     "budsjett": 560,
+     "middels": 780,
+     "hoy": 1320
     },
     "2027-04": {
-     "2": 630,
-     "3": 960,
-     "4": 1450,
-     "5": 2910
+     "budsjett": 630,
+     "middels": 960,
+     "hoy": 1450
     },
     "2027-07": {
-     "2": 580,
-     "3": 780,
-     "4": 1370,
-     "5": 2510
+     "budsjett": 580,
+     "middels": 780,
+     "hoy": 1370
     },
     "2027-09": {
-     "2": 610,
-     "3": 950,
-     "4": 1450,
-     "5": 2810
+     "budsjett": 610,
+     "middels": 950,
+     "hoy": 1450
     },
     "2027-10": {
-     "2": 530,
-     "3": 850,
-     "4": 1300,
-     "5": 2420
+     "budsjett": 530,
+     "middels": 850,
+     "hoy": 1300
     },
     "2027-11": {
-     "2": 460,
-     "3": 730,
-     "4": 1200,
-     "5": 2330
+     "budsjett": 460,
+     "middels": 730,
+     "hoy": 1200
     }
    },
    "hotels": [
     {
      "name": "Praha Casa",
-     "stars": 4,
+     "level": "hoy",
      "rating": 4.5,
      "reviews": 4053,
-     "price": 1150,
-     "month": "2027-02",
-     "url": "https://www.tripadvisor.com/Search?q=Praha+Casa"
+     "url": "https://www.tripadvisor.com/Search?q=Praha+Casa",
+     "prices": {
+      "2027-02": 1150
+     }
     },
     {
      "name": "Hotel Centro Praha",
-     "stars": 2,
+     "level": "budsjett",
      "rating": 4.5,
      "reviews": 1725,
-     "price": 490,
-     "month": "2027-08",
-     "url": "https://www.tripadvisor.com/Search?q=Hotel+Centro+Praha"
+     "url": "https://www.tripadvisor.com/Search?q=Hotel+Centro+Praha",
+     "prices": {
+      "2027-08": 490
+     }
     },
     {
      "name": "Praha Residence",
-     "stars": 3,
+     "level": "middels",
      "rating": 4.5,
      "reviews": 501,
-     "price": 630,
-     "month": "2027-10",
-     "url": "https://www.tripadvisor.com/Search?q=Praha+Residence"
+     "url": "https://www.tripadvisor.com/Search?q=Praha+Residence",
+     "prices": {
+      "2027-10": 630
+     }
     },
     {
      "name": "Harbour Inn Praha",
-     "stars": 5,
+     "level": "hoy",
      "rating": 4.0,
      "reviews": 1090,
-     "price": 1890,
-     "month": "2027-10",
-     "url": "https://www.tripadvisor.com/Search?q=Harbour+Inn+Praha"
+     "url": "https://www.tripadvisor.com/Search?q=Harbour+Inn+Praha",
+     "prices": {
+      "2027-10": 1890
+     }
     },
     {
      "name": "Praha Grand",
-     "stars": 2,
+     "level": "budsjett",
      "rating": 4.5,
      "reviews": 4034,
-     "price": 430,
-     "month": "2027-01",
-     "url": "https://www.tripadvisor.com/Search?q=Praha+Grand"
+     "url": "https://www.tripadvisor.com/Search?q=Praha+Grand",
+     "prices": {
+      "2027-01": 430
+     }
     },
     {
      "name": "Studio Praha",
-     "stars": 3,
+     "level": "middels",
      "rating": 4.5,
      "reviews": 1864,
-     "price": 810,
-     "month": "2027-02",
-     "url": "https://www.tripadvisor.com/Search?q=Studio+Praha"
+     "url": "https://www.tripadvisor.com/Search?q=Studio+Praha",
+     "prices": {
+      "2027-02": 810
+     }
     },
     {
      "name": "Praha Garden Rooms",
-     "stars": 2,
+     "level": "budsjett",
      "rating": 5.0,
      "reviews": 945,
-     "price": 490,
-     "month": "2027-10",
-     "url": "https://www.tripadvisor.com/Search?q=Praha+Garden+Rooms"
+     "url": "https://www.tripadvisor.com/Search?q=Praha+Garden+Rooms",
+     "prices": {
+      "2027-10": 490
+     }
     },
     {
      "name": "Old Town Suites Praha",
-     "stars": 4,
+     "level": "hoy",
      "rating": 4.0,
      "reviews": 3173,
-     "price": 1200,
-     "month": "2027-06",
-     "url": "https://www.tripadvisor.com/Search?q=Old+Town+Suites+Praha"
+     "url": "https://www.tripadvisor.com/Search?q=Old+Town+Suites+Praha",
+     "prices": {
+      "2027-06": 1200
+     }
     }
-   ]
+   ],
+   "byLevel": {
+    "budsjett": {
+     "median": 540,
+     "min": 400,
+     "n": 13
+    },
+    "middels": {
+     "median": 800,
+     "min": 600,
+     "n": 13
+    },
+    "hoy": {
+     "median": 1200,
+     "min": 900,
+     "n": 10
+    }
+   }
   },
   "gran-canaria": {
-   "byStars": {
-    "2": {
-     "median": 680,
-     "min": 510,
-     "n": 12
-    },
-    "3": {
-     "median": 1000,
-     "min": 750,
-     "n": 14
-    },
-    "4": {
-     "median": 1500,
-     "min": 1120,
-     "n": 9
-    },
-    "5": {
-     "median": 3100,
-     "min": 2320,
-     "n": 11
-    }
-   },
    "months": {
     "2026-12": {
-     "2": 850,
-     "3": 1110,
-     "4": 1950,
-     "5": 3600
+     "budsjett": 850,
+     "middels": 1110,
+     "hoy": 1950
     },
     "2027-01": {
-     "2": 840,
-     "3": 1230,
-     "4": 1880,
-     "5": 3350
+     "budsjett": 840,
+     "middels": 1230,
+     "hoy": 1880
     },
     "2027-03": {
-     "2": 860,
-     "3": 1080,
-     "4": 1690,
-     "5": 3670
+     "budsjett": 860,
+     "middels": 1080,
+     "hoy": 1690
     },
     "2027-06": {
-     "2": 740,
-     "3": 1040,
-     "4": 1670,
-     "5": 3110
+     "budsjett": 740,
+     "middels": 1040,
+     "hoy": 1670
     },
     "2027-09": {
-     "2": 750,
-     "3": 1110,
-     "4": 1930,
-     "5": 3950
+     "budsjett": 750,
+     "middels": 1110,
+     "hoy": 1930
     },
     "2027-10": {
-     "2": 730,
-     "3": 1250,
-     "4": 1880,
-     "5": 3470
+     "budsjett": 730,
+     "middels": 1250,
+     "hoy": 1880
     }
    },
    "hotels": [
     {
      "name": "Gran Canaria Casa",
-     "stars": 4,
+     "level": "hoy",
      "rating": 4.5,
      "reviews": 3404,
-     "price": 1210,
-     "month": "2027-11",
-     "url": "https://www.tripadvisor.com/Search?q=Gran+Canaria+Casa"
+     "url": "https://www.tripadvisor.com/Search?q=Gran+Canaria+Casa",
+     "prices": {
+      "2027-11": 1210
+     }
     },
     {
      "name": "Hotel Centro Gran Canaria",
-     "stars": 5,
+     "level": "hoy",
      "rating": 4.0,
      "reviews": 3879,
-     "price": 2990,
-     "month": "2027-03",
-     "url": "https://www.tripadvisor.com/Search?q=Hotel+Centro+Gran+Canaria"
+     "url": "https://www.tripadvisor.com/Search?q=Hotel+Centro+Gran+Canaria",
+     "prices": {
+      "2027-03": 2990
+     }
     },
     {
      "name": "Gran Canaria Residence",
-     "stars": 4,
+     "level": "hoy",
      "rating": 4.5,
      "reviews": 945,
-     "price": 1470,
-     "month": "2027-02",
-     "url": "https://www.tripadvisor.com/Search?q=Gran+Canaria+Residence"
+     "url": "https://www.tripadvisor.com/Search?q=Gran+Canaria+Residence",
+     "prices": {
+      "2027-02": 1470
+     }
     },
     {
      "name": "Harbour Inn Gran Canaria",
-     "stars": 2,
+     "level": "budsjett",
      "rating": 4.0,
      "reviews": 3534,
-     "price": 560,
-     "month": "2027-07",
-     "url": "https://www.tripadvisor.com/Search?q=Harbour+Inn+Gran+Canaria"
+     "url": "https://www.tripadvisor.com/Search?q=Harbour+Inn+Gran+Canaria",
+     "prices": {
+      "2027-07": 560
+     }
     },
     {
      "name": "Gran Canaria Grand",
-     "stars": 3,
+     "level": "middels",
      "rating": 4.5,
      "reviews": 3676,
-     "price": 760,
-     "month": "2027-11",
-     "url": "https://www.tripadvisor.com/Search?q=Gran+Canaria+Grand"
+     "url": "https://www.tripadvisor.com/Search?q=Gran+Canaria+Grand",
+     "prices": {
+      "2027-11": 760
+     }
     },
     {
      "name": "Studio Gran Canaria",
-     "stars": 4,
+     "level": "hoy",
      "rating": 4.0,
      "reviews": 3544,
-     "price": 1320,
-     "month": "2027-03",
-     "url": "https://www.tripadvisor.com/Search?q=Studio+Gran+Canaria"
+     "url": "https://www.tripadvisor.com/Search?q=Studio+Gran+Canaria",
+     "prices": {
+      "2027-03": 1320
+     }
     },
     {
      "name": "Gran Canaria Garden Rooms",
-     "stars": 5,
+     "level": "hoy",
      "rating": 5.0,
      "reviews": 3385,
-     "price": 2620,
-     "month": "2027-04",
-     "url": "https://www.tripadvisor.com/Search?q=Gran+Canaria+Garden+Rooms"
+     "url": "https://www.tripadvisor.com/Search?q=Gran+Canaria+Garden+Rooms",
+     "prices": {
+      "2027-04": 2620
+     }
     },
     {
      "name": "Old Town Suites Gran Canaria",
-     "stars": 4,
+     "level": "hoy",
      "rating": 4.0,
      "reviews": 1176,
-     "price": 1270,
-     "month": "2027-03",
-     "url": "https://www.tripadvisor.com/Search?q=Old+Town+Suites+Gran+Canaria"
+     "url": "https://www.tripadvisor.com/Search?q=Old+Town+Suites+Gran+Canaria",
+     "prices": {
+      "2027-03": 1270
+     }
     }
-   ]
-  },
-  "madeira": {
-   "byStars": {
-    "2": {
-     "median": 610,
-     "min": 450,
-     "n": 6
-    },
-    "3": {
-     "median": 900,
-     "min": 670,
-     "n": 13
-    },
-    "4": {
-     "median": 1350,
-     "min": 1010,
+   ],
+   "byLevel": {
+    "budsjett": {
+     "median": 680,
+     "min": 510,
      "n": 12
     },
-    "5": {
-     "median": 2790,
-     "min": 2090,
+    "middels": {
+     "median": 1000,
+     "min": 750,
+     "n": 14
+    },
+    "hoy": {
+     "median": 1500,
+     "min": 1120,
      "n": 9
     }
-   },
+   }
+  },
+  "madeira": {
    "months": {
     "2027-01": {
-     "2": 700,
-     "3": 1030,
-     "4": 1290,
-     "5": 3180
+     "budsjett": 700,
+     "middels": 1030,
+     "hoy": 1290
     },
     "2027-02": {
-     "2": 690,
-     "3": 960,
-     "4": 1470,
-     "5": 3030
+     "budsjett": 690,
+     "middels": 960,
+     "hoy": 1470
     },
     "2027-03": {
-     "2": 670,
-     "3": 980,
-     "4": 1630,
-     "5": 3200
+     "budsjett": 670,
+     "middels": 980,
+     "hoy": 1630
     },
     "2027-04": {
-     "2": 650,
-     "3": 1130,
-     "4": 1460,
-     "5": 3560
+     "budsjett": 650,
+     "middels": 1130,
+     "hoy": 1460
     },
     "2027-05": {
-     "2": 720,
-     "3": 990,
-     "4": 1660,
-     "5": 3150
+     "budsjett": 720,
+     "middels": 990,
+     "hoy": 1660
     },
     "2027-06": {
-     "2": 670,
-     "3": 1180,
-     "4": 1630,
-     "5": 3240
+     "budsjett": 670,
+     "middels": 1180,
+     "hoy": 1630
     },
     "2027-08": {
-     "2": 780,
-     "3": 1150,
-     "4": 1490,
-     "5": 3250
+     "budsjett": 780,
+     "middels": 1150,
+     "hoy": 1490
     },
     "2027-09": {
-     "2": 770,
-     "3": 1000,
-     "4": 1650,
-     "5": 3660
+     "budsjett": 770,
+     "middels": 1000,
+     "hoy": 1650
     },
     "2027-10": {
-     "2": 650,
-     "3": 980,
-     "4": 1490,
-     "5": 3470
+     "budsjett": 650,
+     "middels": 980,
+     "hoy": 1490
     },
     "2027-11": {
-     "2": 650,
-     "3": 950,
-     "4": 1410,
-     "5": 3040
+     "budsjett": 650,
+     "middels": 950,
+     "hoy": 1410
     }
    },
    "hotels": [
     {
      "name": "Madeira Casa",
-     "stars": 4,
+     "level": "hoy",
      "rating": 5.0,
      "reviews": 3121,
-     "price": 1310,
-     "month": "2027-04",
-     "url": "https://www.tripadvisor.com/Search?q=Madeira+Casa"
+     "url": "https://www.tripadvisor.com/Search?q=Madeira+Casa",
+     "prices": {
+      "2027-04": 1310
+     }
     },
     {
      "name": "Hotel Centro Madeira",
-     "stars": 2,
+     "level": "budsjett",
      "rating": 4.5,
      "reviews": 3055,
-     "price": 590,
-     "month": "2027-01",
-     "url": "https://www.tripadvisor.com/Search?q=Hotel+Centro+Madeira"
+     "url": "https://www.tripadvisor.com/Search?q=Hotel+Centro+Madeira",
+     "prices": {
+      "2027-01": 590
+     }
     },
     {
      "name": "Madeira Residence",
-     "stars": 4,
+     "level": "hoy",
      "rating": 4.0,
      "reviews": 3852,
-     "price": 1180,
-     "month": "2027-11",
-     "url": "https://www.tripadvisor.com/Search?q=Madeira+Residence"
+     "url": "https://www.tripadvisor.com/Search?q=Madeira+Residence",
+     "prices": {
+      "2027-11": 1180
+     }
     },
     {
      "name": "Harbour Inn Madeira",
-     "stars": 2,
+     "level": "budsjett",
      "rating": 4.5,
      "reviews": 1321,
-     "price": 530,
-     "month": "2027-03",
-     "url": "https://www.tripadvisor.com/Search?q=Harbour+Inn+Madeira"
+     "url": "https://www.tripadvisor.com/Search?q=Harbour+Inn+Madeira",
+     "prices": {
+      "2027-03": 530
+     }
     },
     {
      "name": "Madeira Grand",
-     "stars": 4,
+     "level": "hoy",
      "rating": 4.0,
      "reviews": 1350,
-     "price": 1350,
-     "month": "2027-03",
-     "url": "https://www.tripadvisor.com/Search?q=Madeira+Grand"
+     "url": "https://www.tripadvisor.com/Search?q=Madeira+Grand",
+     "prices": {
+      "2027-03": 1350
+     }
     },
     {
      "name": "Studio Madeira",
-     "stars": 2,
+     "level": "budsjett",
      "rating": 4.0,
      "reviews": 784,
-     "price": 530,
-     "month": "2027-06",
-     "url": "https://www.tripadvisor.com/Search?q=Studio+Madeira"
+     "url": "https://www.tripadvisor.com/Search?q=Studio+Madeira",
+     "prices": {
+      "2027-06": 530
+     }
     },
     {
      "name": "Madeira Garden Rooms",
-     "stars": 4,
+     "level": "hoy",
      "rating": 5.0,
      "reviews": 3242,
-     "price": 1260,
-     "month": "2027-11",
-     "url": "https://www.tripadvisor.com/Search?q=Madeira+Garden+Rooms"
+     "url": "https://www.tripadvisor.com/Search?q=Madeira+Garden+Rooms",
+     "prices": {
+      "2027-11": 1260
+     }
     },
     {
      "name": "Old Town Suites Madeira",
-     "stars": 5,
+     "level": "hoy",
      "rating": 4.0,
      "reviews": 1142,
-     "price": 2100,
-     "month": "2027-06",
-     "url": "https://www.tripadvisor.com/Search?q=Old+Town+Suites+Madeira"
+     "url": "https://www.tripadvisor.com/Search?q=Old+Town+Suites+Madeira",
+     "prices": {
+      "2027-06": 2100
+     }
     }
-   ]
+   ],
+   "byLevel": {
+    "budsjett": {
+     "median": 610,
+     "min": 450,
+     "n": 6
+    },
+    "middels": {
+     "median": 900,
+     "min": 670,
+     "n": 13
+    },
+    "hoy": {
+     "median": 1350,
+     "min": 1010,
+     "n": 12
+    }
+   }
   },
   "split": {
-   "byStars": {
-    "2": {
-     "median": 740,
-     "min": 550,
-     "n": 14
-    },
-    "3": {
-     "median": 1100,
-     "min": 820,
-     "n": 4
-    },
-    "4": {
-     "median": 1650,
-     "min": 1230,
-     "n": 12
-    },
-    "5": {
-     "median": 3410,
-     "min": 2550,
-     "n": 11
-    }
-   },
    "months": {
     "2026-12": {
-     "2": 580,
-     "3": 870,
-     "4": 1380,
-     "5": 2910
+     "budsjett": 580,
+     "middels": 870,
+     "hoy": 1380
     },
     "2027-01": {
-     "2": 570,
-     "3": 800,
-     "4": 1210,
-     "5": 2930
+     "budsjett": 570,
+     "middels": 800,
+     "hoy": 1210
     },
     "2027-02": {
-     "2": 530,
-     "3": 850,
-     "4": 1350,
-     "5": 2720
+     "budsjett": 530,
+     "middels": 850,
+     "hoy": 1350
     },
     "2027-04": {
-     "2": 810,
-     "3": 1120,
-     "4": 1750,
-     "5": 3540
+     "budsjett": 810,
+     "middels": 1120,
+     "hoy": 1750
     },
     "2027-05": {
-     "2": 950,
-     "3": 1340,
-     "4": 1900,
-     "5": 3960
+     "budsjett": 950,
+     "middels": 1340,
+     "hoy": 1900
     },
     "2027-06": {
-     "2": 930,
-     "3": 1280,
-     "4": 2140,
-     "5": 4170
+     "budsjett": 930,
+     "middels": 1280,
+     "hoy": 2140
     },
     "2027-07": {
-     "2": 950,
-     "3": 1200,
-     "4": 1950,
-     "5": 3690
+     "budsjett": 950,
+     "middels": 1200,
+     "hoy": 1950
     },
     "2027-08": {
-     "2": 830,
-     "3": 1240,
-     "4": 1990,
-     "5": 4440
+     "budsjett": 830,
+     "middels": 1240,
+     "hoy": 1990
     },
     "2027-09": {
-     "2": 950,
-     "3": 1360,
-     "4": 2000,
-     "5": 4060
+     "budsjett": 950,
+     "middels": 1360,
+     "hoy": 2000
     },
     "2027-10": {
-     "2": 710,
-     "3": 1080,
-     "4": 1930,
-     "5": 3400
+     "budsjett": 710,
+     "middels": 1080,
+     "hoy": 1930
     },
     "2027-11": {
-     "2": 690,
-     "3": 1070,
-     "4": 1410,
-     "5": 3360
+     "budsjett": 690,
+     "middels": 1070,
+     "hoy": 1410
     }
    },
    "hotels": [
     {
      "name": "Split Casa",
-     "stars": 4,
+     "level": "hoy",
      "rating": 4.0,
      "reviews": 3737,
-     "price": 1700,
-     "month": "2027-01",
-     "url": "https://www.tripadvisor.com/Search?q=Split+Casa"
+     "url": "https://www.tripadvisor.com/Search?q=Split+Casa",
+     "prices": {
+      "2027-01": 1700
+     }
     },
     {
      "name": "Hotel Centro Split",
-     "stars": 4,
+     "level": "hoy",
      "rating": 4.0,
      "reviews": 2728,
-     "price": 1580,
-     "month": "2027-07",
-     "url": "https://www.tripadvisor.com/Search?q=Hotel+Centro+Split"
+     "url": "https://www.tripadvisor.com/Search?q=Hotel+Centro+Split",
+     "prices": {
+      "2027-07": 1580
+     }
     },
     {
      "name": "Split Residence",
-     "stars": 3,
+     "level": "middels",
      "rating": 4.0,
      "reviews": 4181,
-     "price": 930,
-     "month": "2027-04",
-     "url": "https://www.tripadvisor.com/Search?q=Split+Residence"
+     "url": "https://www.tripadvisor.com/Search?q=Split+Residence",
+     "prices": {
+      "2027-04": 930
+     }
     },
     {
      "name": "Harbour Inn Split",
-     "stars": 4,
+     "level": "hoy",
      "rating": 4.5,
      "reviews": 3200,
-     "price": 1480,
-     "month": "2027-03",
-     "url": "https://www.tripadvisor.com/Search?q=Harbour+Inn+Split"
+     "url": "https://www.tripadvisor.com/Search?q=Harbour+Inn+Split",
+     "prices": {
+      "2027-03": 1480
+     }
     },
     {
      "name": "Split Grand",
-     "stars": 4,
+     "level": "hoy",
      "rating": 4.5,
      "reviews": 1668,
-     "price": 1730,
-     "month": "2027-03",
-     "url": "https://www.tripadvisor.com/Search?q=Split+Grand"
+     "url": "https://www.tripadvisor.com/Search?q=Split+Grand",
+     "prices": {
+      "2027-03": 1730
+     }
     },
     {
      "name": "Studio Split",
-     "stars": 4,
+     "level": "hoy",
      "rating": 4.0,
      "reviews": 3848,
-     "price": 1550,
-     "month": "2027-03",
-     "url": "https://www.tripadvisor.com/Search?q=Studio+Split"
+     "url": "https://www.tripadvisor.com/Search?q=Studio+Split",
+     "prices": {
+      "2027-03": 1550
+     }
     },
     {
      "name": "Split Garden Rooms",
-     "stars": 5,
+     "level": "hoy",
      "rating": 5.0,
      "reviews": 1601,
-     "price": 2610,
-     "month": "2027-02",
-     "url": "https://www.tripadvisor.com/Search?q=Split+Garden+Rooms"
+     "url": "https://www.tripadvisor.com/Search?q=Split+Garden+Rooms",
+     "prices": {
+      "2027-02": 2610
+     }
     },
     {
      "name": "Old Town Suites Split",
-     "stars": 2,
+     "level": "budsjett",
      "rating": 4.5,
      "reviews": 3811,
-     "price": 660,
-     "month": "2027-04",
-     "url": "https://www.tripadvisor.com/Search?q=Old+Town+Suites+Split"
+     "url": "https://www.tripadvisor.com/Search?q=Old+Town+Suites+Split",
+     "prices": {
+      "2027-04": 660
+     }
     }
-   ]
-  },
-  "edinburgh": {
-   "byStars": {
-    "2": {
-     "median": 950,
-     "min": 710,
+   ],
+   "byLevel": {
+    "budsjett": {
+     "median": 740,
+     "min": 550,
+     "n": 14
+    },
+    "middels": {
+     "median": 1100,
+     "min": 820,
      "n": 4
     },
-    "3": {
-     "median": 1400,
-     "min": 1050,
-     "n": 9
-    },
-    "4": {
-     "median": 2100,
-     "min": 1570,
-     "n": 5
-    },
-    "5": {
-     "median": 4340,
-     "min": 3250,
-     "n": 8
+    "hoy": {
+     "median": 1650,
+     "min": 1230,
+     "n": 12
     }
-   },
+   }
+  },
+  "edinburgh": {
    "months": {
     "2026-12": {
-     "2": 970,
-     "3": 1610,
-     "4": 2360,
-     "5": 4960
+     "budsjett": 970,
+     "middels": 1610,
+     "hoy": 2360
     },
     "2027-01": {
-     "2": 960,
-     "3": 1340,
-     "4": 2130,
-     "5": 4100
+     "budsjett": 960,
+     "middels": 1340,
+     "hoy": 2130
     },
     "2027-03": {
-     "2": 880,
-     "3": 1260,
-     "4": 1910,
-     "5": 4050
+     "budsjett": 880,
+     "middels": 1260,
+     "hoy": 1910
     },
     "2027-04": {
-     "2": 950,
-     "3": 1420,
-     "4": 2240,
-     "5": 4630
+     "budsjett": 950,
+     "middels": 1420,
+     "hoy": 2240
     },
     "2027-05": {
-     "2": 1170,
-     "3": 1570,
-     "4": 2530,
-     "5": 4970
+     "budsjett": 1170,
+     "middels": 1570,
+     "hoy": 2530
     },
     "2027-06": {
-     "2": 1180,
-     "3": 1770,
-     "4": 2520,
-     "5": 4940
+     "budsjett": 1180,
+     "middels": 1770,
+     "hoy": 2520
     },
     "2027-07": {
-     "2": 1140,
-     "3": 1630,
-     "4": 2410,
-     "5": 5100
+     "budsjett": 1140,
+     "middels": 1630,
+     "hoy": 2410
     },
     "2027-08": {
-     "2": 1210,
-     "3": 1670,
-     "4": 2630,
-     "5": 4900
+     "budsjett": 1210,
+     "middels": 1670,
+     "hoy": 2630
     },
     "2027-09": {
-     "2": 980,
-     "3": 1430,
-     "4": 2170,
-     "5": 4860
+     "budsjett": 980,
+     "middels": 1430,
+     "hoy": 2170
     },
     "2027-10": {
-     "2": 950,
-     "3": 1410,
-     "4": 2360,
-     "5": 4770
+     "budsjett": 950,
+     "middels": 1410,
+     "hoy": 2360
     },
     "2027-11": {
-     "2": 910,
-     "3": 1350,
-     "4": 1870,
-     "5": 3690
+     "budsjett": 910,
+     "middels": 1350,
+     "hoy": 1870
     }
    },
    "hotels": [
     {
      "name": "Edinburgh Casa",
-     "stars": 3,
+     "level": "middels",
      "rating": 4.0,
      "reviews": 4060,
-     "price": 1300,
-     "month": "2027-07",
-     "url": "https://www.tripadvisor.com/Search?q=Edinburgh+Casa"
+     "url": "https://www.tripadvisor.com/Search?q=Edinburgh+Casa",
+     "prices": {
+      "2027-07": 1300
+     }
     },
     {
      "name": "Hotel Centro Edinburgh",
-     "stars": 4,
+     "level": "hoy",
      "rating": 4.5,
      "reviews": 1059,
-     "price": 1780,
-     "month": "2027-05",
-     "url": "https://www.tripadvisor.com/Search?q=Hotel+Centro+Edinburgh"
+     "url": "https://www.tripadvisor.com/Search?q=Hotel+Centro+Edinburgh",
+     "prices": {
+      "2027-05": 1780
+     }
     },
     {
      "name": "Edinburgh Residence",
-     "stars": 3,
+     "level": "middels",
      "rating": 4.5,
      "reviews": 3138,
-     "price": 1350,
-     "month": "2027-02",
-     "url": "https://www.tripadvisor.com/Search?q=Edinburgh+Residence"
+     "url": "https://www.tripadvisor.com/Search?q=Edinburgh+Residence",
+     "prices": {
+      "2027-02": 1350
+     }
     },
     {
      "name": "Harbour Inn Edinburgh",
-     "stars": 3,
+     "level": "middels",
      "rating": 4.0,
      "reviews": 1225,
-     "price": 1420,
-     "month": "2027-02",
-     "url": "https://www.tripadvisor.com/Search?q=Harbour+Inn+Edinburgh"
+     "url": "https://www.tripadvisor.com/Search?q=Harbour+Inn+Edinburgh",
+     "prices": {
+      "2027-02": 1420
+     }
     },
     {
      "name": "Edinburgh Grand",
-     "stars": 2,
+     "level": "budsjett",
      "rating": 5.0,
      "reviews": 3596,
-     "price": 830,
-     "month": "2027-03",
-     "url": "https://www.tripadvisor.com/Search?q=Edinburgh+Grand"
+     "url": "https://www.tripadvisor.com/Search?q=Edinburgh+Grand",
+     "prices": {
+      "2027-03": 830
+     }
     },
     {
      "name": "Studio Edinburgh",
-     "stars": 3,
+     "level": "middels",
      "rating": 4.5,
      "reviews": 1406,
-     "price": 1110,
-     "month": "2027-05",
-     "url": "https://www.tripadvisor.com/Search?q=Studio+Edinburgh"
+     "url": "https://www.tripadvisor.com/Search?q=Studio+Edinburgh",
+     "prices": {
+      "2027-05": 1110
+     }
     },
     {
      "name": "Edinburgh Garden Rooms",
-     "stars": 4,
+     "level": "hoy",
      "rating": 4.5,
      "reviews": 1562,
-     "price": 1750,
-     "month": "2027-03",
-     "url": "https://www.tripadvisor.com/Search?q=Edinburgh+Garden+Rooms"
+     "url": "https://www.tripadvisor.com/Search?q=Edinburgh+Garden+Rooms",
+     "prices": {
+      "2027-03": 1750
+     }
     },
     {
      "name": "Old Town Suites Edinburgh",
-     "stars": 4,
+     "level": "hoy",
      "rating": 4.0,
      "reviews": 3608,
-     "price": 1680,
-     "month": "2027-04",
-     "url": "https://www.tripadvisor.com/Search?q=Old+Town+Suites+Edinburgh"
+     "url": "https://www.tripadvisor.com/Search?q=Old+Town+Suites+Edinburgh",
+     "prices": {
+      "2027-04": 1680
+     }
     }
-   ]
-  },
-  "reykjavik": {
-   "byStars": {
-    "2": {
-     "median": 1220,
-     "min": 910,
+   ],
+   "byLevel": {
+    "budsjett": {
+     "median": 950,
+     "min": 710,
      "n": 4
     },
-    "3": {
-     "median": 1800,
-     "min": 1350,
+    "middels": {
+     "median": 1400,
+     "min": 1050,
      "n": 9
     },
-    "4": {
-     "median": 2700,
-     "min": 2020,
-     "n": 8
-    },
-    "5": {
-     "median": 5580,
-     "min": 4180,
-     "n": 15
+    "hoy": {
+     "median": 2100,
+     "min": 1570,
+     "n": 5
     }
-   },
+   }
+  },
+  "reykjavik": {
    "months": {
     "2026-12": {
-     "2": 1230,
-     "3": 1590,
-     "4": 2400,
-     "5": 5130
+     "budsjett": 1230,
+     "middels": 1590,
+     "hoy": 2400
     },
     "2027-01": {
-     "2": 1120,
-     "3": 1660,
-     "4": 2550,
-     "5": 5640
+     "budsjett": 1120,
+     "middels": 1660,
+     "hoy": 2550
     },
     "2027-02": {
-     "2": 1060,
-     "3": 1550,
-     "4": 2640,
-     "5": 5390
+     "budsjett": 1060,
+     "middels": 1550,
+     "hoy": 2640
     },
     "2027-03": {
-     "2": 1070,
-     "3": 1580,
-     "4": 2600,
-     "5": 4880
+     "budsjett": 1070,
+     "middels": 1580,
+     "hoy": 2600
     },
     "2027-04": {
-     "2": 1190,
-     "3": 1670,
-     "4": 2290,
-     "5": 5550
+     "budsjett": 1190,
+     "middels": 1670,
+     "hoy": 2290
     },
     "2027-05": {
-     "2": 1180,
-     "3": 1890,
-     "4": 2630,
-     "5": 5390
+     "budsjett": 1180,
+     "middels": 1890,
+     "hoy": 2630
     },
     "2027-06": {
-     "2": 1530,
-     "3": 2160,
-     "4": 2970,
-     "5": 6330
+     "budsjett": 1530,
+     "middels": 2160,
+     "hoy": 2970
     },
     "2027-09": {
-     "2": 1250,
-     "3": 1970,
-     "4": 2830,
-     "5": 5420
+     "budsjett": 1250,
+     "middels": 1970,
+     "hoy": 2830
     },
     "2027-10": {
-     "2": 1020,
-     "3": 1520,
-     "4": 2660,
-     "5": 5130
+     "budsjett": 1020,
+     "middels": 1520,
+     "hoy": 2660
     }
    },
    "hotels": [
     {
      "name": "Reykjavík Casa",
-     "stars": 2,
+     "level": "budsjett",
      "rating": 4.0,
      "reviews": 347,
-     "price": 1220,
-     "month": "2027-01",
-     "url": "https://www.tripadvisor.com/Search?q=Reykjavík+Casa"
+     "url": "https://www.tripadvisor.com/Search?q=Reykjavík+Casa",
+     "prices": {
+      "2027-01": 1220
+     }
     },
     {
      "name": "Hotel Centro Reykjavík",
-     "stars": 5,
+     "level": "hoy",
      "rating": 4.5,
      "reviews": 4077,
-     "price": 4810,
-     "month": "2027-08",
-     "url": "https://www.tripadvisor.com/Search?q=Hotel+Centro+Reykjavík"
+     "url": "https://www.tripadvisor.com/Search?q=Hotel+Centro+Reykjavík",
+     "prices": {
+      "2027-08": 4810
+     }
     },
     {
      "name": "Reykjavík Residence",
-     "stars": 2,
+     "level": "budsjett",
      "rating": 4.0,
      "reviews": 1412,
-     "price": 910,
-     "month": "2027-10",
-     "url": "https://www.tripadvisor.com/Search?q=Reykjavík+Residence"
+     "url": "https://www.tripadvisor.com/Search?q=Reykjavík+Residence",
+     "prices": {
+      "2027-10": 910
+     }
     },
     {
      "name": "Harbour Inn Reykjavík",
-     "stars": 3,
+     "level": "middels",
      "rating": 4.0,
      "reviews": 2662,
-     "price": 1860,
-     "month": "2027-11",
-     "url": "https://www.tripadvisor.com/Search?q=Harbour+Inn+Reykjavík"
+     "url": "https://www.tripadvisor.com/Search?q=Harbour+Inn+Reykjavík",
+     "prices": {
+      "2027-11": 1860
+     }
     },
     {
      "name": "Reykjavík Grand",
-     "stars": 3,
+     "level": "middels",
      "rating": 4.5,
      "reviews": 544,
-     "price": 1610,
-     "month": "2027-09",
-     "url": "https://www.tripadvisor.com/Search?q=Reykjavík+Grand"
+     "url": "https://www.tripadvisor.com/Search?q=Reykjavík+Grand",
+     "prices": {
+      "2027-09": 1610
+     }
     },
     {
      "name": "Studio Reykjavík",
-     "stars": 3,
+     "level": "middels",
      "rating": 4.0,
      "reviews": 3116,
-     "price": 1580,
-     "month": "2027-11",
-     "url": "https://www.tripadvisor.com/Search?q=Studio+Reykjavík"
+     "url": "https://www.tripadvisor.com/Search?q=Studio+Reykjavík",
+     "prices": {
+      "2027-11": 1580
+     }
     },
     {
      "name": "Reykjavík Garden Rooms",
-     "stars": 4,
+     "level": "hoy",
      "rating": 4.0,
      "reviews": 3117,
-     "price": 2510,
-     "month": "2027-10",
-     "url": "https://www.tripadvisor.com/Search?q=Reykjavík+Garden+Rooms"
+     "url": "https://www.tripadvisor.com/Search?q=Reykjavík+Garden+Rooms",
+     "prices": {
+      "2027-10": 2510
+     }
     },
     {
      "name": "Old Town Suites Reykjavík",
-     "stars": 5,
+     "level": "hoy",
      "rating": 4.0,
      "reviews": 3718,
-     "price": 4890,
-     "month": "2027-05",
-     "url": "https://www.tripadvisor.com/Search?q=Old+Town+Suites+Reykjavík"
+     "url": "https://www.tripadvisor.com/Search?q=Old+Town+Suites+Reykjavík",
+     "prices": {
+      "2027-05": 4890
+     }
     }
-   ]
-  },
-  "innsbruck": {
-   "byStars": {
-    "2": {
-     "median": 810,
-     "min": 600,
-     "n": 5
+   ],
+   "byLevel": {
+    "budsjett": {
+     "median": 1220,
+     "min": 910,
+     "n": 4
     },
-    "3": {
-     "median": 1200,
-     "min": 900,
-     "n": 8
-    },
-    "4": {
+    "middels": {
      "median": 1800,
      "min": 1350,
-     "n": 10
+     "n": 9
     },
-    "5": {
-     "median": 3720,
-     "min": 2790,
-     "n": 13
+    "hoy": {
+     "median": 2700,
+     "min": 2020,
+     "n": 8
     }
-   },
+   }
+  },
+  "innsbruck": {
    "months": {
     "2027-01": {
-     "2": 1030,
-     "3": 1420,
-     "4": 2080,
-     "5": 4200
+     "budsjett": 1030,
+     "middels": 1420,
+     "hoy": 2080
     },
     "2027-02": {
-     "2": 970,
-     "3": 1330,
-     "4": 2360,
-     "5": 4250
+     "budsjett": 970,
+     "middels": 1330,
+     "hoy": 2360
     },
     "2027-03": {
-     "2": 890,
-     "3": 1260,
-     "4": 2000,
-     "5": 3800
+     "budsjett": 890,
+     "middels": 1260,
+     "hoy": 2000
     },
     "2027-04": {
-     "2": 710,
-     "3": 1140,
-     "4": 1700,
-     "5": 3430
+     "budsjett": 710,
+     "middels": 1140,
+     "hoy": 1700
     },
     "2027-05": {
-     "2": 900,
-     "3": 1190,
-     "4": 2040,
-     "5": 3810
+     "budsjett": 900,
+     "middels": 1190,
+     "hoy": 2040
     },
     "2027-06": {
-     "2": 1060,
-     "3": 1340,
-     "4": 2100,
-     "5": 4060
+     "budsjett": 1060,
+     "middels": 1340,
+     "hoy": 2100
     },
     "2027-07": {
-     "2": 1000,
-     "3": 1340,
-     "4": 2330,
-     "5": 4310
+     "budsjett": 1000,
+     "middels": 1340,
+     "hoy": 2330
     },
     "2027-09": {
-     "2": 1030,
-     "3": 1330,
-     "4": 2330,
-     "5": 4900
+     "budsjett": 1030,
+     "middels": 1330,
+     "hoy": 2330
     },
     "2027-10": {
-     "2": 860,
-     "3": 1300,
-     "4": 1780,
-     "5": 4080
+     "budsjett": 860,
+     "middels": 1300,
+     "hoy": 1780
     },
     "2027-11": {
-     "2": 790,
-     "3": 1060,
-     "4": 1730,
-     "5": 3640
+     "budsjett": 790,
+     "middels": 1060,
+     "hoy": 1730
     }
    },
    "hotels": [
     {
      "name": "Innsbruck Casa",
-     "stars": 3,
+     "level": "middels",
      "rating": 5.0,
      "reviews": 494,
-     "price": 970,
-     "month": "2027-02",
-     "url": "https://www.tripadvisor.com/Search?q=Innsbruck+Casa"
+     "url": "https://www.tripadvisor.com/Search?q=Innsbruck+Casa",
+     "prices": {
+      "2027-02": 970
+     }
     },
     {
      "name": "Hotel Centro Innsbruck",
-     "stars": 5,
+     "level": "hoy",
      "rating": 4.5,
      "reviews": 1458,
-     "price": 3450,
-     "month": "2027-05",
-     "url": "https://www.tripadvisor.com/Search?q=Hotel+Centro+Innsbruck"
+     "url": "https://www.tripadvisor.com/Search?q=Hotel+Centro+Innsbruck",
+     "prices": {
+      "2027-05": 3450
+     }
     },
     {
      "name": "Innsbruck Residence",
-     "stars": 3,
+     "level": "middels",
      "rating": 4.5,
      "reviews": 2893,
-     "price": 1180,
-     "month": "2027-05",
-     "url": "https://www.tripadvisor.com/Search?q=Innsbruck+Residence"
+     "url": "https://www.tripadvisor.com/Search?q=Innsbruck+Residence",
+     "prices": {
+      "2027-05": 1180
+     }
     },
     {
      "name": "Harbour Inn Innsbruck",
-     "stars": 5,
+     "level": "hoy",
      "rating": 4.5,
      "reviews": 3744,
-     "price": 3420,
-     "month": "2027-01",
-     "url": "https://www.tripadvisor.com/Search?q=Harbour+Inn+Innsbruck"
+     "url": "https://www.tripadvisor.com/Search?q=Harbour+Inn+Innsbruck",
+     "prices": {
+      "2027-01": 3420
+     }
     },
     {
      "name": "Innsbruck Grand",
-     "stars": 4,
+     "level": "hoy",
      "rating": 4.5,
      "reviews": 213,
-     "price": 1430,
-     "month": "2027-02",
-     "url": "https://www.tripadvisor.com/Search?q=Innsbruck+Grand"
+     "url": "https://www.tripadvisor.com/Search?q=Innsbruck+Grand",
+     "prices": {
+      "2027-02": 1430
+     }
     },
     {
      "name": "Studio Innsbruck",
-     "stars": 3,
+     "level": "middels",
      "rating": 4.0,
      "reviews": 2696,
-     "price": 1110,
-     "month": "2027-09",
-     "url": "https://www.tripadvisor.com/Search?q=Studio+Innsbruck"
+     "url": "https://www.tripadvisor.com/Search?q=Studio+Innsbruck",
+     "prices": {
+      "2027-09": 1110
+     }
     },
     {
      "name": "Innsbruck Garden Rooms",
-     "stars": 3,
+     "level": "middels",
      "rating": 4.0,
      "reviews": 4141,
-     "price": 1090,
-     "month": "2027-04",
-     "url": "https://www.tripadvisor.com/Search?q=Innsbruck+Garden+Rooms"
+     "url": "https://www.tripadvisor.com/Search?q=Innsbruck+Garden+Rooms",
+     "prices": {
+      "2027-04": 1090
+     }
     },
     {
      "name": "Old Town Suites Innsbruck",
-     "stars": 5,
+     "level": "hoy",
      "rating": 4.5,
      "reviews": 3595,
-     "price": 3880,
-     "month": "2027-06",
-     "url": "https://www.tripadvisor.com/Search?q=Old+Town+Suites+Innsbruck"
+     "url": "https://www.tripadvisor.com/Search?q=Old+Town+Suites+Innsbruck",
+     "prices": {
+      "2027-06": 3880
+     }
     }
-   ]
-  },
-  "krakow": {
-   "byStars": {
-    "2": {
-     "median": 470,
-     "min": 350,
+   ],
+   "byLevel": {
+    "budsjett": {
+     "median": 810,
+     "min": 600,
      "n": 5
     },
-    "3": {
-     "median": 700,
-     "min": 520,
-     "n": 10
+    "middels": {
+     "median": 1200,
+     "min": 900,
+     "n": 8
     },
-    "4": {
-     "median": 1050,
-     "min": 780,
-     "n": 12
+    "hoy": {
+     "median": 1800,
+     "min": 1350,
+     "n": 10
     }
-   },
+   }
+  },
+  "krakow": {
    "months": {
     "2027-02": {
-     "2": 450,
-     "3": 670,
-     "4": 980
+     "budsjett": 450,
+     "middels": 670,
+     "hoy": 980
     },
     "2027-03": {
-     "2": 520,
-     "3": 700,
-     "4": 1120
+     "budsjett": 520,
+     "middels": 700,
+     "hoy": 1120
     },
     "2027-08": {
-     "2": 600,
-     "3": 860,
-     "4": 1150
+     "budsjett": 600,
+     "middels": 860,
+     "hoy": 1150
     },
     "2027-10": {
-     "2": 500,
-     "3": 670,
-     "4": 1020
+     "budsjett": 500,
+     "middels": 670,
+     "hoy": 1020
     },
     "2027-11": {
-     "2": 440,
-     "3": 590,
-     "4": 1030
+     "budsjett": 440,
+     "middels": 590,
+     "hoy": 1030
     }
    },
    "hotels": [
     {
      "name": "Kraków Casa",
-     "stars": 3,
+     "level": "middels",
      "rating": 4.5,
      "reviews": 4067,
-     "price": 590,
-     "month": "2027-10",
-     "url": "https://www.tripadvisor.com/Search?q=Kraków+Casa"
+     "url": "https://www.tripadvisor.com/Search?q=Kraków+Casa",
+     "prices": {
+      "2027-10": 590
+     }
     },
     {
      "name": "Hotel Centro Kraków",
-     "stars": 4,
+     "level": "hoy",
      "rating": 4.5,
      "reviews": 2415,
-     "price": 950,
-     "month": "2027-07",
-     "url": "https://www.tripadvisor.com/Search?q=Hotel+Centro+Kraków"
+     "url": "https://www.tripadvisor.com/Search?q=Hotel+Centro+Kraków",
+     "prices": {
+      "2027-07": 950
+     }
     },
     {
      "name": "Kraków Residence",
-     "stars": 4,
+     "level": "hoy",
      "rating": 4.5,
      "reviews": 2326,
-     "price": 1070,
-     "month": "2027-03",
-     "url": "https://www.tripadvisor.com/Search?q=Kraków+Residence"
+     "url": "https://www.tripadvisor.com/Search?q=Kraków+Residence",
+     "prices": {
+      "2027-03": 1070
+     }
     },
     {
      "name": "Harbour Inn Kraków",
-     "stars": 4,
+     "level": "hoy",
      "rating": 5.0,
      "reviews": 303,
-     "price": 1090,
-     "month": "2027-11",
-     "url": "https://www.tripadvisor.com/Search?q=Harbour+Inn+Kraków"
+     "url": "https://www.tripadvisor.com/Search?q=Harbour+Inn+Kraków",
+     "prices": {
+      "2027-11": 1090
+     }
     },
     {
      "name": "Kraków Grand",
-     "stars": 4,
+     "level": "hoy",
      "rating": 4.0,
      "reviews": 2448,
-     "price": 910,
-     "month": "2027-04",
-     "url": "https://www.tripadvisor.com/Search?q=Kraków+Grand"
+     "url": "https://www.tripadvisor.com/Search?q=Kraków+Grand",
+     "prices": {
+      "2027-04": 910
+     }
     },
     {
      "name": "Studio Kraków",
-     "stars": 3,
+     "level": "middels",
      "rating": 4.5,
      "reviews": 1025,
-     "price": 670,
-     "month": "2027-07",
-     "url": "https://www.tripadvisor.com/Search?q=Studio+Kraków"
+     "url": "https://www.tripadvisor.com/Search?q=Studio+Kraków",
+     "prices": {
+      "2027-07": 670
+     }
     },
     {
      "name": "Kraków Garden Rooms",
-     "stars": 2,
+     "level": "budsjett",
      "rating": 4.5,
      "reviews": 1811,
-     "price": 450,
-     "month": "2027-08",
-     "url": "https://www.tripadvisor.com/Search?q=Kraków+Garden+Rooms"
+     "url": "https://www.tripadvisor.com/Search?q=Kraków+Garden+Rooms",
+     "prices": {
+      "2027-08": 450
+     }
     },
     {
      "name": "Old Town Suites Kraków",
-     "stars": 4,
+     "level": "hoy",
      "rating": 5.0,
      "reviews": 1910,
-     "price": 1030,
-     "month": "2027-05",
-     "url": "https://www.tripadvisor.com/Search?q=Old+Town+Suites+Kraków"
+     "url": "https://www.tripadvisor.com/Search?q=Old+Town+Suites+Kraków",
+     "prices": {
+      "2027-05": 1030
+     }
     }
-   ]
+   ],
+   "byLevel": {
+    "budsjett": {
+     "median": 470,
+     "min": 350,
+     "n": 5
+    },
+    "middels": {
+     "median": 700,
+     "min": 520,
+     "n": 10
+    },
+    "hoy": {
+     "median": 1050,
+     "min": 780,
+     "n": 12
+    }
+   }
   },
   "santorini": {
-   "byStars": {
-    "2": {
-     "median": 1020,
-     "min": 760,
-     "n": 12
-    },
-    "3": {
-     "median": 1500,
-     "min": 1120,
-     "n": 9
-    },
-    "4": {
-     "median": 2250,
-     "min": 1680,
-     "n": 4
-    },
-    "5": {
-     "median": 4650,
-     "min": 3480,
-     "n": 5
-    }
-   },
    "months": {
     "2027-01": {
-     "2": 850,
-     "3": 1230,
-     "4": 1750,
-     "5": 3720
+     "budsjett": 850,
+     "middels": 1230,
+     "hoy": 1750
     },
     "2027-06": {
-     "2": 1340,
-     "3": 1810,
-     "4": 2620,
-     "5": 5590
+     "budsjett": 1340,
+     "middels": 1810,
+     "hoy": 2620
     },
     "2027-07": {
-     "2": 1190,
-     "3": 1660,
-     "4": 2170,
-     "5": 5150
+     "budsjett": 1190,
+     "middels": 1660,
+     "hoy": 2170
     },
     "2027-08": {
-     "2": 1060,
-     "3": 1660,
-     "4": 2580,
-     "5": 4500
+     "budsjett": 1060,
+     "middels": 1660,
+     "hoy": 2580
     },
     "2027-09": {
-     "2": 1290,
-     "3": 1850,
-     "4": 2840,
-     "5": 6050
+     "budsjett": 1290,
+     "middels": 1850,
+     "hoy": 2840
     },
     "2027-11": {
-     "2": 820,
-     "3": 1110,
-     "4": 1920,
-     "5": 4080
+     "budsjett": 820,
+     "middels": 1110,
+     "hoy": 1920
     }
    },
    "hotels": [
     {
      "name": "Santorini Casa",
-     "stars": 4,
+     "level": "hoy",
      "rating": 4.0,
      "reviews": 3532,
-     "price": 1790,
-     "month": "2027-01",
-     "url": "https://www.tripadvisor.com/Search?q=Santorini+Casa"
+     "url": "https://www.tripadvisor.com/Search?q=Santorini+Casa",
+     "prices": {
+      "2027-01": 1790
+     }
     },
     {
      "name": "Hotel Centro Santorini",
-     "stars": 4,
+     "level": "hoy",
      "rating": 4.0,
      "reviews": 2416,
-     "price": 2130,
-     "month": "2027-10",
-     "url": "https://www.tripadvisor.com/Search?q=Hotel+Centro+Santorini"
+     "url": "https://www.tripadvisor.com/Search?q=Hotel+Centro+Santorini",
+     "prices": {
+      "2027-10": 2130
+     }
     },
     {
      "name": "Santorini Residence",
-     "stars": 4,
+     "level": "hoy",
      "rating": 4.0,
      "reviews": 4044,
-     "price": 2220,
-     "month": "2027-03",
-     "url": "https://www.tripadvisor.com/Search?q=Santorini+Residence"
+     "url": "https://www.tripadvisor.com/Search?q=Santorini+Residence",
+     "prices": {
+      "2027-03": 2220
+     }
     },
     {
      "name": "Harbour Inn Santorini",
-     "stars": 5,
+     "level": "hoy",
      "rating": 4.0,
      "reviews": 3996,
-     "price": 4150,
-     "month": "2027-01",
-     "url": "https://www.tripadvisor.com/Search?q=Harbour+Inn+Santorini"
+     "url": "https://www.tripadvisor.com/Search?q=Harbour+Inn+Santorini",
+     "prices": {
+      "2027-01": 4150
+     }
     },
     {
      "name": "Santorini Grand",
-     "stars": 3,
+     "level": "middels",
      "rating": 4.0,
      "reviews": 427,
-     "price": 1380,
-     "month": "2027-02",
-     "url": "https://www.tripadvisor.com/Search?q=Santorini+Grand"
+     "url": "https://www.tripadvisor.com/Search?q=Santorini+Grand",
+     "prices": {
+      "2027-02": 1380
+     }
     },
     {
      "name": "Studio Santorini",
-     "stars": 3,
+     "level": "middels",
      "rating": 4.0,
      "reviews": 1985,
-     "price": 1200,
-     "month": "2027-04",
-     "url": "https://www.tripadvisor.com/Search?q=Studio+Santorini"
+     "url": "https://www.tripadvisor.com/Search?q=Studio+Santorini",
+     "prices": {
+      "2027-04": 1200
+     }
     },
     {
      "name": "Santorini Garden Rooms",
-     "stars": 4,
+     "level": "hoy",
      "rating": 4.5,
      "reviews": 3035,
-     "price": 1970,
-     "month": "2027-08",
-     "url": "https://www.tripadvisor.com/Search?q=Santorini+Garden+Rooms"
+     "url": "https://www.tripadvisor.com/Search?q=Santorini+Garden+Rooms",
+     "prices": {
+      "2027-08": 1970
+     }
     },
     {
      "name": "Old Town Suites Santorini",
-     "stars": 4,
+     "level": "hoy",
      "rating": 4.5,
      "reviews": 299,
-     "price": 1950,
-     "month": "2027-05",
-     "url": "https://www.tripadvisor.com/Search?q=Old+Town+Suites+Santorini"
+     "url": "https://www.tripadvisor.com/Search?q=Old+Town+Suites+Santorini",
+     "prices": {
+      "2027-05": 1950
+     }
     }
-   ]
+   ],
+   "byLevel": {
+    "budsjett": {
+     "median": 1020,
+     "min": 760,
+     "n": 12
+    },
+    "middels": {
+     "median": 1500,
+     "min": 1120,
+     "n": 9
+    },
+    "hoy": {
+     "median": 2250,
+     "min": 1680,
+     "n": 4
+    }
+   }
   }
+ },
+ "levels": {
+  "budsjett": "nederste tredjedel",
+  "middels": "midterste tredjedel",
+  "hoy": "øverste tredjedel"
  }
 }

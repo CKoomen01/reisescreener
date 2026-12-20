@@ -1,7 +1,7 @@
 // Reisescreener – tilstand, URL og hendelser.
 
 import { lastAlt } from "./data.js";
-import { HELG, vurderSted, sorter, regnPakke, aaret, maanederISok, tolvMnd, egneDatoer, FLYPLASSER } from "./pakke.js";
+import { HELG, HOTELLNIVAA, vurderSted, sorter, regnPakke, aaret, maanederISok, tolvMnd, egneDatoer, FLYPLASSER } from "./pakke.js";
 import { forside, kort, detalj, statusTekst, bunnStatus, tomtilstand, kreditering } from "./visning.js";
 import { mndKort, delMnd, tall, isoDato } from "./format.js";
 
@@ -22,7 +22,7 @@ function sesongNaa() {
 
 const STANDARD = {
   naar: sesongNaa(), lengde: "helg", helg: "billigst", typer: [], regioner: [], fra: ["BGO"],
-  reisende: 2, rom: 1, stjerner: 3, budsjett: null, direkte: false, sort: "pris", nivaa: "mid",
+  reisende: 2, rom: 1, hotell: "middels", budsjett: null, direkte: false, sort: "pris", nivaa: "mid",
   opphold: false, // false = totalpris er fly + hotell
   ung: false,     // true = Under 26 / student (data/rabatter.json)
 
@@ -50,7 +50,7 @@ function tilUrl() {
   if (sok.fra.join() !== S.fra.join()) q.set("fra", sok.fra.join(","));
   if (sok.reisende !== S.reisende) q.set("r", sok.reisende);
   if (sok.rom !== S.rom) q.set("rom", sok.rom);
-  if (sok.stjerner !== S.stjerner) q.set("stj", sok.stjerner);
+  if (sok.hotell !== S.hotell) q.set("hotell", sok.hotell);
   if (sok.budsjett) q.set("maks", sok.budsjett);
   if (sok.direkte) q.set("direkte", "1");
   if (sok.sort !== S.sort) q.set("sort", sok.sort);
@@ -60,6 +60,13 @@ function tilUrl() {
   if (aapen && detaljMnd) q.set("mnd", detaljMnd);
   const s = q.toString().replace(/%2C/g, ",").replace(/%3A/g, ":");
   return location.pathname + location.search + (s ? `#${s}` : "");
+}
+
+// Gamle lenker med stjerner (stj=2–5): 2 → budsjett, 3 → middels, 4–5 → høy.
+function fraStjerner(stj) {
+  const n = parseInt(stj, 10);
+  if (!Number.isFinite(n)) return STANDARD.hotell;
+  return n <= 2 ? "budsjett" : n === 3 ? "middels" : "hoy";
 }
 
 function fraUrl() {
@@ -80,7 +87,7 @@ function fraUrl() {
     fra: liste("fra").filter((f) => FLYPLASSER[f]),
     reisende: heltall("r", 1, 6, STANDARD.reisende),
     rom: heltall("rom", 1, 3, STANDARD.rom),
-    stjerner: heltall("stj", 2, 5, STANDARD.stjerner),
+    hotell: HOTELLNIVAA[q.get("hotell")] ? q.get("hotell") : fraStjerner(q.get("stj")),
     budsjett: q.get("maks") ? heltall("maks", 1000, 10000000, null) : null,
     direkte: q.get("direkte") === "1",
     sort: ["pris", "vaer", "verdi"].includes(q.get("sort")) ? q.get("sort") : STANDARD.sort,
@@ -133,7 +140,7 @@ function visSkjema() {
   sett("typer", (v) => sok.typer.includes(v));
   sett("regioner", (v) => (v === "" ? !sok.regioner.length : sok.regioner.includes(v)));
   sett("fra", (v) => sok.fra.includes(v));
-  $$(`[data-felt="stjerner"] button`).forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.v) === sok.stjerner)));
+  $$(`[data-felt="hotell"] button`).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.v === sok.hotell)));
   $("#ut-reisende").value = sok.reisende;
   $("#ut-rom").value = sok.rom;
   if (document.activeElement !== $("#budsjett")) $("#budsjett").value = sok.budsjett ? tall(sok.budsjett) : "";
@@ -141,7 +148,7 @@ function visSkjema() {
   const sammendrag = [
     `${sok.reisende} ${sok.reisende === 1 ? "voksen" : "voksne"}`,
     `${sok.rom} rom`,
-    `${sok.stjerner}★`,
+    `hotell ${HOTELLNIVAA[sok.hotell].navn.toLowerCase()}`,
     sok.budsjett ? `maks ${tall(sok.budsjett)} kr` : null,
     sok.direkte ? "direkte" : null,
   ].filter(Boolean).join(" · ");
@@ -180,8 +187,8 @@ function koblSkjema() {
       sok.opphold = v === "med";
     } else if (felt === "ung") {
       sok.ung = v === "ja";
-    } else if (felt === "stjerner") {
-      sok.stjerner = Number(v);
+    } else if (felt === "hotell") {
+      sok.hotell = HOTELLNIVAA[v] ? v : STANDARD.hotell;
     } else if (felt === "regioner" && v === "") {
       sok.regioner = [];
     } else {
