@@ -12,15 +12,14 @@ permissions:
   pages: write
   id-token: write
 
-concurrency:
-  group: reisescreener
-  cancel-in-progress: false
-
 jobs:
   oppdater:
     if: github.event_name != 'push'
     runs-on: ubuntu-latest
     timeout-minutes: 180
+    concurrency:
+      group: reisescreener-data
+      cancel-in-progress: false
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -46,6 +45,9 @@ jobs:
     needs: oppdater
     if: always()
     runs-on: ubuntu-latest
+    concurrency:
+      group: reisescreener-pages
+      cancel-in-progress: false
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
