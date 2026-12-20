@@ -14,18 +14,21 @@
   },
   "hotell": {
    "ok": true,
-   "cities": 53,
-   "checked": 1333,
-   "noOffer": 361,
+   "cities": 93,
+   "checked": 1674,
+   "checkedWeekend": 531,
+   "checkedWeekday": 1143,
+   "cityMonthsWeekday": 208,
+   "noOffer": 191,
    "errors": 0,
-   "calls": 1798,
+   "calls": 1939,
    "minutes": 35.0,
-   "fullRoundCalls": 3816,
+   "fullRoundCalls": 13296,
    "missingCities": [],
    "missingReasons": {},
    "stopped": false,
    "timeUp": true,
-   "at": "2026-12-20T19:15:57Z"
+   "at": "2026-12-20T20:30:21Z"
   },
   "katalog": {
    "ok": true,
@@ -42,5 +45,5 @@
    "at": "2026-12-20T20:03:12Z"
   }
  },
- "updated": "2026-12-20T20:03:12Z"
+ "updated": "2026-12-20T20:30:21Z"
 }
