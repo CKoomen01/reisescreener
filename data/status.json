@@ -1,0 +1,36 @@
+{
+ "sources": {
+  "fly": {
+   "ok": true,
+   "routes": 69,
+   "checked": 1266,
+   "errors": 0,
+   "calls": 171,
+   "units": 120,
+   "minutes": 7.3,
+   "source": "Kiwi.com",
+   "note": null,
+   "at": "2026-12-20T12:33:18Z"
+  },
+  "hotell": {
+   "ok": true,
+   "cities": 0,
+   "checked": 0,
+   "noOffer": 0,
+   "errors": 0,
+   "calls": 8,
+   "minutes": 3.6,
+   "fullRoundCalls": 288,
+   "missingCities": [
+    "barcelona",
+    "chamonix",
+    "dubrovnik",
+    "las-palmas",
+    "praha"
+   ],
+   "stopped": false,
+   "at": "2026-12-20T12:27:59Z"
+  }
+ },
+ "updated": "2026-12-20T12:33:18Z"
+}

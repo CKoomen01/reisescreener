@@ -1,0 +1,247 @@
+// HTML for forside, kort og detaljvisning.
+
+import { esc, kr, tall, desimal, periode, ukedag, alder, mndLang, delMnd, varighet, tidspunkt } from "./format.js";
+import { FLYPLASSER, LENGDER, AARSTIDER, egneDatoer, hotellForslag } from "./pakke.js";
+import { aarsgraf } from "./graf.js";
+
+const TYPENAVN = { storby: "Storby", strand: "Strand", natur: "Natur", ski: "Ski", kultur: "Kultur" };
+const SESONGORD = ["Frarådes", "Greit", "Bra", "Best"];
+
+const hjerte = (paa) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z"/></svg><span class="sr">${paa ? "Fjern fra lagret" : "Lagre"}</span>`;
+const pil = `<svg class="pil" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>`;
+
+const bilde = (sted, i = 0) => sted.images?.[i] ?? null;
+
+export function kreditering(b) {
+  if (!b) return "";
+  return `Foto: <a href="${esc(b.source)}" target="_blank" rel="noopener">${esc(b.credit || "ukjent")}</a>, ${esc(b.license || "")}`;
+}
+
+function belop(p) {
+  if (p.total == null) return `<span class="belop mangler">Pris kommer</span>`;
+  return `<span class="belop">${p.ca ? `<small>ca.</small>` : ""}${tall(p.total)}<span class="valuta">kr</span></span>${p.hotellMangler ? `<span class="uten-hotell">uten hotell</span>` : ""}`;
+}
+
+function naarTekst(p, sok) {
+  const deler = [];
+  if (p.fly) deler.push(`Fra ${FLYPLASSER[p.fly.fra] ?? p.fly.fra}`);
+  if (p.ut) deler.push(`${ukedag(p.ut)} ${periode(p.ut, p.hjem)}`);
+  else deler.push(mndLang(delMnd(p.mnd).mnd));
+  deler.push(`${p.netter} netter`);
+  return deler.join(" · ");
+}
+
+function fordeling(p) {
+  const { fly, hotell, opphold } = p.deler;
+  if (p.total == null) return "";
+  const pst = (x) => (((x ?? 0) / p.total) * 100).toFixed(1);
+  return `<div class="fordeling">
+    <div class="fordeling-strek" aria-hidden="true"><i class="d-fly" style="width:${pst(fly)}%"></i><i class="d-hotell" style="width:${pst(hotell)}%"></i><i class="d-opphold" style="width:${pst(opphold)}%"></i></div>
+    <dl><div><dt>Fly</dt><dd>${tall(fly)}</dd></div><div><dt>Hotell</dt><dd>${hotell == null ? "mangler pris" : tall(hotell)}</dd></div><div><dt>Opphold</dt><dd>${tall(opphold)}</dd></div></dl>
+  </div>`;
+}
+
+function vaerKort(p) {
+  const k = p.klima;
+  if (!k) return "";
+  const deler = [`${Math.round(k.tmax)}°`];
+  if (k.sunHours != null) deler.push(`${desimal(k.sunHours, 0)} t sol`);
+  if (k.sea != null) deler.push(`sjø ${Math.round(k.sea)}°`);
+  return deler.join(" · ");
+}
+
+// ---------- Forside ----------
+
+export function forside(treff, sok, data) {
+  const t = treff[0];
+  if (!t) return { bilde: null, html: "", kred: "" };
+  const s = t.sted, p = t.pakke, b = bilde(s);
+  const L = egneDatoer(sok) ? `${egneDatoer(sok).netter} netter` : LENGDER[sok.lengde]?.navn;
+  const naar = sok.naar.startsWith("mnd:") || sok.naar.startsWith("dato:") ? mndLang(delMnd(p.mnd).mnd) : AARSTIDER[sok.naar]?.navn.toLowerCase();
+  const html = `
+    <p class="overline">${esc(L)} · ${esc(naar)} · ${sok.reisende} ${sok.reisende === 1 ? "person" : "personer"}</p>
+    <h1 class="forside-navn"><a href="#" data-aapne="${esc(s.id)}">${esc(s.name)}</a></h1>
+    <p class="forside-linje">${esc(s.tagline ?? "")}</p>
+    <p class="forside-pris">${p.total != null ? `${p.ca ? "ca. " : ""}${tall(p.total)} kr <span>totalt · ${esc(naarTekst(p))}</span>` : `<span>Priser hentes i natt</span>`}</p>
+    <a class="forside-knapp" href="#" data-aapne="${esc(s.id)}">Se pakken ${pil}</a>`;
+  return { bilde: b, html, kred: b ? kreditering(b) : "" };
+}
+
+// ---------- Kort ----------
+
+export function kort(t, nr, lagret) {
+  const s = t.sted, p = t.pakke, b = bilde(s);
+  const paa = lagret.has(s.id);
+  return `<li class="kort" style="--i:${Math.min(nr, 12)}">
+    <a class="kort-lenke" href="#" data-aapne="${esc(s.id)}">
+      <figure class="kort-bilde">${b ? `<img src="${esc(b.thumb || b.url)}" alt="${esc(b.alt || s.name)}" loading="lazy" decoding="async">` : ""}</figure>
+      <div class="kort-tekst">
+        <p class="kort-meta"><span class="nr">${String(nr).padStart(2, "0")}</span><span>${esc(s.country)}</span><span class="vaer">${vaerKort(p)}</span></p>
+        <h3 class="kort-navn">${esc(s.name)}</h3>
+        <p class="kort-linje">${esc(s.tagline ?? "")}</p>
+        <p class="kort-pris">${belop(p)}</p>
+        ${fordeling(p)}
+        <p class="kort-naar">${esc(naarTekst(p))}${p.sesong === 3 ? ` <span class="merke">Beste sesong</span>` : ""}</p>
+      </div>
+    </a>
+    <button type="button" class="hjerte${paa ? " paa" : ""}" data-lagre="${esc(s.id)}" aria-pressed="${paa}">${hjerte(paa)}</button>
+  </li>`;
+}
+
+// ---------- Detalj ----------
+
+function flyLinje(p, sted, sok) {
+  const f = p.fly;
+  if (!f) return `<div class="post"><div class="post-hode"><h4>Fly</h4><span class="post-sum">–</span></div><p class="post-info">Ingen flypris funnet for valgene${sok.direkte ? " (bare direkte)" : ""}.</p></div>`;
+  const stopp = f.stopp === 0 ? "direkte" : f.stopp == null ? "" : `${f.stopp} stopp`;
+  const info = [f.selskap, stopp, varighet(f.minutter)].filter(Boolean).join(" · ");
+  const alt = p.flyAlternativer.length
+    ? `<p class="post-alt">Andre: ${p.flyAlternativer.map((a) => `${FLYPLASSER[a.fra] ?? a.fra} ${tall(a.pris * sok.reisende)}`).join(" · ")}</p>`
+    : "";
+  return `<div class="post">
+    <div class="post-hode"><h4>Fly <span>${esc(f.fra)} – ${esc(sted.airports?.[0] ?? "")}</span></h4><span class="post-sum">${p.flyCa ? "ca. " : ""}${tall(p.deler.fly)}</span></div>
+    <p class="post-info">${p.ut ? `${ukedag(p.ut)} ${periode(p.ut, p.hjem)}` : ""}${info ? ` · ${esc(info)}` : ""}</p>
+    <p class="post-regn">${sok.reisende} × ${kr(f.pris)} · <span class="alder">${alder(f.sjekket)}</span>${f.ca ? ` · pris fra ${mndLang(delMnd(f.mndBrukt).mnd)}` : ""}</p>
+    ${alt}
+  </div>`;
+}
+
+function hotellLinje(p, sted, sok, data) {
+  const h = p.hotell;
+  if (!h) return `<div class="post"><div class="post-hode"><h4>Hotell</h4><span class="post-sum mangler-pris">mangler pris</span></div><p class="post-info">Hotell mangler pris. Totalen er fly + opphold.</p></div>`;
+  const forslag = hotellForslag(data.hotell, sted, p.mnd, sok.stjerner);
+  const liste = forslag.length
+    ? `<ul class="hoteller">${forslag.map((x) => `<li><a href="${esc(x.url)}" target="_blank" rel="noopener"><span class="h-navn">${esc(x.name)}</span><span class="h-info">${"★".repeat(x.stars ?? 0)} · ${desimal(x.rating, 1)}/5${x.reviews ? ` · ${tall(x.reviews)} omtaler` : ""}</span><span class="h-pris">${kr(x.price)}/natt</span></a></li>`).join("")}</ul>`
+    : "";
+  return `<div class="post">
+    <div class="post-hode"><h4>Hotell <span>${h.stjerner}★${h.annenKlasse ? " (nærmeste klasse)" : ""}</span></h4><span class="post-sum">${h.ca ? "ca. " : ""}${tall(p.deler.hotell)}</span></div>
+    <p class="post-regn">${kr(h.pris)} per natt × ${p.netter} netter × ${sok.rom} rom · typisk pris i klassen</p>
+    ${liste}
+  </div>`;
+}
+
+function oppholdLinje(p, sok) {
+  const o = p.opphold;
+  if (o.perDag == null) return "";
+  return `<div class="post">
+    <div class="post-hode"><h4>Opphold</h4><span class="post-sum">${tall(p.deler.opphold)}</span></div>
+    <div class="nivaa" role="radiogroup" aria-label="Nivå">
+      <button type="button" data-nivaa="low" aria-pressed="${o.nivaa === "low"}">Nøktern ${o.lav != null ? kr(o.lav) : ""}</button>
+      <button type="button" data-nivaa="mid" aria-pressed="${o.nivaa === "mid"}">Vanlig ${o.vanlig != null ? kr(o.vanlig) : ""}</button>
+    </div>
+    <p class="post-regn">${kr(o.perDag)} × ${sok.reisende} pers. × ${p.netter + 1} dager · mat, lokaltransport og inngang</p>
+  </div>`;
+}
+
+function klimaBlokk(p) {
+  const k = p.klima;
+  if (!k) return "";
+  const m = mndLang(delMnd(p.mnd).mnd);
+  const tall4 = [
+    [`${Math.round(k.tmax)}°`, `dag · natt ${Math.round(k.tmin)}°`],
+    k.sunHours != null ? [`${desimal(k.sunHours, 0)} t`, "sol per dag"] : null,
+    k.rainDays != null ? [`${Math.round(k.rainDays)}`, "dager med regn"] : null,
+    k.sea != null ? [`${Math.round(k.sea)}°`, "i sjøen"] : null,
+  ].filter(Boolean);
+  return `<section class="klima">
+    <h3 class="seksjon-tittel">Vær i ${m} <span>${SESONGORD[p.sesong] ?? ""} sesong</span></h3>
+    <dl class="klima-tall">${tall4.map(([v, t]) => `<div><dd>${v}</dd><dt>${t}</dt></div>`).join("")}</dl>
+  </section>`;
+}
+
+function prisnivaa(p) {
+  const f = p.fly;
+  if (!f?.nivaa && !f?.typisk) return "";
+  const ord = { lav: "lavt", normal: "normalt", "høy": "høyt" }[f.nivaa];
+  return `<p class="nivaa-linje">${ord ? `Google Flights: prisnivået er <strong class="niv-${esc(f.nivaa)}">${ord}</strong> for ruten.` : ""}${f.typisk ? ` Vanlig ${tall(f.typisk[0])}–${kr(f.typisk[1])} per person.` : ""}</p>`;
+}
+
+function lenker(p, sted, sok) {
+  const ut = [];
+  if (p.fly && p.ut && p.hjem) {
+    const q = `Flights from ${p.fly.fra} to ${sted.airports[0]} on ${p.ut} through ${p.hjem}`;
+    ut.push(`<a class="ut-lenke" href="https://www.google.com/travel/flights?q=${encodeURIComponent(q)}&curr=NOK&hl=no" target="_blank" rel="noopener">Fly på Google Flights ${pil}</a>`);
+  }
+  if (p.ut && p.hjem) {
+    const b = new URLSearchParams({ ss: `${sted.name}, ${sted.country}`, checkin: p.ut, checkout: p.hjem, group_adults: sok.reisende, no_rooms: sok.rom, group_children: 0, selected_currency: "NOK" });
+    ut.push(`<a class="ut-lenke" href="https://www.booking.com/searchresults.no.html?${b}" target="_blank" rel="noopener">Hotell på Booking ${pil}</a>`);
+  }
+  return ut.length ? `<div class="ut-lenker">${ut.join("")}</div>` : "";
+}
+
+export function detalj(sted, p, aar, sok, data, lagret) {
+  const bilder = sted.images ?? [];
+  const b0 = bilder[0];
+  const paa = lagret.has(sted.id);
+  const m = mndLang(delMnd(p.mnd).mnd);
+  const aarTall = delMnd(p.mnd).aar;
+  return `
+  <div class="detalj-verktoy">
+    <button type="button" class="lukk" data-lukk>${pil.replace('class="pil"', 'class="pil tilbake"')} Alle reisemål</button>
+    <div class="verktoy-hoyre">
+      <button type="button" class="del" data-del>Del</button>
+      <button type="button" class="hjerte stor${paa ? " paa" : ""}" data-lagre="${esc(sted.id)}" aria-pressed="${paa}">${hjerte(paa)}</button>
+    </div>
+  </div>
+
+  <header class="d-hode">
+    <p class="overline">${esc(sted.country)} · ${esc(sted.region)} · ${(sted.types ?? []).map((t) => TYPENAVN[t] ?? t).join(", ")}</p>
+    <h2 id="detalj-navn" class="d-navn">${esc(sted.name)}</h2>
+    <p class="d-linje">${esc(sted.tagline ?? "")}</p>
+  </header>
+
+  <figure class="galleri">
+    <div class="galleri-hoved">${b0 ? `<img id="galleri-img" src="${esc(b0.url)}" alt="${esc(b0.alt || sted.name)}">` : ""}</div>
+    <figcaption id="galleri-kred">${kreditering(b0)}</figcaption>
+    ${bilder.length > 1 ? `<div class="galleri-rad">${bilder.map((b, i) => `<button type="button" data-bilde="${i}" aria-pressed="${i === 0}" aria-label="Bilde ${i + 1}"><img src="${esc(b.thumb || b.url)}" alt="" loading="lazy"></button>`).join("")}</div>` : ""}
+  </figure>
+
+  <div class="d-oppslag">
+    <div class="d-venstre">
+      <p class="d-om">${esc(sted.about ?? "")}</p>
+      ${sted.highlights?.length ? `<section><h3 class="seksjon-tittel">Ikke gå glipp av</h3><ol class="hoydepunkt">${sted.highlights.map((h) => `<li>${esc(h)}</li>`).join("")}</ol></section>` : ""}
+      ${klimaBlokk(p)}
+    </div>
+
+    <aside class="pakken" aria-label="Pakken">
+      <p class="pakken-hode"><span>Pakken</span><span>${m} ${aarTall} · ${sok.reisende} ${sok.reisende === 1 ? "person" : "pers."} · ${sok.rom} rom · ${p.netter} netter</span></p>
+      ${flyLinje(p, sted, sok)}
+      ${hotellLinje(p, sted, sok, data)}
+      ${oppholdLinje(p, sok)}
+      <div class="pakken-total">
+        <span>Totalt</span>
+        <span class="pakken-belop">${p.total != null ? `${p.ca ? "<small>ca.</small>" : ""}${tall(p.total)}<span class="valuta">kr</span>` : "–"}</span>
+      </div>
+      ${p.perPerson != null && sok.reisende > 1 ? `<p class="pakken-pp">${kr(p.perPerson)} per person</p>` : ""}
+      ${lenker(p, sted, sok)}
+    </aside>
+  </div>
+
+  <section class="d-aar">
+    <h3 class="seksjon-tittel">Når er det billigst? <span>Totalpris for samme pakke, tusen kr. Trykk på en måned.</span></h3>
+    ${aarsgraf(aar, p.mnd)}
+    <p class="graf-forklaring"><span class="fk-billig"></span>billigst <span class="fk-ca"></span>ca. (nærmeste måned) <span class="fk-sesong"><i class="paa"></i><i class="paa"></i><i></i></span>sesong, tre er best</p>
+    ${prisnivaa(p)}
+  </section>
+
+  `;
+}
+
+export function statusTekst(data) {
+  const t = data.status?.updated ?? data.fly?.updated ?? data.hotell?.updated;
+  if (!t) return "";
+  return `Priser oppdatert ${tidspunkt(t)}`;
+}
+
+export function bunnStatus(data) {
+  const deler = [];
+  if (data.fly?.updated) deler.push(`Fly: ${tidspunkt(data.fly.updated)}${data.fly.routes ? `, ${Object.keys(data.fly.routes).length} ruter` : ""}`);
+  if (data.hotell?.updated) deler.push(`Hotell: ${tidspunkt(data.hotell.updated)}, ${Object.keys(data.hotell.cities).length} byer`);
+  if (data.historikk?.since) deler.push(`Prislogg siden ${periode(data.historikk.since)} ${data.historikk.since.slice(0, 4)}`);
+  if (data.eksempel) deler.push(`<strong>Eksempeldata – ikke ekte priser.</strong>`);
+  return deler.join("<br>") || "Ingen prisdata ennå.";
+}
+
+export function tomtilstand(tittel, tekst) {
+  return `<li class="tom"><h3>${tittel}</h3><p>${tekst}</p></li>`;
+}

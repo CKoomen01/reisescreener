@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Reisescreener</title>
+  <meta name="description" content="Hvor skal vi reise? Fly, hotell og opphold for reisemål i Europa, regnet sammen og oppdatert daglig.">
+  <meta name="theme-color" content="#121212">
+  <link rel="icon" href="assets/ikoner/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://upload.wikimedia.org">
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Schibsted+Grotesk:ital,wght@0,400..800;1,400..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/stil.css">
+  <script type="module" src="assets/js/app.js"></script>
+</head>
+<body>
+  <header class="topp">
+    <a class="ordmerke" href="./" id="hjem">Reise<span>screener</span></a>
+    <p class="topp-status" id="topp-status"></p>
+    <button type="button" class="topp-lagret" id="knapp-lagret" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z"/></svg>
+      Lagret <span id="antall-lagret">0</span>
+    </button>
+  </header>
+
+  <main>
+    <section class="forside" id="forside" aria-label="Forsidesak">
+      <figure class="forside-bilde">
+        <img id="forside-img" alt="" decoding="async" fetchpriority="high">
+      </figure>
+      <div class="forside-tekst" id="forside-tekst"></div>
+      <p class="forside-kred" id="forside-kred"></p>
+    </section>
+
+    <form class="sok" id="sok" autocomplete="off" aria-label="Hva vil dere?">
+      <h2 class="sok-tittel">Hva vil dere?</h2>
+
+      <fieldset class="rad" data-felt="naar">
+        <legend>Når</legend>
+        <div class="valg">
+          <button type="button" data-v="vinter">Vinter</button>
+          <button type="button" data-v="var">Vår</button>
+          <button type="button" data-v="sommer">Sommer</button>
+          <button type="button" data-v="host">Høst</button>
+          <button type="button" data-v="egen">Måned eller datoer</button>
+        </div>
+        <div class="egen-tid" id="egen-tid" hidden>
+          <div class="valg valg-mnd" id="valg-mnd"></div>
+          <div class="datoer">
+            <label>Ut <input type="date" id="dato-ut"></label>
+            <label>Hjem <input type="date" id="dato-hjem"></label>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="rad" data-felt="lengde">
+        <legend>Hvor lenge</legend>
+        <div class="valg">
+          <button type="button" data-v="helg">Helgetur</button>
+          <button type="button" data-v="langhelg">Langhelg</button>
+          <button type="button" data-v="uke">Ukesferie</button>
+          <button type="button" data-v="touker">To uker</button>
+        </div>
+      </fieldset>
+
+      <fieldset class="rad" data-felt="typer" data-flere>
+        <legend>Type</legend>
+        <div class="valg">
+          <button type="button" data-v="storby">Storby</button>
+          <button type="button" data-v="strand">Strand</button>
+          <button type="button" data-v="natur">Natur og landsbygd</button>
+          <button type="button" data-v="ski">Ski</button>
+          <button type="button" data-v="kultur">Kultur</button>
+        </div>
+      </fieldset>
+
+      <fieldset class="rad" data-felt="regioner" data-flere>
+        <legend>Hvor</legend>
+        <div class="valg" id="valg-region">
+          <button type="button" data-v="" class="alle">Hele Europa</button>
+        </div>
+      </fieldset>
+
+      <fieldset class="rad" data-felt="fra" data-flere>
+        <legend>Fra</legend>
+        <div class="valg">
+          <button type="button" data-v="OSL">Oslo</button>
+          <button type="button" data-v="BGO">Bergen</button>
+          <button type="button" data-v="SVG">Stavanger</button>
+          <button type="button" data-v="TRD">Trondheim</button>
+          <button type="button" data-v="TOS">Tromsø</button>
+        </div>
+      </fieldset>
+
+      <details class="flere" id="flere">
+        <summary><span class="rad-etikett">Mer</span> <span id="flere-sammendrag"></span></summary>
+        <div class="flere-innhold">
+          <div class="teller" data-felt="reisende">
+            <span class="rad-etikett">Reisende</span>
+            <button type="button" data-steg="-1" aria-label="Færre reisende">−</button>
+            <output id="ut-reisende">2</output>
+            <button type="button" data-steg="1" aria-label="Flere reisende">+</button>
+          </div>
+          <div class="teller" data-felt="rom">
+            <span class="rad-etikett">Rom</span>
+            <button type="button" data-steg="-1" aria-label="Færre rom">−</button>
+            <output id="ut-rom">1</output>
+            <button type="button" data-steg="1" aria-label="Flere rom">+</button>
+          </div>
+          <fieldset class="rad smal" data-felt="stjerner">
+            <legend>Hotell</legend>
+            <div class="valg">
+              <button type="button" data-v="2">2★</button>
+              <button type="button" data-v="3">3★</button>
+              <button type="button" data-v="4">4★</button>
+              <button type="button" data-v="5">5★</button>
+            </div>
+          </fieldset>
+          <label class="budsjett">
+            <span class="rad-etikett">Maks totalt</span>
+            <input type="text" inputmode="numeric" id="budsjett" placeholder="ingen grense">
+            <span class="enhet">kr</span>
+          </label>
+          <label class="bryter">
+            <input type="checkbox" id="direkte">
+            <span>Bare direktefly</span>
+          </label>
+        </div>
+      </details>
+    </form>
+
+    <section class="resultater" id="resultater" aria-live="polite">
+      <header class="res-topp">
+        <h2 class="res-antall" id="res-antall"></h2>
+        <div class="sortering" role="tablist" aria-label="Sorter">
+          <button type="button" data-sort="pris" role="tab">Billigst</button>
+          <button type="button" data-sort="vaer" role="tab">Best vær</button>
+          <button type="button" data-sort="verdi" role="tab">Best verdi</button>
+        </div>
+      </header>
+      <ol class="liste" id="liste"></ol>
+    </section>
+  </main>
+
+  <footer class="bunn">
+    <div class="bunn-kol">
+      <h3>Slik regnes prisen</h3>
+      <p>Fly tur–retur per person × reisende, hotellets typiske nattpris i valgt stjerneklasse × netter × rom, og mat og lokaltransport per person per dag. «ca.» betyr at prisen er lånt fra nærmeste måned eller en annen turlengde.</p>
+    </div>
+    <div class="bunn-kol">
+      <h3>Kilder</h3>
+      <p id="bunn-kilder">Flypriser: Google Flights. Hotell: TripAdvisor via Xotelo. Klima: Open-Meteo. Bilder: Wikimedia Commons, fotograf og lisens står ved hvert bilde.</p>
+    </div>
+    <div class="bunn-kol">
+      <h3>Data</h3>
+      <p id="bunn-status"></p>
+    </div>
+  </footer>
+
+  <div class="detalj" id="detalj" hidden role="dialog" aria-modal="true" aria-labelledby="detalj-navn">
+    <div class="detalj-innhold" id="detalj-innhold"></div>
+  </div>
+
+  <div class="melding" id="melding" role="status" hidden></div>
+</body>
+</html>

@@ -1,0 +1,198 @@
+# Reisescreener – felles spesifikasjon
+
+Denne fila er kontrakten mellom datainnhentingen (`kode/`) og nettsiden (`index.html` + `assets/`).
+Alle agenter/skript følger den. Endringer i formatet skal skrives inn her først.
+
+## Brukerens valg (låst)
+
+- Avreise: alle store norske flyplasser – `OSL`, `BGO`, `SVG`, `TRD`, `TOS`. Velges i filter.
+- Reisemål: **bare Europa** (inkl. Kanariøyene, Madeira, Azorene, Kypros, Island). Rundt 50 steder i første versjon (flere kan legges til senere).
+- Første versjon (kuttet 2026-12-20 for fart): ett bilde per sted, `sea` = null, ingen graf for prisutvikling ennå.
+- Antall reisende og rom velges i siden (1–6 voksne, 1–3 rom). Standard: 2 voksne, 1 rom.
+- Hotellstandard: filter 2–5 stjerner. Standardvalg: billigste hotell med god vurdering (≥ 4,0 av 5).
+- Flypriser: **uten API-nøkler/kontoer**. Kilde: Kiwi.com sin åpne MCP-server (Google Flights krever signatur siden aug. 2026). `level`/`typicalRange` regnes av oss fra egen historikk (`level` er null de første 14 dagene). Fly må kjøres før hotell, ikke parallelt (felles historikk.json).
+- Ferier: årstider + egne datoer. Vinter = des–feb, vår = mar–mai, sommer = jun–aug, høst = sep–nov.
+- Pakker: regelbasert (ingen AI i siden).
+- Stil: reisemagasin – store bilder i full bredde, kraftig typografi, rolige farger.
+- Historikk: egen daglig logg fra 2026-12-20 + Google Flights sitt prisnivå (lav/normal/høy) og laveste pris per måned de neste 12 månedene.
+- Bilder: Wikimedia Commons, med fotograf og lisens.
+- Språk i siden: norsk bokmål. Navnet «Emma» staves med én m.
+- Repo: offentlig `CKoomen01/reisescreener`, GitHub Pages fra `main` (rot). Daglig GitHub Actions-jobb.
+
+## Mapper
+
+```
+Reisescreener/
+  index.html              nettsiden (det Emma åpner via lenken)
+  assets/css/             stil
+  assets/js/              JavaScript-moduler (ingen byggesteg, vanlige ES-moduler)
+  assets/ikoner/          favicon o.l.
+  data/                   JSON som nettsiden leser (skrives av kode/)
+  data/eksempel/          små eksempelfiler for utvikling av siden
+  kode/felles/            delte Python-hjelpere (lagring, valuta)
+  kode/katalog/           reisemålskatalog, klima, bilder
+  kode/fly/               flypriser
+  kode/hotell/            hotellpriser
+  kode/daglig.py          kjører alt i riktig rekkefølge (brukes av Actions)
+  .github/workflows/      daglig jobb
+```
+
+Python 3.11+ (lokalt 3.14). Alle skript kjøres fra repo-roten, f.eks. `python kode/fly/hent_fly.py`.
+Ingen filnavn med æøå. Ingen nøkler i koden.
+
+## Turlengder
+
+| id       | Navn i siden | Netter | Flysøk                               |
+|----------|--------------|--------|---------------------------------------|
+| `helg`   | Helgetur     | 2–3    | fredag → søndag/mandag                |
+| `uke`    | Ukesferie    | 7      | lørdag/søndag → lørdag/søndag (7 n.)  |
+
+Siden lar deg også velge «Langhelg» (4 netter, bruker `helg`-flypris) og «To uker» (14 netter, bruker `uke`-flypris).
+
+## Typer (filter)
+
+`storby`, `strand`, `natur` (landsbygd, fjell, øyer, vin), `ski`, `kultur`. Et sted kan ha flere.
+
+## Regioner (filter)
+
+`Norden`, `Britiske øyer`, `Vest-Europa`, `Sentral-Europa`, `Øst-Europa`, `Iberia`, `Italia og Malta`,
+`Hellas og Kypros`, `Balkan og Tyrkia`, `Atlanterhavsøyene` (Kanariøyene, Madeira, Azorene, Island regnes til Norden).
+
+Tyrkia: bare den europeiske delen er strengt Europa, men Antalya/Istanbul tas med under `Balkan og Tyrkia`.
+
+## data/destinasjoner.json  (skrives av kode/katalog/)
+
+```json
+{
+  "generated": "2026-12-20",
+  "destinations": [
+    {
+      "id": "lisboa",
+      "name": "Lisboa",
+      "country": "Portugal",
+      "countryCode": "PT",
+      "region": "Iberia",
+      "lat": 38.72, "lon": -9.14,
+      "airports": ["LIS"],
+      "types": ["storby", "kultur", "strand"],
+      "tripLengths": ["helg", "uke"],
+      "tagline": "Bakker, trikk 28 og fado i Alfama.",
+      "about": "2–3 setninger med konkrete fakta. Ingen superlativer, ingen «perle», «skjult skatt», «noe for enhver smak».",
+      "highlights": ["Alfama", "Belém", "Sintra (dagstur)"],
+      "season": {"1": 2, "2": 2, "3": 3, "4": 3, "5": 3, "6": 3, "7": 2, "8": 2, "9": 3, "10": 3, "11": 2, "12": 2},
+      "climate": {"1": {"tmax": 15.0, "tmin": 8.6, "rainDays": 10, "sunHours": 5.0, "sea": 15}},
+      "dailySpend": {"low": 550, "mid": 900},
+      "images": [
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/…/1280px-….jpg",
+          "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/…/640px-….jpg",
+          "credit": "Fotografens navn",
+          "license": "CC BY-SA 4.0",
+          "source": "https://commons.wikimedia.org/wiki/File:….jpg",
+          "alt": "Kort norsk beskrivelse av bildet"
+        }
+      ]
+    }
+  ]
+}
+```
+
+- `season`: 0 = frarådes, 1 = greit, 2 = bra, 3 = best. Nøkkel er månedsnummer som streng.
+- `climate`: månedsnormaler (Open-Meteo, 2015–2024). `sea` (havtemperatur °C) er `null` for innlandssteder.
+- `dailySpend`: kroner **per person per døgn** til mat, lokaltransport og inngang (ikke hotell). `low` = nøktern, `mid` = vanlig.
+- `images`: 3–5 bilder, liggende format, `url` 1280 px og `thumb` 640 px bredde. Første bilde er hovedbilde.
+
+## data/fly.json  (skrives av kode/fly/)
+
+Pris er **per person, tur–retur, NOK**, økonomi, 1 håndbagasje.
+
+```json
+{
+  "updated": "2026-12-20T05:10:00Z",
+  "currency": "NOK",
+  "source": "Google Flights",
+  "origins": ["OSL", "BGO", "SVG", "TRD", "TOS"],
+  "routes": {
+    "OSL-LIS": {
+      "direct": true,
+      "level": "lav",
+      "typicalRange": [1800, 3200],
+      "months": {
+        "2027-03": {
+          "helg": {"price": 1890, "out": "2027-03-12", "back": "2027-03-14", "stops": 0, "airline": "Norwegian", "durationMin": 260, "checked": "2026-12-20"},
+          "uke":  {"price": 2450, "out": "2027-03-06", "back": "2027-03-13", "stops": 0, "airline": "Norwegian", "durationMin": 260, "checked": "2026-12-19"}
+        }
+      }
+    }
+  }
+}
+```
+
+- Ruten er nøkkel `ORIGIN-DEST` med destinasjonens primære flyplass (`airports[0]`).
+- `months` dekker de neste 12 månedene der data finnes. Manglende måned = ikke sjekket ennå.
+- `level`: `lav` / `normal` / `høy` eller `null` (Google sitt prisnivå for siste søk).
+- `checked`: dato prisen sist ble bekreftet. Siden viser alder.
+
+## data/hotell.json  (skrives av kode/hotell/)
+
+Pris er **per rom per natt, NOK**, for 2 voksne.
+
+```json
+{
+  "updated": "2026-12-20T05:40:00Z",
+  "currency": "NOK",
+  "source": "Xotelo (TripAdvisor)",
+  "cities": {
+    "lisboa": {
+      "byStars": {
+        "2": {"median": 620, "min": 480, "n": 8},
+        "3": {"median": 890, "min": 640, "n": 14},
+        "4": {"median": 1350, "min": 950, "n": 12},
+        "5": {"median": 2900, "min": 2100, "n": 5}
+      },
+      "months": {"2027-03": {"2": 600, "3": 860, "4": 1290, "5": 2800}},
+      "hotels": [
+        {"name": "…", "stars": 3, "rating": 4.5, "reviews": 1234, "price": 780, "month": "2027-03", "url": "https://www.tripadvisor.com/Hotel_Review-…"}
+      ]
+    }
+  }
+}
+```
+
+- `byStars`: siste kjente nivå på tvers av måneder. `months`: median per stjerneklasse per måned der sjekket.
+- `hotels`: opptil 15 konkrete hoteller med god vurdering, brukes i pakkeforslaget.
+
+## data/historikk.json  (oppdateres daglig, legges til – aldri slettes)
+
+```json
+{
+  "since": "2026-12-20",
+  "flights": {"OSL-LIS|2027-03|helg": [["2026-12-20", 1890], ["2026-12-21", 1950]]},
+  "hotels":  {"lisboa|2027-03|3": [["2026-12-20", 860]]}
+}
+```
+
+Én verdi per nøkkel per dag (laveste observerte). Siden bruker dette til «billigst å bestille»-graf når det finnes ≥ 14 dager.
+
+## data/status.json
+
+```json
+{"updated": "…", "sources": {"fly": {"ok": true, "routes": 412, "checked": 1600, "errors": 12}, "hotell": {…}, "katalog": {…}}}
+```
+
+## Pakkeregning i siden (regelbasert)
+
+```
+reisende = R, rom = K, netter = N, dager = N + 1
+fly       = flypris(rute, måned, turlengde) × R
+hotell    = hotellpris(by, måned, stjerner) × N × K
+opphold   = dailySpend[nivå] × R × dager
+total     = fly + hotell + opphold
+```
+
+Billigste avreiseflyplass blant de valgte vises, med de andre som alternativ.
+
+## Tekst
+
+Kort og konkret. Ingen «AI-fyll»: ingen «perle», «skjult skatt», «noe for enhver smak», «pulserende», «sjarmerende»,
+ingen utropstegn i hver setning, ingen emoji-pynt. Tall og stedsnavn heller enn adjektiver.

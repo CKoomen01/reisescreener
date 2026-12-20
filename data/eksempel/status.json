@@ -1,0 +1,19 @@
+{
+ "updated": "2026-12-20T05:45:00Z",
+ "sources": {
+  "fly": {
+   "ok": true,
+   "routes": 60,
+   "checked": 1320,
+   "errors": 3
+  },
+  "hotell": {
+   "ok": true,
+   "cities": 12
+  },
+  "katalog": {
+   "ok": true,
+   "destinations": 12
+  }
+ }
+}

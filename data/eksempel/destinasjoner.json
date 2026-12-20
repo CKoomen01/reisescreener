@@ -1,0 +1,1852 @@
+{
+ "generated": "2026-12-20",
+ "destinations": [
+  {
+   "id": "lisboa",
+   "name": "Lisboa",
+   "country": "Portugal",
+   "countryCode": "PT",
+   "region": "Iberia",
+   "lat": 38.72,
+   "lon": -9.14,
+   "airports": [
+    "LIS"
+   ],
+   "types": [
+    "storby",
+    "kultur",
+    "strand"
+   ],
+   "tripLengths": [
+    "helg",
+    "uke"
+   ],
+   "tagline": "Bakker, trikk 28 og fado i Alfama.",
+   "about": "Hovedstaden ligger på sju åser ved utløpet av Tejo. Trikk 28 går gjennom Graça og Alfama, og Cascais-stranden er 40 minutter unna med tog.",
+   "highlights": [
+    "Alfama",
+    "Belém",
+    "Sintra (dagstur)",
+    "LX Factory"
+   ],
+   "season": {
+    "1": 2,
+    "2": 2,
+    "3": 3,
+    "4": 3,
+    "5": 3,
+    "6": 3,
+    "7": 2,
+    "8": 2,
+    "9": 3,
+    "10": 3,
+    "11": 2,
+    "12": 2
+   },
+   "climate": {
+    "1": {
+     "tmax": 15,
+     "tmin": 8,
+     "rainDays": 10,
+     "sunHours": 5,
+     "sea": 15
+    },
+    "2": {
+     "tmax": 16,
+     "tmin": 9,
+     "rainDays": 9,
+     "sunHours": 6,
+     "sea": 14
+    },
+    "3": {
+     "tmax": 19,
+     "tmin": 11,
+     "rainDays": 8,
+     "sunHours": 7,
+     "sea": 15
+    },
+    "4": {
+     "tmax": 20,
+     "tmin": 12,
+     "rainDays": 9,
+     "sunHours": 8,
+     "sea": 15
+    },
+    "5": {
+     "tmax": 22,
+     "tmin": 14,
+     "rainDays": 6,
+     "sunHours": 10,
+     "sea": 16
+    },
+    "6": {
+     "tmax": 26,
+     "tmin": 17,
+     "rainDays": 2,
+     "sunHours": 11,
+     "sea": 17
+    },
+    "7": {
+     "tmax": 28,
+     "tmin": 18,
+     "rainDays": 1,
+     "sunHours": 12,
+     "sea": 18
+    },
+    "8": {
+     "tmax": 29,
+     "tmin": 19,
+     "rainDays": 1,
+     "sunHours": 11,
+     "sea": 19
+    },
+    "9": {
+     "tmax": 27,
+     "tmin": 18,
+     "rainDays": 4,
+     "sunHours": 9,
+     "sea": 19
+    },
+    "10": {
+     "tmax": 23,
+     "tmin": 15,
+     "rainDays": 8,
+     "sunHours": 7,
+     "sea": 18
+    },
+    "11": {
+     "tmax": 18,
+     "tmin": 11,
+     "rainDays": 10,
+     "sunHours": 5,
+     "sea": 17
+    },
+    "12": {
+     "tmax": 15,
+     "tmin": 9,
+     "rainDays": 11,
+     "sunHours": 5,
+     "sea": 16
+    }
+   },
+   "dailySpend": {
+    "low": 550,
+    "mid": 900
+   },
+   "images": [
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Arco_Triunfal_da_Rua_Augusta_from_Pra%C3%A7a_do_Com%C3%A9rcio_41.jpg/1280px-Arco_Triunfal_da_Rua_Augusta_from_Pra%C3%A7a_do_Com%C3%A9rcio_41.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Arco_Triunfal_da_Rua_Augusta_from_Pra%C3%A7a_do_Com%C3%A9rcio_41.jpg/960px-Arco_Triunfal_da_Rua_Augusta_from_Pra%C3%A7a_do_Com%C3%A9rcio_41.jpg",
+     "credit": "Kent Wang",
+     "license": "CC BY 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Arco_Triunfal_da_Rua_Augusta_from_Pra%C3%A7a_do_Com%C3%A9rcio_41.jpg",
+     "alt": "Triumfbuen ved Praça do Comércio"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/A_ver_S._Vicente.jpg/1280px-A_ver_S._Vicente.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/A_ver_S._Vicente.jpg/960px-A_ver_S._Vicente.jpg",
+     "credit": "Joaomartinho63",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:A_ver_S._Vicente.jpg",
+     "alt": "Lisboa"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/By_the_river_%2834263121734%29.jpg/1280px-By_the_river_%2834263121734%29.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/By_the_river_%2834263121734%29.jpg/960px-By_the_river_%2834263121734%29.jpg",
+     "credit": "Susanne Nilsson",
+     "license": "CC BY-SA 2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:By_the_river_(34263121734).jpg",
+     "alt": "Lisboa"
+    }
+   ]
+  },
+  {
+   "id": "barcelona",
+   "name": "Barcelona",
+   "country": "Spania",
+   "countryCode": "ES",
+   "region": "Iberia",
+   "lat": 41.39,
+   "lon": 2.17,
+   "airports": [
+    "BCN"
+   ],
+   "types": [
+    "storby",
+    "strand",
+    "kultur"
+   ],
+   "tripLengths": [
+    "helg",
+    "uke"
+   ],
+   "tagline": "Gaudí, Barceloneta og middag etter klokka ti.",
+   "about": "Byen har 4,5 km bystrand og sju verker av Gaudí på UNESCOs liste. Sagrada Família må bestilles på forhånd.",
+   "highlights": [
+    "Sagrada Família",
+    "El Born",
+    "Barceloneta",
+    "Montjuïc"
+   ],
+   "season": {
+    "1": 1,
+    "2": 1,
+    "3": 2,
+    "4": 3,
+    "5": 3,
+    "6": 3,
+    "7": 2,
+    "8": 2,
+    "9": 3,
+    "10": 3,
+    "11": 2,
+    "12": 1
+   },
+   "climate": {
+    "1": {
+     "tmax": 14,
+     "tmin": 5,
+     "rainDays": 5,
+     "sunHours": 5,
+     "sea": 13
+    },
+    "2": {
+     "tmax": 15,
+     "tmin": 6,
+     "rainDays": 5,
+     "sunHours": 6,
+     "sea": 13
+    },
+    "3": {
+     "tmax": 17,
+     "tmin": 8,
+     "rainDays": 5,
+     "sunHours": 7,
+     "sea": 13
+    },
+    "4": {
+     "tmax": 19,
+     "tmin": 10,
+     "rainDays": 7,
+     "sunHours": 7,
+     "sea": 15
+    },
+    "5": {
+     "tmax": 23,
+     "tmin": 14,
+     "rainDays": 7,
+     "sunHours": 8,
+     "sea": 17
+    },
+    "6": {
+     "tmax": 26,
+     "tmin": 18,
+     "rainDays": 5,
+     "sunHours": 9,
+     "sea": 21
+    },
+    "7": {
+     "tmax": 29,
+     "tmin": 21,
+     "rainDays": 3,
+     "sunHours": 10,
+     "sea": 24
+    },
+    "8": {
+     "tmax": 29,
+     "tmin": 21,
+     "rainDays": 5,
+     "sunHours": 9,
+     "sea": 25
+    },
+    "9": {
+     "tmax": 26,
+     "tmin": 18,
+     "rainDays": 6,
+     "sunHours": 7,
+     "sea": 23
+    },
+    "10": {
+     "tmax": 22,
+     "tmin": 14,
+     "rainDays": 7,
+     "sunHours": 6,
+     "sea": 20
+    },
+    "11": {
+     "tmax": 17,
+     "tmin": 9,
+     "rainDays": 6,
+     "sunHours": 5,
+     "sea": 17
+    },
+    "12": {
+     "tmax": 14,
+     "tmin": 6,
+     "rainDays": 6,
+     "sunHours": 4,
+     "sea": 14
+    }
+   },
+   "dailySpend": {
+    "low": 700,
+    "mid": 1100
+   },
+   "images": [
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Barcelona%2C_Spain_%2851225532527%29.jpg/1280px-Barcelona%2C_Spain_%2851225532527%29.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Barcelona%2C_Spain_%2851225532527%29.jpg/960px-Barcelona%2C_Spain_%2851225532527%29.jpg",
+     "credit": "dronepicr",
+     "license": "CC BY 2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Barcelona,_Spain_(51225532527).jpg",
+     "alt": "Barcelona sett fra lufta"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Beaches_of_Barcelona%2C_Spain_%2851226454918%29.jpg/1280px-Beaches_of_Barcelona%2C_Spain_%2851226454918%29.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Beaches_of_Barcelona%2C_Spain_%2851226454918%29.jpg/960px-Beaches_of_Barcelona%2C_Spain_%2851226454918%29.jpg",
+     "credit": "dronepicr",
+     "license": "CC BY 2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Beaches_of_Barcelona,_Spain_(51226454918).jpg",
+     "alt": "Barcelona"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/15-10-27-Vista_des_de_l%27est%C3%A0tua_de_Colom_a_Barcelona-WMA_2800.jpg/1280px-15-10-27-Vista_des_de_l%27est%C3%A0tua_de_Colom_a_Barcelona-WMA_2800.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/15-10-27-Vista_des_de_l%27est%C3%A0tua_de_Colom_a_Barcelona-WMA_2800.jpg/960px-15-10-27-Vista_des_de_l%27est%C3%A0tua_de_Colom_a_Barcelona-WMA_2800.jpg",
+     "credit": "Ralf Roletschek",
+     "license": "GFDL 1.2",
+     "source": "https://commons.wikimedia.org/wiki/File:15-10-27-Vista_des_de_l%27est%C3%A0tua_de_Colom_a_Barcelona-WMA_2800.jpg",
+     "alt": "Barcelona"
+    }
+   ]
+  },
+  {
+   "id": "roma",
+   "name": "Roma",
+   "country": "Italia",
+   "countryCode": "IT",
+   "region": "Italia og Malta",
+   "lat": 41.9,
+   "lon": 12.5,
+   "airports": [
+    "FCO"
+   ],
+   "types": [
+    "storby",
+    "kultur"
+   ],
+   "tripLengths": [
+    "helg",
+    "uke"
+   ],
+   "tagline": "To tusen år med byhistorie innenfor gangavstand.",
+   "about": "Forum Romanum, Pantheon og Trastevere ligger alle innenfor en time til fots. Juli og august er varme, vår og høst er bedre for å gå.",
+   "highlights": [
+    "Forum Romanum",
+    "Pantheon",
+    "Trastevere",
+    "Vatikanmuseene"
+   ],
+   "season": {
+    "1": 1,
+    "2": 1,
+    "3": 2,
+    "4": 3,
+    "5": 3,
+    "6": 2,
+    "7": 1,
+    "8": 1,
+    "9": 3,
+    "10": 3,
+    "11": 2,
+    "12": 2
+   },
+   "climate": {
+    "1": {
+     "tmax": 12,
+     "tmin": 3,
+     "rainDays": 8,
+     "sunHours": 4,
+     "sea": null
+    },
+    "2": {
+     "tmax": 13,
+     "tmin": 4,
+     "rainDays": 8,
+     "sunHours": 5,
+     "sea": null
+    },
+    "3": {
+     "tmax": 16,
+     "tmin": 6,
+     "rainDays": 7,
+     "sunHours": 6,
+     "sea": null
+    },
+    "4": {
+     "tmax": 19,
+     "tmin": 8,
+     "rainDays": 8,
+     "sunHours": 7,
+     "sea": null
+    },
+    "5": {
+     "tmax": 24,
+     "tmin": 12,
+     "rainDays": 6,
+     "sunHours": 9,
+     "sea": null
+    },
+    "6": {
+     "tmax": 28,
+     "tmin": 16,
+     "rainDays": 3,
+     "sunHours": 10,
+     "sea": null
+    },
+    "7": {
+     "tmax": 31,
+     "tmin": 18,
+     "rainDays": 2,
+     "sunHours": 11,
+     "sea": null
+    },
+    "8": {
+     "tmax": 31,
+     "tmin": 18,
+     "rainDays": 3,
+     "sunHours": 10,
+     "sea": null
+    },
+    "9": {
+     "tmax": 27,
+     "tmin": 15,
+     "rainDays": 5,
+     "sunHours": 8,
+     "sea": null
+    },
+    "10": {
+     "tmax": 22,
+     "tmin": 11,
+     "rainDays": 8,
+     "sunHours": 6,
+     "sea": null
+    },
+    "11": {
+     "tmax": 16,
+     "tmin": 7,
+     "rainDays": 9,
+     "sunHours": 4,
+     "sea": null
+    },
+    "12": {
+     "tmax": 13,
+     "tmin": 4,
+     "rainDays": 9,
+     "sunHours": 4,
+     "sea": null
+    }
+   },
+   "dailySpend": {
+    "low": 650,
+    "mid": 1050
+   },
+   "images": [
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/Colosseum_in_Rome-April_2007-1-_copie_2B.jpg/1280px-Colosseum_in_Rome-April_2007-1-_copie_2B.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/Colosseum_in_Rome-April_2007-1-_copie_2B.jpg/960px-Colosseum_in_Rome-April_2007-1-_copie_2B.jpg",
+     "credit": "Diliff",
+     "license": "CC BY-SA 2.5",
+     "source": "https://commons.wikimedia.org/wiki/File:Colosseum_in_Rome-April_2007-1-_copie_2B.jpg",
+     "alt": "Colosseum"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/0_Castel_et_pont_Sant%27Angelo_%281%29.JPG/1280px-0_Castel_et_pont_Sant%27Angelo_%281%29.JPG",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/0_Castel_et_pont_Sant%27Angelo_%281%29.JPG/960px-0_Castel_et_pont_Sant%27Angelo_%281%29.JPG",
+     "credit": "Jean-Pol GRANDMONT",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:0_Castel_et_pont_Sant%27Angelo_(1).JPG",
+     "alt": "Roma"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/be/Empty_Piazza_Navona_%2885148359%29.jpeg/1280px-Empty_Piazza_Navona_%2885148359%29.jpeg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/be/Empty_Piazza_Navona_%2885148359%29.jpeg/960px-Empty_Piazza_Navona_%2885148359%29.jpeg",
+     "credit": "Guillaume Buret",
+     "license": "CC BY 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Empty_Piazza_Navona_(85148359).jpeg",
+     "alt": "Roma"
+    }
+   ]
+  },
+  {
+   "id": "praha",
+   "name": "Praha",
+   "country": "Tsjekkia",
+   "countryCode": "CZ",
+   "region": "Sentral-Europa",
+   "lat": 50.08,
+   "lon": 14.44,
+   "airports": [
+    "PRG"
+   ],
+   "types": [
+    "storby",
+    "kultur"
+   ],
+   "tripLengths": [
+    "helg"
+   ],
+   "tagline": "Gotikk, øl til 50 kroner og julemarked på Staroměstské.",
+   "about": "Gamlebyen og borgen ligger på hver sin side av Vltava, koblet av Karlsbroen. Prisnivået er rundt 40 prosent lavere enn i Oslo.",
+   "highlights": [
+    "Karlsbroen",
+    "Praha borg",
+    "Vinohrady",
+    "Letná-parken"
+   ],
+   "season": {
+    "1": 1,
+    "2": 1,
+    "3": 2,
+    "4": 3,
+    "5": 3,
+    "6": 3,
+    "7": 2,
+    "8": 2,
+    "9": 3,
+    "10": 2,
+    "11": 1,
+    "12": 2
+   },
+   "climate": {
+    "1": {
+     "tmax": 1,
+     "tmin": -4,
+     "rainDays": 7,
+     "sunHours": 2,
+     "sea": null
+    },
+    "2": {
+     "tmax": 3,
+     "tmin": -3,
+     "rainDays": 6,
+     "sunHours": 3,
+     "sea": null
+    },
+    "3": {
+     "tmax": 8,
+     "tmin": 0,
+     "rainDays": 7,
+     "sunHours": 4,
+     "sea": null
+    },
+    "4": {
+     "tmax": 14,
+     "tmin": 4,
+     "rainDays": 7,
+     "sunHours": 6,
+     "sea": null
+    },
+    "5": {
+     "tmax": 19,
+     "tmin": 8,
+     "rainDays": 9,
+     "sunHours": 7,
+     "sea": null
+    },
+    "6": {
+     "tmax": 22,
+     "tmin": 12,
+     "rainDays": 9,
+     "sunHours": 8,
+     "sea": null
+    },
+    "7": {
+     "tmax": 24,
+     "tmin": 13,
+     "rainDays": 9,
+     "sunHours": 8,
+     "sea": null
+    },
+    "8": {
+     "tmax": 24,
+     "tmin": 13,
+     "rainDays": 8,
+     "sunHours": 7,
+     "sea": null
+    },
+    "9": {
+     "tmax": 19,
+     "tmin": 9,
+     "rainDays": 7,
+     "sunHours": 5,
+     "sea": null
+    },
+    "10": {
+     "tmax": 13,
+     "tmin": 5,
+     "rainDays": 6,
+     "sunHours": 4,
+     "sea": null
+    },
+    "11": {
+     "tmax": 6,
+     "tmin": 1,
+     "rainDays": 7,
+     "sunHours": 2,
+     "sea": null
+    },
+    "12": {
+     "tmax": 2,
+     "tmin": -2,
+     "rainDays": 7,
+     "sunHours": 1,
+     "sea": null
+    }
+   },
+   "dailySpend": {
+    "low": 450,
+    "mid": 750
+   },
+   "images": [
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/Charles_Bridge_%28Karl%C5%AFv_most%29%2C_Vltava_River%2C_Prague%2C_2015.jpg/1280px-Charles_Bridge_%28Karl%C5%AFv_most%29%2C_Vltava_River%2C_Prague%2C_2015.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/Charles_Bridge_%28Karl%C5%AFv_most%29%2C_Vltava_River%2C_Prague%2C_2015.jpg/960px-Charles_Bridge_%28Karl%C5%AFv_most%29%2C_Vltava_River%2C_Prague%2C_2015.jpg",
+     "credit": "Peter K Burian",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Charles_Bridge_(Karl%C5%AFv_most),_Vltava_River,_Prague,_2015.jpg",
+     "alt": "Karlsbroen over Vltava"
+    }
+   ]
+  },
+  {
+   "id": "gran-canaria",
+   "name": "Gran Canaria",
+   "country": "Spania",
+   "countryCode": "ES",
+   "region": "Atlanterhavsøyene",
+   "lat": 27.92,
+   "lon": -15.6,
+   "airports": [
+    "LPA"
+   ],
+   "types": [
+    "strand",
+    "natur"
+   ],
+   "tripLengths": [
+    "uke"
+   ],
+   "tagline": "21 grader i januar og sanddyner i Maspalomas.",
+   "about": "Sørsiden har sol nesten hele året, nordsiden er grønnere og kjøligere. Roque Nublo i midten er en tur på to timer.",
+   "highlights": [
+    "Maspalomas",
+    "Puerto de Mogán",
+    "Roque Nublo",
+    "Las Canteras"
+   ],
+   "season": {
+    "1": 3,
+    "2": 3,
+    "3": 3,
+    "4": 3,
+    "5": 3,
+    "6": 2,
+    "7": 2,
+    "8": 2,
+    "9": 3,
+    "10": 3,
+    "11": 3,
+    "12": 3
+   },
+   "climate": {
+    "1": {
+     "tmax": 21,
+     "tmin": 15,
+     "rainDays": 3,
+     "sunHours": 6,
+     "sea": 19
+    },
+    "2": {
+     "tmax": 21,
+     "tmin": 15,
+     "rainDays": 2,
+     "sunHours": 7,
+     "sea": 18
+    },
+    "3": {
+     "tmax": 22,
+     "tmin": 16,
+     "rainDays": 2,
+     "sunHours": 7,
+     "sea": 18
+    },
+    "4": {
+     "tmax": 22,
+     "tmin": 16,
+     "rainDays": 1,
+     "sunHours": 8,
+     "sea": 19
+    },
+    "5": {
+     "tmax": 23,
+     "tmin": 17,
+     "rainDays": 0,
+     "sunHours": 9,
+     "sea": 19
+    },
+    "6": {
+     "tmax": 25,
+     "tmin": 19,
+     "rainDays": 0,
+     "sunHours": 9,
+     "sea": 20
+    },
+    "7": {
+     "tmax": 26,
+     "tmin": 20,
+     "rainDays": 0,
+     "sunHours": 10,
+     "sea": 21
+    },
+    "8": {
+     "tmax": 27,
+     "tmin": 21,
+     "rainDays": 0,
+     "sunHours": 9,
+     "sea": 22
+    },
+    "9": {
+     "tmax": 27,
+     "tmin": 21,
+     "rainDays": 1,
+     "sunHours": 8,
+     "sea": 23
+    },
+    "10": {
+     "tmax": 26,
+     "tmin": 20,
+     "rainDays": 2,
+     "sunHours": 7,
+     "sea": 23
+    },
+    "11": {
+     "tmax": 24,
+     "tmin": 18,
+     "rainDays": 3,
+     "sunHours": 6,
+     "sea": 21
+    },
+    "12": {
+     "tmax": 22,
+     "tmin": 16,
+     "rainDays": 4,
+     "sunHours": 6,
+     "sea": 20
+    }
+   },
+   "dailySpend": {
+    "low": 550,
+    "mid": 900
+   },
+   "images": [
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/Dunas_de_Maspalomas.jpg/1280px-Dunas_de_Maspalomas.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/Dunas_de_Maspalomas.jpg/960px-Dunas_de_Maspalomas.jpg",
+     "credit": "Himarerme",
+     "license": "Public domain",
+     "source": "https://commons.wikimedia.org/wiki/File:Dunas_de_Maspalomas.jpg",
+     "alt": "Sanddynene i Maspalomas"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/Puerto_de_Mog%C3%A1n_2016_02.jpg/1280px-Puerto_de_Mog%C3%A1n_2016_02.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/Puerto_de_Mog%C3%A1n_2016_02.jpg/960px-Puerto_de_Mog%C3%A1n_2016_02.jpg",
+     "credit": "Bengt Nyman",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Puerto_de_Mog%C3%A1n_2016_02.jpg",
+     "alt": "Gran Canaria"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/Roque_Nublo_2024-12-14.jpg/1280px-Roque_Nublo_2024-12-14.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/Roque_Nublo_2024-12-14.jpg/960px-Roque_Nublo_2024-12-14.jpg",
+     "credit": "MiljenkoSuljic",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Roque_Nublo_2024-12-14.jpg",
+     "alt": "Gran Canaria"
+    }
+   ]
+  },
+  {
+   "id": "madeira",
+   "name": "Madeira",
+   "country": "Portugal",
+   "countryCode": "PT",
+   "region": "Atlanterhavsøyene",
+   "lat": 32.65,
+   "lon": -16.91,
+   "airports": [
+    "FNC"
+   ],
+   "types": [
+    "natur",
+    "strand"
+   ],
+   "tripLengths": [
+    "uke"
+   ],
+   "tagline": "Levadaer langs fjellsiden og 19 grader om vinteren.",
+   "about": "Øya har over 2000 km med vanningskanaler som turstier. Pico do Arieiro er 1818 meter, og Funchal har vinterens jevneste temperatur i Europa.",
+   "highlights": [
+    "Levada do Caldeirão Verde",
+    "Pico do Arieiro",
+    "Funchal gamleby",
+    "Porto Moniz"
+   ],
+   "season": {
+    "1": 2,
+    "2": 2,
+    "3": 3,
+    "4": 3,
+    "5": 3,
+    "6": 3,
+    "7": 3,
+    "8": 3,
+    "9": 3,
+    "10": 3,
+    "11": 2,
+    "12": 2
+   },
+   "climate": {
+    "1": {
+     "tmax": 19,
+     "tmin": 13,
+     "rainDays": 7,
+     "sunHours": 5,
+     "sea": 18
+    },
+    "2": {
+     "tmax": 19,
+     "tmin": 13,
+     "rainDays": 6,
+     "sunHours": 6,
+     "sea": 17
+    },
+    "3": {
+     "tmax": 20,
+     "tmin": 14,
+     "rainDays": 6,
+     "sunHours": 6,
+     "sea": 17
+    },
+    "4": {
+     "tmax": 20,
+     "tmin": 14,
+     "rainDays": 4,
+     "sunHours": 7,
+     "sea": 18
+    },
+    "5": {
+     "tmax": 21,
+     "tmin": 15,
+     "rainDays": 2,
+     "sunHours": 7,
+     "sea": 19
+    },
+    "6": {
+     "tmax": 23,
+     "tmin": 17,
+     "rainDays": 1,
+     "sunHours": 7,
+     "sea": 20
+    },
+    "7": {
+     "tmax": 25,
+     "tmin": 18,
+     "rainDays": 0,
+     "sunHours": 9,
+     "sea": 22
+    },
+    "8": {
+     "tmax": 26,
+     "tmin": 19,
+     "rainDays": 1,
+     "sunHours": 9,
+     "sea": 23
+    },
+    "9": {
+     "tmax": 26,
+     "tmin": 19,
+     "rainDays": 3,
+     "sunHours": 7,
+     "sea": 23
+    },
+    "10": {
+     "tmax": 24,
+     "tmin": 18,
+     "rainDays": 6,
+     "sunHours": 6,
+     "sea": 22
+    },
+    "11": {
+     "tmax": 22,
+     "tmin": 16,
+     "rainDays": 7,
+     "sunHours": 5,
+     "sea": 20
+    },
+    "12": {
+     "tmax": 20,
+     "tmin": 14,
+     "rainDays": 8,
+     "sunHours": 5,
+     "sea": 19
+    }
+   },
+   "dailySpend": {
+    "low": 500,
+    "mid": 850
+   },
+   "images": [
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/Funchal_mountains_view.jpg/1280px-Funchal_mountains_view.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/Funchal_mountains_view.jpg/960px-Funchal_mountains_view.jpg",
+     "credit": "Opok2021",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Funchal_mountains_view.jpg",
+     "alt": "Fjellene over Funchal"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Nogueira_valley_view_from_Balc%C3%B5es%2C_S%C3%A3o_Roque_do_Faial%2C_Santana%2C_Madeira%2C_2023_May.jpg/1280px-Nogueira_valley_view_from_Balc%C3%B5es%2C_S%C3%A3o_Roque_do_Faial%2C_Santana%2C_Madeira%2C_2023_May.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Nogueira_valley_view_from_Balc%C3%B5es%2C_S%C3%A3o_Roque_do_Faial%2C_Santana%2C_Madeira%2C_2023_May.jpg/960px-Nogueira_valley_view_from_Balc%C3%B5es%2C_S%C3%A3o_Roque_do_Faial%2C_Santana%2C_Madeira%2C_2023_May.jpg",
+     "credit": "Ximonic (Simo Räsänen)",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Nogueira_valley_view_from_Balc%C3%B5es,_S%C3%A3o_Roque_do_Faial,_Santana,_Madeira,_2023_May.jpg",
+     "alt": "Madeira"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ed/Levada_at_Machico.jpg/1280px-Levada_at_Machico.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ed/Levada_at_Machico.jpg/960px-Levada_at_Machico.jpg",
+     "credit": "ManfredHugh",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Levada_at_Machico.jpg",
+     "alt": "Madeira"
+    }
+   ]
+  },
+  {
+   "id": "split",
+   "name": "Split",
+   "country": "Kroatia",
+   "countryCode": "HR",
+   "region": "Balkan og Tyrkia",
+   "lat": 43.51,
+   "lon": 16.44,
+   "airports": [
+    "SPU"
+   ],
+   "types": [
+    "strand",
+    "kultur",
+    "storby"
+   ],
+   "tripLengths": [
+    "helg",
+    "uke"
+   ],
+   "tagline": "Gamlebyen bor inne i et romersk palass.",
+   "about": "Diokletians palass fra år 305 er fortsatt bebodd. Ferger går til Hvar og Brač, og havet holder 24–25 grader i juli og august.",
+   "highlights": [
+    "Diokletians palass",
+    "Marjan",
+    "Hvar (ferge)",
+    "Bačvice"
+   ],
+   "season": {
+    "1": 0,
+    "2": 0,
+    "3": 1,
+    "4": 2,
+    "5": 3,
+    "6": 3,
+    "7": 3,
+    "8": 3,
+    "9": 3,
+    "10": 2,
+    "11": 1,
+    "12": 0
+   },
+   "climate": {
+    "1": {
+     "tmax": 11,
+     "tmin": 5,
+     "rainDays": 9,
+     "sunHours": 4,
+     "sea": 14
+    },
+    "2": {
+     "tmax": 12,
+     "tmin": 5,
+     "rainDays": 8,
+     "sunHours": 5,
+     "sea": 13
+    },
+    "3": {
+     "tmax": 15,
+     "tmin": 8,
+     "rainDays": 8,
+     "sunHours": 6,
+     "sea": 14
+    },
+    "4": {
+     "tmax": 18,
+     "tmin": 11,
+     "rainDays": 8,
+     "sunHours": 7,
+     "sea": 15
+    },
+    "5": {
+     "tmax": 23,
+     "tmin": 15,
+     "rainDays": 6,
+     "sunHours": 9,
+     "sea": 18
+    },
+    "6": {
+     "tmax": 28,
+     "tmin": 19,
+     "rainDays": 5,
+     "sunHours": 10,
+     "sea": 22
+    },
+    "7": {
+     "tmax": 31,
+     "tmin": 22,
+     "rainDays": 3,
+     "sunHours": 12,
+     "sea": 24
+    },
+    "8": {
+     "tmax": 31,
+     "tmin": 22,
+     "rainDays": 3,
+     "sunHours": 11,
+     "sea": 25
+    },
+    "9": {
+     "tmax": 26,
+     "tmin": 18,
+     "rainDays": 6,
+     "sunHours": 8,
+     "sea": 23
+    },
+    "10": {
+     "tmax": 21,
+     "tmin": 14,
+     "rainDays": 8,
+     "sunHours": 6,
+     "sea": 20
+    },
+    "11": {
+     "tmax": 16,
+     "tmin": 10,
+     "rainDays": 10,
+     "sunHours": 4,
+     "sea": 17
+    },
+    "12": {
+     "tmax": 12,
+     "tmin": 6,
+     "rainDays": 10,
+     "sunHours": 4,
+     "sea": 15
+    }
+   },
+   "dailySpend": {
+    "low": 550,
+    "mid": 900
+   },
+   "images": [
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Firule_Beach_with_a_view_to_Marina_Zenta_in_Split%2C_Croatia_%2848608227168%29.jpg/1280px-Firule_Beach_with_a_view_to_Marina_Zenta_in_Split%2C_Croatia_%2848608227168%29.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Firule_Beach_with_a_view_to_Marina_Zenta_in_Split%2C_Croatia_%2848608227168%29.jpg/960px-Firule_Beach_with_a_view_to_Marina_Zenta_in_Split%2C_Croatia_%2848608227168%29.jpg",
+     "credit": "dronepicr",
+     "license": "CC BY 2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Firule_Beach_with_a_view_to_Marina_Zenta_in_Split,_Croatia_(48608227168).jpg",
+     "alt": "Firule-stranden i Split"
+    }
+   ]
+  },
+  {
+   "id": "edinburgh",
+   "name": "Edinburgh",
+   "country": "Storbritannia",
+   "countryCode": "GB",
+   "region": "Britiske øyer",
+   "lat": 55.95,
+   "lon": -3.19,
+   "airports": [
+    "EDI"
+   ],
+   "types": [
+    "storby",
+    "kultur",
+    "natur"
+   ],
+   "tripLengths": [
+    "helg"
+   ],
+   "tagline": "Borg på en vulkan og whisky i Old Town.",
+   "about": "Royal Mile går fra borgen til Holyrood. Arthur's Seat er 251 meter og tar en time opp. Festivalen i august dobler hotellprisene.",
+   "highlights": [
+    "Royal Mile",
+    "Arthur's Seat",
+    "Dean Village",
+    "Leith"
+   ],
+   "season": {
+    "1": 1,
+    "2": 1,
+    "3": 1,
+    "4": 2,
+    "5": 3,
+    "6": 3,
+    "7": 3,
+    "8": 3,
+    "9": 2,
+    "10": 2,
+    "11": 1,
+    "12": 2
+   },
+   "climate": {
+    "1": {
+     "tmax": 7,
+     "tmin": 1,
+     "rainDays": 12,
+     "sunHours": 2,
+     "sea": null
+    },
+    "2": {
+     "tmax": 7,
+     "tmin": 1,
+     "rainDays": 10,
+     "sunHours": 3,
+     "sea": null
+    },
+    "3": {
+     "tmax": 9,
+     "tmin": 3,
+     "rainDays": 10,
+     "sunHours": 4,
+     "sea": null
+    },
+    "4": {
+     "tmax": 12,
+     "tmin": 4,
+     "rainDays": 9,
+     "sunHours": 5,
+     "sea": null
+    },
+    "5": {
+     "tmax": 15,
+     "tmin": 7,
+     "rainDays": 9,
+     "sunHours": 6,
+     "sea": null
+    },
+    "6": {
+     "tmax": 17,
+     "tmin": 10,
+     "rainDays": 9,
+     "sunHours": 6,
+     "sea": null
+    },
+    "7": {
+     "tmax": 19,
+     "tmin": 12,
+     "rainDays": 9,
+     "sunHours": 5,
+     "sea": null
+    },
+    "8": {
+     "tmax": 19,
+     "tmin": 11,
+     "rainDays": 10,
+     "sunHours": 5,
+     "sea": null
+    },
+    "9": {
+     "tmax": 16,
+     "tmin": 9,
+     "rainDays": 10,
+     "sunHours": 4,
+     "sea": null
+    },
+    "10": {
+     "tmax": 13,
+     "tmin": 6,
+     "rainDays": 12,
+     "sunHours": 3,
+     "sea": null
+    },
+    "11": {
+     "tmax": 9,
+     "tmin": 3,
+     "rainDays": 12,
+     "sunHours": 2,
+     "sea": null
+    },
+    "12": {
+     "tmax": 7,
+     "tmin": 1,
+     "rainDays": 12,
+     "sunHours": 1,
+     "sea": null
+    }
+   },
+   "dailySpend": {
+    "low": 750,
+    "mid": 1200
+   },
+   "images": [
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/Edinburgh_Castle_from_the_North.JPG/1280px-Edinburgh_Castle_from_the_North.JPG",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/Edinburgh_Castle_from_the_North.JPG/960px-Edinburgh_Castle_from_the_North.JPG",
+     "credit": "Kim Traynor",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Edinburgh_Castle_from_the_North.JPG",
+     "alt": "Edinburgh Castle"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Edinburgh_Arthur_Seat_dsc06165.jpg/1280px-Edinburgh_Arthur_Seat_dsc06165.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Edinburgh_Arthur_Seat_dsc06165.jpg/960px-Edinburgh_Arthur_Seat_dsc06165.jpg",
+     "credit": "David Monniaux",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Edinburgh_Arthur_Seat_dsc06165.jpg",
+     "alt": "Edinburgh"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Edinburgh_-_2016_-_panoramio_-_StevenL_%289%29.jpg/1280px-Edinburgh_-_2016_-_panoramio_-_StevenL_%289%29.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Edinburgh_-_2016_-_panoramio_-_StevenL_%289%29.jpg/960px-Edinburgh_-_2016_-_panoramio_-_StevenL_%289%29.jpg",
+     "credit": "StevenL",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Edinburgh_-_2016_-_panoramio_-_StevenL_(9).jpg",
+     "alt": "Edinburgh"
+    }
+   ]
+  },
+  {
+   "id": "reykjavik",
+   "name": "Reykjavík",
+   "country": "Island",
+   "countryCode": "IS",
+   "region": "Norden",
+   "lat": 64.15,
+   "lon": -21.94,
+   "airports": [
+    "KEF"
+   ],
+   "types": [
+    "storby",
+    "natur"
+   ],
+   "tripLengths": [
+    "helg",
+    "uke"
+   ],
+   "tagline": "Nordlys i februar, midnattssol i juni.",
+   "about": "Golden Circle med Þingvellir, Geysir og Gullfoss er en dagstur. Prisnivået er høyere enn i Norge.",
+   "highlights": [
+    "Golden Circle",
+    "Sky Lagoon",
+    "Hallgrímskirkja",
+    "Snæfellsnes"
+   ],
+   "season": {
+    "1": 1,
+    "2": 1,
+    "3": 1,
+    "4": 1,
+    "5": 2,
+    "6": 3,
+    "7": 3,
+    "8": 3,
+    "9": 2,
+    "10": 1,
+    "11": 1,
+    "12": 1
+   },
+   "climate": {
+    "1": {
+     "tmax": 2,
+     "tmin": -3,
+     "rainDays": 15,
+     "sunHours": 0.5,
+     "sea": null
+    },
+    "2": {
+     "tmax": 3,
+     "tmin": -3,
+     "rainDays": 14,
+     "sunHours": 2,
+     "sea": null
+    },
+    "3": {
+     "tmax": 3,
+     "tmin": -2,
+     "rainDays": 15,
+     "sunHours": 4,
+     "sea": null
+    },
+    "4": {
+     "tmax": 6,
+     "tmin": 0,
+     "rainDays": 13,
+     "sunHours": 5,
+     "sea": null
+    },
+    "5": {
+     "tmax": 10,
+     "tmin": 4,
+     "rainDays": 11,
+     "sunHours": 6,
+     "sea": null
+    },
+    "6": {
+     "tmax": 12,
+     "tmin": 7,
+     "rainDays": 11,
+     "sunHours": 6,
+     "sea": null
+    },
+    "7": {
+     "tmax": 14,
+     "tmin": 9,
+     "rainDays": 12,
+     "sunHours": 6,
+     "sea": null
+    },
+    "8": {
+     "tmax": 13,
+     "tmin": 8,
+     "rainDays": 13,
+     "sunHours": 5,
+     "sea": null
+    },
+    "9": {
+     "tmax": 11,
+     "tmin": 5,
+     "rainDays": 15,
+     "sunHours": 4,
+     "sea": null
+    },
+    "10": {
+     "tmax": 7,
+     "tmin": 2,
+     "rainDays": 16,
+     "sunHours": 3,
+     "sea": null
+    },
+    "11": {
+     "tmax": 4,
+     "tmin": -1,
+     "rainDays": 14,
+     "sunHours": 1,
+     "sea": null
+    },
+    "12": {
+     "tmax": 2,
+     "tmin": -3,
+     "rainDays": 16,
+     "sunHours": 0.2,
+     "sea": null
+    }
+   },
+   "dailySpend": {
+    "low": 1100,
+    "mid": 1700
+   },
+   "images": [
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/Austurv%C3%B6llur_2023.jpg/1280px-Austurv%C3%B6llur_2023.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/Austurv%C3%B6llur_2023.jpg/960px-Austurv%C3%B6llur_2023.jpg",
+     "credit": "APK",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Austurv%C3%B6llur_2023.jpg",
+     "alt": "Austurvöllur i sentrum"
+    }
+   ]
+  },
+  {
+   "id": "innsbruck",
+   "name": "Innsbruck",
+   "country": "Østerrike",
+   "countryCode": "AT",
+   "region": "Sentral-Europa",
+   "lat": 47.27,
+   "lon": 11.39,
+   "airports": [
+    "INN"
+   ],
+   "types": [
+    "ski",
+    "natur",
+    "kultur"
+   ],
+   "tripLengths": [
+    "helg",
+    "uke"
+   ],
+   "tagline": "Gondol fra sentrum til 2000 meter.",
+   "about": "Nordkettenbahn går fra gamlebyen til Hafelekar på 20 minutter. Ski Plus City-kortet dekker 13 skiområder med gratis buss.",
+   "highlights": [
+    "Nordkette",
+    "Gamlebyen",
+    "Stubaier Gletscher",
+    "Bergisel"
+   ],
+   "season": {
+    "1": 3,
+    "2": 3,
+    "3": 2,
+    "4": 1,
+    "5": 2,
+    "6": 3,
+    "7": 3,
+    "8": 3,
+    "9": 3,
+    "10": 2,
+    "11": 1,
+    "12": 3
+   },
+   "climate": {
+    "1": {
+     "tmax": 3,
+     "tmin": -6,
+     "rainDays": 7,
+     "sunHours": 3,
+     "sea": null
+    },
+    "2": {
+     "tmax": 6,
+     "tmin": -4,
+     "rainDays": 6,
+     "sunHours": 4,
+     "sea": null
+    },
+    "3": {
+     "tmax": 12,
+     "tmin": 0,
+     "rainDays": 8,
+     "sunHours": 5,
+     "sea": null
+    },
+    "4": {
+     "tmax": 16,
+     "tmin": 4,
+     "rainDays": 9,
+     "sunHours": 6,
+     "sea": null
+    },
+    "5": {
+     "tmax": 20,
+     "tmin": 8,
+     "rainDays": 13,
+     "sunHours": 6,
+     "sea": null
+    },
+    "6": {
+     "tmax": 24,
+     "tmin": 12,
+     "rainDays": 15,
+     "sunHours": 6,
+     "sea": null
+    },
+    "7": {
+     "tmax": 26,
+     "tmin": 13,
+     "rainDays": 15,
+     "sunHours": 7,
+     "sea": null
+    },
+    "8": {
+     "tmax": 25,
+     "tmin": 13,
+     "rainDays": 14,
+     "sunHours": 6,
+     "sea": null
+    },
+    "9": {
+     "tmax": 21,
+     "tmin": 9,
+     "rainDays": 10,
+     "sunHours": 6,
+     "sea": null
+    },
+    "10": {
+     "tmax": 16,
+     "tmin": 4,
+     "rainDays": 8,
+     "sunHours": 5,
+     "sea": null
+    },
+    "11": {
+     "tmax": 9,
+     "tmin": -1,
+     "rainDays": 8,
+     "sunHours": 3,
+     "sea": null
+    },
+    "12": {
+     "tmax": 3,
+     "tmin": -5,
+     "rainDays": 8,
+     "sunHours": 2,
+     "sea": null
+    }
+   },
+   "dailySpend": {
+    "low": 700,
+    "mid": 1100
+   },
+   "images": [
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/12-06-05-innsbruck-by-ralfr-165.jpg/1280px-12-06-05-innsbruck-by-ralfr-165.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/12-06-05-innsbruck-by-ralfr-165.jpg/960px-12-06-05-innsbruck-by-ralfr-165.jpg",
+     "credit": "Ralf Roletschek (talk) - Infos über Fahrräder auf fahrradmonteur.deWiki-Technolo",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:12-06-05-innsbruck-by-ralfr-165.jpg",
+     "alt": "Innsbruck med fjellene bak"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/BergiselInnsbruck2.JPG/1280px-BergiselInnsbruck2.JPG",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/BergiselInnsbruck2.JPG/960px-BergiselInnsbruck2.JPG",
+     "credit": "böhringer friedrich",
+     "license": "CC BY-SA 2.5",
+     "source": "https://commons.wikimedia.org/wiki/File:BergiselInnsbruck2.JPG",
+     "alt": "Innsbruck"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/Chateau_ambras.jpg/1280px-Chateau_ambras.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/Chateau_ambras.jpg/960px-Chateau_ambras.jpg",
+     "credit": "The original uploader was Manu25 at French Wikipedia.",
+     "license": "CC BY-SA 2.5",
+     "source": "https://commons.wikimedia.org/wiki/File:Chateau_ambras.jpg",
+     "alt": "Innsbruck"
+    }
+   ]
+  },
+  {
+   "id": "krakow",
+   "name": "Kraków",
+   "country": "Polen",
+   "countryCode": "PL",
+   "region": "Øst-Europa",
+   "lat": 50.06,
+   "lon": 19.94,
+   "airports": [
+    "KRK"
+   ],
+   "types": [
+    "storby",
+    "kultur"
+   ],
+   "tripLengths": [
+    "helg"
+   ],
+   "tagline": "Europas største middelaldertorg og billig middag i Kazimierz.",
+   "about": "Rynek Główny er 4 hektar. Wawel ligger ti minutter unna, og Wieliczka-saltgruva er en halv dag.",
+   "highlights": [
+    "Rynek Główny",
+    "Wawel",
+    "Kazimierz",
+    "Wieliczka"
+   ],
+   "season": {
+    "1": 1,
+    "2": 1,
+    "3": 2,
+    "4": 3,
+    "5": 3,
+    "6": 3,
+    "7": 3,
+    "8": 3,
+    "9": 3,
+    "10": 2,
+    "11": 1,
+    "12": 2
+   },
+   "climate": {
+    "1": {
+     "tmax": 1,
+     "tmin": -5,
+     "rainDays": 8,
+     "sunHours": 2,
+     "sea": null
+    },
+    "2": {
+     "tmax": 3,
+     "tmin": -4,
+     "rainDays": 8,
+     "sunHours": 2,
+     "sea": null
+    },
+    "3": {
+     "tmax": 8,
+     "tmin": -1,
+     "rainDays": 8,
+     "sunHours": 4,
+     "sea": null
+    },
+    "4": {
+     "tmax": 14,
+     "tmin": 4,
+     "rainDays": 8,
+     "sunHours": 6,
+     "sea": null
+    },
+    "5": {
+     "tmax": 19,
+     "tmin": 8,
+     "rainDays": 10,
+     "sunHours": 7,
+     "sea": null
+    },
+    "6": {
+     "tmax": 22,
+     "tmin": 12,
+     "rainDays": 10,
+     "sunHours": 8,
+     "sea": null
+    },
+    "7": {
+     "tmax": 24,
+     "tmin": 13,
+     "rainDays": 10,
+     "sunHours": 8,
+     "sea": null
+    },
+    "8": {
+     "tmax": 24,
+     "tmin": 13,
+     "rainDays": 9,
+     "sunHours": 7,
+     "sea": null
+    },
+    "9": {
+     "tmax": 19,
+     "tmin": 9,
+     "rainDays": 8,
+     "sunHours": 5,
+     "sea": null
+    },
+    "10": {
+     "tmax": 13,
+     "tmin": 4,
+     "rainDays": 7,
+     "sunHours": 4,
+     "sea": null
+    },
+    "11": {
+     "tmax": 7,
+     "tmin": 0,
+     "rainDays": 8,
+     "sunHours": 2,
+     "sea": null
+    },
+    "12": {
+     "tmax": 2,
+     "tmin": -3,
+     "rainDays": 8,
+     "sunHours": 1,
+     "sea": null
+    }
+   },
+   "dailySpend": {
+    "low": 400,
+    "mid": 650
+   },
+   "images": [
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/DJI_0352_Wawel.jpg/1280px-DJI_0352_Wawel.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/DJI_0352_Wawel.jpg/960px-DJI_0352_Wawel.jpg",
+     "credit": "Pawelsuder",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:DJI_0352_Wawel.jpg",
+     "alt": "Wawel sett fra lufta"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/20200516_Sukiennice_w_Krakowie_0909_9963.jpg/1280px-20200516_Sukiennice_w_Krakowie_0909_9963.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/20200516_Sukiennice_w_Krakowie_0909_9963.jpg/960px-20200516_Sukiennice_w_Krakowie_0909_9963.jpg",
+     "credit": "Jakub Hałun",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:20200516_Sukiennice_w_Krakowie_0909_9963.jpg",
+     "alt": "Kraków"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/2017-05-29_Ulica_Floria%C5%84ska%2C_Krak%C3%B3w_3.jpg/1280px-2017-05-29_Ulica_Floria%C5%84ska%2C_Krak%C3%B3w_3.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/2017-05-29_Ulica_Floria%C5%84ska%2C_Krak%C3%B3w_3.jpg/960px-2017-05-29_Ulica_Floria%C5%84ska%2C_Krak%C3%B3w_3.jpg",
+     "credit": "Maksym Kozlenko",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:2017-05-29_Ulica_Floria%C5%84ska,_Krak%C3%B3w_3.jpg",
+     "alt": "Kraków"
+    }
+   ]
+  },
+  {
+   "id": "santorini",
+   "name": "Santorini",
+   "country": "Hellas",
+   "countryCode": "GR",
+   "region": "Hellas og Kypros",
+   "lat": 36.39,
+   "lon": 25.46,
+   "airports": [
+    "JTR"
+   ],
+   "types": [
+    "strand",
+    "natur"
+   ],
+   "tripLengths": [
+    "uke"
+   ],
+   "tagline": "Hvite hus på kanten av et vulkankrater.",
+   "about": "Fira og Oia ligger 300 meter over kalderaen. Strendene på østsiden har svart og rød sand. Mange hoteller er stengt november–mars.",
+   "highlights": [
+    "Oia",
+    "Fira–Oia-stien",
+    "Akrotiri",
+    "Perissa"
+   ],
+   "season": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 1,
+    "5": 3,
+    "6": 3,
+    "7": 2,
+    "8": 2,
+    "9": 3,
+    "10": 2,
+    "11": 0,
+    "12": 0
+   },
+   "climate": {
+    "1": {
+     "tmax": 14,
+     "tmin": 9,
+     "rainDays": 9,
+     "sunHours": 4,
+     "sea": 16
+    },
+    "2": {
+     "tmax": 14,
+     "tmin": 9,
+     "rainDays": 8,
+     "sunHours": 5,
+     "sea": 15
+    },
+    "3": {
+     "tmax": 16,
+     "tmin": 10,
+     "rainDays": 6,
+     "sunHours": 6,
+     "sea": 15
+    },
+    "4": {
+     "tmax": 19,
+     "tmin": 12,
+     "rainDays": 3,
+     "sunHours": 8,
+     "sea": 16
+    },
+    "5": {
+     "tmax": 23,
+     "tmin": 16,
+     "rainDays": 2,
+     "sunHours": 10,
+     "sea": 19
+    },
+    "6": {
+     "tmax": 27,
+     "tmin": 20,
+     "rainDays": 0,
+     "sunHours": 12,
+     "sea": 22
+    },
+    "7": {
+     "tmax": 29,
+     "tmin": 22,
+     "rainDays": 0,
+     "sunHours": 13,
+     "sea": 24
+    },
+    "8": {
+     "tmax": 29,
+     "tmin": 22,
+     "rainDays": 0,
+     "sunHours": 12,
+     "sea": 24
+    },
+    "9": {
+     "tmax": 26,
+     "tmin": 20,
+     "rainDays": 1,
+     "sunHours": 10,
+     "sea": 23
+    },
+    "10": {
+     "tmax": 22,
+     "tmin": 17,
+     "rainDays": 4,
+     "sunHours": 7,
+     "sea": 21
+    },
+    "11": {
+     "tmax": 18,
+     "tmin": 13,
+     "rainDays": 6,
+     "sunHours": 5,
+     "sea": 19
+    },
+    "12": {
+     "tmax": 15,
+     "tmin": 11,
+     "rainDays": 9,
+     "sunHours": 4,
+     "sea": 17
+    }
+   },
+   "dailySpend": {
+    "low": 700,
+    "mid": 1150
+   },
+   "images": [
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Imerovigli_02.jpg/1280px-Imerovigli_02.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Imerovigli_02.jpg/960px-Imerovigli_02.jpg",
+     "credit": "Berard Gagnon",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Imerovigli_02.jpg",
+     "alt": "Imerovigli på kanten av kalderaen"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/Santor%C3%ADni_aerial.jpg/1280px-Santor%C3%ADni_aerial.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/Santor%C3%ADni_aerial.jpg/960px-Santor%C3%ADni_aerial.jpg",
+     "credit": "kallerna",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Santor%C3%ADni_aerial.jpg",
+     "alt": "Santorini"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/Viewing_Fira_from_Nea_Kameni.JPG/1280px-Viewing_Fira_from_Nea_Kameni.JPG",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/Viewing_Fira_from_Nea_Kameni.JPG/960px-Viewing_Fira_from_Nea_Kameni.JPG",
+     "credit": "User:Hhss8228",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Viewing_Fira_from_Nea_Kameni.JPG",
+     "alt": "Santorini"
+    }
+   ]
+  }
+ ]
+}
