@@ -21,14 +21,20 @@ import requests
 
 WIKI_API = "https://en.wikipedia.org/w/api.php"
 COMMONS_API = "https://commons.wikimedia.org/w/api.php"
-HODE = {"User-Agent": "Reisescreener/1.0 (privat hobbyprosjekt)"}
+HODE = {"User-Agent": "Reisescreener/1.0 (https://github.com/CKoomen01/reisescreener; hobbyprosjekt)"}
 CACHE = Path(__file__).resolve().parent / "cache" / "wiki"
 PAUSE = 1.5
 SJEKK_URL = False  # HEAD-sjekk av hver URL. Av: upload.wikimedia.org gir 429 (robot policy) på skript uten kontaktinfo i User-Agent
 
 # Manuelle valg etter visuell kontroll: id -> "File:...". Brukes når det automatiske
 # valget ikke er et pent, representativt foto av stedet.
-VALG: dict[str, str] = {}
+VALG: dict[str, str] = {
+    "kotor": "File:20090719 Crkva Gospa od Zdravlja Kotor Bay Montenegro.jpg",
+    "paris": "File:01 vue Paris depuis Notre-Dame.jpg",
+    "malta": "File:Grand Harbour seen from Triq Girolamo Cassar n02.jpg",
+    "split": "File:Riva promenade in Split, Croatia (48693340418).jpg",
+    "edinburgh": "File:Calton Hill Edinburgh Dn ideann Scotland Alba UK (27347191938).jpg",
+}
 
 # Filer som aldri skal velges (funnet ved kontroll).
 UTELAT: set[str] = {"File:São Miguel, Azores ESA399763.jpg"}  # satellittbilde

@@ -997,12 +997,13 @@
    },
    "images": [
     {
-     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/Edinburgh_Castle_gate_20211019.jpg/1280px-Edinburgh_Castle_gate_20211019.jpg",
-     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/Edinburgh_Castle_gate_20211019.jpg/960px-Edinburgh_Castle_gate_20211019.jpg",
-     "credit": "Daniel Kraft",
-     "license": "CC BY-SA 3.0",
-     "source": "https://commons.wikimedia.org/wiki/File:Edinburgh_Castle_gate_20211019.jpg",
-     "alt": "Edinburgh Castle på klippen over byen"
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/Calton_Hill_Edinburgh_Dn_ideann_Scotland_Alba_UK_%2827347191938%29.jpg/1280px-Calton_Hill_Edinburgh_Dn_ideann_Scotland_Alba_UK_%2827347191938%29.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/Calton_Hill_Edinburgh_Dn_ideann_Scotland_Alba_UK_%2827347191938%29.jpg/960px-Calton_Hill_Edinburgh_Dn_ideann_Scotland_Alba_UK_%2827347191938%29.jpg",
+     "credit": "bryan...",
+     "license": "CC BY-SA 2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Calton_Hill_Edinburgh_Dn_ideann_Scotland_Alba_UK_(27347191938).jpg",
+     "alt": "Edinburgh Castle på klippen over byen",
+     "file": "File:Calton Hill Edinburgh Dn ideann Scotland Alba UK (27347191938).jpg"
     }
    ]
   },
@@ -1283,12 +1284,13 @@
    },
    "images": [
     {
-     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/Sous_la_Tour_Eiffel_1.jpg/1280px-Sous_la_Tour_Eiffel_1.jpg",
-     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/Sous_la_Tour_Eiffel_1.jpg/960px-Sous_la_Tour_Eiffel_1.jpg",
-     "credit": "Jebulon",
-     "license": "CC0",
-     "source": "https://commons.wikimedia.org/wiki/File:Sous_la_Tour_Eiffel_1.jpg",
-     "alt": "Eiffeltårnet over Paris"
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/01_vue_Paris_depuis_Notre-Dame.jpg/1280px-01_vue_Paris_depuis_Notre-Dame.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/01_vue_Paris_depuis_Notre-Dame.jpg/960px-01_vue_Paris_depuis_Notre-Dame.jpg",
+     "credit": "Myrabella",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:01_vue_Paris_depuis_Notre-Dame.jpg",
+     "alt": "Eiffeltårnet over Paris",
+     "file": "File:01 vue Paris depuis Notre-Dame.jpg"
     }
    ]
   },
@@ -6140,12 +6142,13 @@
    },
    "images": [
     {
-     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/St_Sebastian_Curtain_%28cropped%29.jpg/1280px-St_Sebastian_Curtain_%28cropped%29.jpg",
-     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/St_Sebastian_Curtain_%28cropped%29.jpg/960px-St_Sebastian_Curtain_%28cropped%29.jpg",
-     "credit": "Mandyy88",
-     "license": "CC BY-SA 4.0",
-     "source": "https://commons.wikimedia.org/wiki/File:St_Sebastian_Curtain_(cropped).jpg",
-     "alt": "Valletta sett fra havnen"
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/Grand_Harbour_seen_from_Triq_Girolamo_Cassar_n02.jpg/1280px-Grand_Harbour_seen_from_Triq_Girolamo_Cassar_n02.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/Grand_Harbour_seen_from_Triq_Girolamo_Cassar_n02.jpg/960px-Grand_Harbour_seen_from_Triq_Girolamo_Cassar_n02.jpg",
+     "credit": "Marie-Lan Nguyen",
+     "license": "CC BY 2.5",
+     "source": "https://commons.wikimedia.org/wiki/File:Grand_Harbour_seen_from_Triq_Girolamo_Cassar_n02.jpg",
+     "alt": "Valletta sett fra havnen",
+     "file": "File:Grand Harbour seen from Triq Girolamo Cassar n02.jpg"
     }
    ]
   },
@@ -7140,12 +7143,13 @@
    },
    "images": [
     {
-     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/The_Spanish_Fortress_in_Hvar%2C_Croatia.jpg/1280px-The_Spanish_Fortress_in_Hvar%2C_Croatia.jpg",
-     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/The_Spanish_Fortress_in_Hvar%2C_Croatia.jpg/960px-The_Spanish_Fortress_in_Hvar%2C_Croatia.jpg",
-     "credit": "Steve Jurvetson",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/Riva_promenade_in_Split%2C_Croatia_%2848693340418%29.jpg/1280px-Riva_promenade_in_Split%2C_Croatia_%2848693340418%29.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/Riva_promenade_in_Split%2C_Croatia_%2848693340418%29.jpg/960px-Riva_promenade_in_Split%2C_Croatia_%2848693340418%29.jpg",
+     "credit": "dronepicr",
      "license": "CC BY 2.0",
-     "source": "https://commons.wikimedia.org/wiki/File:The_Spanish_Fortress_in_Hvar,_Croatia.jpg",
-     "alt": "Hvar by og havnen sett fra festningen"
+     "source": "https://commons.wikimedia.org/wiki/File:Riva_promenade_in_Split,_Croatia_(48693340418).jpg",
+     "alt": "Hvar by og havnen sett fra festningen",
+     "file": "File:Riva promenade in Split, Croatia (48693340418).jpg"
     }
    ]
   },
@@ -7285,12 +7289,13 @@
    },
    "images": [
     {
-     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/Widok_na_Perast_z_zachodu_01.JPG/1280px-Widok_na_Perast_z_zachodu_01.JPG",
-     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/Widok_na_Perast_z_zachodu_01.JPG/960px-Widok_na_Perast_z_zachodu_01.JPG",
-     "credit": "Marcin Konsek",
-     "license": "CC BY-SA 4.0",
-     "source": "https://commons.wikimedia.org/wiki/File:Widok_na_Perast_z_zachodu_01.JPG",
-     "alt": "Kotorbukta omgitt av fjell"
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/20090719_Crkva_Gospa_od_Zdravlja_Kotor_Bay_Montenegro.jpg/1280px-20090719_Crkva_Gospa_od_Zdravlja_Kotor_Bay_Montenegro.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/20090719_Crkva_Gospa_od_Zdravlja_Kotor_Bay_Montenegro.jpg/960px-20090719_Crkva_Gospa_od_Zdravlja_Kotor_Bay_Montenegro.jpg",
+     "credit": "User:Ggia",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:20090719_Crkva_Gospa_od_Zdravlja_Kotor_Bay_Montenegro.jpg",
+     "alt": "Kotorbukta omgitt av fjell",
+     "file": "File:20090719 Crkva Gospa od Zdravlja Kotor Bay Montenegro.jpg"
     }
    ]
   },
