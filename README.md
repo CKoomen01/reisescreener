@@ -29,6 +29,6 @@ python -m http.server 8000
 
 ## Oppdatering
 
-GitHub Actions (`.github/workflows/daglig.yml`) henter priser hver natt, lagrer dem i `data/` og publiserer siden. Den kan også startes for hånd under *Actions → Daglige priser og publisering → Run workflow*.
+GitHub Actions (`.github/workflows/daglig.yml`) henter priser hver 3. time i rotasjon, lagrer dem i `data/` og publiserer siden. Den kan også startes for hånd under *Actions → Daglige priser og publisering → Run workflow*.
 
 Prisene er veiledende. Sjekk alltid hos flyselskapet eller hotellet før du bestiller.

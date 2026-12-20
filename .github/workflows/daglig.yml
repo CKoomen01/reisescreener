@@ -2,7 +2,7 @@ name: Daglige priser og publisering
 
 on:
   schedule:
-    - cron: "17 3 * * *"   # hver natt kl. 04:17 norsk vintertid
+    - cron: "17 */3 * * *"   # hver 3. time (rotasjon; hver kjøring tar det eldste først)
   workflow_dispatch:
   push:
     branches: [main]
