@@ -1,7 +1,7 @@
 // Reisescreener – tilstand, URL og hendelser.
 
 import { lastAlt } from "./data.js";
-import { vurderSted, sorter, regnPakke, aaret, maanederISok, tolvMnd, egneDatoer, FLYPLASSER } from "./pakke.js";
+import { HELG, vurderSted, sorter, regnPakke, aaret, maanederISok, tolvMnd, egneDatoer, FLYPLASSER } from "./pakke.js";
 import { forside, kort, detalj, statusTekst, bunnStatus, tomtilstand, kreditering } from "./visning.js";
 import { mndKort, delMnd, tall, isoDato } from "./format.js";
 
@@ -21,8 +21,10 @@ function sesongNaa() {
 }
 
 const STANDARD = {
-  naar: sesongNaa(), lengde: "helg", typer: [], regioner: [], fra: ["BGO"],
+  naar: sesongNaa(), lengde: "helg", helg: "billigst", typer: [], regioner: [], fra: ["BGO"],
   reisende: 2, rom: 1, stjerner: 3, budsjett: null, direkte: false, sort: "pris", nivaa: "mid",
+  opphold: false, // false = totalpris er fly + hotell
+
 };
 
 let data = null;
@@ -39,6 +41,8 @@ function tilUrl() {
   const S = STANDARD;
   if (sok.naar !== S.naar) q.set("naar", sok.naar);
   if (sok.lengde !== S.lengde) q.set("lengde", sok.lengde);
+  if (sok.lengde === "helg" && sok.helg !== S.helg) q.set("helg", sok.helg);
+  if (sok.opphold) q.set("medopphold", "1");
   if (sok.typer.length) q.set("type", sok.typer.join(","));
   if (sok.regioner.length) q.set("region", sok.regioner.join(","));
   if (sok.fra.join() !== S.fra.join()) q.set("fra", sok.fra.join(","));
@@ -65,7 +69,9 @@ function fraUrl() {
   };
   sok = {
     naar: q.get("naar") || STANDARD.naar,
-    lengde: ["helg", "langhelg", "uke", "touker"].includes(q.get("lengde")) ? q.get("lengde") : STANDARD.lengde,
+    lengde: ["helg", "uke", "touker"].includes(q.get("lengde")) ? q.get("lengde") : STANDARD.lengde,
+    helg: HELG[q.get("helg")] ? q.get("helg") : q.get("lengde") === "langhelg" ? "billigst" : STANDARD.helg,
+    opphold: q.get("medopphold") === "1",
     typer: liste("type"),
     regioner: liste("region").filter((r) => REGIONER.includes(r)),
     fra: liste("fra").filter((f) => FLYPLASSER[f]),
@@ -117,6 +123,9 @@ function visSkjema() {
   $("#dato-hjem").value = d?.hjem ?? "";
   sett("lengde", (v) => v === sok.lengde);
   $(`[data-felt="lengde"]`).classList.toggle("dempet", !!d);
+  sett("helg", (v) => v === sok.helg);
+  $(`[data-felt="helg"]`).hidden = sok.lengde !== "helg" || !!d;
+  sett("pris", (v) => (v === "med") === sok.opphold);
   sett("typer", (v) => sok.typer.includes(v));
   sett("regioner", (v) => (v === "" ? !sok.regioner.length : sok.regioner.includes(v)));
   sett("fra", (v) => sok.fra.includes(v));
@@ -161,6 +170,10 @@ function koblSkjema() {
     } else if (felt === "lengde") {
       sok.lengde = v;
       if (sok.naar.startsWith("dato:")) sok.naar = `mnd:${sok.naar.slice(5, 12)}`;
+    } else if (felt === "helg") {
+      sok.helg = v;
+    } else if (felt === "pris") {
+      sok.opphold = v === "med";
     } else if (felt === "stjerner") {
       sok.stjerner = Number(v);
     } else if (felt === "regioner" && v === "") {
@@ -319,6 +332,7 @@ function koblDetalj() {
     if (mnd && !mnd.disabled) { detaljMnd = mnd.dataset.mnd; lagre(); visDetalj(); return; }
     const niv = e.target.closest("[data-nivaa]");
     if (niv) { sok.nivaa = niv.dataset.nivaa; oppdater(); return; }
+    if (e.target.closest("[data-medopphold]")) { sok.opphold = true; oppdater(); return; }
     const bilde = e.target.closest("[data-bilde]");
     if (bilde) {
       const sted = data.steder.find((s) => s.id === aapen);

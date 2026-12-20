@@ -4,7 +4,7 @@ Kilde: Kiwi.com sin offentlige MCP-server (se kiwi.py for begrunnelse).
 
 Én «enhet» = avreise × måned × turlengde. En enhet dekker alle reisemål med
 ceil(antall mål / 15) kall, fordi ett kall gir billigste tur per by for opptil 15 mål
-over en hel måned. Full kjøring: 5 × 12 × 2 = 120 enheter ≈ 720–800 kall.
+over en hel måned. Full kjøring: 5 × 12 × 4 = 240 enheter ≈ 1200–1400 kall (roteres over flere netter ved behov).
 
 Rotasjon: enhetene sorteres etter hvor lenge siden de ble sjekket, hvor nær måneden er,
 og om avreisen er OSL/BGO. Med --maks-sok / --maks-minutter kjøres bare de viktigste;
@@ -35,7 +35,9 @@ ALLE_OPPHAV = ["OSL", "BGO", "SVG", "TRD", "TOS"]
 PRIORITERT = {"OSL", "BGO"}
 LENGDER = {
     # fly_days: 0 = søndag … 6 = lørdag (Kiwi sitt format)
-    "helg": {"netter": (2, 3), "ut": "5", "hjem": "0,1"},      # fredag → søndag/mandag
+    "helg": {"netter": (2, 2), "ut": "5", "hjem": "0"},        # fredag → søndag
+    "helg-tor": {"netter": (3, 3), "ut": "4", "hjem": "0"},    # torsdag → søndag
+    "helg-man": {"netter": (3, 3), "ut": "5", "hjem": "1"},    # fredag → mandag
     "uke": {"netter": (7, 7), "ut": "6,0", "hjem": "6,0"},     # lør/søn → lør/søn
 }
 # Testliste brukt med --test eller hvis data/destinasjoner.json mangler
@@ -256,7 +258,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description="Henter flypriser fra Kiwi.com til data/fly.json")
     ap.add_argument("--opphav", default=",".join(ALLE_OPPHAV), help="f.eks. OSL,BGO")
     ap.add_argument("--maal", default="", help="begrens til disse primærflyplassene, f.eks. LIS,BCN")
-    ap.add_argument("--lengder", default="helg,uke")
+    ap.add_argument("--lengder", default="helg,helg-tor,helg-man,uke")
     ap.add_argument("--maaneder", type=int, default=12)
     ap.add_argument("--maks-sok", type=int, default=0, help="maks antall søkekall (0 = ingen grense)")
     ap.add_argument("--maks-minutter", type=float, default=80, help="stopp pent etter så mange minutter")

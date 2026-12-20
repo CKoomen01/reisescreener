@@ -44,10 +44,12 @@ Ingen filnavn med æøå. Ingen nøkler i koden.
 
 | id       | Navn i siden | Netter | Flysøk                               |
 |----------|--------------|--------|---------------------------------------|
-| `helg`   | Helgetur     | 2–3    | fredag → søndag/mandag                |
+| `helg`     | Helg fre–søn | 2      | fredag → søndag                       |
+| `helg-tor` | Helg tor–søn | 3      | torsdag → søndag                      |
+| `helg-man` | Helg fre–man | 3      | fredag → mandag                       |
 | `uke`    | Ukesferie    | 7      | lørdag/søndag → lørdag/søndag (7 n.)  |
 
-Siden lar deg også velge «Langhelg» (4 netter, bruker `helg`-flypris) og «To uker» (14 netter, bruker `uke`-flypris).
+Helgetur har undervalg Billigste / Fre–søn / Tor–søn / Fre–man («Billigste» velger varianten med lavest total per sted). «To uker» (14 netter) bruker `uke`-flypris. Totalprisen er fly + hotell som standard; opphold legges til med en bryter (URL `medopphold=1`).
 
 ## Typer (filter)
 

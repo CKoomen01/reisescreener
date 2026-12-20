@@ -58,9 +58,18 @@
         <legend>Hvor lenge</legend>
         <div class="valg">
           <button type="button" data-v="helg">Helgetur</button>
-          <button type="button" data-v="langhelg">Langhelg</button>
           <button type="button" data-v="uke">Ukesferie</button>
           <button type="button" data-v="touker">To uker</button>
+        </div>
+      </fieldset>
+
+      <fieldset class="rad underrad" data-felt="helg">
+        <legend>Hvilke dager</legend>
+        <div class="valg">
+          <button type="button" data-v="billigst">Billigste</button>
+          <button type="button" data-v="fre-son">Fre–søn</button>
+          <button type="button" data-v="tor-son">Tor–søn</button>
+          <button type="button" data-v="fre-man">Fre–man</button>
         </div>
       </fieldset>
 
@@ -90,6 +99,14 @@
           <button type="button" data-v="SVG">Stavanger</button>
           <button type="button" data-v="TRD">Trondheim</button>
           <button type="button" data-v="TOS">Tromsø</button>
+        </div>
+      </fieldset>
+
+      <fieldset class="rad" data-felt="pris">
+        <legend>Totalpris</legend>
+        <div class="valg">
+          <button type="button" data-v="uten">Fly + hotell</button>
+          <button type="button" data-v="med">Fly + hotell + opphold</button>
         </div>
       </fieldset>
 
@@ -146,7 +163,7 @@
   <footer class="bunn">
     <div class="bunn-kol">
       <h3>Slik regnes prisen</h3>
-      <p>Fly tur–retur per person × reisende, hotellets typiske nattpris i valgt stjerneklasse × netter × rom, og mat og lokaltransport per person per dag. «ca.» betyr at prisen er lånt fra nærmeste måned eller en annen turlengde.</p>
+      <p>Fly tur–retur per person × reisende, pluss hotellets typiske nattpris i valgt stjerneklasse × netter × rom. Velger du «med opphold», kommer mat, lokaltransport og inngang per person per dag i tillegg. «ca.» betyr at prisen er lånt fra nærmeste måned eller en annen turlengde.</p>
     </div>
     <div class="bunn-kol">
       <h3>Kilder</h3>

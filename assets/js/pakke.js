@@ -1,7 +1,7 @@
 // Regelbasert pakkeregning – se kode/SPESIFIKASJON.md, «Pakkeregning i siden».
 //   fly     = flypris(rute, måned, turlengde) × reisende
 //   hotell  = hotellpris(by, måned, stjerner) × netter × rom
-//   opphold = dailySpend[nivå] × reisende × (netter + 1)
+//   opphold = dailySpend[nivå] × reisende × (netter + 1)   (bare når «med opphold» er valgt)
 
 import { mndNokkel, delMnd, dagerMellom, leggTilDager } from "./format.js";
 
@@ -14,9 +14,16 @@ export const AARSTIDER = {
 
 export const LENGDER = {
   helg: { navn: "Helgetur", kort: "Helg", netter: 2, fly: "helg" },
-  langhelg: { navn: "Langhelg", kort: "Langhelg", netter: 4, fly: "helg" },
   uke: { navn: "Ukesferie", kort: "Uke", netter: 7, fly: "uke" },
   touker: { navn: "To uker", kort: "To uker", netter: 14, fly: "uke" },
+};
+
+// Helgevarianter. «billigst» velger den varianten som gir lavest totalpris per sted.
+export const HELG = {
+  billigst: { navn: "Billigste helg" },
+  "fre-son": { navn: "Fre–søn", fly: "helg", netter: 2 },
+  "tor-son": { navn: "Tor–søn", fly: "helg-tor", netter: 3 },
+  "fre-man": { navn: "Fre–man", fly: "helg-man", netter: 3 },
 };
 
 export const FLYPLASSER = {
@@ -124,26 +131,50 @@ export function hotellForslag(hotell, sted, mnd, stjerner) {
     .slice(0, 3);
 }
 
-// Hele pakken for ett sted i én måned.
+// Hele pakken for ett sted i én måned. Helgetur prøver de valgte helgevariantene
+// og beholder den som gir lavest totalpris.
 export function regnPakke(sted, mnd, sok, data) {
+  if (sok.lengde !== "helg" || egneDatoer(sok)) return regnEn(sted, mnd, sok, data, null);
+  const valgt = HELG[sok.helg] ? sok.helg : "billigst";
+  if (valgt !== "billigst") return regnEn(sted, mnd, sok, data, valgt, true);
+  const forslag = ["fre-son", "tor-son", "fre-man"].map((v) => regnEn(sted, mnd, sok, data, v, false));
+  const inf = (x) => (x == null ? Infinity : x);
+  forslag.sort((a, b) => !!b.fly - !!a.fly || inf(a.total) - inf(b.total));
+  return forslag[0];
+}
+
+function regnEn(sted, mnd, sok, data, helg, laan) {
   const egne = egneDatoer(sok);
   const L = LENGDER[sok.lengde] ?? LENGDER.helg;
-  const flyLengde = egne ? (egne.netter <= 4 ? "helg" : "uke") : L.fly;
+  const H = helg ? HELG[helg] : null;
+  let flyLengde = egne ? (egne.netter <= 4 ? "helg" : "uke") : H ? H.fly : L.fly;
   const R = sok.reisende, K = sok.rom;
 
-  const tilbud = (sok.fra.length ? sok.fra : Object.keys(FLYPLASSER))
-    .map((f) => flyTilbud(data.fly, f, sted, mnd, flyLengde, sok.direkte))
+  const finn = (lengde) => (sok.fra.length ? sok.fra : Object.keys(FLYPLASSER))
+    .map((f) => flyTilbud(data.fly, f, sted, mnd, lengde, sok.direkte))
     .filter(Boolean)
     .sort((a, b) => a.pris - b.pris);
+  let tilbud = finn(flyLengde);
+  let laant = false;
+  // Tor–søn / fre–man er ikke hentet ennå for alle ruter: lån fre–søn-prisen, merket «ca.»
+  if (!tilbud.length && laan && flyLengde !== "helg" && flyLengde.startsWith("helg")) {
+    tilbud = finn("helg");
+    laant = tilbud.length > 0;
+  }
   const fly = tilbud[0] ?? null;
 
   // Netter og datoer
-  let netter = L.netter, ut = null, hjem = null, datoCa = false;
+  let netter = H ? H.netter : L.netter, ut = null, hjem = null, datoCa = false;
   if (egne) {
     netter = egne.netter; ut = egne.ut; hjem = egne.hjem; datoCa = true;
   } else if (fly?.ut) {
     ut = fly.ut;
-    if (sok.lengde === "helg" && fly.hjem) {
+    if (laant) {
+      // Lånt pris: flytt datoene til riktig helg (tor–søn eller fre–man)
+      if (helg === "tor-son") ut = leggTilDager(fly.ut, -1);
+      hjem = leggTilDager(ut, netter);
+      datoCa = true;
+    } else if (sok.lengde === "helg" && fly.hjem) {
       netter = Math.min(3, Math.max(2, dagerMellom(fly.ut, fly.hjem)));
       hjem = fly.hjem;
     } else if (sok.lengde === "uke" && fly.hjem) {
@@ -162,23 +193,26 @@ export function regnPakke(sted, mnd, sok, data) {
   const delFly = fly ? fly.pris * R : null;
   const delHotell = h ? h.pris * netter * K : null;
   const delOpphold = dag != null ? dag * R * (netter + 1) : null;
-  // Mangler hotellpris: vis fly + opphold, og merk hotell som «mangler pris» (ikke 0 kr).
-  const komplett = delFly != null && delOpphold != null;
-  const sum = komplett ? delFly + (delHotell ?? 0) + delOpphold : null;
+  const medOpphold = !!sok.opphold;
+  // Mangler hotellpris: vis det som finnes, og merk hotell som «mangler pris» (ikke 0 kr).
+  const komplett = delFly != null && (!medOpphold || delOpphold != null);
+  const sum = komplett ? delFly + (delHotell ?? 0) + (medOpphold ? delOpphold : 0) : null;
 
   return {
     mnd,
     netter,
     ut, hjem,
+    helg,
+    medOpphold,
     fly, flyAlternativer: tilbud.slice(1),
-    flyCa: !!fly && (fly.ca || datoCa || L.fly !== sok.lengde),
+    flyCa: !!fly && (fly.ca || laant || datoCa || (!H && L.fly !== sok.lengde)),
     hotell: h,
     opphold: { perDag: dag, nivaa, lav: sted.dailySpend?.low ?? null, vanlig: sted.dailySpend?.mid ?? null },
     deler: { fly: delFly, hotell: delHotell, opphold: delOpphold },
     total: sum,
     perPerson: sum != null ? sum / R : null,
     hotellMangler: delHotell == null,
-    ca: !!fly && fly.ca,
+    ca: !!fly && (fly.ca || laant),
     sesong: Number(sted.season?.[String(delMnd(mnd).mnd)] ?? 1),
     klima: sted.climate?.[String(delMnd(mnd).mnd)] ?? null,
   };
@@ -209,6 +243,12 @@ export function sorter(treff, maate) {
   const inf = (x) => (x == null ? Infinity : x);
   const sol = (t) => t.pakke.klima?.sunHours ?? 0;
   const s = treff.slice();
+  // Steder uten hotellpris har en kunstig lav total; de kommer etter steder med full pris.
+  const mangler = (t) => (t.pakke.hotellMangler ? 1 : 0);
+  if (maate !== "vaer") {
+    s.sort((a, b) => mangler(a) - mangler(b) || (maate === "verdi" ? inf(a.verdi) - inf(b.verdi) : inf(a.pakke.total) - inf(b.pakke.total)) || b.pakke.sesong - a.pakke.sesong);
+    return s;
+  }
   if (maate === "vaer") s.sort((a, b) => b.pakke.sesong - a.pakke.sesong || sol(b) - sol(a) || inf(a.pakke.total) - inf(b.pakke.total));
   else if (maate === "verdi") s.sort((a, b) => inf(a.verdi) - inf(b.verdi) || b.pakke.sesong - a.pakke.sesong);
   else s.sort((a, b) => inf(a.pakke.total) - inf(b.pakke.total) || b.pakke.sesong - a.pakke.sesong);

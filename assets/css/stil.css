@@ -493,3 +493,11 @@ body.eksempel .topp-status::before { content: ""; display: inline-block; width: 
   *, *::before, *::after { animation: none !important; transition: none !important; }
   html { scroll-behavior: auto; }
 }
+
+/* ---------- Helgedager og prisvalg ---------- */
+.rad.underrad { margin-top: -6px; }
+.rad.underrad .valg button { padding: 6px 12px; font-size: 14px; }
+.post-av .post-sum { font-size: 15px; font-weight: 400; opacity: .6; }
+.post-av .post-regn { opacity: .8; }
+.lenkeknapp { background: none; border: 0; padding: 0; font: inherit; color: var(--aksent); text-decoration: underline; cursor: pointer; }
+.rad[hidden] { display: none; }

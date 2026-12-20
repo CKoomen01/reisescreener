@@ -35,9 +35,10 @@ function fordeling(p) {
   const { fly, hotell, opphold } = p.deler;
   if (p.total == null) return "";
   const pst = (x) => (((x ?? 0) / p.total) * 100).toFixed(1);
+  const med = p.medOpphold;
   return `<div class="fordeling">
-    <div class="fordeling-strek" aria-hidden="true"><i class="d-fly" style="width:${pst(fly)}%"></i><i class="d-hotell" style="width:${pst(hotell)}%"></i><i class="d-opphold" style="width:${pst(opphold)}%"></i></div>
-    <dl><div><dt>Fly</dt><dd>${tall(fly)}</dd></div><div><dt>Hotell</dt><dd>${hotell == null ? "mangler pris" : tall(hotell)}</dd></div><div><dt>Opphold</dt><dd>${tall(opphold)}</dd></div></dl>
+    <div class="fordeling-strek" aria-hidden="true"><i class="d-fly" style="width:${pst(fly)}%"></i><i class="d-hotell" style="width:${pst(hotell)}%"></i>${med ? `<i class="d-opphold" style="width:${pst(opphold)}%"></i>` : ""}</div>
+    <dl><div><dt>Fly</dt><dd>${tall(fly)}</dd></div><div><dt>Hotell</dt><dd>${hotell == null ? "mangler pris" : tall(hotell)}</dd></div>${med ? `<div><dt>Opphold</dt><dd>${tall(opphold)}</dd></div>` : ""}</dl>
   </div>`;
 }
 
@@ -108,7 +109,7 @@ function flyLinje(p, sted, sok) {
 
 function hotellLinje(p, sted, sok, data) {
   const h = p.hotell;
-  if (!h) return `<div class="post"><div class="post-hode"><h4>Hotell</h4><span class="post-sum mangler-pris">mangler pris</span></div><p class="post-info">Hotell mangler pris. Totalen er fly + opphold.</p></div>`;
+  if (!h) return `<div class="post"><div class="post-hode"><h4>Hotell</h4><span class="post-sum mangler-pris">mangler pris</span></div><p class="post-info">Hotell mangler pris. Totalen er ${p.medOpphold ? "fly + opphold" : "bare fly"}.</p></div>`;
   const forslag = hotellForslag(data.hotell, sted, p.mnd, sok.stjerner);
   const liste = forslag.length
     ? `<ul class="hoteller">${forslag.map((x) => `<li><a href="${esc(x.url)}" target="_blank" rel="noopener"><span class="h-navn">${esc(x.name)}</span><span class="h-info">${"★".repeat(x.stars ?? 0)} · ${desimal(x.rating, 1)}/5${x.reviews ? ` · ${tall(x.reviews)} omtaler` : ""}</span><span class="h-pris">${kr(x.price)}/natt</span></a></li>`).join("")}</ul>`
@@ -123,6 +124,10 @@ function hotellLinje(p, sted, sok, data) {
 function oppholdLinje(p, sok) {
   const o = p.opphold;
   if (o.perDag == null) return "";
+  if (!p.medOpphold) return `<div class="post post-av">
+    <div class="post-hode"><h4>Opphold</h4><span class="post-sum">ikke med</span></div>
+    <p class="post-regn">Mat, lokaltransport og inngang er ikke regnet med. Anslag: ${kr(o.perDag)} × ${sok.reisende} pers. × ${p.netter + 1} dager = ${kr(p.deler.opphold)}. <button type="button" class="lenkeknapp" data-medopphold="1">Ta med i totalen</button></p>
+  </div>`;
   return `<div class="post">
     <div class="post-hode"><h4>Opphold</h4><span class="post-sum">${tall(p.deler.opphold)}</span></div>
     <div class="nivaa" role="radiogroup" aria-label="Nivå">
@@ -153,7 +158,7 @@ function prisnivaa(p) {
   const f = p.fly;
   if (!f?.nivaa && !f?.typisk) return "";
   const ord = { lav: "lavt", normal: "normalt", "høy": "høyt" }[f.nivaa];
-  return `<p class="nivaa-linje">${ord ? `Google Flights: prisnivået er <strong class="niv-${esc(f.nivaa)}">${ord}</strong> for ruten.` : ""}${f.typisk ? ` Vanlig ${tall(f.typisk[0])}–${kr(f.typisk[1])} per person.` : ""}</p>`;
+  return `<p class="nivaa-linje">${ord ? `Prisnivået er <strong class="niv-${esc(f.nivaa)}">${ord}</strong> for ruten nå, målt mot vår egen prislogg.` : ""}${f.typisk ? ` Vanlig ${tall(f.typisk[0])}–${kr(f.typisk[1])} per person.` : ""}</p>`;
 }
 
 function lenker(p, sted, sok) {
