@@ -5,27 +5,64 @@
    "routes": 69,
    "checked": 1266,
    "errors": 0,
-   "calls": 171,
-   "units": 120,
-   "minutes": 7.3,
+   "calls": 0,
+   "units": 0,
+   "minutes": 0.0,
    "source": "Kiwi.com",
    "note": null,
-   "at": "2026-12-20T12:33:18Z"
+   "at": "2026-12-20T12:59:13Z"
   },
   "hotell": {
    "ok": true,
-   "cities": 7,
-   "checked": 210,
-   "noOffer": 17,
+   "cities": 15,
+   "checked": 1072,
+   "noOffer": 152,
    "errors": 0,
-   "calls": 237,
-   "minutes": 7.1,
-   "fullRoundCalls": 600,
+   "calls": 1250,
+   "minutes": 29.8,
+   "fullRoundCalls": 1224,
    "missingCities": [
-    "dubrovnik"
+    "algarve",
+    "amalfi",
+    "antalya",
+    "are",
+    "athen",
+    "azorene",
+    "budapest",
+    "cinque-terre",
+    "dolomittene",
+    "dubrovnik",
+    "firenze",
+    "gran-canaria",
+    "interlaken",
+    "istanbul",
+    "kobenhavn",
+    "kotor",
+    "kreta",
+    "lofoten",
+    "london",
+    "madeira",
+    "malaga",
+    "mallorca",
+    "malta",
+    "pafos",
+    "porto",
+    "provence",
+    "rhodos",
+    "santorini",
+    "sevilla",
+    "sicilia",
+    "split",
+    "st-anton",
+    "tenerife",
+    "toscana",
+    "val-thorens",
+    "venezia",
+    "wien",
+    "zermatt"
    ],
    "stopped": false,
-   "at": "2026-12-20T12:41:53Z"
+   "at": "2026-12-20T13:29:02Z"
   },
   "katalog": {
    "ok": true,
@@ -42,5 +79,5 @@
    "at": "2026-12-20T13:02:46Z"
   }
  },
- "updated": "2026-12-20T13:02:46Z"
+ "updated": "2026-12-20T13:29:02Z"
 }
