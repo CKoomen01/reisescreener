@@ -24,6 +24,7 @@ const STANDARD = {
   naar: sesongNaa(), lengde: "helg", helg: "billigst", typer: [], regioner: [], fra: ["BGO"],
   reisende: 2, rom: 1, stjerner: 3, budsjett: null, direkte: false, sort: "pris", nivaa: "mid",
   opphold: false, // false = totalpris er fly + hotell
+  ung: false,     // true = Under 26 / student (data/rabatter.json)
 
 };
 
@@ -43,6 +44,7 @@ function tilUrl() {
   if (sok.lengde !== S.lengde) q.set("lengde", sok.lengde);
   if (sok.lengde === "helg" && sok.helg !== S.helg) q.set("helg", sok.helg);
   if (sok.opphold) q.set("medopphold", "1");
+  if (sok.ung) q.set("ung", "1");
   if (sok.typer.length) q.set("type", sok.typer.join(","));
   if (sok.regioner.length) q.set("region", sok.regioner.join(","));
   if (sok.fra.join() !== S.fra.join()) q.set("fra", sok.fra.join(","));
@@ -72,6 +74,7 @@ function fraUrl() {
     lengde: ["helg", "uke", "touker"].includes(q.get("lengde")) ? q.get("lengde") : STANDARD.lengde,
     helg: HELG[q.get("helg")] ? q.get("helg") : q.get("lengde") === "langhelg" ? "billigst" : STANDARD.helg,
     opphold: q.get("medopphold") === "1",
+    ung: q.get("ung") === "1",
     typer: liste("type"),
     regioner: liste("region").filter((r) => REGIONER.includes(r)),
     fra: liste("fra").filter((f) => FLYPLASSER[f]),
@@ -126,6 +129,7 @@ function visSkjema() {
   sett("helg", (v) => v === sok.helg);
   $(`[data-felt="helg"]`).hidden = sok.lengde !== "helg" || !!d;
   sett("pris", (v) => (v === "med") === sok.opphold);
+  sett("ung", (v) => (v === "ja") === sok.ung);
   sett("typer", (v) => sok.typer.includes(v));
   sett("regioner", (v) => (v === "" ? !sok.regioner.length : sok.regioner.includes(v)));
   sett("fra", (v) => sok.fra.includes(v));
@@ -174,6 +178,8 @@ function koblSkjema() {
       sok.helg = v;
     } else if (felt === "pris") {
       sok.opphold = v === "med";
+    } else if (felt === "ung") {
+      sok.ung = v === "ja";
     } else if (felt === "stjerner") {
       sok.stjerner = Number(v);
     } else if (felt === "regioner" && v === "") {

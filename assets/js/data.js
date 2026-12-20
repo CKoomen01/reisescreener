@@ -3,9 +3,9 @@
 export const EKSEMPEL = new URLSearchParams(location.search).has("eksempel");
 const MAPPE = EKSEMPEL ? "data/eksempel/" : "data/";
 
-async function hent(navn) {
+async function hent(navn, mappe = MAPPE) {
   try {
-    const svar = await fetch(`${MAPPE}${navn}.json`, { cache: "no-cache" });
+    const svar = await fetch(`${mappe}${navn}.json`, { cache: "no-cache" });
     if (!svar.ok) return null;
     return await svar.json();
   } catch {
@@ -14,9 +14,10 @@ async function hent(navn) {
 }
 
 export async function lastAlt() {
-  const [destinasjoner, fly, hotell, historikk, status] = await Promise.all(
-    ["destinasjoner", "fly", "hotell", "historikk", "status"].map(hent)
-  );
+  const [destinasjoner, fly, hotell, historikk, status, rabatter] = await Promise.all([
+    ...["destinasjoner", "fly", "hotell", "historikk", "status"].map((n) => hent(n)),
+    hent("rabatter", "data/"), // rabattlista er lik for ekte data og eksempeldata
+  ]);
   return {
     eksempel: EKSEMPEL,
     steder: destinasjoner?.destinations ?? [],
@@ -24,5 +25,6 @@ export async function lastAlt() {
     hotell: hotell?.cities ? hotell : null,
     historikk: historikk ?? null,
     status: status ?? null,
+    rabatter: rabatter ?? null,
   };
 }

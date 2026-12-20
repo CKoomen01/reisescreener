@@ -17,10 +17,26 @@ export function kreditering(b) {
   return `Foto: <a href="${esc(b.source)}" target="_blank" rel="noopener">${esc(b.credit || "ukjent")}</a>, ${esc(b.license || "")}`;
 }
 
+const FLYSTATUS = {
+  "ingen-rute": "Ingen flyrute funnet (maks 1 stopp)",
+  "ikke-direkte": "Ingen direktefly funnet",
+  hentes: "Flypris hentes snart",
+};
+const FLYSTATUS_FORKLARING = {
+  "ingen-rute": "Søket fant ingen tur–retur med høyst 1 stopp fra valgte flyplasser for denne måneden og turlengden.",
+  "ikke-direkte": "Det finnes fly med stopp. Slå av «Bare direktefly» under «Mer» for å se dem.",
+  hentes: "Ruten er ikke sjekket ennå for valgt måned og turlengde.",
+};
+const flyStatusTekst = (p) => FLYSTATUS[p.flyStatus] ?? FLYSTATUS.hentes;
+
 function belop(p) {
-  if (p.total == null) return `<span class="belop mangler">Pris kommer</span>`;
-  return `<span class="belop">${p.ca ? `<small>ca.</small>` : ""}${tall(p.total)}<span class="valuta">kr</span></span>${p.hotellMangler ? `<span class="uten-hotell">uten hotell</span>` : ""}`;
+  if (p.total == null) return p.fly
+    ? `<span class="belop mangler">Pris kommer</span>`
+    : `<span class="belop mangler status">${flyStatusTekst(p)}</span>`;
+  return `<span class="belop">${p.ca ? `<small>ca.</small>` : ""}${tall(p.total)}<span class="valuta">kr</span></span>${p.hotellMangler ? `<span class="uten-hotell">uten hotell</span>` : ""}${p.deler.rabatt > 0 ? `<span class="merke merke-rabatt">Ungdomsrabatt −${tall(p.deler.rabatt)}</span>` : ""}`;
 }
+
+const sumBelop = (liste) => (liste ?? []).reduce((s, r) => s + r.belop, 0);
 
 function naarTekst(p, sok) {
   const deler = [];
@@ -32,7 +48,10 @@ function naarTekst(p, sok) {
 }
 
 function fordeling(p) {
-  const { fly, hotell, opphold } = p.deler;
+  // Med ungdomsrabatt vises fly og hotell etter rabatt, så delene summerer til totalen.
+  const fly = p.deler.fly - sumBelop(p.rabatt?.fly);
+  const hotell = p.deler.hotell == null ? null : p.deler.hotell - sumBelop(p.rabatt?.hotell);
+  const opphold = p.deler.opphold;
   if (p.total == null) return "";
   const pst = (x) => (((x ?? 0) / p.total) * 100).toFixed(1);
   const med = p.medOpphold;
@@ -63,7 +82,7 @@ export function forside(treff, sok, data) {
     <p class="overline">${esc(L)} · ${esc(naar)} · ${sok.reisende} ${sok.reisende === 1 ? "person" : "personer"}</p>
     <h1 class="forside-navn"><a href="#" data-aapne="${esc(s.id)}">${esc(s.name)}</a></h1>
     <p class="forside-linje">${esc(s.tagline ?? "")}</p>
-    <p class="forside-pris">${p.total != null ? `${p.ca ? "ca. " : ""}${tall(p.total)} kr <span>totalt · ${esc(naarTekst(p))}</span>` : `<span>Priser hentes i natt</span>`}</p>
+    <p class="forside-pris">${p.total != null ? `${p.ca ? "ca. " : ""}${tall(p.total)} kr <span>totalt${p.deler.rabatt > 0 ? " med ungdomsrabatt" : ""} · ${esc(naarTekst(p))}</span>` : `<span>${p.fly ? "Pris kommer" : flyStatusTekst(p)}</span>`}</p>
     <a class="forside-knapp" href="#" data-aapne="${esc(s.id)}">Se pakken ${pil}</a>`;
   return { bilde: b, html, kred: b ? kreditering(b) : "" };
 }
@@ -93,7 +112,7 @@ export function kort(t, nr, lagret) {
 
 function flyLinje(p, sted, sok) {
   const f = p.fly;
-  if (!f) return `<div class="post"><div class="post-hode"><h4>Fly</h4><span class="post-sum">–</span></div><p class="post-info">Ingen flypris funnet for valgene${sok.direkte ? " (bare direkte)" : ""}.</p></div>`;
+  if (!f) return `<div class="post"><div class="post-hode"><h4>Fly</h4><span class="post-sum">–</span></div><p class="post-info">${flyStatusTekst(p)}.</p><p class="post-regn">${FLYSTATUS_FORKLARING[p.flyStatus] ?? FLYSTATUS_FORKLARING.hentes}</p></div>`;
   const stopp = f.stopp === 0 ? "direkte" : f.stopp == null ? "" : `${f.stopp} stopp`;
   const info = [f.selskap, stopp, varighet(f.minutter)].filter(Boolean).join(" · ");
   const alt = p.flyAlternativer.length
@@ -136,6 +155,52 @@ function oppholdLinje(p, sok) {
     </div>
     <p class="post-regn">${kr(o.perDag)} × ${sok.reisende} pers. × ${p.netter + 1} dager · mat, lokaltransport og inngang</p>
   </div>`;
+}
+
+// ---------- Under 26 / student ----------
+
+const kildeLenke = (r) => `<a href="${esc(r.kilde)}" target="_blank" rel="noopener">${esc(r.lenketekst || "kilde")}</a>`;
+
+function prisord(r) {
+  const g = r.gjelder ?? "";
+  if (/^student/.test(g)) return "studentpriser";
+  if (/student/.test(g)) return "ungdoms- og studentpriser";
+  return "ungdomspriser";
+}
+
+function rabattInfo(r, fly) {
+  const navn = `${esc(r.selskap)} (${esc(r.program)}, ${esc(r.gjelder)})`;
+  let tekst;
+  if (r.type === "egen pris") tekst = `${esc(r.selskap)} har egne ${prisord(r)} for ${esc(r.gjelder)} (${esc(r.program)}) – sjekk på ${kildeLenke(r)}.`;
+  else if (r.delvis) tekst = `${navn}: ${r.type === "prosent" ? `${r.verdi} %` : kr(r.verdi)} gjelder bare strekningene ${esc(r.selskap)} flyr på denne reisen (${esc(fly?.selskap ?? "")}) – ikke trukket fra. ${kildeLenke(r)}`;
+  else if (r.grunnlag === "uten skatter") tekst = `${navn}: ${r.verdi} % av billettprisen uten skatter – ikke trukket fra, fordi skatteandelen er ukjent. ${kildeLenke(r)}`;
+  else tekst = `${navn}: ${r.type === "prosent" ? `${r.verdi} %` : kr(r.verdi)} – ikke trukket fra. ${kildeLenke(r)}`;
+  if (r.forKort) tekst += ` Krever minst ${r.minNetter} netter.`;
+  return `<li title="${esc(r.vilkaar ?? "")}">${tekst}</li>`;
+}
+
+function rabattBlokk(p, sok) {
+  const r = p.rabatt;
+  if (!r) return "";
+  const trukket = [...r.fly, ...r.hotell].map((x) => {
+    const grunn = x.type === "prosent"
+      ? `${x.verdi} % av ${r.fly.includes(x) ? `flyprisen ${kr(p.deler.fly)}` : `hotellprisen ${kr(p.deler.hotell)}`}`
+      : `${kr(x.verdi)} × ${sok.reisende} pers.`;
+    return `<div class="post post-rabatt">
+      <div class="post-hode"><h4>Ungdomsrabatt <span>${esc(x.selskap)}</span></h4><span class="post-sum">−${tall(x.belop)}</span></div>
+      <p class="post-regn">${grunn} · ${esc(x.program)}, ${esc(x.gjelder)} · ${kildeLenke(x)}</p>
+      <p class="post-regn">${esc(x.vilkaar ?? "")}</p>
+    </div>`;
+  }).join("");
+  const overnatting = (x) => `<li title="${esc(x.vilkaar ?? "")}">${esc(x.selskap)} gir ${x.type === "prosent" ? `${x.verdi} %` : esc(x.type)} til ${esc(x.gjelder)}. Gjelder deres egne priser, ikke hotellprisen her – ikke trukket fra. ${kildeLenke(x)}</li>`;
+  const info = [...r.flyInfo.map((x) => rabattInfo(x, p.fly)), ...r.hotellInfo.map(overnatting)];
+  const ingen = !trukket && !info.length
+    ? `<p class="post-regn">${p.fly ? `Fant ingen ungdoms- eller studentrabatt for ${esc(p.fly.selskap)}.` : "Ingen flypris å regne rabatt på ennå."}</p>`
+    : "";
+  return `${trukket}${info.length || ingen ? `<div class="post post-ung">
+    <div class="post-hode"><h4>Under 26 / student</h4><span class="post-sum">${trukket ? "" : "ikke trukket fra"}</span></div>
+    ${info.length ? `<ul class="rabatt-info">${info.join("")}</ul>` : ""}${ingen}
+  </div>` : ""}`;
 }
 
 function klimaBlokk(p) {
@@ -213,8 +278,9 @@ export function detalj(sted, p, aar, sok, data, lagret) {
       ${flyLinje(p, sted, sok)}
       ${hotellLinje(p, sted, sok, data)}
       ${oppholdLinje(p, sok)}
+      ${rabattBlokk(p, sok)}
       <div class="pakken-total">
-        <span>Totalt</span>
+        <span>Totalt${p.deler.rabatt > 0 ? " etter rabatt" : ""}</span>
         <span class="pakken-belop">${p.total != null ? `${p.ca ? "<small>ca.</small>" : ""}${tall(p.total)}<span class="valuta">kr</span>` : "–"}</span>
       </div>
       ${p.perPerson != null && sok.reisende > 1 ? `<p class="pakken-pp">${kr(p.perPerson)} per person</p>` : ""}
