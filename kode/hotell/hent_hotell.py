@@ -16,11 +16,13 @@ Kjør fra repo-roten:
   python kode/hotell/hent_hotell.py                 # daglig jobb (standardgrenser)
   python kode/hotell/hent_hotell.py --test          # 8 testbyer
   python kode/hotell/hent_hotell.py --maks-kall 300 --byer lisboa,roma
+  python kode/hotell/hent_hotell.py --byer kotor --utdata /tmp/hotelltest   # lokal test, rører ikke data/
 """
 from __future__ import annotations
 
 import argparse
 import json
+import shutil
 import statistics
 import sys
 import time
@@ -60,6 +62,20 @@ MANUELLE_STEDER: dict[str, str] = {
     "amalfi": "g187779", "sicilia": "g187892", "malta": "g190328", "athen": "g189400", "kreta": "g189415",
     "santorini": "g189433", "rhodos": "g189449", "pafos": "g190384", "dubrovnik": "g295371", "split": "g295370",
     "istanbul": "g293974", "antalya": "g297962", "tenerife": "g187479", "las-palmas": "g187472",
+    # Steder uten TripAdvisor-ID i Wikidata, funnet via TripAdvisor-URL-er og sjekket mot Xotelo /list
+    # 2026-12-20 (hotellene ligger i byen; median avstand til katalogens koordinat i parentes).
+    # For regioner er det valgt én konkret base der folk faktisk bor:
+    "provence": "g187212",      # Avignon (1,0 km) – katalogens koordinat er Avignon; ~220 overnattingssteder
+    "dolomittene": "g194841",   # Ortisei / St. Ulrich, Val Gardena (0,8 km) – hovedbyen i dalen; ~210 steder
+    "cinque-terre": "g187820",  # Monterosso al Mare (5 km) – største landsby, flest hoteller og eneste sandstrand
+    "lofoten": "g227941",       # Svolvær (0,7 km) – største by og flyplass/hurtigrute-knutepunkt; ~33 steder
+    "gran-canaria": "g562819",  # Maspalomas / Playa del Inglés (0,7 km) – der badeturistene bor (Las Palmas er 45 km unna)
+    "interlaken": "g188081",    # Interlaken (0,9 km)
+    "zermatt": "g188098",       # Zermatt (sentrum)
+    "st-anton": "g608676",      # St. Anton am Arlberg (1,1 km)
+    "val-thorens": "g196716",   # Val Thorens (0,4 km)
+    "are": "g670155",           # Åre inkl. Duved (4 km)
+    "kotor": "g295381",         # Kotor by (0,6 km); «Kotor Municipality» g2558165 er hele kommunen
 }
 
 TESTBYER = [
@@ -74,7 +90,11 @@ TESTBYER = [
 ]
 
 # Engelske/lokale navn hjelper når katalogen bruker norske navn (Roma -> Rome).
-EKSTRA_NAVN = {"lisboa": ["Lisbon"], "roma": ["Rome"], "praha": ["Prague"], "las-palmas": ["Las Palmas de Gran Canaria"]}
+EKSTRA_NAVN = {"lisboa": ["Lisbon"], "roma": ["Rome"], "praha": ["Prague"], "las-palmas": ["Las Palmas de Gran Canaria"],
+               # regioner: navnet på basen (brukes når hotellnavn kobles mot OpenStreetMap)
+               "provence": ["Avignon"], "dolomittene": ["Ortisei", "St. Ulrich", "Val Gardena", "Gröden"],
+               "cinque-terre": ["Monterosso al Mare", "Monterosso"], "lofoten": ["Svolvær", "Svolvaer"],
+               "gran-canaria": ["Maspalomas", "Playa del Inglés"], "are": ["Åre", "Are"], "st-anton": ["St. Anton"]}
 
 
 def logg(*a) -> None:
@@ -152,6 +172,12 @@ def finn_stedsnokkel(by: dict, wd: kilder.Klient, xo: kilder.Klient) -> tuple[st
     return None, None, []
 
 
+def manuell_endret(by_id: str, post: dict) -> bool:
+    """True når MANUELLE_STEDER har en nøkkel for byen som cachen ikke bruker ennå."""
+    m = MANUELLE_STEDER.get(by_id)
+    return bool(m) and post.get("locationKey") != m
+
+
 def egnet(h: dict) -> bool:
     rs = h.get("review_summary") or {}
     typ = (h.get("accommodation_type") or "").lower()
@@ -178,6 +204,10 @@ def bygg_pool(by: dict, liste: list[dict], osm: list[dict]) -> tuple[list[dict],
 def klargjor_by(by: dict, post: dict, wd, xo, osmk, idag: date) -> None:
     iso = idag.isoformat()
     liste: list = []
+    if manuell_endret(by["id"], post):
+        # ny/endret manuell stedsnøkkel: byen klargjøres på nytt fra bunnen av
+        for k in ("locationKey", "wikidata", "hotellerHentet", "stjernerHentet", "hoteller", "dekning"):
+            post.pop(k, None)
     if not post.get("locationKey"):
         nokkel, qid, liste = finn_stedsnokkel(by, wd, xo)
         post["stedSjekket"] = iso
@@ -240,7 +270,23 @@ def main() -> int:
     ap.add_argument("--pause", type=float, default=0.4, help="sekunder mellom hvert kall som startes")
     ap.add_argument("--test", action="store_true", help="bruk 8 innebygde testbyer")
     ap.add_argument("--byer", default="", help="kommaseparerte by-id-er (begrenser utvalget)")
+    ap.add_argument("--utdata", default="", help="lokal test: skriv hotell.json, historikk, status og "
+                                                 "observasjoner til denne mappa i stedet for data/ og kode/hotell/")
     a = ap.parse_args()
+
+    if a.utdata:
+        # Kopierer inn dagens filer så testen bygger videre på dem, men data/ og observasjoner.json røres ikke.
+        global OBS
+        ut = Path(a.utdata).resolve()
+        ut.mkdir(parents=True, exist_ok=True)
+        for navn in ("destinasjoner.json", "hotell.json", "historikk.json", "status.json"):
+            if (lagring.DATA / navn).exists() and not (ut / navn).exists():
+                shutil.copyfile(lagring.DATA / navn, ut / navn)
+        if OBS.exists() and not (ut / OBS.name).exists():
+            shutil.copyfile(OBS, ut / OBS.name)
+        lagring.DATA = ut
+        OBS = ut / OBS.name
+        logg(f"Testmodus: skriver til {ut}")
 
     start = time.monotonic()
     frist = start + a.maks_minutter * 60
@@ -270,6 +316,8 @@ def main() -> int:
     # 1) Klargjøring: aldri klargjort først, så eldste liste. Bruker høyst ~40 % av tiden.
     def trenger(b):
         p = cache.get(b["id"], {})
+        if manuell_endret(b["id"], p):
+            return True
         if not p.get("locationKey"):
             return dager_siden(p.get("stedSjekket"), idag) >= 7
         return (dager_siden(p.get("hotellerHentet"), idag) >= LISTE_MAKS_ALDER
