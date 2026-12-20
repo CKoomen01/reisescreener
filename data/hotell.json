@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T14:10:58Z",
+ "updated": "2026-12-20T15:39:06Z",
  "currency": "NOK",
  "source": "Xotelo (TripAdvisor)",
  "starsSource": "OpenStreetMap (stars), koblet på hotellnavn og posisjon",
@@ -13,51 +13,51 @@
      "n": 1
     },
     "4": {
-     "median": 1466,
-     "min": 899,
-     "n": 4
+     "median": 1487,
+     "min": 781,
+     "n": 5
     },
     "5": {
      "median": 2643,
-     "min": 1370,
+     "min": 1434,
      "n": 1
     }
    },
    "months": {
     "2027-01": {
      "3": 824,
-     "4": 1172,
-     "5": 1370
+     "4": 1038,
+     "5": 1434
     },
     "2027-02": {
-     "3": 984,
-     "4": 1322,
-     "5": 1605
+     "3": 942,
+     "4": 1209,
+     "5": 1648
     },
     "2027-03": {
-     "3": 1370,
-     "4": 1707,
-     "5": 2397
+     "3": 1380,
+     "4": 1562,
+     "5": 2311
     },
     "2027-04": {
-     "3": 1113,
-     "4": 1460,
+     "3": 1081,
+     "4": 1316,
      "5": 1979
     },
     "2027-05": {
-     "3": 1552,
-     "4": 1722,
+     "3": 1530,
+     "4": 2006,
      "5": 3050
     },
     "2027-06": {
-     "3": 1830,
-     "4": 1953,
+     "3": 1819,
+     "4": 2226,
      "5": 3788
     },
     "2027-07": {
      "3": 2536,
-     "4": 2996,
-     "5": 3381
+     "4": 2841,
+     "5": 3253
     },
     "2027-08": {
      "3": 1744,
@@ -108,11 +108,11 @@
      "month": "2027-01",
      "prices": {
       "2027-01": 824,
-      "2027-02": 984,
-      "2027-03": 1370,
-      "2027-04": 1113,
-      "2027-05": 1552,
-      "2027-06": 1830,
+      "2027-02": 942,
+      "2027-03": 1380,
+      "2027-04": 1081,
+      "2027-05": 1530,
+      "2027-06": 1819,
       "2027-07": 2536,
       "2027-08": 1744,
       "2027-09": 1562,
@@ -120,6 +120,21 @@
       "2027-11": 1380
      },
      "url": "https://www.tripadvisor.com/Hotel_Review-g189852-d8632011-Reviews-Best_Western_and_Hotel-Stockholm.html"
+    },
+    {
+     "name": "Hotel With Urban Deli",
+     "stars": 4,
+     "rating": 4.2,
+     "reviews": 562,
+     "price": 781,
+     "month": "2027-01",
+     "prices": {
+      "2027-01": 781,
+      "2027-02": 942,
+      "2027-03": 1562,
+      "2027-04": 909
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g189852-d8816224-Reviews-Hotel_With_Urban_Deli-Stockholm.html"
     },
     {
      "name": "Haymarket by Scandic",
@@ -149,11 +164,11 @@
      "stars": 4,
      "rating": 4,
      "reviews": 4159,
-     "price": 1059,
+     "price": 1038,
      "month": "2027-01",
      "prices": {
-      "2027-01": 1059,
-      "2027-02": 1220,
+      "2027-01": 1038,
+      "2027-02": 1209,
       "2027-03": 2279,
       "2027-04": 1316,
       "2027-05": 2022,
@@ -177,7 +192,10 @@
       "2027-01": 1284,
       "2027-02": 1423,
       "2027-03": 1862,
-      "2027-04": 1605
+      "2027-04": 1605,
+      "2027-05": 2172,
+      "2027-06": 2086,
+      "2027-07": 2750
      },
      "url": "https://www.tripadvisor.com/Hotel_Review-g189852-d233092-Reviews-Hotel_Kung_Carl-Stockholm.html"
     },
@@ -192,7 +210,10 @@
       "2027-01": 1487,
       "2027-02": 1477,
       "2027-03": 1552,
-      "2027-04": 1808
+      "2027-04": 1808,
+      "2027-05": 1990,
+      "2027-06": 2365,
+      "2027-07": 2932
      },
      "url": "https://www.tripadvisor.com/Hotel_Review-g189852-d7391443-Reviews-The_Sparrow_Hotel-Stockholm.html"
     },
@@ -201,16 +222,16 @@
      "stars": 5,
      "rating": 4.5,
      "reviews": 840,
-     "price": 1370,
+     "price": 1434,
      "month": "2027-01",
      "prices": {
-      "2027-01": 1370,
-      "2027-02": 1605,
-      "2027-03": 2397,
+      "2027-01": 1434,
+      "2027-02": 1648,
+      "2027-03": 2311,
       "2027-04": 1979,
       "2027-05": 3050,
       "2027-06": 3788,
-      "2027-07": 3381,
+      "2027-07": 3253,
       "2027-08": 2996,
       "2027-09": 2878,
       "2027-10": 3189,
@@ -225,55 +246,55 @@
    "byStars": {
     "3": {
      "median": 2204,
-     "min": 1177,
+     "min": 1145,
      "n": 1
     },
     "4": {
-     "median": 1755,
-     "min": 984,
-     "n": 2
+     "median": 1648,
+     "min": 877,
+     "n": 4
     },
     "5": {
-     "median": 3911,
+     "median": 3542,
      "min": 1295,
-     "n": 2
+     "n": 4
     }
    },
    "months": {
     "2027-01": {
-     "3": 1177,
-     "4": 1006,
-     "5": 4654
+     "3": 1145,
+     "4": 990,
+     "5": 1653
     },
     "2027-02": {
-     "3": 1230,
-     "4": 984,
-     "5": 2488
+     "3": 1220,
+     "4": 1043,
+     "5": 1680
     },
     "2027-03": {
      "3": 1380,
      "4": 1006,
-     "5": 2445
+     "5": 1824
     },
     "2027-04": {
      "3": 2097,
      "4": 1290,
-     "5": 3226
+     "5": 2290
     },
     "2027-05": {
      "3": 3221,
-     "4": 2857,
-     "5": 5682
+     "4": 2440,
+     "5": 3756
     },
     "2027-06": {
-     "3": 3702,
-     "4": 2889,
-     "5": 6484
+     "3": 3542,
+     "4": 2626,
+     "5": 3954
     },
     "2027-07": {
      "3": 2311,
-     "4": 2220,
-     "5": 4633
+     "4": 2070,
+     "5": 3900
     },
     "2027-08": {
      "3": 2921,
@@ -320,15 +341,15 @@
      "stars": 3,
      "rating": 4.2,
      "reviews": 1064,
-     "price": 1177,
+     "price": 1145,
      "month": "2027-01",
      "prices": {
-      "2027-01": 1177,
-      "2027-02": 1230,
+      "2027-01": 1145,
+      "2027-02": 1220,
       "2027-03": 1380,
       "2027-04": 2097,
       "2027-05": 3221,
-      "2027-06": 3702,
+      "2027-06": 3542,
       "2027-07": 2311,
       "2027-08": 2921,
       "2027-09": 4259,
@@ -337,6 +358,42 @@
       "2027-12": 1552
      },
      "url": "https://www.tripadvisor.com/Hotel_Review-g189541-d6022449-Reviews-Babette_Guldsmeden-Copenhagen_Zealand.html"
+    },
+    {
+     "name": "The Huxley Copenhagen",
+     "stars": 4,
+     "rating": 4.6,
+     "reviews": 160,
+     "price": 877,
+     "month": "2027-01",
+     "prices": {
+      "2027-01": 877,
+      "2027-02": 1252,
+      "2027-03": 1466,
+      "2027-04": 1787,
+      "2027-05": 2386,
+      "2027-06": 2482,
+      "2027-07": 2086
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g189541-d227260-Reviews-The_Huxley_Copenhagen-Copenhagen_Zealand.html"
+    },
+    {
+     "name": "AC Hotel Bella Sky Copenhagen",
+     "stars": 4,
+     "rating": 4,
+     "reviews": 5006,
+     "price": 963,
+     "month": "2027-03",
+     "prices": {
+      "2027-01": 974,
+      "2027-02": 1102,
+      "2027-03": 963,
+      "2027-04": 1102,
+      "2027-05": 1359,
+      "2027-06": 2108,
+      "2027-07": 1798
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g189541-d1986559-Reviews-AC_Hotel_Bella_Sky_Copenhagen-Copenhagen_Zealand.html"
     },
     {
      "name": "Copenhagen Strand",
@@ -406,6 +463,42 @@
      "url": "https://www.tripadvisor.com/Hotel_Review-g189541-d23438123-Reviews-NH_Collection_Copenhagen-Copenhagen_Zealand.html"
     },
     {
+     "name": "Villa Copenhagen",
+     "stars": 5,
+     "rating": 4.4,
+     "reviews": 989,
+     "price": 1541,
+     "month": "2027-01",
+     "prices": {
+      "2027-01": 1541,
+      "2027-02": 1584,
+      "2027-03": 1712,
+      "2027-04": 2161,
+      "2027-05": 3831,
+      "2027-06": 3584,
+      "2027-07": 3884
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g189541-d17626250-Reviews-Villa_Copenhagen-Copenhagen_Zealand.html"
+    },
+    {
+     "name": "Copenhagen Marriott Hotel",
+     "stars": 5,
+     "rating": 4.2,
+     "reviews": 2636,
+     "price": 1765,
+     "month": "2027-01",
+     "prices": {
+      "2027-01": 1765,
+      "2027-02": 1776,
+      "2027-03": 1937,
+      "2027-04": 2418,
+      "2027-05": 3681,
+      "2027-06": 4323,
+      "2027-07": 3916
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g189541-d229409-Reviews-Copenhagen_Marriott_Hotel-Copenhagen_Zealand.html"
+    },
+    {
      "name": "Hotel Sanders",
      "stars": 5,
      "rating": 4.2,
@@ -431,14 +524,14 @@
   "reykjavik": {
    "byStars": {
     "3": {
-     "median": 1359,
+     "median": 1508,
      "min": 995,
-     "n": 4
+     "n": 5
     },
     "4": {
-     "median": 1691,
+     "median": 1819,
      "min": 1241,
-     "n": 4
+     "n": 6
     },
     "5": {
      "median": 2900,
@@ -448,38 +541,38 @@
    },
    "months": {
     "2027-01": {
-     "3": 1156,
-     "4": 1418,
+     "3": 1124,
+     "4": 1444,
      "5": 2258
     },
     "2027-02": {
-     "3": 1434,
-     "4": 1712,
+     "3": 1519,
+     "4": 1760,
      "5": 2686
     },
     "2027-03": {
-     "3": 1572,
-     "4": 1691,
+     "3": 1626,
+     "4": 1696,
      "5": 2440
     },
     "2027-04": {
-     "3": 1097,
-     "4": 1444,
+     "3": 1124,
+     "4": 1498,
      "5": 2226
     },
     "2027-05": {
-     "3": 1428,
-     "4": 1552,
+     "3": 1508,
+     "4": 1776,
      "5": 2440
     },
     "2027-06": {
-     "3": 2214,
-     "4": 3103,
+     "3": 2204,
+     "4": 3098,
      "5": 3970
     },
     "2027-07": {
      "3": 3702,
-     "4": 4254,
+     "4": 4387,
      "5": 4141
     },
     "2027-08": {
@@ -532,7 +625,7 @@
      "month": "2027-01",
      "prices": {
       "2027-01": 995,
-      "2027-02": 1391,
+      "2027-02": 1519,
       "2027-03": 1166,
       "2027-04": 1124,
       "2027-05": 1519,
@@ -578,9 +671,27 @@
       "2027-01": 1220,
       "2027-02": 1477,
       "2027-03": 1519,
-      "2027-04": 1070
+      "2027-04": 1070,
+      "2027-05": 1498,
+      "2027-06": 2151,
+      "2027-07": 2836
      },
      "url": "https://www.tripadvisor.com/Hotel_Review-g189970-d231238-Reviews-Fosshotel_Lind-Reykjavik_Capital_Region.html"
+    },
+    {
+     "name": "Hotel Leifur Eiriksson",
+     "stars": 3,
+     "rating": 4,
+     "reviews": 2072,
+     "price": 1124,
+     "month": "2027-01",
+     "prices": {
+      "2027-01": 1124,
+      "2027-02": 1691,
+      "2027-03": 1765,
+      "2027-04": 1230
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g189970-d235793-Reviews-Hotel_Leifur_Eiriksson-Reykjavik_Capital_Region.html"
     },
     {
      "name": "Hotel Muli",
@@ -593,7 +704,10 @@
       "2027-01": 1220,
       "2027-02": 1669,
       "2027-03": 1637,
-      "2027-04": 1241
+      "2027-04": 1241,
+      "2027-05": 1851,
+      "2027-06": 2258,
+      "2027-07": 4376
      },
      "url": "https://www.tripadvisor.com/Hotel_Review-g189970-d10232457-Reviews-Hotel_Muli-Reykjavik_Capital_Region.html"
     },
@@ -654,7 +768,10 @@
       "2027-01": 1402,
       "2027-02": 1787,
       "2027-03": 1701,
-      "2027-04": 1391
+      "2027-04": 1391,
+      "2027-05": 1819,
+      "2027-06": 3028,
+      "2027-07": 5757
      },
      "url": "https://www.tripadvisor.com/Hotel_Review-g189970-d543349-Reviews-Hotel_Reykjavik_Centrum-Reykjavik_Capital_Region.html"
     },
@@ -669,9 +786,41 @@
       "2027-01": 1455,
       "2027-02": 1691,
       "2027-03": 1691,
-      "2027-04": 1498
+      "2027-04": 1498,
+      "2027-05": 1819,
+      "2027-06": 3167,
+      "2027-07": 4098
      },
      "url": "https://www.tripadvisor.com/Hotel_Review-g189970-d729500-Reviews-Hilton_Reykjavik-Reykjavik_Capital_Region.html"
+    },
+    {
+     "name": "Kvosin Downtown Hotel",
+     "stars": 4,
+     "rating": 4.7,
+     "reviews": 1205,
+     "price": 2054,
+     "month": "2027-04",
+     "prices": {
+      "2027-01": 2600,
+      "2027-02": 2932,
+      "2027-03": 3531,
+      "2027-04": 2054
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g189970-d4234276-Reviews-Kvosin_Downtown_Hotel-Reykjavik_Capital_Region.html"
+    },
+    {
+     "name": "Reykjavik Konsulat Hotel, Curio Collection By Hilton",
+     "stars": 4,
+     "rating": 4.6,
+     "reviews": 589,
+     "price": 2696,
+     "month": "2027-01",
+     "prices": {
+      "2027-01": 2696,
+      "2027-02": 3435,
+      "2027-03": 3606
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g189970-d12913173-Reviews-Reykjavik_Konsulat_Hotel_Curio_Collection_By_Hilton-Reykjavik_Capital_Region.html"
     },
     {
      "name": "Black Pearl Luxury Apartments",
@@ -701,56 +850,56 @@
   "london": {
    "byStars": {
     "3": {
-     "median": 1937,
-     "min": 963,
-     "n": 2
+     "median": 1760,
+     "min": 610,
+     "n": 4
     },
     "4": {
-     "median": 2012,
+     "median": 1990,
      "min": 835,
-     "n": 2
+     "n": 4
     },
     "5": {
-     "median": 2921,
-     "min": 1926,
-     "n": 2
+     "median": 2803,
+     "min": 1894,
+     "n": 4
     }
    },
    "months": {
     "2027-01": {
-     "3": 1306,
-     "4": 1172,
-     "5": 2215
+     "3": 802,
+     "4": 1396,
+     "5": 1969
     },
     "2027-02": {
      "3": 1444,
-     "4": 1396,
-     "5": 2306
+     "4": 1423,
+     "5": 2226
     },
     "2027-03": {
-     "3": 1669,
+     "3": 1503,
      "4": 1696,
-     "5": 2450
+     "5": 2477
     },
     "2027-04": {
-     "3": 1916,
-     "4": 1803,
+     "3": 1702,
+     "4": 1996,
      "5": 2622
     },
     "2027-05": {
-     "3": 2360,
-     "4": 2210,
-     "5": 3146
+     "3": 1916,
+     "4": 2231,
+     "5": 3114
     },
     "2027-06": {
-     "3": 2504,
+     "3": 2316,
      "4": 3028,
-     "5": 3772
+     "5": 3628
     },
     "2027-07": {
-     "3": 2397,
+     "3": 1862,
      "4": 2664,
-     "5": 3696
+     "5": 3370
     },
     "2027-08": {
      "3": 2060,
@@ -791,6 +940,42 @@
     "2027-12": "2026-12-20"
    },
    "hotels": [
+    {
+     "name": "Travelodge London Greenwich High Road",
+     "stars": 3,
+     "rating": 4.1,
+     "reviews": 2873,
+     "price": 610,
+     "month": "2027-01",
+     "prices": {
+      "2027-01": 610,
+      "2027-02": 1198,
+      "2027-03": 1059,
+      "2027-04": 835,
+      "2027-05": 931,
+      "2027-06": 1562,
+      "2027-07": 1348
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g186338-d8596724-Reviews-Travelodge_London_Greenwich_High_Road-London_England.html"
+    },
+    {
+     "name": "Bedford Hotel",
+     "stars": 3,
+     "rating": 4.1,
+     "reviews": 2319,
+     "price": 642,
+     "month": "2027-01",
+     "prices": {
+      "2027-01": 642,
+      "2027-02": 2022,
+      "2027-03": 1412,
+      "2027-04": 1787,
+      "2027-05": 1787,
+      "2027-06": 2547,
+      "2027-07": 1402
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g186338-d224657-Reviews-Bedford_Hotel-London_England.html"
+    },
     {
      "name": "London House Hotel",
      "stars": 3,
@@ -857,6 +1042,24 @@
      "url": "https://www.tripadvisor.com/Hotel_Review-g186338-d195280-Reviews-Holiday_Inn_London_Kensington_High_St_by_IHG-London_England.html"
     },
     {
+     "name": "The Westbourne Hyde Park Hotel London",
+     "stars": 4,
+     "rating": 4.5,
+     "reviews": 896,
+     "price": 1198,
+     "month": "2027-02",
+     "prices": {
+      "2027-01": 1284,
+      "2027-02": 1198,
+      "2027-03": 1284,
+      "2027-04": 1894,
+      "2027-05": 1862,
+      "2027-06": 2151,
+      "2027-07": 1905
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g186338-d10723260-Reviews-The_Westbourne_Hyde_Park_Hotel_London-London_England.html"
+    },
+    {
      "name": "Canopy by Hilton London City",
      "stars": 4,
      "rating": 4.8,
@@ -877,6 +1080,42 @@
       "2027-11": 2814
      },
      "url": "https://www.tripadvisor.com/Hotel_Review-g186338-d23246836-Reviews-Canopy_by_Hilton_London_City-London_England.html"
+    },
+    {
+     "name": "Hotel Riu Plaza London Victoria",
+     "stars": 4,
+     "rating": 4.4,
+     "reviews": 1286,
+     "price": 1648,
+     "month": "2027-02",
+     "prices": {
+      "2027-01": 1808,
+      "2027-02": 1648,
+      "2027-03": 2311,
+      "2027-04": 3156,
+      "2027-05": 3360,
+      "2027-06": 3948,
+      "2027-07": 3702
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g186338-d24161323-Reviews-Hotel_Riu_Plaza_London_Victoria-London_England.html"
+    },
+    {
+     "name": "100 Queen's Gate Hotel London Kensington, Curio Collection By Hilton",
+     "stars": 5,
+     "rating": 4.4,
+     "reviews": 1837,
+     "price": 1894,
+     "month": "2027-01",
+     "prices": {
+      "2027-01": 1894,
+      "2027-02": 2086,
+      "2027-03": 2557,
+      "2027-04": 2514,
+      "2027-05": 3103,
+      "2027-06": 3221,
+      "2027-07": 2632
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g186338-d199848-Reviews-100_Queen_s_Gate_Hotel_London_Kensington_Curio_Collection_By_Hilton-London_England.html"
     },
     {
      "name": "Royal Garden Hotel",
@@ -900,6 +1139,24 @@
       "2027-12": 2921
      },
      "url": "https://www.tripadvisor.com/Hotel_Review-g186338-d193123-Reviews-Royal_Garden_Hotel-London_England.html"
+    },
+    {
+     "name": "The Ampersand Hotel",
+     "stars": 5,
+     "rating": 4.7,
+     "reviews": 5393,
+     "price": 2012,
+     "month": "2027-01",
+     "prices": {
+      "2027-01": 2012,
+      "2027-02": 2365,
+      "2027-03": 2397,
+      "2027-04": 2803,
+      "2027-05": 3124,
+      "2027-06": 3681,
+      "2027-07": 3617
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g186338-d2554997-Reviews-The_Ampersand_Hotel-London_England.html"
     },
     {
      "name": "Kimpton Fitzroy London by IHG",
@@ -928,14 +1185,14 @@
   "edinburgh": {
    "byStars": {
     "3": {
-     "median": 1765,
+     "median": 2070,
      "min": 524,
      "n": 4
     },
     "4": {
-     "median": 2322,
+     "median": 2183,
      "min": 931,
-     "n": 4
+     "n": 6
     },
     "5": {
      "median": 3392,
@@ -961,20 +1218,21 @@
     },
     "2027-04": {
      "3": 1878,
-     "4": 2296,
+     "4": 2402,
      "5": 3392
     },
     "2027-05": {
-     "3": 3183,
-     "4": 4045,
+     "3": 2498,
+     "4": 3713,
      "5": 4665
     },
     "2027-06": {
-     "3": 4617,
+     "3": 3986,
      "4": 4056,
      "5": 4868
     },
     "2027-07": {
+     "3": 2718,
      "4": 5928
     },
     "2027-08": {
@@ -1024,7 +1282,10 @@
       "2027-01": 524,
       "2027-02": 845,
       "2027-03": 1412,
-      "2027-04": 1284
+      "2027-04": 1284,
+      "2027-05": 1755,
+      "2027-06": 2386,
+      "2027-07": 2718
      },
      "url": "https://www.tripadvisor.com/Hotel_Review-g186525-d570595-Reviews-Premier_Inn_Edinburgh_Leith_Waterfront_hotel-Edinburgh_Scotland.html"
     },
@@ -1060,7 +1321,9 @@
       "2027-01": 1059,
       "2027-02": 1338,
       "2027-03": 1765,
-      "2027-04": 2151
+      "2027-04": 2151,
+      "2027-05": 2728,
+      "2027-06": 3360
      },
      "url": "https://www.tripadvisor.com/Hotel_Review-g186525-d12861992-Reviews-Hampton_by_Hilton_Edinburgh_West_End-Edinburgh_Scotland.html"
     },
@@ -1073,7 +1336,7 @@
      "month": "2027-01",
      "prices": {
       "2027-01": 1477,
-      "2027-02": 1712,
+      "2027-02": 1680,
       "2027-03": 2354,
       "2027-04": 2739,
       "2027-05": 4098,
@@ -1097,9 +1360,26 @@
       "2027-01": 931,
       "2027-02": 1049,
       "2027-03": 1156,
-      "2027-04": 1552
+      "2027-04": 1552,
+      "2027-05": 1990,
+      "2027-06": 3092
      },
      "url": "https://www.tripadvisor.com/Hotel_Review-g4049419-d648180-Reviews-Dakota_Edinburgh-South_Queensferry_Edinburgh_Scotland.html"
+    },
+    {
+     "name": "Kildonan Lodge Hotel",
+     "stars": 4,
+     "rating": 4.4,
+     "reviews": 940,
+     "price": 1230,
+     "month": "2027-01",
+     "prices": {
+      "2027-01": 1230,
+      "2027-02": 2151,
+      "2027-03": 2097,
+      "2027-04": 2525
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g186525-d193999-Reviews-Kildonan_Lodge_Hotel-Edinburgh_Scotland.html"
     },
     {
      "name": "DoubleTree by Hilton Hotel Edinburgh City Centre",
@@ -1112,7 +1392,9 @@
       "2027-01": 1273,
       "2027-02": 1830,
       "2027-03": 2065,
-      "2027-04": 2408
+      "2027-04": 2408,
+      "2027-05": 4130,
+      "2027-06": 4997
      },
      "url": "https://www.tripadvisor.com/Hotel_Review-g186525-d4091428-Reviews-DoubleTree_by_Hilton_Hotel_Edinburgh_City_Centre-Edinburgh_Scotland.html"
     },
@@ -1136,6 +1418,21 @@
       "2027-11": 3317
      },
      "url": "https://www.tripadvisor.com/Hotel_Review-g186525-d280881-Reviews-Hilton_Edinburgh_Carlton-Edinburgh_Scotland.html"
+    },
+    {
+     "name": "The Scott",
+     "stars": 4,
+     "rating": 4,
+     "reviews": 73,
+     "price": 1316,
+     "month": "2027-01",
+     "prices": {
+      "2027-01": 1316,
+      "2027-02": 1466,
+      "2027-03": 1798,
+      "2027-04": 2397
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g186525-d24842495-Reviews-The_Scott-Edinburgh_Scotland.html"
     },
     {
      "name": "Apex Waterloo Place Hotel",
@@ -1182,56 +1479,56 @@
   "dublin": {
    "byStars": {
     "3": {
-     "median": 1969,
+     "median": 2108,
      "min": 1102,
-     "n": 4
+     "n": 6
     },
     "4": {
-     "median": 2119,
+     "median": 2129,
      "min": 952,
-     "n": 4
+     "n": 6
     },
     "5": {
-     "median": 4323,
+     "median": 4216,
      "min": 1691,
      "n": 3
     }
    },
    "months": {
     "2027-01": {
-     "3": 1300,
-     "4": 1460,
+     "3": 1338,
+     "4": 1354,
      "5": 2504
     },
     "2027-02": {
      "3": 1600,
-     "4": 1616,
+     "4": 1492,
      "5": 2964
     },
     "2027-03": {
-     "3": 1969,
-     "4": 2210,
+     "3": 2001,
+     "4": 2118,
      "5": 3156
     },
     "2027-04": {
-     "3": 2220,
+     "3": 2252,
      "4": 2102,
      "5": 3156
     },
     "2027-05": {
-     "3": 2584,
-     "4": 2600,
-     "5": 5286
+     "3": 2910,
+     "4": 2878,
+     "5": 3927
     },
     "2027-06": {
-     "3": 2392,
-     "4": 2546,
-     "5": 5986
+     "3": 2450,
+     "4": 3130,
+     "5": 4323
     },
     "2027-07": {
-     "3": 2525,
-     "4": 2584,
-     "5": 6147
+     "3": 2990,
+     "4": 2958,
+     "5": 5960
     },
     "2027-08": {
      "3": 2386,
@@ -1306,9 +1603,41 @@
       "2027-01": 1134,
       "2027-02": 1509,
       "2027-03": 1969,
-      "2027-04": 2536
+      "2027-04": 2536,
+      "2027-05": 3135,
+      "2027-06": 2408
      },
      "url": "https://www.tripadvisor.com/Hotel_Review-g186605-d12954255-Reviews-Hotel_7-Dublin_County_Dublin.html"
+    },
+    {
+     "name": "Maldron Hotel Smithfield",
+     "stars": 3,
+     "rating": 4.1,
+     "reviews": 2196,
+     "price": 1209,
+     "month": "2027-01",
+     "prices": {
+      "2027-01": 1209,
+      "2027-02": 1412,
+      "2027-03": 2033,
+      "2027-04": 2054
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g186605-d596454-Reviews-Maldron_Hotel_Smithfield-Dublin_County_Dublin.html"
+    },
+    {
+     "name": "Drury Court Hotel",
+     "stars": 3,
+     "rating": 4.4,
+     "reviews": 2381,
+     "price": 1466,
+     "month": "2027-01",
+     "prices": {
+      "2027-01": 1466,
+      "2027-02": 1787,
+      "2027-03": 2333,
+      "2027-04": 2450
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g186605-d214612-Reviews-Drury_Court_Hotel-Dublin_County_Dublin.html"
     },
     {
      "name": "Hampton by Hilton Dublin City Centre",
@@ -1321,7 +1650,10 @@
       "2027-01": 1466,
       "2027-02": 1691,
       "2027-03": 2493,
-      "2027-04": 2547
+      "2027-04": 2547,
+      "2027-05": 3349,
+      "2027-06": 3071,
+      "2027-07": 3456
      },
      "url": "https://www.tripadvisor.com/Hotel_Review-g186605-d23707959-Reviews-Hampton_by_Hilton_Dublin_City_Centre-Dublin_County_Dublin.html"
     },
@@ -1381,9 +1713,42 @@
       "2027-01": 1166,
       "2027-02": 1455,
       "2027-03": 2001,
-      "2027-04": 2086
+      "2027-04": 2086,
+      "2027-05": 2868,
+      "2027-06": 3563,
+      "2027-07": 3381
      },
      "url": "https://www.tripadvisor.com/Hotel_Review-g186605-d212667-Reviews-The_Trinity_City_Hotel-Dublin_County_Dublin.html"
+    },
+    {
+     "name": "Clayton Hotel Cardiff Lane",
+     "stars": 4,
+     "rating": 4.2,
+     "reviews": 6501,
+     "price": 1177,
+     "month": "2027-01",
+     "prices": {
+      "2027-01": 1177,
+      "2027-02": 1295,
+      "2027-03": 1680,
+      "2027-04": 1776
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g186605-d550920-Reviews-Clayton_Hotel_Cardiff_Lane-Dublin_County_Dublin.html"
+    },
+    {
+     "name": "Mespil Hotel",
+     "stars": 4,
+     "rating": 4.7,
+     "reviews": 3286,
+     "price": 1530,
+     "month": "2027-01",
+     "prices": {
+      "2027-01": 1530,
+      "2027-02": 1530,
+      "2027-03": 2236,
+      "2027-04": 2129
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g186605-d212567-Reviews-Mespil_Hotel-Dublin_County_Dublin.html"
     },
     {
      "name": "Clontarf Castle Hotel",
@@ -1396,7 +1761,10 @@
       "2027-01": 1755,
       "2027-02": 1776,
       "2027-03": 2611,
-      "2027-04": 2119
+      "2027-04": 2119,
+      "2027-05": 3264,
+      "2027-06": 3264,
+      "2027-07": 2953
      },
      "url": "https://www.tripadvisor.com/Hotel_Review-g186605-d212688-Reviews-Clontarf_Castle_Hotel-Dublin_County_Dublin.html"
     },
@@ -1434,7 +1802,10 @@
       "2027-01": 1691,
       "2027-02": 2097,
       "2027-03": 2836,
-      "2027-04": 2825
+      "2027-04": 2825,
+      "2027-05": 3831,
+      "2027-06": 4109,
+      "2027-07": 4440
      },
      "url": "https://www.tripadvisor.com/Hotel_Review-g186605-d208233-Reviews-The_Morrison_Dublin_Curio_Collection_by_Hilton-Dublin_County_Dublin.html"
     },
@@ -1464,16 +1835,16 @@
      "stars": 5,
      "rating": 4.6,
      "reviews": 6716,
-     "price": 3531,
+     "price": 3317,
      "month": "2027-02",
      "prices": {
-      "2027-01": 4045,
-      "2027-02": 3531,
+      "2027-01": 3649,
+      "2027-02": 3317,
       "2027-03": 4462,
-      "2027-04": 5232,
-      "2027-05": 6645,
+      "2027-04": 5136,
+      "2027-05": 6591,
       "2027-06": 7650,
-      "2027-07": 6334,
+      "2027-07": 6013,
       "2027-08": 5896,
       "2027-09": 9801,
       "2027-10": 5350,
@@ -1486,22 +1857,22 @@
   "paris": {
    "byStars": {
     "2": {
-     "median": 2204,
+     "median": 2086,
      "min": 1412,
      "n": 3
     },
     "3": {
-     "median": 2172,
+     "median": 2215,
      "min": 770,
      "n": 6
     },
     "4": {
-     "median": 2536,
+     "median": 2846,
      "min": 1273,
      "n": 6
     },
     "5": {
-     "median": 5788,
+     "median": 6559,
      "min": 2836,
      "n": 6
     }
@@ -1515,7 +1886,7 @@
     },
     "2027-02": {
      "2": 1894,
-     "3": 1402,
+     "3": 1396,
      "4": 2124,
      "5": 4944
     },
@@ -1532,22 +1903,22 @@
      "5": 5072
     },
     "2027-05": {
-     "2": 2798,
-     "3": 4093,
-     "4": 3504,
-     "5": 10502
+     "2": 2204,
+     "3": 3092,
+     "4": 3766,
+     "5": 14445
     },
     "2027-06": {
-     "2": 4125,
-     "3": 4596,
+     "2": 2204,
+     "3": 3740,
      "4": 4670,
-     "5": 12412
+     "5": 13792
     },
     "2027-07": {
-     "2": 2236,
-     "3": 2370,
-     "4": 2461,
-     "5": 7442
+     "2": 2086,
+     "3": 2226,
+     "4": 2718,
+     "5": 8180
     },
     "2027-08": {
      "2": 1878,
@@ -1606,7 +1977,7 @@
       "2027-01": 2204,
       "2027-02": 2001,
       "2027-03": 2365,
-      "2027-04": 2001,
+      "2027-04": 1776,
       "2027-05": 2204,
       "2027-06": 2204,
       "2027-07": 2001,
@@ -1629,7 +2000,10 @@
       "2027-01": 1605,
       "2027-02": 1584,
       "2027-03": 1915,
-      "2027-04": 2086
+      "2027-04": 2086,
+      "2027-05": 2086,
+      "2027-06": 1937,
+      "2027-07": 2086
      },
      "url": "https://www.tripadvisor.com/Hotel_Review-g187147-d506893-Reviews-Hotel_de_Roubaix-Paris_Ile_de_France.html"
     },
@@ -1643,10 +2017,10 @@
      "prices": {
       "2027-01": 2622,
       "2027-02": 1894,
-      "2027-03": 2547,
+      "2027-03": 2686,
       "2027-04": 2675,
       "2027-05": 3392,
-      "2027-06": 6046,
+      "2027-06": 6195,
       "2027-07": 2472,
       "2027-08": 2311,
       "2027-09": 2750,
@@ -1676,13 +2050,13 @@
      "stars": 3,
      "rating": 4.5,
      "reviews": 3270,
-     "price": 1412,
+     "price": 1402,
      "month": "2027-02",
      "prices": {
       "2027-01": 2022,
-      "2027-02": 1412,
+      "2027-02": 1402,
       "2027-03": 2129,
-      "2027-04": 2525,
+      "2027-04": 2547,
       "2027-05": 3435,
       "2027-06": 4569,
       "2027-07": 2215,
@@ -1705,7 +2079,10 @@
       "2027-01": 1691,
       "2027-02": 1733,
       "2027-03": 2012,
-      "2027-04": 2215
+      "2027-04": 2215,
+      "2027-05": 2750,
+      "2027-06": 2910,
+      "2027-07": 2236
      },
      "url": "https://www.tripadvisor.com/Hotel_Review-g187147-d506900-Reviews-Hotel_des_Arts_Montmartre-Paris_Ile_de_France.html"
     },
@@ -1714,12 +2091,12 @@
      "stars": 3,
      "rating": 4.7,
      "reviews": 3034,
-     "price": 1830,
+     "price": 1776,
      "month": "2027-02",
      "prices": {
       "2027-01": 2878,
-      "2027-02": 1830,
-      "2027-03": 2814,
+      "2027-02": 1776,
+      "2027-03": 2739,
       "2027-04": 3328,
       "2027-05": 4751,
       "2027-06": 4622,
@@ -1743,7 +2120,7 @@
       "2027-01": 2076,
       "2027-02": 1273,
       "2027-03": 1830,
-      "2027-04": 2408,
+      "2027-04": 2365,
       "2027-05": 3071,
       "2027-06": 3595,
       "2027-07": 1819,
@@ -1779,7 +2156,10 @@
      "prices": {
       "2027-02": 2236,
       "2027-03": 2429,
-      "2027-04": 2429
+      "2027-04": 2429,
+      "2027-05": 3595,
+      "2027-06": 3210,
+      "2027-07": 2333
      },
      "url": "https://www.tripadvisor.com/Hotel_Review-g187147-d220000-Reviews-Hotel_Signature_Saint_Germain_des_Pres-Paris_Ile_de_France.html"
     },
@@ -1791,10 +2171,10 @@
      "price": 2536,
      "month": "2027-08",
      "prices": {
-      "2027-01": 3445,
+      "2027-01": 3264,
       "2027-02": 3017,
       "2027-03": 2846,
-      "2027-04": 3103,
+      "2027-04": 3296,
       "2027-05": 3938,
       "2027-06": 5746,
       "2027-07": 3103,
@@ -1823,13 +2203,15 @@
      "stars": 5,
      "rating": 4.8,
      "reviews": 1067,
-     "price": 5628,
-     "month": "2027-04",
+     "price": 5339,
+     "month": "2027-07",
      "prices": {
       "2027-01": 7340,
       "2027-02": 5778,
       "2027-03": 5799,
-      "2027-04": 5628
+      "2027-04": 5628,
+      "2027-06": 8153,
+      "2027-07": 5339
      },
      "url": "https://www.tripadvisor.com/Hotel_Review-g187147-d483519-Reviews-Hotel_Esprit_Saint_Germain-Paris_Ile_de_France.html"
     },
@@ -1867,7 +2249,10 @@
       "2027-01": 17066,
       "2027-02": 15215,
       "2027-03": 16039,
-      "2027-04": 17634
+      "2027-04": 17634,
+      "2027-05": 20822,
+      "2027-06": 27328,
+      "2027-07": 23380
      },
      "url": "https://www.tripadvisor.com/Hotel_Review-g187147-d188730-Reviews-Hotel_Plaza_Athenee-Paris_Ile_de_France.html"
     }
@@ -1877,66 +2262,66 @@
    "byStars": {
     "2": {
      "median": 1990,
-     "min": 1241,
-     "n": 3
+     "min": 1230,
+     "n": 4
     },
     "3": {
-     "median": 1905,
+     "median": 1980,
      "min": 963,
-     "n": 4
+     "n": 6
     },
     "4": {
      "median": 2868,
      "min": 942,
-     "n": 4
+     "n": 6
     },
     "5": {
-     "median": 4039,
+     "median": 4124,
      "min": 1348,
-     "n": 4
+     "n": 6
     }
    },
    "months": {
     "2027-01": {
-     "2": 1338,
+     "2": 1290,
      "3": 1316,
-     "4": 1626,
+     "4": 1755,
      "5": 2392
     },
     "2027-02": {
-     "2": 1498,
-     "3": 1407,
+     "2": 1434,
+     "3": 1338,
      "4": 1680,
      "5": 2466
     },
     "2027-03": {
-     "2": 1990,
-     "3": 2033,
-     "4": 3750,
-     "5": 3536
+     "2": 1931,
+     "3": 2300,
+     "4": 4136,
+     "5": 3728
     },
     "2027-04": {
-     "2": 3317,
-     "3": 2156,
-     "4": 3922,
-     "5": 4734
+     "2": 2782,
+     "3": 2702,
+     "4": 4322,
+     "5": 4976
     },
     "2027-05": {
-     "2": 3264,
-     "3": 2584,
-     "4": 4446,
-     "5": 4430
+     "2": 2788,
+     "3": 2429,
+     "4": 3333,
+     "5": 4366
     },
     "2027-06": {
-     "2": 2386,
-     "3": 2520,
+     "2": 2012,
+     "3": 1926,
      "4": 3547,
-     "5": 5318
+     "5": 4606
     },
     "2027-07": {
-     "2": 3445,
-     "3": 3462,
-     "4": 5216,
+     "2": 3092,
+     "3": 3392,
+     "4": 3713,
      "5": 4698
     },
     "2027-08": {
@@ -1984,6 +2369,21 @@
     "2027-12": "2026-12-20"
    },
    "hotels": [
+    {
+     "name": "Weber Hotels",
+     "stars": 2,
+     "rating": 4,
+     "reviews": 757,
+     "price": 1230,
+     "month": "2027-01",
+     "prices": {
+      "2027-01": 1230,
+      "2027-02": 1370,
+      "2027-03": 1872,
+      "2027-04": 2482
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g188590-d285961-Reviews-Weber_Hotels-Amsterdam_North_Holland_Province.html"
+    },
     {
      "name": "Hotel Nadia",
      "stars": 2,
@@ -2035,7 +2435,10 @@
      "prices": {
       "2027-01": 1776,
       "2027-02": 1498,
-      "2027-03": 1851
+      "2027-03": 1851,
+      "2027-05": 2311,
+      "2027-06": 2012,
+      "2027-07": 2739
      },
      "url": "https://www.tripadvisor.com/Hotel_Review-g188590-d239018-Reviews-Amsterdam_Wiechmann_Hotel-Amsterdam_North_Holland_Province.html"
     },
@@ -2061,6 +2464,21 @@
      "url": "https://www.tripadvisor.com/Hotel_Review-g188590-d4162237-Reviews-Hampton_by_Hilton_Amsterdam_Arena_Boulevard-Amsterdam_North_Holland_Province.html"
     },
     {
+     "name": "Citadines Canal Amsterdam",
+     "stars": 3,
+     "rating": 4.5,
+     "reviews": 39,
+     "price": 1166,
+     "month": "2027-01",
+     "prices": {
+      "2027-01": 1166,
+      "2027-02": 1359,
+      "2027-03": 2803,
+      "2027-04": 2910
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g188590-d25556415-Reviews-Citadines_Canal_Amsterdam-Amsterdam_North_Holland_Province.html"
+    },
+    {
      "name": "Hotel Nicolaas Witsen",
      "stars": 3,
      "rating": 4.8,
@@ -2072,21 +2490,6 @@
       "2027-02": 1316
      },
      "url": "https://www.tripadvisor.com/Hotel_Review-g188590-d264605-Reviews-Hotel_Nicolaas_Witsen-Amsterdam_North_Holland_Province.html"
-    },
-    {
-     "name": "Hotel Library Amsterdam",
-     "stars": 3,
-     "rating": 4,
-     "reviews": 868,
-     "price": 1316,
-     "month": "2027-01",
-     "prices": {
-      "2027-01": 1316,
-      "2027-02": 1498,
-      "2027-03": 2033,
-      "2027-04": 2493
-     },
-     "url": "https://www.tripadvisor.com/Hotel_Review-g188590-d8565888-Reviews-Hotel_Library_Amsterdam-Amsterdam_North_Holland_Province.html"
     },
     {
      "name": "NH City Centre Amsterdam",
@@ -2109,21 +2512,6 @@
       "2027-12": 2151
      },
      "url": "https://www.tripadvisor.com/Hotel_Review-g188590-d194317-Reviews-NH_City_Centre_Amsterdam-Amsterdam_North_Holland_Province.html"
-    },
-    {
-     "name": "Olympic Hotel",
-     "stars": 4,
-     "rating": 4.2,
-     "reviews": 523,
-     "price": 942,
-     "month": "2027-01",
-     "prices": {
-      "2027-01": 942,
-      "2027-02": 942,
-      "2027-03": 2408,
-      "2027-04": 2108
-     },
-     "url": "https://www.tripadvisor.com/Hotel_Review-g188590-d16824079-Reviews-Olympic_Hotel-Amsterdam_North_Holland_Province.html"
     },
     {
      "name": "Room Mate Aitana",
@@ -2149,6 +2537,21 @@
      "url": "https://www.tripadvisor.com/Hotel_Review-g188590-d4345724-Reviews-Room_Mate_Aitana-Amsterdam_North_Holland_Province.html"
     },
     {
+     "name": "The Hendrick's Hotel",
+     "stars": 4,
+     "rating": 4.8,
+     "reviews": 631,
+     "price": 1658,
+     "month": "2027-02",
+     "prices": {
+      "2027-01": 2236,
+      "2027-02": 1658,
+      "2027-03": 4023,
+      "2027-04": 4194
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g188590-d12579757-Reviews-The_Hendrick_s_Hotel-Amsterdam_North_Holland_Province.html"
+    },
+    {
      "name": "Hyatt Regency Amsterdam",
      "stars": 4,
      "rating": 4.6,
@@ -2159,7 +2562,10 @@
       "2027-01": 1691,
       "2027-02": 1691,
       "2027-03": 4473,
-      "2027-04": 4451
+      "2027-04": 4451,
+      "2027-05": 3713,
+      "2027-06": 4440,
+      "2027-07": 3895
      },
      "url": "https://www.tripadvisor.com/Hotel_Review-g188590-d12264790-Reviews-Hyatt_Regency_Amsterdam-Amsterdam_North_Holland_Province.html"
     },
@@ -2184,36 +2590,6 @@
       "2027-11": 3510
      },
      "url": "https://www.tripadvisor.com/Hotel_Review-g188590-d232321-Reviews-Ambassade_Hotel-Amsterdam_North_Holland_Province.html"
-    },
-    {
-     "name": "Pestana Amsterdam Riverside",
-     "stars": 5,
-     "rating": 4.2,
-     "reviews": 997,
-     "price": 1348,
-     "month": "2027-02",
-     "prices": {
-      "2027-01": 1444,
-      "2027-02": 1348,
-      "2027-03": 3349,
-      "2027-04": 3659
-     },
-     "url": "https://www.tripadvisor.com/Hotel_Review-g188590-d12853943-Reviews-Pestana_Amsterdam_Riverside-Amsterdam_North_Holland_Province.html"
-    },
-    {
-     "name": "Anantara Grand Hotel Krasnapolsky",
-     "stars": 5,
-     "rating": 4.4,
-     "reviews": 5169,
-     "price": 2226,
-     "month": "2027-01",
-     "prices": {
-      "2027-01": 2226,
-      "2027-02": 2258,
-      "2027-03": 3413,
-      "2027-04": 3884
-     },
-     "url": "https://www.tripadvisor.com/Hotel_Review-g188590-d229182-Reviews-Anantara_Grand_Hotel_Krasnapolsky-Amsterdam_North_Holland_Province.html"
     },
     {
      "name": "Andaz Amsterdam Prinsengracht",
@@ -2260,28 +2636,43 @@
       "2027-12": 3574
      },
      "url": "https://www.tripadvisor.com/Hotel_Review-g188590-d189387-Reviews-Pulitzer_Amsterdam-Amsterdam_North_Holland_Province.html"
+    },
+    {
+     "name": "De L'Europe Amsterdam",
+     "stars": 5,
+     "rating": 4.6,
+     "reviews": 2227,
+     "price": 5296,
+     "month": "2027-02",
+     "prices": {
+      "2027-01": 6013,
+      "2027-02": 5296,
+      "2027-03": 6056,
+      "2027-04": 8260
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g188590-d232492-Reviews-De_L_Europe_Amsterdam-Amsterdam_North_Holland_Province.html"
     }
    ]
   },
   "nice": {
    "byStars": {
     "2": {
-     "median": 1188,
+     "median": 1113,
      "min": 631,
-     "n": 4
+     "n": 5
     },
     "3": {
-     "median": 1455,
-     "min": 674,
-     "n": 4
+     "median": 1428,
+     "min": 546,
+     "n": 6
     },
     "4": {
-     "median": 2450,
-     "min": 952,
-     "n": 4
+     "median": 2129,
+     "min": 909,
+     "n": 6
     },
     "5": {
-     "median": 4505,
+     "median": 4794,
      "min": 1872,
      "n": 3
     }
@@ -2289,39 +2680,39 @@
    "months": {
     "2027-01": {
      "2": 716,
-     "3": 776,
-     "4": 1338,
+     "3": 712,
+     "4": 1327,
      "5": 2814
     },
     "2027-02": {
-     "2": 1038,
-     "3": 1252,
+     "2": 963,
+     "3": 1198,
      "4": 1980,
      "5": 3146
     },
     "2027-03": {
-     "2": 835,
-     "3": 1150,
-     "4": 2033,
+     "2": 846,
+     "3": 1097,
+     "4": 1985,
      "5": 4226
     },
     "2027-04": {
-     "2": 1514,
-     "3": 1536,
-     "4": 2841,
+     "2": 1509,
+     "3": 1530,
+     "4": 2456,
      "5": 4505
     },
     "2027-05": {
-     "2": 1455,
-     "3": 2418,
-     "4": 3494,
-     "5": 5784
+     "2": 1669,
+     "3": 2150,
+     "4": 4858,
+     "5": 6046
     },
     "2027-06": {
      "2": 1509,
-     "3": 2392,
-     "4": 4184,
-     "5": 7742
+     "3": 2349,
+     "4": 4072,
+     "5": 9459
     },
     "2027-07": {
      "2": 1434,
@@ -2383,7 +2774,8 @@
       "2027-01": 631,
       "2027-02": 1188,
       "2027-03": 835,
-      "2027-04": 1519
+      "2027-04": 1519,
+      "2027-05": 1883
      },
      "url": "https://www.tripadvisor.com/Hotel_Review-g187234-d266329-Reviews-L_Alcove_Hotel-Nice_French_Riviera_Cote_d_Azur_Provence_Alpes_Cote_d_Azur.html"
     },
@@ -2444,7 +2836,9 @@
       "2027-01": 674,
       "2027-02": 1284,
       "2027-03": 1070,
-      "2027-04": 1455
+      "2027-04": 1455,
+      "2027-05": 1979,
+      "2027-06": 2044
      },
      "url": "https://www.tripadvisor.com/Hotel_Review-g187234-d21507177-Reviews-Hotel_Byakko_Nice-Nice_French_Riviera_Cote_d_Azur_Provence_Alpes_Cote_d_Azur.html"
     },
@@ -2504,31 +2898,11 @@
      "prices": {
       "2027-01": 824,
       "2027-03": 1177,
-      "2027-04": 1616
+      "2027-04": 1616,
+      "2027-05": 2204,
+      "2027-06": 2654
      },
      "url": "https://www.tripadvisor.com/Hotel_Review-g187234-d220181-Reviews-Hotel_Florence_Nice-Nice_French_Riviera_Cote_d_Azur_Provence_Alpes_Cote_d_Azur.html"
-    },
-    {
-     "name": "Hotel West End",
-     "stars": 4,
-     "rating": 4,
-     "reviews": 2327,
-     "price": 952,
-     "month": "2027-01",
-     "prices": {
-      "2027-01": 952,
-      "2027-02": 1348,
-      "2027-03": 1070,
-      "2027-04": 1637,
-      "2027-05": 2129,
-      "2027-06": 2975,
-      "2027-07": 2846,
-      "2027-08": 2868,
-      "2027-09": 3114,
-      "2027-10": 2664,
-      "2027-11": 1166
-     },
-     "url": "https://www.tripadvisor.com/Hotel_Review-g187234-d197184-Reviews-Hotel_West_End-Nice_French_Riviera_Cote_d_Azur_Provence_Alpes_Cote_d_Azur.html"
     },
     {
      "name": "Palais Ségurane Boutique Hôtel",
@@ -2541,9 +2915,25 @@
       "2027-01": 1156,
       "2027-02": 2076,
       "2027-03": 2065,
-      "2027-04": 2408
+      "2027-04": 2408,
+      "2027-06": 2622
      },
      "url": "https://www.tripadvisor.com/Hotel_Review-g187234-d27949029-Reviews-Palais_Segurane_Boutique_Hotel-Nice_French_Riviera_Cote_d_Azur_Provence_Alpes_Cote_d_.html"
+    },
+    {
+     "name": "Palais Saleya",
+     "stars": 4,
+     "rating": 4.7,
+     "reviews": 656,
+     "price": 1498,
+     "month": "2027-01",
+     "prices": {
+      "2027-01": 1498,
+      "2027-02": 2108,
+      "2027-03": 1969,
+      "2027-04": 2504
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g187234-d12506810-Reviews-Palais_Saleya-Nice_French_Riviera_Cote_d_Azur_Provence_Alpes_Cote_d_Azur.html"
     },
     {
      "name": "Hotel La Pérouse",
@@ -2556,7 +2946,9 @@
       "2027-01": 1519,
       "2027-02": 1990,
       "2027-03": 2001,
-      "2027-04": 3520
+      "2027-04": 3520,
+      "2027-05": 5168,
+      "2027-06": 5168
      },
      "url": "https://www.tripadvisor.com/Hotel_Review-g187234-d263754-Reviews-Hotel_La_Perouse-Nice_French_Riviera_Cote_d_Azur_Provence_Alpes_Cote_d_Azur.html"
     },
@@ -2593,7 +2985,7 @@
       "2027-01": 1926,
       "2027-02": 1872,
       "2027-03": 2354,
-      "2027-04": 3488,
+      "2027-04": 3264,
       "2027-05": 4858,
       "2027-06": 4976,
       "2027-07": 4976,
@@ -2638,7 +3030,9 @@
       "2027-01": 3756,
       "2027-02": 3713,
       "2027-03": 4226,
-      "2027-04": 4505
+      "2027-04": 4505,
+      "2027-05": 6046,
+      "2027-06": 9459
      },
      "url": "https://www.tripadvisor.com/Hotel_Review-g187234-d195659-Reviews-Hotel_Negresco-Nice_French_Riviera_Cote_d_Azur_Provence_Alpes_Cote_d_Azur.html"
     }
@@ -2647,22 +3041,22 @@
   "chamonix": {
    "byStars": {
     "2": {
-     "median": 1594,
+     "median": 1578,
      "min": 813,
      "n": 2
     },
     "3": {
-     "median": 1728,
+     "median": 1755,
      "min": 1016,
      "n": 2
     },
     "4": {
-     "median": 2076,
+     "median": 1985,
      "min": 984,
      "n": 4
     },
     "5": {
-     "median": 5746,
+     "median": 5703,
      "min": 2279,
      "n": 2
     }
@@ -2670,28 +3064,27 @@
    "months": {
     "2027-01": {
      "2": 1455,
-     "3": 1728,
-     "4": 5752,
-     "5": 14049
+     "3": 1776,
+     "4": 5752
     },
     "2027-02": {
-     "2": 2044,
+     "2": 2054,
      "3": 1819,
      "4": 3878
     },
     "2027-03": {
      "2": 1755,
-     "3": 1819,
+     "3": 1830,
      "4": 5928
     },
     "2027-04": {
      "2": 990,
      "3": 1016,
      "4": 1348,
-     "5": 4954
+     "5": 5264
     },
     "2027-05": {
-     "2": 1519,
+     "2": 1455,
      "3": 1338,
      "4": 1733,
      "5": 3862
@@ -2699,8 +3092,8 @@
     "2027-06": {
      "2": 1851,
      "3": 1391,
-     "4": 1872,
-     "5": 3814
+     "4": 1712,
+     "5": 3991
     },
     "2027-07": {
      "2": 2771,
@@ -2751,7 +3144,7 @@
      "month": "2027-04",
      "prices": {
       "2027-04": 813,
-      "2027-05": 1519,
+      "2027-05": 1455,
       "2027-06": 1851,
       "2027-07": 2771,
       "2027-08": 2504,
@@ -2769,7 +3162,7 @@
      "month": "2027-04",
      "prices": {
       "2027-01": 1455,
-      "2027-02": 2044,
+      "2027-02": 2054,
       "2027-03": 1755,
       "2027-04": 1166,
       "2027-10": 1316
@@ -2784,9 +3177,9 @@
      "price": 1016,
      "month": "2027-04",
      "prices": {
-      "2027-01": 1765,
+      "2027-01": 1862,
       "2027-02": 1819,
-      "2027-03": 1541,
+      "2027-03": 1562,
       "2027-04": 1016,
       "2027-06": 1380,
       "2027-07": 2429,
@@ -2841,7 +3234,8 @@
      "price": 1220,
      "month": "2027-04",
      "prices": {
-      "2027-04": 1220
+      "2027-04": 1220,
+      "2027-06": 1712
      },
      "url": "https://www.tripadvisor.com/Hotel_Review-g187261-d244245-Reviews-Les_Grands_Montets_Hotel_Spa-Chamonix_Haute_Savoie_Auvergne_Rhone_Alpes.html"
     },
@@ -2897,13 +3291,12 @@
      "stars": 5,
      "rating": 4.7,
      "reviews": 675,
-     "price": 4954,
+     "price": 5264,
      "month": "2027-04",
      "prices": {
-      "2027-01": 14049,
-      "2027-04": 4954,
+      "2027-04": 5264,
       "2027-05": 5264,
-      "2027-06": 5350,
+      "2027-06": 5703,
       "2027-07": 7019,
       "2027-09": 6142,
       "2027-10": 7554,
@@ -2921,57 +3314,57 @@
      "n": 2
     },
     "3": {
-     "median": 1070,
+     "median": 1059,
      "min": 385,
-     "n": 4
+     "n": 6
     },
     "4": {
-     "median": 1150,
+     "median": 1048,
      "min": 674,
-     "n": 4
+     "n": 6
     },
     "5": {
-     "median": 2418,
+     "median": 2450,
      "min": 1273,
-     "n": 4
+     "n": 6
     }
    },
    "months": {
     "2027-01": {
      "2": 770,
-     "3": 1006,
-     "4": 866,
-     "5": 1626
+     "3": 1054,
+     "4": 877,
+     "5": 2065
     },
     "2027-02": {
      "2": 818,
-     "3": 1134,
+     "3": 942,
      "4": 867,
-     "5": 1562
+     "5": 2231
     },
     "2027-03": {
      "2": 904,
-     "3": 1059,
+     "3": 947,
      "4": 963,
-     "5": 1658
+     "5": 2134
     },
     "2027-04": {
      "2": 958,
-     "3": 1172,
-     "4": 1054,
-     "5": 1803
+     "3": 1118,
+     "4": 1092,
+     "5": 2236
     },
     "2027-05": {
      "2": 1198,
      "3": 1295,
-     "4": 1584,
-     "5": 2889
+     "4": 1520,
+     "5": 2108
     },
     "2027-06": {
      "2": 1193,
-     "3": 1177,
-     "4": 1520,
-     "5": 3114
+     "3": 1172,
+     "4": 1274,
+     "5": 2108
     },
     "2027-07": {
      "2": 1177,
@@ -3077,9 +3470,41 @@
       "2027-01": 385,
       "2027-02": 385,
       "2027-03": 546,
-      "2027-04": 524
+      "2027-04": 524,
+      "2027-05": 449,
+      "2027-06": 460
      },
      "url": "https://www.tripadvisor.com/Hotel_Review-g187323-d2432737-Reviews-MEININGER_Hotel_Berlin_Airport-Berlin.html"
+    },
+    {
+     "name": "Leonardo Hotel Berlin",
+     "stars": 3,
+     "rating": 4.1,
+     "reviews": 1889,
+     "price": 642,
+     "month": "2027-02",
+     "prices": {
+      "2027-01": 1038,
+      "2027-02": 642,
+      "2027-03": 792,
+      "2027-04": 867
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g187323-d1383563-Reviews-Leonardo_Hotel_Berlin-Berlin.html"
+    },
+    {
+     "name": "Hampton by Hilton Berlin City West",
+     "stars": 3,
+     "rating": 4.4,
+     "reviews": 3490,
+     "price": 824,
+     "month": "2027-02",
+     "prices": {
+      "2027-01": 1284,
+      "2027-02": 824,
+      "2027-03": 835,
+      "2027-04": 1070
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g187323-d1858856-Reviews-Hampton_by_Hilton_Berlin_City_West-Berlin.html"
     },
     {
      "name": "Hotel Ludwig Van Beethoven",
@@ -3102,21 +3527,6 @@
       "2027-12": 1059
      },
      "url": "https://www.tripadvisor.com/Hotel_Review-g187323-d231108-Reviews-Hotel_Ludwig_Van_Beethoven-Berlin.html"
-    },
-    {
-     "name": "Lulu Guldsmeden",
-     "stars": 3,
-     "rating": 4.1,
-     "reviews": 320,
-     "price": 1059,
-     "month": "2027-02",
-     "prices": {
-      "2027-01": 1070,
-      "2027-02": 1059,
-      "2027-03": 1059,
-      "2027-04": 1177
-     },
-     "url": "https://www.tripadvisor.com/Hotel_Review-g187323-d232610-Reviews-Lulu_Guldsmeden-Berlin.html"
     },
     {
      "name": "Hampton by Hilton Berlin City East Side Gallery",
@@ -3150,7 +3560,9 @@
       "2027-01": 717,
       "2027-02": 770,
       "2027-03": 674,
-      "2027-04": 824
+      "2027-04": 824,
+      "2027-05": 877,
+      "2027-06": 781
      },
      "url": "https://www.tripadvisor.com/Hotel_Review-g187323-d1914663-Reviews-MOA_Berlin-Berlin.html"
     },
@@ -3211,39 +3623,11 @@
       "2027-01": 877,
       "2027-02": 1016,
       "2027-03": 995,
-      "2027-04": 1124
+      "2027-04": 1124,
+      "2027-05": 1466,
+      "2027-06": 1370
      },
      "url": "https://www.tripadvisor.com/Hotel_Review-g187323-d781064-Reviews-Adina_Berlin_Checkpoint_Charlie-Berlin.html"
-    },
-    {
-     "name": "Hilton Berlin",
-     "stars": 5,
-     "rating": 4.3,
-     "reviews": 6538,
-     "price": 1273,
-     "month": "2027-03",
-     "prices": {
-      "2027-01": 1305,
-      "2027-02": 1305,
-      "2027-03": 1273,
-      "2027-04": 1498
-     },
-     "url": "https://www.tripadvisor.com/Hotel_Review-g187323-d191438-Reviews-Hilton_Berlin-Berlin.html"
-    },
-    {
-     "name": "Hotel Palace Berlin",
-     "stars": 5,
-     "rating": 4.5,
-     "reviews": 3435,
-     "price": 1348,
-     "month": "2027-02",
-     "prices": {
-      "2027-01": 1573,
-      "2027-02": 1348,
-      "2027-03": 1498,
-      "2027-04": 1669
-     },
-     "url": "https://www.tripadvisor.com/Hotel_Review-g187323-d199395-Reviews-Hotel_Palace_Berlin-Berlin.html"
     },
     {
      "name": "Grand Hyatt Berlin",
@@ -3267,6 +3651,36 @@
       "2027-12": 2151
      },
      "url": "https://www.tripadvisor.com/Hotel_Review-g187323-d230572-Reviews-Grand_Hyatt_Berlin-Berlin.html"
+    },
+    {
+     "name": "Das Stue",
+     "stars": 5,
+     "rating": 4.7,
+     "reviews": 2087,
+     "price": 2450,
+     "month": "2027-01",
+     "prices": {
+      "2027-01": 2450,
+      "2027-02": 2686,
+      "2027-03": 2589,
+      "2027-04": 2536
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g187323-d3505235-Reviews-Das_Stue-Berlin.html"
+    },
+    {
+     "name": "Hotel de Rome",
+     "stars": 5,
+     "rating": 4.6,
+     "reviews": 1955,
+     "price": 2450,
+     "month": "2027-03",
+     "prices": {
+      "2027-01": 2514,
+      "2027-02": 2975,
+      "2027-03": 2450,
+      "2027-04": 2750
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g187323-d601486-Reviews-Hotel_de_Rome-Berlin.html"
     },
     {
      "name": "Hotel Adlon Kempinski Berlin",
@@ -3305,52 +3719,52 @@
      "n": 2
     },
     "4": {
-     "median": 1049,
+     "median": 1059,
      "min": 663,
-     "n": 2
+     "n": 4
     },
     "5": {
-     "median": 4960,
+     "median": 2290,
      "min": 1295,
-     "n": 2
+     "n": 4
     }
    },
    "months": {
     "2027-01": {
      "2": 813,
      "3": 1278,
-     "4": 744,
-     "5": 4141
+     "4": 754,
+     "5": 1562
     },
     "2027-02": {
      "2": 728,
      "3": 1236,
-     "4": 728,
-     "5": 4912
+     "4": 846,
+     "5": 1552
     },
     "2027-03": {
      "2": 738,
      "3": 1899,
-     "4": 910,
-     "5": 3980
+     "4": 1048,
+     "5": 2258
     },
     "2027-04": {
      "2": 1070,
      "3": 2461,
-     "4": 1370,
-     "5": 4499
+     "4": 1664,
+     "5": 2392
     },
     "2027-05": {
      "2": 1177,
      "3": 1637,
-     "4": 1198,
-     "5": 5340
+     "4": 1306,
+     "5": 2328
     },
     "2027-06": {
      "2": 1016,
      "3": 1541,
-     "4": 1048,
-     "5": 5628
+     "4": 1156,
+     "5": 2215
     },
     "2027-07": {
      "2": 792,
@@ -3486,6 +3900,23 @@
      "url": "https://www.tripadvisor.com/Hotel_Review-g190454-d231982-Reviews-Boutique_Hotel_Donauwalzer-Vienna.html"
     },
     {
+     "name": "Grand Mercure Hotel Biedermeier",
+     "stars": 4,
+     "rating": 4.1,
+     "reviews": 1847,
+     "price": 685,
+     "month": "2027-01",
+     "prices": {
+      "2027-01": 685,
+      "2027-02": 899,
+      "2027-03": 1016,
+      "2027-04": 1947,
+      "2027-05": 1701,
+      "2027-06": 1348
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g190454-d192273-Reviews-Grand_Mercure_Hotel_Biedermeier-Vienna.html"
+    },
+    {
      "name": "Holiday Inn Vienna City by IHG",
      "stars": 4,
      "rating": 4.5,
@@ -3506,6 +3937,23 @@
       "2027-11": 1744
      },
      "url": "https://www.tripadvisor.com/Hotel_Review-g190454-d227967-Reviews-Holiday_Inn_Vienna_City_by_IHG-Vienna.html"
+    },
+    {
+     "name": "Novotel Wien Hauptbahnhof",
+     "stars": 4,
+     "rating": 4.3,
+     "reviews": 1080,
+     "price": 1038,
+     "month": "2027-01",
+     "prices": {
+      "2027-01": 1038,
+      "2027-02": 1049,
+      "2027-03": 1102,
+      "2027-04": 1626,
+      "2027-05": 1327,
+      "2027-06": 1102
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g190454-d12283536-Reviews-Novotel_Wien_Hauptbahnhof-Vienna.html"
     },
     {
      "name": "Hyatt Regency Vienna",
@@ -3529,6 +3977,40 @@
       "2027-12": 4762
      },
      "url": "https://www.tripadvisor.com/Hotel_Review-g190454-d16811712-Reviews-Hyatt_Regency_Vienna-Vienna.html"
+    },
+    {
+     "name": "Hilton Vienna Park",
+     "stars": 5,
+     "rating": 4.3,
+     "reviews": 1024,
+     "price": 1359,
+     "month": "2027-01",
+     "prices": {
+      "2027-01": 1359,
+      "2027-02": 1359,
+      "2027-03": 1808,
+      "2027-04": 2140,
+      "2027-05": 1894,
+      "2027-06": 2183
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g190454-d228207-Reviews-Hilton_Vienna_Park-Vienna.html"
+    },
+    {
+     "name": "Hilton Vienna Plaza",
+     "stars": 5,
+     "rating": 4.4,
+     "reviews": 2788,
+     "price": 1744,
+     "month": "2027-02",
+     "prices": {
+      "2027-01": 1765,
+      "2027-02": 1744,
+      "2027-03": 2707,
+      "2027-04": 2547,
+      "2027-05": 2761,
+      "2027-06": 2247
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g190454-d227145-Reviews-Hilton_Vienna_Plaza-Vienna.html"
     },
     {
      "name": "Hotel Sacher Wien",
@@ -3558,17 +4040,17 @@
   "praha": {
    "byStars": {
     "3": {
-     "median": 850,
+     "median": 878,
      "min": 514,
      "n": 4
     },
     "4": {
-     "median": 1428,
+     "median": 1455,
      "min": 460,
      "n": 6
     },
     "5": {
-     "median": 1755,
+     "median": 1905,
      "min": 877,
      "n": 6
     }
@@ -3586,7 +4068,7 @@
     },
     "2027-03": {
      "3": 798,
-     "4": 1428,
+     "4": 1434,
      "5": 1658
     },
     "2027-04": {
@@ -3596,18 +4078,18 @@
     },
     "2027-05": {
      "3": 1354,
-     "4": 2242,
-     "5": 3054
+     "4": 2124,
+     "5": 2638
     },
     "2027-06": {
-     "3": 1134,
+     "3": 1161,
      "4": 1744,
-     "5": 2258
+     "5": 2643
     },
     "2027-07": {
-     "3": 856,
+     "3": 899,
      "4": 1477,
-     "5": 1904
+     "5": 2226
     },
     "2027-08": {
      "3": 781,
@@ -3659,7 +4141,9 @@
       "2027-02": 524,
       "2027-03": 674,
       "2027-04": 931,
-      "2027-05": 1455
+      "2027-05": 1455,
+      "2027-06": 1305,
+      "2027-07": 899
      },
      "url": "https://www.tripadvisor.com/Hotel_Review-g274707-d296747-Reviews-Hotel_Uno_Prague-Prague_Bohemia.html"
     },
@@ -3698,7 +4182,9 @@
       "2027-02": 588,
       "2027-03": 856,
       "2027-04": 1284,
-      "2027-05": 1509
+      "2027-05": 1509,
+      "2027-06": 1070,
+      "2027-07": 931
      },
      "url": "https://www.tripadvisor.com/Hotel_Review-g274707-d572883-Reviews-Hotel_Akcent-Prague_Bohemia.html"
     },
@@ -3731,7 +4217,9 @@
       "2027-02": 588,
       "2027-03": 685,
       "2027-04": 942,
-      "2027-05": 1188
+      "2027-05": 1188,
+      "2027-06": 899,
+      "2027-07": 845
      },
      "url": "https://www.tripadvisor.com/Hotel_Review-g274707-d276784-Reviews-Hotel_Duo-Prague_Bohemia.html"
     },
@@ -3746,7 +4234,8 @@
       "2027-01": 588,
       "2027-02": 642,
       "2027-03": 877,
-      "2027-04": 1081
+      "2027-04": 1081,
+      "2027-05": 1412
      },
      "url": "https://www.tripadvisor.com/Hotel_Review-g274707-d3485467-Reviews-Occidental_Praha_Five-Prague_Bohemia.html"
     },
@@ -3761,7 +4250,8 @@
       "2027-01": 856,
       "2027-02": 963,
       "2027-03": 1370,
-      "2027-04": 1723
+      "2027-04": 1723,
+      "2027-05": 2151
      },
      "url": "https://www.tripadvisor.com/Hotel_Review-g274707-d641025-Reviews-The_Dominican-Prague_Bohemia.html"
     },
@@ -3773,9 +4263,9 @@
      "price": 974,
      "month": "2027-02",
      "prices": {
-      "2027-01": 1198,
+      "2027-01": 1188,
       "2027-02": 974,
-      "2027-03": 1487,
+      "2027-03": 1498,
       "2027-04": 1787,
       "2027-05": 2097,
       "2027-06": 1498,
@@ -3800,7 +4290,9 @@
       "2027-02": 1230,
       "2027-03": 1691,
       "2027-04": 2707,
-      "2027-05": 3092
+      "2027-05": 3092,
+      "2027-06": 2022,
+      "2027-07": 2129
      },
      "url": "https://www.tripadvisor.com/Hotel_Review-g274707-d581385-Reviews-Hotel_Hastal_Prague_Old_Town-Prague_Bohemia.html"
     },
@@ -3809,10 +4301,10 @@
      "stars": 4,
      "rating": 5,
      "reviews": 1850,
-     "price": 1156,
+     "price": 1166,
      "month": "2027-01",
      "prices": {
-      "2027-01": 1156,
+      "2027-01": 1166,
       "2027-02": 1327,
       "2027-03": 1573,
       "2027-04": 1979,
@@ -3838,7 +4330,8 @@
       "2027-01": 1188,
       "2027-02": 952,
       "2027-03": 1049,
-      "2027-04": 1584
+      "2027-04": 1584,
+      "2027-05": 2076
      },
      "url": "https://www.tripadvisor.com/Hotel_Review-g274707-d5888187-Reviews-Grandior_Hotel_Prague-Prague_Bohemia.html"
     },
@@ -3853,7 +4346,8 @@
       "2027-01": 1220,
       "2027-02": 1263,
       "2027-03": 1562,
-      "2027-04": 1648
+      "2027-04": 1648,
+      "2027-05": 2333
      },
      "url": "https://www.tripadvisor.com/Hotel_Review-g274707-d275546-Reviews-Almanac_X_Alcron_Prague-Prague_Bohemia.html"
     },
@@ -3869,7 +4363,9 @@
       "2027-02": 1509,
       "2027-03": 1915,
       "2027-04": 2140,
-      "2027-05": 2942
+      "2027-05": 2942,
+      "2027-06": 2675,
+      "2027-07": 2054
      },
      "url": "https://www.tripadvisor.com/Hotel_Review-g274707-d275253-Reviews-Hotel_Paris_Prague-Prague_Bohemia.html"
     },
@@ -3885,7 +4381,9 @@
       "2027-02": 1669,
       "2027-03": 1755,
       "2027-04": 2750,
-      "2027-05": 3370
+      "2027-05": 3370,
+      "2027-06": 2942,
+      "2027-07": 3050
      },
      "url": "https://www.tripadvisor.com/Hotel_Review-g274707-d543175-Reviews-The_Mozart_Prague-Prague_Bohemia.html"
     },
@@ -3894,11 +4392,11 @@
      "stars": 5,
      "rating": 4.6,
      "reviews": 3981,
-     "price": 1819,
+     "price": 1937,
      "month": "2027-02",
      "prices": {
       "2027-01": 2397,
-      "2027-02": 1819,
+      "2027-02": 1937,
       "2027-03": 2161,
       "2027-04": 2611,
       "2027-05": 3167,
@@ -3920,62 +4418,62 @@
     },
     "3": {
      "median": 1049,
-     "min": 621,
-     "n": 4
+     "min": 449,
+     "n": 6
     },
     "4": {
      "median": 1252,
      "min": 728,
-     "n": 4
+     "n": 6
     },
     "5": {
-     "median": 1846,
-     "min": 963,
-     "n": 4
+     "median": 1824,
+     "min": 867,
+     "n": 6
     }
    },
    "months": {
     "2027-01": {
-     "2": 995,
-     "3": 701,
-     "4": 765,
+     "2": 931,
+     "3": 680,
+     "4": 770,
      "5": 1450
     },
     "2027-02": {
      "2": 728,
-     "3": 706,
+     "3": 717,
      "4": 882,
      "5": 1616
     },
     "2027-03": {
      "2": 899,
-     "3": 1006,
-     "4": 1220,
-     "5": 1771
+     "3": 1049,
+     "4": 1166,
+     "5": 1680
     },
     "2027-04": {
      "2": 1284,
-     "3": 1236,
+     "3": 1161,
      "4": 1578,
-     "5": 2012
+     "5": 1904
     },
     "2027-05": {
      "2": 1327,
-     "3": 1156,
-     "4": 1658,
-     "5": 2290
+     "3": 1080,
+     "4": 1642,
+     "5": 1964
     },
     "2027-06": {
      "2": 1573,
-     "3": 1198,
-     "4": 1354,
-     "5": 1584
+     "3": 1112,
+     "4": 1407,
+     "5": 2172
     },
     "2027-07": {
      "2": 984,
      "3": 1011,
-     "4": 1263,
-     "5": 1578
+     "4": 1279,
+     "5": 2118
     },
     "2027-08": {
      "2": 984,
@@ -4031,7 +4529,7 @@
      "price": 728,
      "month": "2027-02",
      "prices": {
-      "2027-01": 995,
+      "2027-01": 931,
       "2027-02": 728,
       "2027-03": 899,
       "2027-04": 1284,
@@ -4045,6 +4543,20 @@
       "2027-12": 1712
      },
      "url": "https://www.tripadvisor.com/Hotel_Review-g274772-d277354-Reviews-Campanile_Krakow-Krakow_Lesser_Poland_Province_Southern_Poland.html"
+    },
+    {
+     "name": "David Boutique Hotel",
+     "stars": 3,
+     "rating": 4.3,
+     "reviews": 534,
+     "price": 449,
+     "month": "2027-01",
+     "prices": {
+      "2027-01": 449,
+      "2027-04": 824,
+      "2027-05": 781
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g274772-d736896-Reviews-David_Boutique_Hotel-Krakow_Lesser_Poland_Province_Southern_Poland.html"
     },
     {
      "name": "Hotel Rezydent",
@@ -4068,20 +4580,20 @@
      "url": "https://www.tripadvisor.com/Hotel_Review-g274772-d276795-Reviews-Hotel_Rezydent-Krakow_Lesser_Poland_Province_Southern_Poland.html"
     },
     {
-     "name": "Logos Hotel",
+     "name": "Hotel Columbus",
      "stars": 3,
-     "rating": 4,
-     "reviews": 441,
-     "price": 674,
+     "rating": 4.7,
+     "reviews": 1790,
+     "price": 685,
      "month": "2027-01",
      "prices": {
-      "2027-01": 674,
-      "2027-02": 696,
-      "2027-03": 835,
-      "2027-04": 1177,
-      "2027-05": 1006
+      "2027-01": 685,
+      "2027-02": 781,
+      "2027-03": 1049,
+      "2027-04": 1145,
+      "2027-05": 1091
      },
-     "url": "https://www.tripadvisor.com/Hotel_Review-g274772-d276726-Reviews-Logos_Hotel-Krakow_Lesser_Poland_Province_Southern_Poland.html"
+     "url": "https://www.tripadvisor.com/Hotel_Review-g274772-d812998-Reviews-Hotel_Columbus-Krakow_Lesser_Poland_Province_Southern_Poland.html"
     },
     {
      "name": "Wawel Hotel",
@@ -4095,7 +4607,9 @@
       "2027-02": 717,
       "2027-03": 1177,
       "2027-04": 1295,
-      "2027-05": 1241
+      "2027-05": 1241,
+      "2027-06": 1166,
+      "2027-07": 1166
      },
      "url": "https://www.tripadvisor.com/Hotel_Review-g274772-d276751-Reviews-Wawel_Hotel-Krakow_Lesser_Poland_Province_Southern_Poland.html"
     },
@@ -4134,7 +4648,9 @@
       "2027-02": 877,
       "2027-03": 1305,
       "2027-04": 1819,
-      "2027-05": 1905
+      "2027-05": 1905,
+      "2027-06": 1937,
+      "2027-07": 1669
      },
      "url": "https://www.tripadvisor.com/Hotel_Review-g274772-d619062-Reviews-Vienna_House_By_Wyndham_Andel_s_Cracow-Krakow_Lesser_Poland_Province_Southern_Poland.html"
     },
@@ -4173,7 +4689,9 @@
       "2027-02": 813,
       "2027-03": 995,
       "2027-04": 1477,
-      "2027-05": 1444
+      "2027-05": 1444,
+      "2027-06": 1359,
+      "2027-07": 1220
      },
      "url": "https://www.tripadvisor.com/Hotel_Review-g274772-d25245763-Reviews-Hotel_Krupnicza_30-Krakow_Lesser_Poland_Province_Southern_Poland.html"
     },
@@ -4201,27 +4719,36 @@
      "url": "https://www.tripadvisor.com/Hotel_Review-g274772-d12405452-Reviews-Grand_Ascot_Hotel-Krakow_Lesser_Poland_Province_Southern_Poland.html"
     },
     {
-     "name": "Grand Hotel",
-     "stars": 5,
-     "rating": 4.1,
-     "reviews": 994,
-     "price": 963,
-     "month": "2027-02",
+     "name": "Novotel Krakow Centrum",
+     "stars": 4,
+     "rating": 4.4,
+     "reviews": 2546,
+     "price": 931,
+     "month": "2027-01",
      "prices": {
-      "2027-01": 1305,
-      "2027-02": 963,
-      "2027-03": 1188,
-      "2027-04": 1220,
-      "2027-05": 1776,
-      "2027-06": 1391,
-      "2027-07": 1220,
-      "2027-08": 1305,
-      "2027-09": 1220,
-      "2027-10": 1220,
-      "2027-11": 5789,
-      "2027-12": 5789
+      "2027-01": 931,
+      "2027-02": 1027,
+      "2027-03": 1198,
+      "2027-04": 1979,
+      "2027-05": 1840
      },
-     "url": "https://www.tripadvisor.com/Hotel_Review-g274772-d276782-Reviews-Grand_Hotel-Krakow_Lesser_Poland_Province_Southern_Poland.html"
+     "url": "https://www.tripadvisor.com/Hotel_Review-g274772-d277358-Reviews-Novotel_Krakow_Centrum-Krakow_Lesser_Poland_Province_Southern_Poland.html"
+    },
+    {
+     "name": "Radisson Blu Hotel Krakow",
+     "stars": 5,
+     "rating": 4.5,
+     "reviews": 4046,
+     "price": 867,
+     "month": "2027-01",
+     "prices": {
+      "2027-01": 867,
+      "2027-02": 942,
+      "2027-03": 1498,
+      "2027-04": 1691,
+      "2027-05": 1905
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g274772-d277359-Reviews-Radisson_Blu_Hotel_Krakow-Krakow_Lesser_Poland_Province_Southern_Poland.html"
     },
     {
      "name": "Sheraton Grand Krakow",
@@ -4235,7 +4762,9 @@
       "2027-02": 1862,
       "2027-03": 1862,
       "2027-04": 2129,
-      "2027-05": 2900
+      "2027-05": 2900,
+      "2027-06": 3017,
+      "2027-07": 2375
      },
      "url": "https://www.tripadvisor.com/Hotel_Review-g274772-d321158-Reviews-Sheraton_Grand_Krakow-Krakow_Lesser_Poland_Province_Southern_Poland.html"
     },
@@ -4274,7 +4803,9 @@
       "2027-02": 1798,
       "2027-03": 1990,
       "2027-04": 2300,
-      "2027-05": 2557
+      "2027-05": 2557,
+      "2027-06": 2568,
+      "2027-07": 2300
      },
      "url": "https://www.tripadvisor.com/Hotel_Review-g274772-d276772-Reviews-Hotel_Saski_Krakow_Curio_Collection_by_Hilton-Krakow_Lesser_Poland_Province_Southern_Po.html"
     }
@@ -4283,56 +4814,56 @@
   "budapest": {
    "byStars": {
     "3": {
-     "median": 1391,
-     "min": 770,
-     "n": 2
+     "median": 1113,
+     "min": 514,
+     "n": 4
     },
     "4": {
-     "median": 1594,
-     "min": 1016,
-     "n": 2
+     "median": 1444,
+     "min": 760,
+     "n": 4
     },
     "5": {
-     "median": 2354,
+     "median": 2461,
      "min": 1498,
-     "n": 2
+     "n": 4
     }
    },
    "months": {
     "2027-01": {
-     "3": 926,
-     "4": 1241,
-     "5": 1674
+     "3": 813,
+     "4": 1156,
+     "5": 1782
     },
     "2027-02": {
-     "3": 952,
-     "4": 1166,
-     "5": 1658
+     "3": 850,
+     "4": 1075,
+     "5": 1964
     },
     "2027-03": {
-     "3": 1172,
-     "4": 1418,
-     "5": 1557
+     "3": 1060,
+     "4": 1193,
+     "5": 1702
     },
     "2027-04": {
-     "3": 1466,
-     "4": 2252,
-     "5": 2408
+     "3": 1354,
+     "4": 1546,
+     "5": 2514
     },
     "2027-05": {
-     "3": 1675,
-     "4": 2124,
-     "5": 2958
+     "3": 1488,
+     "4": 2044,
+     "5": 3253
     },
     "2027-06": {
-     "3": 1290,
-     "4": 2247,
-     "5": 2258
+     "3": 1054,
+     "4": 1755,
+     "5": 2643
     },
     "2027-07": {
-     "3": 2354,
-     "4": 1733,
-     "5": 2846
+     "3": 1851,
+     "4": 1760,
+     "5": 3579
     },
     "2027-08": {
      "3": 1578,
@@ -4376,6 +4907,24 @@
    },
    "hotels": [
     {
+     "name": "Hotel Charles",
+     "stars": 3,
+     "rating": 4.3,
+     "reviews": 866,
+     "price": 514,
+     "month": "2027-01",
+     "prices": {
+      "2027-01": 514,
+      "2027-02": 599,
+      "2027-03": 599,
+      "2027-04": 696,
+      "2027-05": 770,
+      "2027-06": 856,
+      "2027-07": 706
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g274887-d284501-Reviews-Hotel_Charles-Budapest_Central_Hungary.html"
+    },
+    {
      "name": "Florin Apart Hotel ***",
      "stars": 3,
      "rating": 4.4,
@@ -4399,6 +4948,24 @@
      "url": "https://www.tripadvisor.com/Hotel_Review-g274887-d26167143-Reviews-Florin_Apart_Hotel-Budapest_Central_Hungary.html"
     },
     {
+     "name": "12 Revay Hotel",
+     "stars": 3,
+     "rating": 4.4,
+     "reviews": 621,
+     "price": 856,
+     "month": "2027-01",
+     "prices": {
+      "2027-01": 856,
+      "2027-02": 856,
+      "2027-03": 1006,
+      "2027-04": 1434,
+      "2027-05": 1423,
+      "2027-06": 995,
+      "2027-07": 2076
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g274887-d8419943-Reviews-12_Revay_Hotel-Budapest_Central_Hungary.html"
+    },
+    {
      "name": "Hampton By Hilton Budapest City Centre",
      "stars": 3,
      "rating": 4.6,
@@ -4417,6 +4984,21 @@
       "2027-09": 2172
      },
      "url": "https://www.tripadvisor.com/Hotel_Review-g274887-d25631806-Reviews-Hampton_By_Hilton_Budapest_City_Centre-Budapest_Central_Hungary.html"
+    },
+    {
+     "name": "Bohem Art Hotel",
+     "stars": 4,
+     "rating": 4.7,
+     "reviews": 3203,
+     "price": 760,
+     "month": "2027-01",
+     "prices": {
+      "2027-01": 760,
+      "2027-02": 760,
+      "2027-03": 909,
+      "2027-04": 1016
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g274887-d2035671-Reviews-Bohem_Art_Hotel-Budapest_Central_Hungary.html"
     },
     {
      "name": "Continental Hotel Budapest",
@@ -4440,6 +5022,24 @@
       "2027-12": 1851
      },
      "url": "https://www.tripadvisor.com/Hotel_Review-g274887-d1655445-Reviews-Continental_Hotel_Budapest-Budapest_Central_Hungary.html"
+    },
+    {
+     "name": "Hotel Vision Budapest",
+     "stars": 4,
+     "rating": 5,
+     "reviews": 2414,
+     "price": 1134,
+     "month": "2027-02",
+     "prices": {
+      "2027-01": 1220,
+      "2027-02": 1134,
+      "2027-03": 1348,
+      "2027-04": 1680,
+      "2027-05": 2044,
+      "2027-06": 1755,
+      "2027-07": 1787
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g274887-d20767878-Reviews-Hotel_Vision_Budapest-Budapest_Central_Hungary.html"
     },
     {
      "name": "Hotel Moments Budapest",
@@ -4504,6 +5104,41 @@
       "2027-12": 3264
      },
      "url": "https://www.tripadvisor.com/Hotel_Review-g274887-d13392862-Reviews-Hotel_Clark_Budapest-Budapest_Central_Hungary.html"
+    },
+    {
+     "name": "Budapest Marriott Hotel",
+     "stars": 5,
+     "rating": 4.5,
+     "reviews": 4633,
+     "price": 1712,
+     "month": "2027-01",
+     "prices": {
+      "2027-01": 1712,
+      "2027-02": 5393,
+      "2027-03": 1830,
+      "2027-04": 2568,
+      "2027-05": 2964,
+      "2027-06": 2825
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g274887-d276351-Reviews-Budapest_Marriott_Hotel-Budapest_Central_Hungary.html"
+    },
+    {
+     "name": "Anantara New York Palace Budapest Hotel",
+     "stars": 5,
+     "rating": 4.6,
+     "reviews": 5767,
+     "price": 2215,
+     "month": "2027-02",
+     "prices": {
+      "2027-01": 2504,
+      "2027-02": 2215,
+      "2027-03": 2761,
+      "2027-04": 3595,
+      "2027-05": 4248,
+      "2027-06": 2836,
+      "2027-07": 4312
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g274887-d602514-Reviews-Anantara_New_York_Palace_Budapest_Hotel-Budapest_Central_Hungary.html"
     }
    ]
   },
@@ -4515,51 +5150,51 @@
      "n": 1
     },
     "4": {
-     "median": 1284,
+     "median": 1177,
      "min": 503,
-     "n": 4
+     "n": 6
     },
     "5": {
      "median": 1573,
-     "min": 920,
+     "min": 845,
      "n": 2
     }
    },
    "months": {
     "2027-01": {
      "3": 610,
-     "4": 749,
-     "5": 1246
+     "4": 754,
+     "5": 1209
     },
     "2027-02": {
      "3": 770,
-     "4": 1284,
-     "5": 1632
+     "4": 1049,
+     "5": 1514
     },
     "2027-03": {
      "3": 567,
-     "4": 760,
-     "5": 1466
+     "4": 829,
+     "5": 1386
     },
     "2027-04": {
      "3": 802,
-     "4": 894,
+     "4": 990,
      "5": 1557
     },
     "2027-05": {
      "3": 1370,
-     "4": 1407,
+     "4": 1557,
      "5": 2424
     },
     "2027-06": {
      "3": 1273,
-     "4": 1942,
-     "5": 2600
+     "4": 1444,
+     "5": 2610
     },
     "2027-07": {
      "3": 920,
-     "4": 1920,
-     "5": 2509
+     "4": 1380,
+     "5": 2466
     },
     "2027-08": {
      "3": 1241,
@@ -4637,7 +5272,9 @@
       "2027-02": 514,
       "2027-03": 503,
       "2027-04": 503,
-      "2027-05": 1252
+      "2027-05": 1252,
+      "2027-06": 1124,
+      "2027-07": 1177
      },
      "url": "https://www.tripadvisor.com/Hotel_Review-g274958-d12641722-Reviews-The_Centennial_Nexus_Hotel_Tallinn-Tallinn_Harju_County.html"
     },
@@ -4652,9 +5289,27 @@
       "2027-01": 717,
       "2027-03": 717,
       "2027-04": 717,
-      "2027-05": 1177
+      "2027-05": 1177,
+      "2027-06": 1177,
+      "2027-07": 1295
      },
      "url": "https://www.tripadvisor.com/Hotel_Review-g274958-d33406304-Reviews-Hyatt_Place_Tallinn-Tallinn_Harju_County.html"
+    },
+    {
+     "name": "Hestia Hotel Ilmarine",
+     "stars": 4,
+     "rating": 4,
+     "reviews": 1300,
+     "price": 728,
+     "month": "2027-01",
+     "prices": {
+      "2027-01": 728,
+      "2027-02": 728,
+      "2027-03": 856,
+      "2027-04": 909,
+      "2027-05": 1552
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g274958-d277094-Reviews-Hestia_Hotel_Ilmarine-Tallinn_Harju_County.html"
     },
     {
      "name": "Hilton Tallinn Park",
@@ -4676,6 +5331,22 @@
       "2027-10": 1016
      },
      "url": "https://www.tripadvisor.com/Hotel_Review-g274958-d290521-Reviews-Hilton_Tallinn_Park-Tallinn_Harju_County.html"
+    },
+    {
+     "name": "Mövenpick Hotel Tallinn",
+     "stars": 4,
+     "rating": 4.5,
+     "reviews": 188,
+     "price": 952,
+     "month": "2027-03",
+     "prices": {
+      "2027-01": 1070,
+      "2027-02": 1049,
+      "2027-03": 952,
+      "2027-04": 1241,
+      "2027-05": 1594
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g274958-d21093774-Reviews-Movenpick_Hotel_Tallinn-Tallinn_Harju_County.html"
     },
     {
      "name": "Radisson Collection Hotel, Tallinn",
@@ -4705,15 +5376,15 @@
      "stars": 5,
      "rating": 4.6,
      "reviews": 3030,
-     "price": 920,
+     "price": 845,
      "month": "2027-01",
      "prices": {
-      "2027-01": 920,
-      "2027-02": 1188,
-      "2027-03": 1070,
+      "2027-01": 845,
+      "2027-02": 952,
+      "2027-03": 909,
       "2027-04": 1081,
       "2027-05": 1402,
-      "2027-06": 1541,
+      "2027-06": 1562,
       "2027-07": 1573,
       "2027-08": 1455,
       "2027-09": 1541,
@@ -4737,7 +5408,7 @@
       "2027-04": 2033,
       "2027-05": 3445,
       "2027-06": 3659,
-      "2027-07": 3445,
+      "2027-07": 3360,
       "2027-08": 3959,
       "2027-09": 3167,
       "2027-10": 1744,
@@ -4750,22 +5421,22 @@
   "lisboa": {
    "byStars": {
     "2": {
-     "median": 1070,
+     "median": 1113,
      "min": 514,
      "n": 3
     },
     "3": {
-     "median": 1177,
-     "min": 599,
+     "median": 1290,
+     "min": 588,
      "n": 6
     },
     "4": {
-     "median": 1723,
+     "median": 1776,
      "min": 867,
      "n": 6
     },
     "5": {
-     "median": 2584,
+     "median": 2632,
      "min": 1156,
      "n": 6
     }
@@ -4773,13 +5444,13 @@
    "months": {
     "2027-01": {
      "2": 696,
-     "3": 776,
-     "4": 1348,
-     "5": 1690
+     "3": 760,
+     "4": 1322,
+     "5": 1706
     },
     "2027-02": {
-     "2": 674,
-     "3": 818,
+     "2": 696,
+     "3": 824,
      "4": 1444,
      "5": 1706
     },
@@ -4791,7 +5462,7 @@
     },
     "2027-04": {
      "2": 1070,
-     "3": 1472,
+     "3": 1488,
      "4": 2086,
      "5": 2504
     },
@@ -4802,15 +5473,15 @@
      "5": 2980
     },
     "2027-06": {
-     "2": 1214,
-     "3": 2311,
-     "4": 2124,
+     "2": 1241,
+     "3": 2461,
+     "4": 2862,
      "5": 2926
     },
     "2027-07": {
-     "2": 1086,
-     "3": 1840,
-     "4": 2022,
+     "2": 1348,
+     "3": 2568,
+     "4": 2434,
      "5": 2654
     },
     "2027-08": {
@@ -4870,7 +5541,7 @@
       "2027-01": 696,
       "2027-02": 578,
       "2027-03": 899,
-      "2027-04": 856,
+      "2027-04": 888,
       "2027-05": 1134,
       "2027-06": 1188,
       "2027-07": 792,
@@ -4891,12 +5562,12 @@
      "month": "2027-01",
      "prices": {
       "2027-01": 578,
-      "2027-02": 674,
+      "2027-02": 696,
       "2027-03": 877,
       "2027-04": 1070,
       "2027-05": 1273,
       "2027-06": 1241,
-      "2027-07": 1380,
+      "2027-07": 1348,
       "2027-08": 909,
       "2027-09": 1370,
       "2027-10": 1198,
@@ -4917,7 +5588,9 @@
       "2027-02": 1594,
       "2027-03": 2258,
       "2027-04": 2354,
-      "2027-05": 3178
+      "2027-05": 3178,
+      "2027-06": 2290,
+      "2027-07": 2654
      },
      "url": "https://www.tripadvisor.com/Hotel_Review-g189158-d1128956-Reviews-Vincci_Baixa-Lisbon_Lisbon_District_Central_Portugal.html"
     },
@@ -4926,14 +5599,14 @@
      "stars": 3,
      "rating": 4.1,
      "reviews": 2173,
-     "price": 599,
+     "price": 588,
      "month": "2027-01",
      "prices": {
-      "2027-01": 599,
-      "2027-02": 802,
-      "2027-03": 1081,
-      "2027-04": 1177,
-      "2027-05": 1348,
+      "2027-01": 588,
+      "2027-02": 824,
+      "2027-03": 1059,
+      "2027-04": 1166,
+      "2027-05": 1327,
       "2027-06": 1423,
       "2027-07": 1113,
       "2027-08": 1049,
@@ -4952,10 +5625,10 @@
      "price": 696,
      "month": "2027-12",
      "prices": {
-      "2027-01": 802,
+      "2027-01": 770,
       "2027-02": 813,
-      "2027-03": 1359,
-      "2027-04": 1616,
+      "2027-03": 1380,
+      "2027-04": 1648,
       "2027-05": 2086,
       "2027-06": 3199,
       "2027-07": 2568,
@@ -4979,7 +5652,9 @@
       "2027-02": 974,
       "2027-03": 1530,
       "2027-04": 1905,
-      "2027-05": 1819
+      "2027-05": 1819,
+      "2027-06": 3189,
+      "2027-07": 2750
      },
      "url": "https://www.tripadvisor.com/Hotel_Review-g189158-d6213609-Reviews-My_Story_Hotel_Ouro-Lisbon_Lisbon_District_Central_Portugal.html"
     },
@@ -4994,7 +5669,8 @@
       "2027-01": 1091,
       "2027-02": 1081,
       "2027-04": 1648,
-      "2027-05": 1776
+      "2027-05": 1776,
+      "2027-06": 1733
      },
      "url": "https://www.tripadvisor.com/Hotel_Review-g189158-d14201436-Reviews-BE_Poet_Baixa_Hotel-Lisbon_Lisbon_District_Central_Portugal.html"
     },
@@ -5010,7 +5686,9 @@
       "2027-02": 1444,
       "2027-03": 1776,
       "2027-04": 2311,
-      "2027-05": 3392
+      "2027-05": 3392,
+      "2027-06": 3264,
+      "2027-07": 2300
      },
      "url": "https://www.tripadvisor.com/Hotel_Review-g189158-d4257306-Reviews-Hotel_Santa_Justa-Lisbon_Lisbon_District_Central_Portugal.html"
     },
@@ -5019,10 +5697,10 @@
      "stars": 4,
      "rating": 4.8,
      "reviews": 227,
-     "price": 1338,
+     "price": 1284,
      "month": "2027-01",
      "prices": {
-      "2027-01": 1338,
+      "2027-01": 1284,
       "2027-02": 1444,
       "2027-03": 2054,
       "2027-04": 2493,
@@ -5064,7 +5742,9 @@
       "2027-02": 2012,
       "2027-03": 2183,
       "2027-04": 2632,
-      "2027-05": 3317
+      "2027-05": 3317,
+      "2027-06": 2964,
+      "2027-07": 2686
      },
      "url": "https://www.tripadvisor.com/Hotel_Review-g189158-d618190-Reviews-Heritage_Avenida_Liberdade_Hotel_Avenida-Lisbon_Lisbon_District_Central_Portugal.html"
     },
@@ -5089,14 +5769,14 @@
      "stars": 5,
      "rating": 4.6,
      "reviews": 2261,
-     "price": 1744,
-     "month": "2027-01",
+     "price": 1755,
+     "month": "2027-02",
      "prices": {
-      "2027-01": 1744,
+      "2027-01": 1776,
       "2027-02": 1755,
       "2027-03": 2172,
       "2027-04": 2472,
-      "2027-05": 3595,
+      "2027-05": 3574,
       "2027-06": 2996,
       "2027-07": 2654,
       "2027-08": 2119,
@@ -5115,10 +5795,10 @@
      "price": 2268,
      "month": "2027-11",
      "prices": {
-      "2027-01": 2846,
+      "2027-01": 2857,
       "2027-02": 2632,
-      "2027-03": 3092,
-      "2027-04": 3050,
+      "2027-03": 2996,
+      "2027-04": 2942,
       "2027-05": 3103,
       "2027-06": 2857,
       "2027-07": 2654,
@@ -5142,7 +5822,9 @@
       "2027-02": 2696,
       "2027-03": 3349,
       "2027-04": 3349,
-      "2027-05": 4312
+      "2027-05": 4312,
+      "2027-06": 4440,
+      "2027-07": 4205
      },
      "url": "https://www.tripadvisor.com/Hotel_Review-g189158-d12659702-Reviews-Corpo_Santo_Lisbon_Historical_Hotel-Lisbon_Lisbon_District_Central_Portugal.html"
     }
@@ -5156,63 +5838,63 @@
      "n": 1
     },
     "3": {
-     "median": 1016,
+     "median": 963,
      "min": 599,
-     "n": 2
+     "n": 3
     },
     "4": {
-     "median": 1519,
+     "median": 1530,
      "min": 802,
-     "n": 2
+     "n": 4
     },
     "5": {
-     "median": 3039,
-     "min": 1338,
-     "n": 2
+     "median": 2921,
+     "min": 824,
+     "n": 4
     }
    },
    "months": {
     "2027-01": {
      "2": 514,
-     "3": 722,
-     "4": 840,
-     "5": 2140
+     "3": 631,
+     "4": 845,
+     "5": 1621
     },
     "2027-02": {
      "2": 524,
-     "3": 754,
-     "4": 899,
-     "5": 2199
+     "3": 674,
+     "4": 904,
+     "5": 1450
     },
     "2027-03": {
      "2": 588,
-     "3": 926,
-     "4": 1294,
-     "5": 2450
+     "3": 813,
+     "4": 1434,
+     "5": 1926
     },
     "2027-04": {
      "2": 621,
-     "3": 1038,
-     "4": 1770,
-     "5": 3280
+     "3": 1006,
+     "4": 1798,
+     "5": 2766
     },
     "2027-05": {
-     "2": 781,
-     "3": 1685,
-     "4": 2546,
-     "5": 5917
+     "2": 770,
+     "3": 1412,
+     "4": 2498,
+     "5": 3766
     },
     "2027-06": {
      "2": 749,
-     "3": 1124,
-     "4": 1932,
-     "5": 3809
+     "3": 995,
+     "4": 1942,
+     "5": 3280
     },
     "2027-07": {
-     "2": 770,
-     "3": 1075,
-     "4": 1786,
-     "5": 3306
+     "2": 738,
+     "3": 974,
+     "4": 1674,
+     "5": 2589
     },
     "2027-08": {
      "2": 706,
@@ -5272,9 +5954,9 @@
       "2027-02": 524,
       "2027-03": 588,
       "2027-04": 621,
-      "2027-05": 781,
+      "2027-05": 770,
       "2027-06": 749,
-      "2027-07": 770,
+      "2027-07": 738,
       "2027-08": 706,
       "2027-09": 717,
       "2027-10": 706,
@@ -5306,20 +5988,38 @@
      "url": "https://www.tripadvisor.com/Hotel_Review-g189180-d253855-Reviews-Hotel_da_Bolsa-Porto_Porto_District_Northern_Portugal.html"
     },
     {
+     "name": "HF Tuela Porto",
+     "stars": 3,
+     "rating": 4,
+     "reviews": 982,
+     "price": 631,
+     "month": "2027-01",
+     "prices": {
+      "2027-01": 631,
+      "2027-02": 631,
+      "2027-03": 663,
+      "2027-04": 760,
+      "2027-05": 952,
+      "2027-06": 877,
+      "2027-07": 813
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g189180-d251384-Reviews-HF_Tuela_Porto-Porto_Porto_District_Northern_Portugal.html"
+    },
+    {
      "name": "Grande Hotel do Porto",
      "stars": 3,
      "rating": 4.1,
      "reviews": 1981,
-     "price": 824,
-     "month": "2027-11",
+     "price": 813,
+     "month": "2027-02",
      "prices": {
-      "2027-01": 845,
-      "2027-02": 835,
-      "2027-03": 835,
+      "2027-01": 824,
+      "2027-02": 813,
+      "2027-03": 813,
       "2027-04": 1006,
-      "2027-05": 1958,
-      "2027-06": 974,
-      "2027-07": 1016,
+      "2027-05": 1915,
+      "2027-06": 995,
+      "2027-07": 974,
       "2027-08": 1016,
       "2027-09": 1327,
       "2027-10": 1327,
@@ -5349,6 +6049,24 @@
      "url": "https://www.tripadvisor.com/Hotel_Review-g189180-d27174238-Reviews-Vincci_Bonjardim-Porto_Porto_District_Northern_Portugal.html"
     },
     {
+     "name": "Duplo Ribeira by Petit Palace",
+     "stars": 4,
+     "rating": 4.9,
+     "reviews": 1277,
+     "price": 813,
+     "month": "2027-01",
+     "prices": {
+      "2027-01": 813,
+      "2027-02": 1027,
+      "2027-03": 1487,
+      "2027-04": 1680,
+      "2027-05": 2814,
+      "2027-06": 1883,
+      "2027-07": 1530
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g189180-d24869651-Reviews-Duplo_Ribeira_by_Petit_Palace-Porto_Porto_District_Northern_Portugal.html"
+    },
+    {
      "name": "BessaHotel",
      "stars": 4,
      "rating": 4.6,
@@ -5372,6 +6090,42 @@
      "url": "https://www.tripadvisor.com/Hotel_Review-g189180-d19192333-Reviews-BessaHotel-Porto_Porto_District_Northern_Portugal.html"
     },
     {
+     "name": "Vincci Porto",
+     "stars": 4,
+     "rating": 4.5,
+     "reviews": 2112,
+     "price": 867,
+     "month": "2027-02",
+     "prices": {
+      "2027-01": 899,
+      "2027-02": 867,
+      "2027-03": 1477,
+      "2027-04": 1915,
+      "2027-05": 2183,
+      "2027-06": 2001,
+      "2027-07": 1819
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g189180-d7369117-Reviews-Vincci_Porto-Porto_Porto_District_Northern_Portugal.html"
+    },
+    {
+     "name": "Renaissance Porto Lapa Hotel",
+     "stars": 5,
+     "rating": 4.4,
+     "reviews": 213,
+     "price": 824,
+     "month": "2027-02",
+     "prices": {
+      "2027-01": 1016,
+      "2027-02": 824,
+      "2027-03": 1241,
+      "2027-04": 1626,
+      "2027-05": 4130,
+      "2027-06": 1937,
+      "2027-07": 1937
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g189180-d25278830-Reviews-Renaissance_Porto_Lapa_Hotel-Porto_Porto_District_Northern_Portugal.html"
+    },
+    {
      "name": "Pestana Vintage Porto",
      "stars": 5,
      "rating": 4.6,
@@ -5390,6 +6144,24 @@
       "2027-09": 3467
      },
      "url": "https://www.tripadvisor.com/Hotel_Review-g189180-d240868-Reviews-Pestana_Vintage_Porto-Porto_Porto_District_Northern_Portugal.html"
+    },
+    {
+     "name": "Torel Avantgarde",
+     "stars": 5,
+     "rating": 4.7,
+     "reviews": 2178,
+     "price": 1562,
+     "month": "2027-02",
+     "prices": {
+      "2027-01": 1851,
+      "2027-02": 1562,
+      "2027-03": 2140,
+      "2027-04": 2953,
+      "2027-05": 3403,
+      "2027-06": 3638,
+      "2027-07": 2803
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g189180-d12530981-Reviews-Torel_Avantgarde-Porto_Porto_District_Northern_Portugal.html"
     },
     {
      "name": "The One Monumental Palace",
@@ -5416,6 +6188,205 @@
     }
    ]
   },
+  "algarve": {
+   "byStars": {
+    "3": {
+     "median": 904,
+     "min": 685,
+     "n": 1
+    },
+    "4": {
+     "median": 1070,
+     "min": 610,
+     "n": 2
+    },
+    "5": {
+     "median": 2017,
+     "min": 1241,
+     "n": 2
+    }
+   },
+   "months": {
+    "2027-01": {
+     "4": 776,
+     "5": 1686
+    },
+    "2027-02": {
+     "3": 685,
+     "4": 910,
+     "5": 1680
+    },
+    "2027-03": {
+     "3": 696,
+     "4": 909,
+     "5": 1654
+    },
+    "2027-04": {
+     "3": 706,
+     "4": 1000,
+     "5": 2017
+    },
+    "2027-05": {
+     "3": 952,
+     "4": 1241,
+     "5": 2477
+    },
+    "2027-06": {
+     "3": 1284,
+     "4": 1787,
+     "5": 7201
+    },
+    "2027-07": {
+     "3": 1498,
+     "4": 1969,
+     "5": 3858
+    },
+    "2027-08": {
+     "3": 1830,
+     "4": 2300,
+     "5": 4226
+    },
+    "2027-09": {
+     "3": 1124,
+     "4": 1734,
+     "5": 2798
+    },
+    "2027-10": {
+     "3": 856,
+     "4": 1070,
+     "5": 2530
+    },
+    "2027-11": {
+     "3": 802,
+     "5": 1621
+    },
+    "2027-12": {
+     "5": 1626
+    }
+   },
+   "checked": {
+    "2027-01": "2026-12-20",
+    "2027-02": "2026-12-20",
+    "2027-03": "2026-12-20",
+    "2027-04": "2026-12-20",
+    "2027-05": "2026-12-20",
+    "2027-06": "2026-12-20",
+    "2027-07": "2026-12-20",
+    "2027-08": "2026-12-20",
+    "2027-09": "2026-12-20",
+    "2027-10": "2026-12-20",
+    "2027-11": "2026-12-20",
+    "2027-12": "2026-12-20"
+   },
+   "hotels": [
+    {
+     "name": "Aparthotel Oceanus",
+     "stars": 3,
+     "rating": 4.3,
+     "reviews": 1176,
+     "price": 685,
+     "month": "2027-02",
+     "prices": {
+      "2027-02": 685,
+      "2027-03": 696,
+      "2027-04": 706,
+      "2027-05": 952,
+      "2027-06": 1284,
+      "2027-07": 1498,
+      "2027-08": 1830,
+      "2027-09": 1124,
+      "2027-10": 856,
+      "2027-11": 802
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g1190872-d264257-Reviews-Aparthotel_Oceanus-Olhos_de_Agua_Albufeira_Faro_District_Algarve.html"
+    },
+    {
+     "name": "Alfagar Aparthotel",
+     "stars": 4,
+     "rating": 4.4,
+     "reviews": 1699,
+     "price": 610,
+     "month": "2027-01",
+     "prices": {
+      "2027-01": 610,
+      "2027-02": 856,
+      "2027-03": 802,
+      "2027-04": 984,
+      "2027-05": 1241,
+      "2027-06": 2119,
+      "2027-09": 1723,
+      "2027-10": 1070
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g189112-d1734194-Reviews-Alfagar_Aparthotel-Albufeira_Faro_District_Algarve.html"
+    },
+    {
+     "name": "Vila Petra",
+     "stars": 4,
+     "rating": 4.5,
+     "reviews": 2027,
+     "price": 942,
+     "month": "2027-01",
+     "prices": {
+      "2027-01": 942,
+      "2027-02": 963,
+      "2027-03": 1016,
+      "2027-04": 1016,
+      "2027-06": 1455,
+      "2027-07": 1969,
+      "2027-08": 2300,
+      "2027-09": 1744,
+      "2027-10": 1070
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g189112-d264295-Reviews-Vila_Petra-Albufeira_Faro_District_Algarve.html"
+    },
+    {
+     "name": "NAU Salgados Dunas Suites",
+     "stars": 5,
+     "rating": 4.1,
+     "reviews": 1008,
+     "price": 1241,
+     "month": "2027-11",
+     "prices": {
+      "2027-01": 1338,
+      "2027-02": 1338,
+      "2027-03": 1295,
+      "2027-04": 1691,
+      "2027-05": 1744,
+      "2027-06": 5981,
+      "2027-07": 3082,
+      "2027-08": 3488,
+      "2027-09": 1840,
+      "2027-10": 1840,
+      "2027-11": 1241,
+      "2027-12": 1273
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g775995-d1772673-Reviews-NAU_Salgados_Dunas_Suites-Guia_Albufeira_Faro_District_Algarve.html"
+    },
+    {
+     "name": "W Algarve",
+     "stars": 5,
+     "rating": 4.3,
+     "reviews": 358,
+     "price": 1979,
+     "month": "2027-12",
+     "prices": {
+      "2027-01": 2033,
+      "2027-02": 2022,
+      "2027-03": 2012,
+      "2027-04": 2343,
+      "2027-05": 3210,
+      "2027-06": 8421,
+      "2027-07": 4633,
+      "2027-08": 4965,
+      "2027-09": 3756,
+      "2027-10": 3221,
+      "2027-11": 2001,
+      "2027-12": 1979
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g189112-d23610772-Reviews-W_Algarve-Albufeira_Faro_District_Algarve.html"
+    }
+   ]
+  },
   "barcelona": {
    "byStars": {
     "2": {
@@ -5424,17 +6395,17 @@
      "n": 2
     },
     "3": {
-     "median": 1696,
+     "median": 1776,
      "min": 920,
      "n": 6
     },
     "4": {
-     "median": 2022,
+     "median": 2044,
      "min": 899,
      "n": 6
     },
     "5": {
-     "median": 3082,
+     "median": 3146,
      "min": 1519,
      "n": 6
     }
@@ -5465,22 +6436,22 @@
      "5": 3146
     },
     "2027-05": {
-     "2": 2392,
+     "2": 2429,
      "3": 2836,
      "4": 3312,
      "5": 4120
     },
     "2027-06": {
      "2": 2166,
-     "3": 2140,
-     "4": 3098,
-     "5": 4339
+     "3": 2247,
+     "4": 2884,
+     "5": 4076
     },
     "2027-07": {
-     "2": 1685,
-     "3": 1754,
-     "4": 2610,
-     "5": 3483
+     "2": 1653,
+     "3": 1862,
+     "4": 2338,
+     "5": 3028
     },
     "2027-08": {
      "2": 1472,
@@ -5540,9 +6511,9 @@
       "2027-02": 1198,
       "2027-03": 1327,
       "2027-04": 1626,
-      "2027-05": 2536,
+      "2027-05": 2611,
       "2027-06": 2461,
-      "2027-07": 1423,
+      "2027-07": 1359,
       "2027-08": 1327,
       "2027-09": 1937,
       "2027-10": 1541,
@@ -5579,14 +6550,14 @@
      "stars": 3,
      "rating": 4.4,
      "reviews": 3152,
-     "price": 995,
+     "price": 1006,
      "month": "2027-01",
      "prices": {
-      "2027-01": 995,
+      "2027-01": 1006,
       "2027-02": 1113,
       "2027-03": 1295,
-      "2027-04": 1787,
-      "2027-05": 2589,
+      "2027-04": 1905,
+      "2027-05": 2632,
       "2027-07": 1947,
       "2027-08": 1776,
       "2027-10": 1840,
@@ -5623,7 +6594,9 @@
       "2027-02": 1466,
       "2027-03": 1733,
       "2027-04": 2408,
-      "2027-05": 3424
+      "2027-05": 3424,
+      "2027-06": 3114,
+      "2027-07": 2643
      },
      "url": "https://www.tripadvisor.com/Hotel_Review-g187497-d296916-Reviews-Hotel_Jazz-Barcelona_Catalonia.html"
     },
@@ -5639,7 +6612,9 @@
       "2027-02": 1402,
       "2027-03": 3927,
       "2027-04": 2022,
-      "2027-05": 3082
+      "2027-05": 3082,
+      "2027-06": 2247,
+      "2027-07": 1776
      },
      "url": "https://www.tripadvisor.com/Hotel_Review-g187497-d234397-Reviews-H10_Catalunya_Plaza-Barcelona_Catalonia.html"
     },
@@ -5671,7 +6646,9 @@
       "2027-02": 1637,
       "2027-03": 1658,
       "2027-04": 2161,
-      "2027-05": 3435
+      "2027-05": 3435,
+      "2027-06": 2825,
+      "2027-07": 2183
      },
      "url": "https://www.tripadvisor.com/Hotel_Review-g187497-d231502-Reviews-INNSiDE_by_Melia_Barcelona_Apolo-Barcelona_Catalonia.html"
     },
@@ -5748,7 +6725,9 @@
       "2027-02": 1883,
       "2027-03": 2333,
       "2027-04": 2996,
-      "2027-05": 3916
+      "2027-05": 3916,
+      "2027-06": 4023,
+      "2027-07": 3264
      },
      "url": "https://www.tripadvisor.com/Hotel_Review-g187497-d17764609-Reviews-Kimpton_Vividora_Hotel_by_IHG-Barcelona_Catalonia.html"
     },
@@ -5796,7 +6775,7 @@
       "2027-02": 3231,
       "2027-03": 4173,
       "2027-04": 4580,
-      "2027-05": 4462,
+      "2027-05": 4569,
       "2027-06": 4548,
       "2027-07": 4173,
       "2027-08": 3681,
@@ -5812,68 +6791,68 @@
   "sevilla": {
    "byStars": {
     "2": {
-     "median": 1284,
+     "median": 1380,
      "min": 631,
-     "n": 2
+     "n": 4
     },
     "3": {
-     "median": 1370,
+     "median": 1407,
      "min": 599,
-     "n": 2
+     "n": 4
     },
     "4": {
      "median": 1840,
-     "min": 1027,
-     "n": 2
+     "min": 824,
+     "n": 4
     },
     "5": {
-     "median": 3285,
+     "median": 3386,
      "min": 1787,
-     "n": 2
+     "n": 3
     }
    },
    "months": {
     "2027-01": {
-     "2": 1022,
-     "3": 824,
-     "4": 1396,
-     "5": 2204
+     "2": 866,
+     "3": 1038,
+     "4": 1214,
+     "5": 1798
     },
     "2027-02": {
-     "2": 1648,
+     "2": 1990,
      "3": 2054,
-     "4": 2568,
-     "5": 3750
+     "4": 2354,
+     "5": 3659
     },
     "2027-03": {
-     "2": 1342,
-     "3": 1872,
-     "4": 2536,
-     "5": 4109
+     "2": 1600,
+     "3": 1669,
+     "4": 2461,
+     "5": 4173
     },
     "2027-04": {
-     "2": 2140,
+     "2": 2504,
      "3": 2600,
      "4": 2482,
-     "5": 13568
+     "5": 9994
     },
     "2027-05": {
-     "2": 1552,
+     "2": 1648,
      "3": 1755,
-     "4": 2312,
-     "5": 4456
+     "4": 1996,
+     "5": 5104
     },
     "2027-06": {
-     "2": 1209,
+     "2": 1273,
      "3": 1370,
-     "4": 1990,
-     "5": 3504
+     "4": 1712,
+     "5": 3285
     },
     "2027-07": {
-     "2": 840,
-     "3": 840,
-     "4": 1076,
-     "5": 2627
+     "2": 862,
+     "3": 824,
+     "4": 1027,
+     "5": 2461
     },
     "2027-08": {
      "2": 706,
@@ -5964,6 +6943,42 @@
      "url": "https://www.tripadvisor.com/Hotel_Review-g187443-d239163-Reviews-Hotel_Goya-Seville_Province_of_Seville_Andalucia.html"
     },
     {
+     "name": "Petit Palace Canalejas Sevilla",
+     "stars": 2,
+     "rating": 4.2,
+     "reviews": 1951,
+     "price": 717,
+     "month": "2027-07",
+     "prices": {
+      "2027-01": 877,
+      "2027-02": 1990,
+      "2027-03": 2065,
+      "2027-04": 2900,
+      "2027-05": 1712,
+      "2027-06": 1477,
+      "2027-07": 717
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g187443-d729774-Reviews-Petit_Palace_Canalejas_Sevilla-Seville_Province_of_Seville_Andalucia.html"
+    },
+    {
+     "name": "Hotel Un Patio al Sur",
+     "stars": 2,
+     "rating": 4,
+     "reviews": 410,
+     "price": 856,
+     "month": "2027-01",
+     "prices": {
+      "2027-01": 856,
+      "2027-02": 2268,
+      "2027-03": 1755,
+      "2027-04": 2504,
+      "2027-05": 1584,
+      "2027-06": 1316,
+      "2027-07": 1006
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g187443-d1234631-Reviews-Hotel_Un_Patio_al_Sur-Seville_Province_of_Seville_Andalucia.html"
+    },
+    {
      "name": "Petit Palace Puerta de Triana",
      "stars": 3,
      "rating": 4.6,
@@ -5985,6 +7000,23 @@
      "url": "https://www.tripadvisor.com/Hotel_Review-g187443-d239164-Reviews-Petit_Palace_Puerta_de_Triana-Seville_Province_of_Seville_Andalucia.html"
     },
     {
+     "name": "Hotel Abanico Sevilla",
+     "stars": 3,
+     "rating": 4.2,
+     "reviews": 943,
+     "price": 674,
+     "month": "2027-07",
+     "prices": {
+      "2027-01": 1070,
+      "2027-03": 1626,
+      "2027-04": 2803,
+      "2027-05": 1733,
+      "2027-06": 1391,
+      "2027-07": 674
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g187443-d269909-Reviews-Hotel_Abanico_Sevilla-Seville_Province_of_Seville_Andalucia.html"
+    },
+    {
      "name": "H10 Corregidor",
      "stars": 3,
      "rating": 4.4,
@@ -5999,6 +7031,60 @@
       "2027-12": 856
      },
      "url": "https://www.tripadvisor.com/Hotel_Review-g187443-d1484388-Reviews-H10_Corregidor-Seville_Province_of_Seville_Andalucia.html"
+    },
+    {
+     "name": "Petit Palace La Campana",
+     "stars": 3,
+     "rating": 4.5,
+     "reviews": 348,
+     "price": 920,
+     "month": "2027-07",
+     "prices": {
+      "2027-01": 1038,
+      "2027-02": 2600,
+      "2027-03": 1669,
+      "2027-04": 2568,
+      "2027-05": 1937,
+      "2027-06": 1209,
+      "2027-07": 920
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g187443-d19101419-Reviews-Petit_Palace_La_Campana-Seville_Province_of_Seville_Andalucia.html"
+    },
+    {
+     "name": "Hesperia Sevilla",
+     "stars": 4,
+     "rating": 4.7,
+     "reviews": 370,
+     "price": 824,
+     "month": "2027-07",
+     "prices": {
+      "2027-01": 835,
+      "2027-02": 1979,
+      "2027-03": 1701,
+      "2027-04": 2771,
+      "2027-05": 2022,
+      "2027-06": 1241,
+      "2027-07": 824
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g187443-d228476-Reviews-Hesperia_Sevilla-Seville_Province_of_Seville_Andalucia.html"
+    },
+    {
+     "name": "Hotel Rey Alfonso X",
+     "stars": 4,
+     "rating": 4.4,
+     "reviews": 2486,
+     "price": 1027,
+     "month": "2027-07",
+     "prices": {
+      "2027-01": 1198,
+      "2027-02": 2397,
+      "2027-03": 2461,
+      "2027-04": 2482,
+      "2027-05": 1969,
+      "2027-06": 1712,
+      "2027-07": 1027
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g187443-d275023-Reviews-Hotel_Rey_Alfonso_X-Seville_Province_of_Seville_Andalucia.html"
     },
     {
      "name": "Hotel Fernando III",
@@ -6065,19 +7151,37 @@
      "url": "https://www.tripadvisor.com/Hotel_Review-g187443-d25180439-Reviews-Cavalta_Boutique_Hotel-Seville_Province_of_Seville_Andalucia.html"
     },
     {
+     "name": "Vincci Selección Unuk",
+     "stars": 5,
+     "rating": 4.8,
+     "reviews": 500,
+     "price": 1798,
+     "month": "2027-01",
+     "prices": {
+      "2027-01": 1798,
+      "2027-02": 3798,
+      "2027-03": 4590,
+      "2027-04": 7222,
+      "2027-05": 5147,
+      "2027-06": 2932,
+      "2027-07": 1905
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g187443-d19565329-Reviews-Vincci_Seleccion_Unuk-Seville_Province_of_Seville_Andalucia.html"
+    },
+    {
      "name": "Hotel Colón Gran Meliá",
      "stars": 5,
      "rating": 4.6,
      "reviews": 3836,
-     "price": 2611,
-     "month": "2027-08",
+     "price": 2568,
+     "month": "2027-01",
      "prices": {
-      "2027-01": 2622,
-      "2027-02": 4012,
+      "2027-01": 2568,
+      "2027-02": 3659,
       "2027-03": 4045,
-      "2027-04": 13568,
+      "2027-04": 12765,
       "2027-05": 5104,
-      "2027-06": 3724,
+      "2027-06": 4087,
       "2027-07": 2793,
       "2027-08": 2611,
       "2027-09": 4248,
@@ -6092,65 +7196,65 @@
   "malaga": {
    "byStars": {
     "2": {
-     "median": 1386,
+     "median": 1364,
      "min": 920,
      "n": 2
     },
     "3": {
-     "median": 1958,
-     "min": 1102,
-     "n": 2
+     "median": 1621,
+     "min": 845,
+     "n": 4
     },
     "4": {
-     "median": 3649,
-     "min": 1552,
-     "n": 2
+     "median": 2964,
+     "min": 1284,
+     "n": 4
     },
     "5": {
-     "median": 3237,
-     "min": 2065,
-     "n": 2
+     "median": 3349,
+     "min": 2001,
+     "n": 3
     }
    },
    "months": {
     "2027-01": {
      "2": 990,
-     "3": 1198,
+     "3": 1150,
      "4": 1905,
-     "5": 2348
+     "5": 2065
     },
     "2027-02": {
-     "2": 1412,
-     "3": 1958,
-     "4": 4323,
-     "5": 4435
+     "2": 1364,
+     "3": 1696,
+     "4": 3568,
+     "5": 4152
     },
     "2027-03": {
      "2": 1519,
-     "3": 1819,
-     "4": 3092,
-     "5": 2980
+     "3": 1498,
+     "4": 2638,
+     "5": 3071
     },
     "2027-04": {
      "2": 1487,
-     "3": 2108,
-     "4": 4280,
-     "5": 3398
+     "3": 1664,
+     "4": 3402,
+     "5": 3617
     },
     "2027-05": {
-     "3": 2150,
-     "4": 6538,
-     "5": 3232
+     "3": 1744,
+     "4": 4863,
+     "5": 3349
     },
     "2027-06": {
-     "3": 2108,
-     "4": 2922,
-     "5": 3435
+     "3": 1637,
+     "4": 2830,
+     "5": 3617
     },
     "2027-07": {
-     "3": 2242,
-     "4": 3386,
-     "5": 3156
+     "3": 1712,
+     "4": 2456,
+     "5": 3253
     },
     "2027-08": {
      "3": 2557,
@@ -6214,9 +7318,27 @@
      "month": "2027-01",
      "prices": {
       "2027-01": 1059,
-      "2027-02": 1541
+      "2027-02": 1444
      },
      "url": "https://www.tripadvisor.com/Hotel_Review-g187438-d668617-Reviews-Hotel_Castilla_Guerrero-Malaga_Costa_del_Sol_Province_of_Malaga_Andalucia.html"
+    },
+    {
+     "name": "Hotel Zenit Malaga",
+     "stars": 3,
+     "rating": 4,
+     "reviews": 629,
+     "price": 845,
+     "month": "2027-01",
+     "prices": {
+      "2027-01": 845,
+      "2027-02": 1305,
+      "2027-03": 1188,
+      "2027-04": 1444,
+      "2027-05": 1220,
+      "2027-06": 1124,
+      "2027-07": 1102
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g187438-d231662-Reviews-Hotel_Zenit_Malaga-Malaga_Costa_del_Sol_Province_of_Malaga_Andalucia.html"
     },
     {
      "name": "Hampton By Hilton Málaga Martiricos",
@@ -6240,6 +7362,24 @@
      "url": "https://www.tripadvisor.com/Hotel_Review-g187438-d28897091-Reviews-Hampton_By_Hilton_Malaga_Martiricos-Malaga_Costa_del_Sol_Province_of_Malaga_Andalucia.html"
     },
     {
+     "name": "Atarazanas Malaga Boutique Hotel",
+     "stars": 3,
+     "rating": 4.2,
+     "reviews": 1928,
+     "price": 1198,
+     "month": "2027-01",
+     "prices": {
+      "2027-01": 1198,
+      "2027-02": 1444,
+      "2027-03": 1327,
+      "2027-04": 1498,
+      "2027-05": 1573,
+      "2027-06": 1391,
+      "2027-07": 1263
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g187438-d498946-Reviews-Atarazanas_Malaga_Boutique_Hotel-Malaga_Costa_del_Sol_Province_of_Malaga_Andalucia.html"
+    },
+    {
      "name": "Hotel Brö",
      "stars": 3,
      "rating": 4.6,
@@ -6257,6 +7397,24 @@
       "2027-08": 2728
      },
      "url": "https://www.tripadvisor.com/Hotel_Review-g187438-d21140044-Reviews-Hotel_Bro-Malaga_Costa_del_Sol_Province_of_Malaga_Andalucia.html"
+    },
+    {
+     "name": "Hotel Málaga Alameda Centro Affiliated By Meliá",
+     "stars": 4,
+     "rating": 4,
+     "reviews": 1413,
+     "price": 1284,
+     "month": "2027-01",
+     "prices": {
+      "2027-01": 1284,
+      "2027-02": 2365,
+      "2027-03": 1776,
+      "2027-04": 2033,
+      "2027-05": 2686,
+      "2027-06": 1723,
+      "2027-07": 1798
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g187438-d228521-Reviews-Hotel_Malaga_Alameda_Centro_Affiliated_By_Melia-Malaga_Costa_del_Sol_Province_of_Malaga.html"
     },
     {
      "name": "H10 Croma Málaga",
@@ -6304,6 +7462,42 @@
      "url": "https://www.tripadvisor.com/Hotel_Review-g187438-d24837884-Reviews-Vincci_Larios_Diez-Malaga_Costa_del_Sol_Province_of_Malaga_Andalucia.html"
     },
     {
+     "name": "Palacio Solecio",
+     "stars": 4,
+     "rating": 4.5,
+     "reviews": 483,
+     "price": 2258,
+     "month": "2027-01",
+     "prices": {
+      "2027-01": 2258,
+      "2027-02": 2985,
+      "2027-03": 2964,
+      "2027-04": 3488,
+      "2027-05": 4023,
+      "2027-06": 3467,
+      "2027-07": 2868
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g187438-d17829008-Reviews-Palacio_Solecio-Malaga_Costa_del_Sol_Province_of_Malaga_Andalucia.html"
+    },
+    {
+     "name": "Vincci Seleccion Posada del Patio",
+     "stars": 5,
+     "rating": 4.5,
+     "reviews": 3165,
+     "price": 2001,
+     "month": "2027-01",
+     "prices": {
+      "2027-01": 2001,
+      "2027-02": 4152,
+      "2027-03": 3873,
+      "2027-04": 5243,
+      "2027-05": 5243,
+      "2027-06": 3649,
+      "2027-07": 3467
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g187438-d1719242-Reviews-Vincci_Seleccion_Posada_del_Patio-Malaga_Costa_del_Sol_Province_of_Malaga_Andalucia.html"
+    },
+    {
      "name": "Only YOU Hotel Malaga",
      "stars": 5,
      "rating": 4.6,
@@ -6339,7 +7533,7 @@
       "2027-04": 3178,
       "2027-05": 3114,
       "2027-06": 3253,
-      "2027-07": 3221,
+      "2027-07": 3253,
       "2027-08": 3253,
       "2027-09": 2868
      },
@@ -6350,55 +7544,56 @@
   "mallorca": {
    "byStars": {
     "3": {
-     "median": 1905,
+     "median": 1948,
      "min": 1198,
      "n": 1
     },
     "4": {
-     "median": 2114,
+     "median": 2434,
      "min": 1263,
-     "n": 2
+     "n": 4
     },
     "5": {
-     "median": 3959,
-     "min": 2461,
-     "n": 2
+     "median": 3804,
+     "min": 2226,
+     "n": 3
     }
    },
    "months": {
     "2027-01": {
      "3": 4729,
-     "4": 1342,
+     "4": 1412,
      "5": 2611
     },
     "2027-02": {
-     "4": 1434,
-     "5": 2530
+     "3": 4762,
+     "4": 1605,
+     "5": 2322
     },
     "2027-03": {
      "3": 1198,
-     "4": 1766,
-     "5": 2643
+     "4": 2172,
+     "5": 2477
     },
     "2027-04": {
      "3": 1380,
-     "4": 2268,
-     "5": 3648
+     "4": 2514,
+     "5": 3231
     },
     "2027-05": {
      "3": 1573,
-     "4": 1979,
-     "5": 11909
+     "4": 2579,
+     "5": 3756
     },
     "2027-06": {
      "3": 1905,
-     "4": 3237,
-     "5": 4996
+     "4": 2889,
+     "5": 4087
     },
     "2027-07": {
      "3": 2076,
      "4": 2611,
-     "5": 4858
+     "5": 4633
     },
     "2027-08": {
      "3": 2108,
@@ -6447,6 +7642,7 @@
      "month": "2027-03",
      "prices": {
       "2027-01": 4729,
+      "2027-02": 4762,
       "2027-03": 1198,
       "2027-04": 1380,
       "2027-05": 1573,
@@ -6501,15 +7697,66 @@
      "url": "https://www.tripadvisor.com/Hotel_Review-g187463-d12978599-Reviews-Roseto_by_Petit_Palace-Palma_de_Mallorca_Majorca_Balearic_Islands.html"
     },
     {
+     "name": "Petit Palace Hotel Tres",
+     "stars": 4,
+     "rating": 4.6,
+     "reviews": 1193,
+     "price": 1487,
+     "month": "2027-01",
+     "prices": {
+      "2027-01": 1487,
+      "2027-02": 1851,
+      "2027-03": 2354,
+      "2027-04": 2728,
+      "2027-05": 3617,
+      "2027-06": 2814,
+      "2027-07": 2654
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g187463-d483599-Reviews-Petit_Palace_Hotel_Tres-Palma_de_Mallorca_Majorca_Balearic_Islands.html"
+    },
+    {
+     "name": "Almudaina Hotel",
+     "stars": 4,
+     "rating": 4.2,
+     "reviews": 1485,
+     "price": 2226,
+     "month": "2027-03",
+     "prices": {
+      "2027-03": 2226,
+      "2027-04": 2514,
+      "2027-05": 2579,
+      "2027-06": 2568,
+      "2027-07": 2568
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g187463-d232766-Reviews-Almudaina_Hotel-Palma_de_Mallorca_Majorca_Balearic_Islands.html"
+    },
+    {
+     "name": "Nivia Born Boutique Hotel",
+     "stars": 5,
+     "rating": 4.8,
+     "reviews": 191,
+     "price": 2226,
+     "month": "2027-02",
+     "prices": {
+      "2027-02": 2226,
+      "2027-03": 2632,
+      "2027-04": 3199,
+      "2027-05": 3756,
+      "2027-06": 3863,
+      "2027-07": 3477
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g187463-d23082585-Reviews-Nivia_Born_Boutique_Hotel-Palma_de_Mallorca_Majorca_Balearic_Islands.html"
+    },
+    {
      "name": "Posada Terra Santa",
      "stars": 5,
      "rating": 4.9,
      "reviews": 1985,
-     "price": 2461,
+     "price": 2322,
      "month": "2027-02",
      "prices": {
-      "2027-02": 2461,
-      "2027-03": 2643,
+      "2027-02": 2322,
+      "2027-03": 2322,
       "2027-04": 3231,
       "2027-05": 3691,
       "2027-06": 4087,
@@ -6545,55 +7792,55 @@
   "tenerife": {
    "byStars": {
     "3": {
-     "median": 1568,
+     "median": 1723,
      "min": 920,
-     "n": 2
+     "n": 4
     },
     "4": {
-     "median": 2814,
+     "median": 2333,
      "min": 1605,
-     "n": 2
+     "n": 4
     },
     "5": {
      "median": 2364,
      "min": 1765,
-     "n": 2
+     "n": 3
     }
    },
    "months": {
     "2027-01": {
-     "3": 1920,
-     "4": 3910,
+     "3": 2274,
+     "4": 2380,
      "5": 2808
     },
     "2027-02": {
-     "3": 2728,
-     "4": 4638,
+     "3": 3445,
+     "4": 2814,
      "5": 2873
     },
     "2027-03": {
      "3": 2793,
-     "4": 4665,
+     "4": 2841,
      "5": 2461
     },
     "2027-04": {
-     "3": 1408,
-     "4": 3172,
-     "5": 2108
+     "3": 1616,
+     "4": 2146,
+     "5": 2300
     },
     "2027-05": {
-     "3": 984,
-     "4": 2782,
-     "5": 1888
+     "3": 1776,
+     "4": 1803,
+     "5": 2012
     },
     "2027-06": {
-     "3": 1236,
-     "4": 1648,
+     "3": 1552,
+     "4": 1819,
      "5": 1899
     },
     "2027-07": {
      "3": 1006,
-     "4": 3488,
+     "4": 2049,
      "5": 2247
     },
     "2027-08": {
@@ -6678,6 +7925,39 @@
      "url": "https://www.tripadvisor.com/Hotel_Review-g662606-d552305-Reviews-Sunset_Bay_Club-Costa_Adeje_Adeje_Tenerife_Canary_Islands.html"
     },
     {
+     "name": "Sol Arona Tenerife",
+     "stars": 3,
+     "rating": 4,
+     "reviews": 166,
+     "price": 1680,
+     "month": "2027-04",
+     "prices": {
+      "2027-01": 3445,
+      "2027-02": 3445,
+      "2027-03": 7148,
+      "2027-04": 1680,
+      "2027-05": 7222
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g659661-d248469-Reviews-Sol_Arona_Tenerife-Los_Cristianos_Arona_Tenerife_Canary_Islands.html"
+    },
+    {
+     "name": "Hilton Vacation Club Royal Sunset Beach Club Tenerife",
+     "stars": 3,
+     "rating": 4.4,
+     "reviews": 1457,
+     "price": 1776,
+     "month": "2027-05",
+     "prices": {
+      "2027-01": 2440,
+      "2027-02": 3584,
+      "2027-03": 2472,
+      "2027-04": 1990,
+      "2027-05": 1776,
+      "2027-06": 1937
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g662606-d610744-Reviews-Hilton_Vacation_Club_Royal_Sunset_Beach_Club_Tenerife-Costa_Adeje_Adeje_Tenerife_Canary.html"
+    },
+    {
      "name": "H10 Costa Adeje Palace",
      "stars": 4,
      "rating": 4,
@@ -6699,6 +7979,42 @@
       "2027-12": 1723
      },
      "url": "https://www.tripadvisor.com/Hotel_Review-g662606-d289674-Reviews-H10_Costa_Adeje_Palace-Costa_Adeje_Adeje_Tenerife_Canary_Islands.html"
+    },
+    {
+     "name": "H10 Conquistador",
+     "stars": 4,
+     "rating": 4.3,
+     "reviews": 9386,
+     "price": 1787,
+     "month": "2027-05",
+     "prices": {
+      "2027-01": 2333,
+      "2027-02": 2814,
+      "2027-03": 2868,
+      "2027-04": 2172,
+      "2027-05": 1787,
+      "2027-06": 1830,
+      "2027-07": 2161
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g562820-d500579-Reviews-H10_Conquistador-Playa_de_las_Americas_Arona_Tenerife_Canary_Islands.html"
+    },
+    {
+     "name": "Arona Gran Hotel",
+     "stars": 4,
+     "rating": 4.4,
+     "reviews": 6716,
+     "price": 1819,
+     "month": "2027-05",
+     "prices": {
+      "2027-01": 2418,
+      "2027-02": 2418,
+      "2027-03": 2365,
+      "2027-04": 1840,
+      "2027-05": 1819,
+      "2027-06": 1819,
+      "2027-07": 1851
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g659661-d289517-Reviews-Arona_Gran_Hotel-Los_Cristianos_Arona_Tenerife_Canary_Islands.html"
     },
     {
      "name": "Hyatt Ziva Jardin Tropical Tenerife",
@@ -6765,6 +8081,19 @@
       "2027-12": 2664
      },
      "url": "https://www.tripadvisor.com/Hotel_Review-g1773834-d945835-Reviews-Gran_Melia_Palacio_de_Isora-Alcala_Guia_de_Isora_Tenerife_Canary_Islands.html"
+    },
+    {
+     "name": "Iberostar Selection Anthelia",
+     "stars": 5,
+     "rating": 4.7,
+     "reviews": 6000,
+     "price": 2322,
+     "month": "2027-05",
+     "prices": {
+      "2027-04": 9181,
+      "2027-05": 2322
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g662606-d285140-Reviews-Iberostar_Selection_Anthelia-Costa_Adeje_Adeje_Tenerife_Canary_Islands.html"
     }
    ]
   },
@@ -6772,55 +8101,55 @@
    "byStars": {
     "3": {
      "median": 1124,
-     "min": 1006,
+     "min": 952,
      "n": 1
     },
     "4": {
-     "median": 1380,
+     "median": 1536,
      "min": 1124,
-     "n": 2
+     "n": 4
     },
     "5": {
-     "median": 1509,
+     "median": 1776,
      "min": 1252,
-     "n": 2
+     "n": 4
     }
    },
    "months": {
     "2027-01": {
-     "3": 1006,
-     "4": 1182,
-     "5": 1380
+     "3": 952,
+     "4": 1354,
+     "5": 1739
     },
     "2027-02": {
-     "3": 1016,
-     "4": 1374,
-     "5": 1664
+     "3": 1038,
+     "4": 1519,
+     "5": 1990
     },
     "2027-03": {
      "3": 1038,
-     "4": 1380,
+     "4": 1568,
      "5": 1798
     },
     "2027-04": {
-     "3": 1070,
-     "4": 1407,
-     "5": 1674
+     "3": 1006,
+     "4": 1616,
+     "5": 2124
     },
     "2027-05": {
      "3": 1552,
-     "4": 2670,
-     "5": 1819
+     "4": 2054,
+     "5": 1932
     },
     "2027-06": {
      "3": 1188,
-     "4": 1482,
-     "5": 1605
+     "4": 1573,
+     "5": 1851
     },
     "2027-07": {
-     "3": 1348,
-     "4": 2798,
-     "5": 1573
+     "3": 1327,
+     "4": 2268,
+     "5": 2044
     },
     "2027-08": {
      "3": 1348,
@@ -6866,16 +8195,16 @@
      "stars": 3,
      "rating": 4,
      "reviews": 518,
-     "price": 1006,
+     "price": 952,
      "month": "2027-01",
      "prices": {
-      "2027-01": 1006,
-      "2027-02": 1016,
+      "2027-01": 952,
+      "2027-02": 1038,
       "2027-03": 1038,
-      "2027-04": 1070,
+      "2027-04": 1006,
       "2027-05": 1552,
       "2027-06": 1188,
-      "2027-07": 1348,
+      "2027-07": 1327,
       "2027-08": 1348,
       "2027-09": 1124,
       "2027-10": 1124
@@ -6927,6 +8256,40 @@
      "url": "https://www.tripadvisor.com/Hotel_Review-g189167-d264811-Reviews-Orca_Praia_Hotel-Funchal_Madeira_Madeira_Islands.html"
     },
     {
+     "name": "The Views Baia",
+     "stars": 4,
+     "rating": 4.3,
+     "reviews": 1396,
+     "price": 1498,
+     "month": "2027-01",
+     "prices": {
+      "2027-01": 1498,
+      "2027-02": 1530,
+      "2027-03": 1605,
+      "2027-04": 1701,
+      "2027-05": 2054,
+      "2027-06": 1573,
+      "2027-07": 1851
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g189167-d266651-Reviews-The_Views_Baia-Funchal_Madeira_Madeira_Islands.html"
+    },
+    {
+     "name": "Hotel PortoBay Santa Maria",
+     "stars": 4,
+     "rating": 4.7,
+     "reviews": 4638,
+     "price": 2664,
+     "month": "2027-01",
+     "prices": {
+      "2027-01": 2664,
+      "2027-03": 2675,
+      "2027-04": 2686,
+      "2027-06": 3574,
+      "2027-07": 2686
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g189167-d250768-Reviews-Hotel_PortoBay_Santa_Maria-Funchal_Madeira_Madeira_Islands.html"
+    },
+    {
      "name": "Melia Madeira Mare",
      "stars": 5,
      "rating": 4.3,
@@ -6968,6 +8331,41 @@
       "2027-12": 1359
      },
      "url": "https://www.tripadvisor.com/Hotel_Review-g189167-d296979-Reviews-Pestana_Carlton_Madeira_Premium_Ocean_Resort-Funchal_Madeira_Madeira_Islands.html"
+    },
+    {
+     "name": "The Vine Hotel",
+     "stars": 5,
+     "rating": 4.5,
+     "reviews": 2846,
+     "price": 1444,
+     "month": "2027-03",
+     "prices": {
+      "2027-01": 1969,
+      "2027-02": 2119,
+      "2027-03": 1444,
+      "2027-04": 2386,
+      "2027-05": 2044,
+      "2027-06": 1926,
+      "2027-07": 2044
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g189167-d1107923-Reviews-The_Vine_Hotel-Funchal_Madeira_Madeira_Islands.html"
+    },
+    {
+     "name": "The Cliff Bay",
+     "stars": 5,
+     "rating": 4.8,
+     "reviews": 7041,
+     "price": 3306,
+     "month": "2027-03",
+     "prices": {
+      "2027-01": 3563,
+      "2027-02": 3841,
+      "2027-03": 3306,
+      "2027-04": 3317,
+      "2027-06": 4002,
+      "2027-07": 3403
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g189167-d229301-Reviews-The_Cliff_Bay-Funchal_Madeira_Madeira_Islands.html"
     }
    ]
   },
@@ -6975,13 +8373,13 @@
    "byStars": {
     "3": {
      "median": 974,
-     "min": 503,
+     "min": 460,
      "n": 2
     },
     "4": {
-     "median": 1856,
-     "min": 845,
-     "n": 2
+     "median": 1610,
+     "min": 813,
+     "n": 4
     },
     "5": {
      "median": 2348,
@@ -6991,38 +8389,38 @@
    },
    "months": {
     "2027-01": {
-     "3": 604,
-     "4": 979,
+     "3": 578,
+     "4": 963,
      "5": 1519
     },
     "2027-02": {
      "3": 620,
-     "4": 1016,
+     "4": 968,
      "5": 1573
     },
     "2027-03": {
      "3": 888,
-     "4": 1150,
+     "4": 1048,
      "5": 1926
     },
     "2027-04": {
-     "3": 1107,
+     "3": 1091,
      "4": 1434,
      "5": 2247
     },
     "2027-05": {
-     "3": 1273,
+     "3": 1263,
      "4": 2054,
      "5": 3071
     },
     "2027-06": {
-     "3": 1680,
+     "3": 1600,
      "4": 2231,
      "5": 4141
     },
     "2027-07": {
      "3": 2012,
-     "4": 2445,
+     "4": 2236,
      "5": 4045
     },
     "2027-08": {
@@ -7071,15 +8469,15 @@
      "stars": 3,
      "rating": 4.1,
      "reviews": 1260,
-     "price": 503,
+     "price": 460,
      "month": "2027-01",
      "prices": {
-      "2027-01": 503,
+      "2027-01": 460,
       "2027-02": 503,
       "2027-03": 888,
       "2027-04": 770,
-      "2027-05": 1273,
-      "2027-06": 1669,
+      "2027-05": 1263,
+      "2027-06": 1573,
       "2027-07": 2012,
       "2027-08": 2183,
       "2027-09": 1691,
@@ -7094,16 +8492,34 @@
      "stars": 3,
      "rating": 4.3,
      "reviews": 1002,
-     "price": 706,
+     "price": 696,
      "month": "2027-01",
      "prices": {
-      "2027-01": 706,
+      "2027-01": 696,
       "2027-02": 738,
-      "2027-04": 1444,
-      "2027-06": 1691,
+      "2027-04": 1412,
+      "2027-06": 1626,
       "2027-12": 974
      },
      "url": "https://www.tripadvisor.com/Hotel_Review-g189135-d578905-Reviews-Hotel_Talisman-Ponta_Delgada_Sao_Miguel_Azores.html"
+    },
+    {
+     "name": "São Miguel Park Hotel",
+     "stars": 4,
+     "rating": 4,
+     "reviews": 698,
+     "price": 813,
+     "month": "2027-01",
+     "prices": {
+      "2027-01": 813,
+      "2027-02": 856,
+      "2027-03": 856,
+      "2027-04": 1145,
+      "2027-05": 1338,
+      "2027-06": 1616,
+      "2027-07": 1808
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g189135-d532525-Reviews-Sao_Miguel_Park_Hotel-Ponta_Delgada_Sao_Miguel_Azores.html"
     },
     {
      "name": "Hotel Marina Atlântico",
@@ -7127,6 +8543,24 @@
       "2027-12": 9576
      },
      "url": "https://www.tripadvisor.com/Hotel_Review-g189135-d506399-Reviews-Hotel_Marina_Atlantico-Ponta_Delgada_Sao_Miguel_Azores.html"
+    },
+    {
+     "name": "Vila Gale Collection S. Miguel",
+     "stars": 4,
+     "rating": 4.5,
+     "reviews": 126,
+     "price": 1070,
+     "month": "2027-02",
+     "prices": {
+      "2027-01": 1081,
+      "2027-02": 1070,
+      "2027-03": 1070,
+      "2027-04": 2119,
+      "2027-05": 2333,
+      "2027-06": 2814,
+      "2027-07": 2418
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g189135-d26305164-Reviews-Vila_Gale_Collection_S_Miguel-Ponta_Delgada_Sao_Miguel_Azores.html"
     },
     {
      "name": "Grand Hotel Acores Atlantico",
@@ -7184,17 +8618,17 @@
      "n": 2
     },
     "3": {
-     "median": 1920,
-     "min": 856,
+     "median": 1926,
+     "min": 813,
      "n": 6
     },
     "4": {
-     "median": 2429,
+     "median": 2418,
      "min": 770,
      "n": 6
     },
     "5": {
-     "median": 3777,
+     "median": 4194,
      "min": 1947,
      "n": 5
     }
@@ -7207,13 +8641,13 @@
      "5": 3242
     },
     "2027-02": {
-     "2": 647,
+     "2": 631,
      "3": 1343,
      "4": 1770,
      "5": 3103
     },
     "2027-03": {
-     "2": 899,
+     "2": 894,
      "3": 1562,
      "4": 2562,
      "5": 3649
@@ -7226,21 +8660,21 @@
     },
     "2027-05": {
      "2": 1455,
-     "3": 2761,
-     "4": 4408,
+     "3": 2536,
+     "4": 3488,
      "5": 5708
     },
     "2027-06": {
      "2": 1284,
-     "3": 2884,
-     "4": 4488,
-     "5": 5436
+     "3": 2054,
+     "4": 3322,
+     "5": 5885
     },
     "2027-07": {
      "2": 1044,
-     "3": 2161,
-     "4": 3168,
-     "5": 4788
+     "3": 1573,
+     "4": 2365,
+     "5": 5404
     },
     "2027-08": {
      "2": 845,
@@ -7297,7 +8731,7 @@
      "month": "2027-01",
      "prices": {
       "2027-01": 546,
-      "2027-02": 631,
+      "2027-02": 599,
       "2027-03": 1038,
       "2027-04": 1391,
       "2027-05": 1455,
@@ -7318,7 +8752,7 @@
      "month": "2027-12",
      "prices": {
       "2027-02": 663,
-      "2027-03": 760,
+      "2027-03": 749,
       "2027-04": 1016,
       "2027-07": 696,
       "2027-08": 663,
@@ -7334,12 +8768,12 @@
      "stars": 3,
      "rating": 4.4,
      "reviews": 1106,
-     "price": 856,
+     "price": 813,
      "month": "2027-01",
      "prices": {
-      "2027-01": 856,
-      "2027-02": 984,
-      "2027-03": 1338,
+      "2027-01": 813,
+      "2027-02": 920,
+      "2027-03": 1391,
       "2027-04": 1776,
       "2027-05": 2761,
       "2027-06": 1926,
@@ -7364,7 +8798,9 @@
       "2027-02": 1509,
       "2027-03": 1626,
       "2027-04": 2033,
-      "2027-05": 2215
+      "2027-05": 2215,
+      "2027-06": 2054,
+      "2027-07": 1573
      },
      "url": "https://www.tripadvisor.com/Hotel_Review-g187791-d650621-Reviews-Yes_Hotel_Boutique_Hotel_Rome-Rome_Lazio.html"
     },
@@ -7402,11 +8838,11 @@
      "stars": 3,
      "rating": 4.6,
      "reviews": 1428,
-     "price": 2643,
-     "month": "2027-01",
+     "price": 2718,
+     "month": "2027-08",
      "prices": {
-      "2027-01": 2643,
-      "2027-02": 4280,
+      "2027-01": 2942,
+      "2027-02": 4237,
       "2027-03": 3445,
       "2027-04": 4590,
       "2027-05": 3863,
@@ -7429,7 +8865,10 @@
       "2027-01": 1402,
       "2027-02": 1487,
       "2027-03": 1733,
-      "2027-04": 2493
+      "2027-04": 2493,
+      "2027-05": 3114,
+      "2027-06": 2654,
+      "2027-07": 1905
      },
      "url": "https://www.tripadvisor.com/Hotel_Review-g187791-d3244512-Reviews-The_Independent_Hotel-Rome_Lazio.html"
     },
@@ -7525,7 +8964,10 @@
       "2027-01": 3424,
       "2027-02": 3103,
       "2027-03": 3424,
-      "2027-04": 4098
+      "2027-04": 4098,
+      "2027-05": 6709,
+      "2027-06": 6602,
+      "2027-07": 7083
      },
      "url": "https://www.tripadvisor.com/Hotel_Review-g187791-d270031-Reviews-Aleph_Rome_Hotel_Curio_Collection_by_Hilton-Rome_Lazio.html"
     },
@@ -7571,56 +9013,56 @@
   "firenze": {
    "byStars": {
     "3": {
-     "median": 1541,
+     "median": 1787,
      "min": 824,
-     "n": 2
+     "n": 4
     },
     "4": {
-     "median": 2065,
-     "min": 1070,
-     "n": 2
+     "median": 1947,
+     "min": 856,
+     "n": 4
     },
     "5": {
-     "median": 6340,
+     "median": 6019,
      "min": 2547,
-     "n": 2
+     "n": 4
     }
    },
    "months": {
     "2027-01": {
-     "3": 1022,
-     "4": 1198,
-     "5": 4307
+     "3": 1391,
+     "4": 1348,
+     "5": 2996
     },
     "2027-02": {
-     "3": 1161,
+     "3": 1343,
      "4": 1214,
-     "5": 4618
+     "5": 3429
     },
     "2027-03": {
-     "3": 1696,
-     "4": 2135,
-     "5": 6832
+     "3": 1830,
+     "4": 1706,
+     "5": 4852
     },
     "2027-04": {
-     "3": 1702,
-     "4": 2472,
-     "5": 7730
+     "3": 2108,
+     "4": 2766,
+     "5": 6212
     },
     "2027-05": {
-     "3": 2440,
-     "4": 3510,
-     "5": 9903
+     "3": 2761,
+     "4": 3868,
+     "5": 7843
     },
     "2027-06": {
-     "3": 1819,
+     "3": 2536,
      "4": 3365,
-     "5": 9100
+     "5": 6923
     },
     "2027-07": {
-     "3": 1225,
+     "3": 1733,
      "4": 2964,
-     "5": 8330
+     "5": 7998
     },
     "2027-08": {
      "3": 1182,
@@ -7709,6 +9151,59 @@
      "url": "https://www.tripadvisor.com/Hotel_Review-g187895-d203921-Reviews-Hotel_David-Florence_Tuscany.html"
     },
     {
+     "name": "Ariele Hotel",
+     "stars": 3,
+     "rating": 4.9,
+     "reviews": 517,
+     "price": 1370,
+     "month": "2027-02",
+     "prices": {
+      "2027-01": 1562,
+      "2027-02": 1370,
+      "2027-04": 2204,
+      "2027-05": 2761,
+      "2027-06": 2878,
+      "2027-07": 2086
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g187895-d195402-Reviews-Ariele_Hotel-Florence_Tuscany.html"
+    },
+    {
+     "name": "Hotel Davanzati",
+     "stars": 3,
+     "rating": 4.8,
+     "reviews": 4231,
+     "price": 1594,
+     "month": "2027-01",
+     "prices": {
+      "2027-01": 1594,
+      "2027-02": 1605,
+      "2027-03": 2183,
+      "2027-04": 2707,
+      "2027-05": 3082,
+      "2027-06": 3050,
+      "2027-07": 1947
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g187895-d296175-Reviews-Hotel_Davanzati-Florence_Tuscany.html"
+    },
+    {
+     "name": "Hotel Roma",
+     "stars": 4,
+     "rating": 4.2,
+     "reviews": 1389,
+     "price": 856,
+     "month": "2027-02",
+     "prices": {
+      "2027-01": 1370,
+      "2027-02": 856,
+      "2027-03": 856,
+      "2027-04": 2504,
+      "2027-05": 3403,
+      "2027-06": 1252,
+      "2027-07": 1252
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g187895-d202989-Reviews-Hotel_Roma-Florence_Tuscany.html"
+    },
+    {
      "name": "Kraft Hotel",
      "stars": 4,
      "rating": 4.5,
@@ -7755,6 +9250,24 @@
      "url": "https://www.tripadvisor.com/Hotel_Review-g187895-d229032-Reviews-Plaza_Hotel_Lucchesi-Florence_Tuscany.html"
     },
     {
+     "name": "Hotel Lungarno",
+     "stars": 4,
+     "rating": 4.8,
+     "reviews": 2546,
+     "price": 1872,
+     "month": "2027-01",
+     "prices": {
+      "2027-01": 1872,
+      "2027-02": 1883,
+      "2027-03": 1979,
+      "2027-04": 6794,
+      "2027-05": 8699,
+      "2027-06": 9127,
+      "2027-07": 5874
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g187895-d195006-Reviews-Hotel_Lungarno-Florence_Tuscany.html"
+    },
+    {
      "name": "Golden Tower Hotel & Spa",
      "stars": 5,
      "rating": 4.8,
@@ -7774,6 +9287,40 @@
       "2027-10": 4772
      },
      "url": "https://www.tripadvisor.com/Hotel_Review-g187895-d1461957-Reviews-Golden_Tower_Hotel_Spa-Florence_Tuscany.html"
+    },
+    {
+     "name": "Helvetia & Bristol Firenze - Starhotels Collezione",
+     "stars": 5,
+     "rating": 4.6,
+     "reviews": 536,
+     "price": 2985,
+     "month": "2027-02",
+     "prices": {
+      "2027-01": 2996,
+      "2027-02": 2985,
+      "2027-03": 5671,
+      "2027-04": 5971,
+      "2027-05": 7501,
+      "2027-06": 6923,
+      "2027-07": 5917
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g187895-d191158-Reviews-Helvetia_Bristol_Firenze_Starhotels_Collezione-Florence_Tuscany.html"
+    },
+    {
+     "name": "Villa Cora",
+     "stars": 5,
+     "rating": 4.8,
+     "reviews": 1532,
+     "price": 3873,
+     "month": "2027-02",
+     "prices": {
+      "2027-02": 3873,
+      "2027-03": 4034,
+      "2027-04": 6452,
+      "2027-05": 8185,
+      "2027-07": 10079
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g187895-d195005-Reviews-Villa_Cora-Florence_Tuscany.html"
     },
     {
      "name": "Hotel Savoy",
@@ -7800,6 +9347,211 @@
     }
    ]
   },
+  "toscana": {
+   "byStars": {
+    "3": {
+     "median": 1263,
+     "min": 877,
+     "n": 2
+    },
+    "4": {
+     "median": 1990,
+     "min": 1134,
+     "n": 2
+    },
+    "5": {
+     "median": 3879,
+     "min": 2536,
+     "n": 1
+    }
+   },
+   "months": {
+    "2027-01": {
+     "3": 1482,
+     "4": 1134,
+     "5": 2814
+    },
+    "2027-02": {
+     "3": 1476,
+     "4": 1156,
+     "5": 2568
+    },
+    "2027-03": {
+     "3": 1498,
+     "4": 2290,
+     "5": 2964
+    },
+    "2027-04": {
+     "3": 2161,
+     "4": 3398,
+     "5": 5468
+    },
+    "2027-05": {
+     "3": 1263,
+     "4": 3713,
+     "5": 6238
+    },
+    "2027-06": {
+     "3": 2210,
+     "4": 3782,
+     "5": 6463
+    },
+    "2027-07": {
+     "3": 1974,
+     "4": 3943,
+     "5": 2953
+    },
+    "2027-08": {
+     "4": 4436,
+     "5": 4965
+    },
+    "2027-09": {
+     "3": 2210,
+     "4": 5906,
+     "5": 5778
+    },
+    "2027-10": {
+     "3": 2134,
+     "4": 3098,
+     "5": 4794
+    },
+    "2027-11": {
+     "3": 1476,
+     "4": 1910,
+     "5": 2868
+    },
+    "2027-12": {
+     "3": 1466,
+     "4": 1990,
+     "5": 2536
+    }
+   },
+   "checked": {
+    "2027-01": "2026-12-20",
+    "2027-02": "2026-12-20",
+    "2027-03": "2026-12-20",
+    "2027-04": "2026-12-20",
+    "2027-05": "2026-12-20",
+    "2027-06": "2026-12-20",
+    "2027-07": "2026-12-20",
+    "2027-08": "2026-12-20",
+    "2027-09": "2026-12-20",
+    "2027-10": "2026-12-20",
+    "2027-11": "2026-12-20",
+    "2027-12": "2026-12-20"
+   },
+   "hotels": [
+    {
+     "name": "Sangallo Park Hotel",
+     "stars": 3,
+     "rating": 4.6,
+     "reviews": 2730,
+     "price": 877,
+     "month": "2027-02",
+     "prices": {
+      "2027-01": 888,
+      "2027-02": 877,
+      "2027-03": 920,
+      "2027-04": 1166,
+      "2027-05": 1263,
+      "2027-06": 1263,
+      "2027-07": 1263,
+      "2027-09": 1263,
+      "2027-10": 1113,
+      "2027-11": 931,
+      "2027-12": 931
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g187902-d258805-Reviews-Sangallo_Park_Hotel-Siena_Tuscany.html"
+    },
+    {
+     "name": "Campo Regio Relais",
+     "stars": 3,
+     "rating": 4.9,
+     "reviews": 356,
+     "price": 2001,
+     "month": "2027-12",
+     "prices": {
+      "2027-01": 2076,
+      "2027-02": 2076,
+      "2027-03": 2076,
+      "2027-04": 3156,
+      "2027-06": 3156,
+      "2027-07": 2686,
+      "2027-09": 3156,
+      "2027-10": 3156,
+      "2027-11": 2022,
+      "2027-12": 2001
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g187902-d585222-Reviews-Campo_Regio_Relais-Siena_Tuscany.html"
+    },
+    {
+     "name": "Four Points by Sheraton Siena",
+     "stars": 4,
+     "rating": 4.2,
+     "reviews": 228,
+     "price": 1134,
+     "month": "2027-01",
+     "prices": {
+      "2027-01": 1134,
+      "2027-02": 1156,
+      "2027-03": 1166,
+      "2027-04": 1359,
+      "2027-05": 1370,
+      "2027-06": 1348,
+      "2027-07": 1348,
+      "2027-08": 1830,
+      "2027-09": 4772,
+      "2027-10": 1348,
+      "2027-11": 1166
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g187902-d232982-Reviews-Four_Points_by_Sheraton_Siena-Siena_Tuscany.html"
+    },
+    {
+     "name": "Hotel Certosa di Maggiano",
+     "stars": 4,
+     "rating": 4.7,
+     "reviews": 207,
+     "price": 1990,
+     "month": "2027-12",
+     "prices": {
+      "2027-03": 3413,
+      "2027-04": 5436,
+      "2027-05": 6056,
+      "2027-06": 6217,
+      "2027-07": 6538,
+      "2027-08": 7041,
+      "2027-09": 7041,
+      "2027-10": 4847,
+      "2027-11": 2654,
+      "2027-12": 1990
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g187902-d195711-Reviews-Hotel_Certosa_di_Maggiano-Siena_Tuscany.html"
+    },
+    {
+     "name": "Grand Hotel Continental Siena - Starhotels Collezione",
+     "stars": 5,
+     "rating": 4.5,
+     "reviews": 513,
+     "price": 2536,
+     "month": "2027-12",
+     "prices": {
+      "2027-01": 2814,
+      "2027-02": 2568,
+      "2027-03": 2964,
+      "2027-04": 5468,
+      "2027-05": 6238,
+      "2027-06": 6463,
+      "2027-07": 2953,
+      "2027-08": 4965,
+      "2027-09": 5778,
+      "2027-10": 4794,
+      "2027-11": 2868,
+      "2027-12": 2536
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g187902-d230417-Reviews-Grand_Hotel_Continental_Siena_Starhotels_Collezione-Siena_Tuscany.html"
+    }
+   ]
+  },
   "venezia": {
    "byStars": {
     "2": {
@@ -7808,19 +9560,19 @@
      "n": 2
     },
     "3": {
-     "median": 2568,
-     "min": 1498,
-     "n": 2
+     "median": 2279,
+     "min": 1027,
+     "n": 4
     },
     "4": {
-     "median": 2322,
-     "min": 1316,
-     "n": 2
+     "median": 2386,
+     "min": 1305,
+     "n": 4
     },
     "5": {
-     "median": 3649,
+     "median": 4023,
      "min": 1701,
-     "n": 2
+     "n": 4
     }
    },
    "months": {
@@ -7828,42 +9580,42 @@
      "2": 1129,
      "3": 1578,
      "4": 1498,
-     "5": 2162
+     "5": 2252
     },
     "2027-02": {
      "2": 1070,
-     "3": 1632,
-     "4": 1642,
-     "5": 2236
+     "3": 1541,
+     "4": 1530,
+     "5": 2568
     },
     "2027-03": {
-     "2": 1776,
-     "3": 2012,
-     "4": 1814,
-     "5": 2236
+     "2": 1771,
+     "3": 1792,
+     "4": 1958,
+     "5": 2408
     },
     "2027-04": {
      "2": 1990,
-     "3": 2932,
-     "4": 2552,
-     "5": 3992
+     "3": 2606,
+     "4": 2643,
+     "5": 4280
     },
     "2027-05": {
      "2": 2300,
-     "3": 3820,
+     "3": 3322,
      "4": 3328,
-     "5": 5398
+     "5": 5334
     },
     "2027-06": {
      "2": 2001,
-     "3": 3012,
+     "3": 2338,
      "4": 2798,
-     "5": 4815
+     "5": 4451
     },
     "2027-07": {
-     "2": 2033,
-     "3": 2900,
-     "4": 2600,
+     "2": 1990,
+     "3": 2044,
+     "4": 2456,
      "5": 4184
     },
     "2027-08": {
@@ -7920,7 +9672,7 @@
       "2027-04": 1990,
       "2027-05": 2300,
       "2027-06": 2001,
-      "2027-07": 2033,
+      "2027-07": 1990,
       "2027-08": 1616,
       "2027-09": 2204,
       "2027-10": 2129
@@ -7936,10 +9688,28 @@
      "month": "2027-01",
      "prices": {
       "2027-01": 1263,
-      "2027-03": 1872,
+      "2027-03": 1862,
       "2027-09": 9930
      },
      "url": "https://www.tripadvisor.com/Hotel_Review-g187870-d558796-Reviews-Hotel_Al_Ponte_Mocenigo-Venice_Veneto.html"
+    },
+    {
+     "name": "Hotel Montecarlo",
+     "stars": 3,
+     "rating": 4.3,
+     "reviews": 1983,
+     "price": 1027,
+     "month": "2027-02",
+     "prices": {
+      "2027-01": 2268,
+      "2027-02": 1027,
+      "2027-03": 1455,
+      "2027-04": 2001,
+      "2027-05": 2985,
+      "2027-06": 2290,
+      "2027-07": 1894
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g187870-d202708-Reviews-Hotel_Montecarlo-Venice_Veneto.html"
     },
     {
      "name": "Hotel Antiche Figure",
@@ -7963,6 +9733,24 @@
      "url": "https://www.tripadvisor.com/Hotel_Review-g187870-d289202-Reviews-Hotel_Antiche_Figure-Venice_Veneto.html"
     },
     {
+     "name": "Albergo San Marco",
+     "stars": 3,
+     "rating": 4.5,
+     "reviews": 87,
+     "price": 1573,
+     "month": "2027-01",
+     "prices": {
+      "2027-01": 1573,
+      "2027-02": 1584,
+      "2027-03": 1605,
+      "2027-04": 2311,
+      "2027-05": 2889,
+      "2027-06": 2300,
+      "2027-07": 1937
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g187870-d202709-Reviews-Albergo_San_Marco-Venice_Veneto.html"
+    },
+    {
      "name": "Hotel Abbazia",
      "stars": 3,
      "rating": 4.4,
@@ -7982,6 +9770,24 @@
       "2027-10": 2632
      },
      "url": "https://www.tripadvisor.com/Hotel_Review-g187870-d232949-Reviews-Hotel_Abbazia-Venice_Veneto.html"
+    },
+    {
+     "name": "Ai Mori d'Oriente Hotel",
+     "stars": 4,
+     "rating": 4.7,
+     "reviews": 3616,
+     "price": 1305,
+     "month": "2027-01",
+     "prices": {
+      "2027-01": 1305,
+      "2027-02": 1637,
+      "2027-03": 1905,
+      "2027-04": 2504,
+      "2027-05": 2750,
+      "2027-06": 2536,
+      "2027-07": 2108
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g187870-d555225-Reviews-Ai_Mori_d_Oriente_Hotel-Venice_Veneto.html"
     },
     {
      "name": "Carnival Palace Hotel",
@@ -8005,6 +9811,24 @@
       "2027-12": 1530
      },
      "url": "https://www.tripadvisor.com/Hotel_Review-g187870-d2558563-Reviews-Carnival_Palace_Hotel-Venice_Veneto.html"
+    },
+    {
+     "name": "Hotel Palazzo Paruta",
+     "stars": 4,
+     "rating": 4.5,
+     "reviews": 1802,
+     "price": 1423,
+     "month": "2027-02",
+     "prices": {
+      "2027-01": 1637,
+      "2027-02": 1423,
+      "2027-03": 2600,
+      "2027-04": 3253,
+      "2027-05": 4141,
+      "2027-06": 3306,
+      "2027-07": 2525
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g187870-d1485037-Reviews-Hotel_Palazzo_Paruta-Venice_Veneto.html"
     },
     {
      "name": "Hotel Moresco",
@@ -8046,6 +9870,42 @@
      "url": "https://www.tripadvisor.com/Hotel_Review-g187870-d613798-Reviews-Hilton_Molino_Stucky_Venice-Venice_Veneto.html"
     },
     {
+     "name": "NH Collection Venezia Grand Hotel Palazzo dei Dogi",
+     "stars": 5,
+     "rating": 4.3,
+     "reviews": 2274,
+     "price": 2097,
+     "month": "2027-01",
+     "prices": {
+      "2027-01": 2097,
+      "2027-02": 2514,
+      "2027-03": 4141,
+      "2027-04": 4451,
+      "2027-05": 3863,
+      "2027-06": 4451,
+      "2027-07": 4023
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g187870-d229009-Reviews-NH_Collection_Venezia_Grand_Hotel_Palazzo_dei_Dogi-Venice_Veneto.html"
+    },
+    {
+     "name": "Cà Bonfadini Historic Experience",
+     "stars": 5,
+     "rating": 4.8,
+     "reviews": 161,
+     "price": 2408,
+     "month": "2027-01",
+     "prices": {
+      "2027-01": 2408,
+      "2027-02": 2686,
+      "2027-03": 2408,
+      "2027-04": 4226,
+      "2027-05": 5393,
+      "2027-06": 4248,
+      "2027-07": 4462
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g187870-d14011373-Reviews-Ca_Bonfadini_Historic_Experience-Venice_Veneto.html"
+    },
+    {
      "name": "Ca' Sagredo Hotel",
      "stars": 5,
      "rating": 4.5,
@@ -8066,17 +9926,17 @@
   "amalfi": {
    "byStars": {
     "3": {
-     "median": 2012,
+     "median": 2076,
      "min": 1380,
-     "n": 2
+     "n": 3
     },
     "4": {
-     "median": 6452,
+     "median": 6131,
      "min": 2868,
-     "n": 2
+     "n": 3
     },
     "5": {
-     "median": 17243,
+     "median": 17248,
      "min": 5735,
      "n": 2
     }
@@ -8098,19 +9958,19 @@
      "5": 5735
     },
     "2027-05": {
-     "3": 2760,
-     "4": 8030,
-     "5": 12717
+     "3": 2236,
+     "4": 4526,
+     "5": 12749
     },
     "2027-06": {
-     "3": 2696,
-     "4": 9560,
+     "3": 2226,
+     "4": 6441,
      "5": 19035
     },
     "2027-07": {
-     "3": 2846,
-     "4": 7763,
-     "5": 14402
+     "3": 2140,
+     "4": 5821,
+     "5": 14327
     },
     "2027-08": {
      "3": 2766,
@@ -8194,6 +10054,20 @@
      "url": "https://www.tripadvisor.com/Hotel_Review-g194867-d276584-Reviews-Hotel_Margherita-Praiano_Amalfi_Coast_Province_of_Salerno_Campania.html"
     },
     {
+     "name": "Hotel Le Fioriere",
+     "stars": 3,
+     "rating": 4.7,
+     "reviews": 564,
+     "price": 2140,
+     "month": "2027-07",
+     "prices": {
+      "2027-05": 2236,
+      "2027-06": 2226,
+      "2027-07": 2140
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g194867-d564757-Reviews-Hotel_Le_Fioriere-Praiano_Amalfi_Coast_Province_of_Salerno_Campania.html"
+    },
+    {
      "name": "Hotel L'Ancora",
      "stars": 4,
      "rating": 4.5,
@@ -8210,6 +10084,20 @@
       "2027-10": 5104
      },
      "url": "https://www.tripadvisor.com/Hotel_Review-g194863-d235932-Reviews-Hotel_L_Ancora-Positano_Amalfi_Coast_Province_of_Salerno_Campania.html"
+    },
+    {
+     "name": "Hotel Belvedere",
+     "stars": 4,
+     "rating": 4.6,
+     "reviews": 692,
+     "price": 3820,
+     "month": "2027-05",
+     "prices": {
+      "2027-05": 3820,
+      "2027-06": 4184,
+      "2027-07": 4184
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g635621-d239234-Reviews-Hotel_Belvedere-Conca_dei_Marini_Amalfi_Coast_Province_of_Salerno_Campania.html"
     },
     {
      "name": "Hotel Eden Roc",
@@ -8239,7 +10127,7 @@
      "month": "2027-04",
      "prices": {
       "2027-04": 5735,
-      "2027-05": 8314,
+      "2027-05": 8367,
       "2027-07": 10015,
       "2027-08": 10015
      },
@@ -8250,12 +10138,12 @@
      "stars": 5,
      "rating": 4.7,
      "reviews": 1385,
-     "price": 17120,
+     "price": 17131,
      "month": "2027-05",
      "prices": {
-      "2027-05": 17120,
+      "2027-05": 17131,
       "2027-06": 19035,
-      "2027-07": 18789,
+      "2027-07": 18639,
       "2027-08": 17366,
       "2027-09": 18661,
       "2027-10": 18843
@@ -8267,14 +10155,14 @@
   "sicilia": {
    "byStars": {
     "3": {
-     "median": 1739,
+     "median": 1680,
      "min": 1188,
      "n": 2
     },
     "4": {
-     "median": 1926,
-     "min": 952,
-     "n": 2
+     "median": 2049,
+     "min": 909,
+     "n": 3
     }
    },
    "months": {
@@ -8282,27 +10170,27 @@
      "4": 1140
     },
     "2027-02": {
-     "4": 1161
+     "4": 1124
     },
     "2027-03": {
      "3": 1306,
-     "4": 1664
+     "4": 1284
     },
     "2027-04": {
      "3": 1802,
-     "4": 2616
+     "4": 2129
     },
     "2027-05": {
-     "3": 2263,
-     "4": 3477
+     "3": 2118,
+     "4": 3204
     },
     "2027-06": {
-     "3": 2349,
-     "4": 3734
+     "3": 2333,
+     "4": 2969
     },
     "2027-07": {
-     "3": 2236,
-     "4": 3028
+     "3": 2183,
+     "4": 2525
     },
     "2027-08": {
      "3": 2322,
@@ -8348,9 +10236,9 @@
      "prices": {
       "2027-03": 1188,
       "2027-04": 1658,
-      "2027-05": 1755,
-      "2027-06": 1723,
-      "2027-07": 1637,
+      "2027-05": 1669,
+      "2027-06": 1691,
+      "2027-07": 1530,
       "2027-08": 1573,
       "2027-09": 1573,
       "2027-10": 1466
@@ -8367,7 +10255,7 @@
      "prices": {
       "2027-03": 1423,
       "2027-04": 1947,
-      "2027-05": 2771,
+      "2027-05": 2568,
       "2027-06": 2975,
       "2027-07": 2836,
       "2027-08": 3071,
@@ -8381,16 +10269,16 @@
      "stars": 4,
      "rating": 4.1,
      "reviews": 1156,
-     "price": 952,
-     "month": "2027-01",
+     "price": 909,
+     "month": "2027-02",
      "prices": {
       "2027-01": 952,
-      "2027-02": 984,
-      "2027-03": 1733,
-      "2027-04": 3349,
+      "2027-02": 909,
+      "2027-03": 974,
+      "2027-04": 3167,
       "2027-05": 3477,
-      "2027-06": 3734,
-      "2027-07": 4087,
+      "2027-06": 3520,
+      "2027-07": 3798,
       "2027-08": 3477,
       "2027-09": 4344,
       "2027-10": 3477,
@@ -8417,6 +10305,1336 @@
       "2027-12": 1338
      },
      "url": "https://www.tripadvisor.com/Hotel_Review-g187892-d264903-Reviews-Excelsior_Palace_Hotel-Taormina_Province_of_Messina_Sicily.html"
+    },
+    {
+     "name": "Sirius Hotel",
+     "stars": 4,
+     "rating": 4.2,
+     "reviews": 692,
+     "price": 2129,
+     "month": "2027-04",
+     "prices": {
+      "2027-04": 2129,
+      "2027-05": 2932,
+      "2027-06": 2418,
+      "2027-07": 2525
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g187892-d483514-Reviews-Sirius_Hotel-Taormina_Province_of_Messina_Sicily.html"
+    }
+   ]
+  },
+  "malta": {
+   "byStars": {
+    "3": {
+     "median": 2380,
+     "min": 1263,
+     "n": 2
+    },
+    "4": {
+     "median": 2242,
+     "min": 1145,
+     "n": 2
+    },
+    "5": {
+     "median": 2846,
+     "min": 1937,
+     "n": 2
+    }
+   },
+   "months": {
+    "2027-01": {
+     "3": 1424,
+     "4": 1236,
+     "5": 2744
+    },
+    "2027-02": {
+     "3": 1770,
+     "4": 1375,
+     "5": 2124
+    },
+    "2027-03": {
+     "3": 2097,
+     "4": 1910,
+     "5": 2622
+    },
+    "2027-04": {
+     "3": 2980,
+     "4": 2659,
+     "5": 3670
+    },
+    "2027-05": {
+     "3": 2804,
+     "4": 2771,
+     "5": 3435
+    },
+    "2027-06": {
+     "3": 2696,
+     "4": 2327,
+     "5": 3172
+    },
+    "2027-07": {
+     "3": 2258,
+     "4": 2124,
+     "5": 3034
+    },
+    "2027-08": {
+     "3": 2183,
+     "4": 2402,
+     "5": 2686
+    },
+    "2027-09": {
+     "3": 2980,
+     "4": 2552,
+     "5": 3370
+    },
+    "2027-10": {
+     "3": 2868,
+     "4": 2354,
+     "5": 3092
+    },
+    "2027-11": {
+     "3": 3140,
+     "4": 2065,
+     "5": 2076
+    },
+    "2027-12": {
+     "3": 2862,
+     "4": 1455,
+     "5": 2108
+    }
+   },
+   "checked": {
+    "2027-01": "2026-12-20",
+    "2027-02": "2026-12-20",
+    "2027-03": "2026-12-20",
+    "2027-04": "2026-12-20",
+    "2027-05": "2026-12-20",
+    "2027-06": "2026-12-20",
+    "2027-07": "2026-12-20",
+    "2027-08": "2026-12-20",
+    "2027-09": "2026-12-20",
+    "2027-10": "2026-12-20",
+    "2027-11": "2026-12-20",
+    "2027-12": "2026-12-20"
+   },
+   "hotels": [
+    {
+     "name": "Palazzo Paolina Boutique Hotel",
+     "stars": 3,
+     "rating": 4.5,
+     "reviews": 179,
+     "price": 1263,
+     "month": "2027-01",
+     "prices": {
+      "2027-01": 1263,
+      "2027-02": 1562,
+      "2027-03": 1819,
+      "2027-04": 2493,
+      "2027-05": 2397,
+      "2027-06": 2375,
+      "2027-07": 2129,
+      "2027-08": 2012,
+      "2027-09": 2493,
+      "2027-10": 2482,
+      "2027-11": 1776,
+      "2027-12": 1466
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g190328-d12414872-Reviews-Palazzo_Paolina_Boutique_Hotel-Valletta_Island_of_Malta.html"
+    },
+    {
+     "name": "66 Saint Paul's & Spa",
+     "stars": 3,
+     "rating": 4.8,
+     "reviews": 319,
+     "price": 1584,
+     "month": "2027-01",
+     "prices": {
+      "2027-01": 1584,
+      "2027-02": 1979,
+      "2027-03": 2375,
+      "2027-04": 3467,
+      "2027-05": 3210,
+      "2027-06": 3017,
+      "2027-07": 2386,
+      "2027-08": 2354,
+      "2027-09": 3467,
+      "2027-10": 3253,
+      "2027-11": 4505,
+      "2027-12": 4259
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g190328-d13508305-Reviews-66_Saint_Paul_s_Spa-Valletta_Island_of_Malta.html"
+    },
+    {
+     "name": "AX The Saint John",
+     "stars": 4,
+     "rating": 4.5,
+     "reviews": 253,
+     "price": 1145,
+     "month": "2027-01",
+     "prices": {
+      "2027-01": 1145,
+      "2027-02": 1402,
+      "2027-03": 2076,
+      "2027-04": 2932,
+      "2027-05": 3156,
+      "2027-06": 2482,
+      "2027-07": 1979,
+      "2027-08": 2536,
+      "2027-09": 2643,
+      "2027-10": 2215
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g190328-d12428155-Reviews-AX_The_Saint_John-Valletta_Island_of_Malta.html"
+    },
+    {
+     "name": "Palais Le Brun",
+     "stars": 4,
+     "rating": 4.8,
+     "reviews": 715,
+     "price": 1327,
+     "month": "2027-01",
+     "prices": {
+      "2027-01": 1327,
+      "2027-02": 1348,
+      "2027-03": 1744,
+      "2027-04": 2386,
+      "2027-05": 2386,
+      "2027-06": 2172,
+      "2027-07": 2268,
+      "2027-08": 2268,
+      "2027-09": 2461,
+      "2027-10": 2493,
+      "2027-11": 2065,
+      "2027-12": 1455
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g190328-d14068988-Reviews-Palais_Le_Brun-Valletta_Island_of_Malta.html"
+    },
+    {
+     "name": "Rosselli - AX Privilege",
+     "stars": 5,
+     "rating": 4.6,
+     "reviews": 283,
+     "price": 1937,
+     "month": "2027-02",
+     "prices": {
+      "2027-01": 2600,
+      "2027-02": 1937,
+      "2027-03": 2493,
+      "2027-04": 3670,
+      "2027-05": 3574,
+      "2027-06": 3285,
+      "2027-07": 3264,
+      "2027-09": 3424,
+      "2027-10": 3477
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g190328-d17519905-Reviews-Rosselli_AX_Privilege-Valletta_Island_of_Malta.html"
+    },
+    {
+     "name": "Palazzo Consiglia",
+     "stars": 5,
+     "rating": 4.8,
+     "reviews": 499,
+     "price": 2076,
+     "month": "2027-11",
+     "prices": {
+      "2027-01": 2889,
+      "2027-02": 2311,
+      "2027-03": 2750,
+      "2027-05": 3296,
+      "2027-06": 3060,
+      "2027-07": 2803,
+      "2027-08": 2686,
+      "2027-09": 3317,
+      "2027-10": 2707,
+      "2027-11": 2076,
+      "2027-12": 2108
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g190328-d8812919-Reviews-Palazzo_Consiglia-Valletta_Island_of_Malta.html"
+    }
+   ]
+  },
+  "kreta": {
+   "byStars": {
+    "3": {
+     "median": 1060,
+     "min": 909,
+     "n": 1
+    },
+    "5": {
+     "median": 3445,
+     "min": 2408,
+     "n": 1
+    }
+   },
+   "months": {
+    "2027-01": {
+     "3": 942,
+     "5": 2408
+    },
+    "2027-02": {
+     "3": 920,
+     "5": 2408
+    },
+    "2027-03": {
+     "3": 909,
+     "5": 2975
+    },
+    "2027-04": {
+     "3": 1038,
+     "5": 3231
+    },
+    "2027-05": {
+     "3": 1230,
+     "5": 3520
+    },
+    "2027-06": {
+     "3": 1241,
+     "5": 4473
+    },
+    "2027-07": {
+     "3": 1402,
+     "5": 4633
+    },
+    "2027-08": {
+     "3": 1412,
+     "5": 4633
+    },
+    "2027-09": {
+     "3": 1380,
+     "5": 4847
+    },
+    "2027-10": {
+     "3": 1081,
+     "5": 3445
+    },
+    "2027-11": {
+     "3": 942,
+     "5": 2975
+    },
+    "2027-12": {
+     "3": 942
+    }
+   },
+   "checked": {
+    "2027-01": "2026-12-20",
+    "2027-02": "2026-12-20",
+    "2027-03": "2026-12-20",
+    "2027-04": "2026-12-20",
+    "2027-05": "2026-12-20",
+    "2027-06": "2026-12-20",
+    "2027-07": "2026-12-20",
+    "2027-08": "2026-12-20",
+    "2027-09": "2026-12-20",
+    "2027-10": "2026-12-20",
+    "2027-11": "2026-12-20",
+    "2027-12": "2026-12-20"
+   },
+   "hotels": [
+    {
+     "name": "Kriti Hotel",
+     "stars": 3,
+     "rating": 4.6,
+     "reviews": 695,
+     "price": 909,
+     "month": "2027-03",
+     "prices": {
+      "2027-01": 942,
+      "2027-02": 920,
+      "2027-03": 909,
+      "2027-04": 1038,
+      "2027-05": 1230,
+      "2027-06": 1241,
+      "2027-07": 1402,
+      "2027-08": 1412,
+      "2027-09": 1380,
+      "2027-10": 1081,
+      "2027-11": 942,
+      "2027-12": 942
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g189415-d265318-Reviews-Kriti_Hotel-Chania_Town_Chania_Prefecture_Crete.html"
+    },
+    {
+     "name": "Hilton Chania Old Town Resort & Spa",
+     "stars": 5,
+     "rating": 4.7,
+     "reviews": 68,
+     "price": 2408,
+     "month": "2027-01",
+     "prices": {
+      "2027-01": 2408,
+      "2027-02": 2408,
+      "2027-03": 2975,
+      "2027-04": 3231,
+      "2027-05": 3520,
+      "2027-06": 4473,
+      "2027-07": 4633,
+      "2027-08": 4633,
+      "2027-09": 4847,
+      "2027-10": 3445,
+      "2027-11": 2975
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g189415-d33999482-Reviews-Hilton_Chania_Old_Town_Resort_Spa-Chania_Town_Chania_Prefecture_Crete.html"
+    }
+   ]
+  },
+  "santorini": {
+   "byStars": {
+    "4": {
+     "median": 2557,
+     "min": 1444,
+     "n": 1
+    },
+    "5": {
+     "median": 2680,
+     "min": 963,
+     "n": 1
+    }
+   },
+   "months": {
+    "2027-01": {
+     "5": 963
+    },
+    "2027-02": {
+     "5": 963
+    },
+    "2027-03": {
+     "5": 2183
+    },
+    "2027-04": {
+     "4": 1444,
+     "5": 2322
+    },
+    "2027-05": {
+     "4": 2450,
+     "5": 4580
+    },
+    "2027-06": {
+     "4": 3103,
+     "5": 3563
+    },
+    "2027-07": {
+     "4": 2696,
+     "5": 3563
+    },
+    "2027-08": {
+     "4": 2557,
+     "5": 3563
+    },
+    "2027-09": {
+     "4": 3210,
+     "5": 3563
+    },
+    "2027-10": {
+     "4": 1819,
+     "5": 2964
+    },
+    "2027-11": {
+     "5": 2397
+    },
+    "2027-12": {
+     "5": 1637
+    }
+   },
+   "checked": {
+    "2027-01": "2026-12-20",
+    "2027-02": "2026-12-20",
+    "2027-03": "2026-12-20",
+    "2027-04": "2026-12-20",
+    "2027-05": "2026-12-20",
+    "2027-06": "2026-12-20",
+    "2027-07": "2026-12-20",
+    "2027-08": "2026-12-20",
+    "2027-09": "2026-12-20",
+    "2027-10": "2026-12-20",
+    "2027-11": "2026-12-20",
+    "2027-12": "2026-12-20"
+   },
+   "hotels": [
+    {
+     "name": "Esperas Oia Santorini",
+     "stars": 4,
+     "rating": 4.8,
+     "reviews": 1066,
+     "price": 1444,
+     "month": "2027-04",
+     "prices": {
+      "2027-04": 1444,
+      "2027-05": 2450,
+      "2027-06": 3103,
+      "2027-07": 2696,
+      "2027-08": 2557,
+      "2027-09": 3210,
+      "2027-10": 1819
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g482941-d568204-Reviews-Esperas_Oia_Santorini-Oia_Santorini_Cyclades_South_Aegean.html"
+    },
+    {
+     "name": "Athina Luxury Suites",
+     "stars": 5,
+     "rating": 4.7,
+     "reviews": 1252,
+     "price": 963,
+     "month": "2027-01",
+     "prices": {
+      "2027-01": 963,
+      "2027-02": 963,
+      "2027-03": 2183,
+      "2027-04": 2322,
+      "2027-05": 4580,
+      "2027-06": 3563,
+      "2027-07": 3563,
+      "2027-08": 3563,
+      "2027-09": 3563,
+      "2027-10": 2964,
+      "2027-11": 2397,
+      "2027-12": 1637
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g482942-d316635-Reviews-Athina_Luxury_Suites-Fira_Santorini_Cyclades_South_Aegean.html"
+    }
+   ]
+  },
+  "rhodos": {
+   "byStars": {
+    "4": {
+     "median": 1733,
+     "min": 802,
+     "n": 2
+    },
+    "5": {
+     "median": 2772,
+     "min": 1391,
+     "n": 2
+    }
+   },
+   "months": {
+    "2027-01": {
+     "4": 856
+    },
+    "2027-02": {
+     "4": 802
+    },
+    "2027-03": {
+     "4": 802
+    },
+    "2027-04": {
+     "4": 1712,
+     "5": 3007
+    },
+    "2027-05": {
+     "4": 2295,
+     "5": 2782
+    },
+    "2027-06": {
+     "4": 3397,
+     "5": 3804
+    },
+    "2027-07": {
+     "4": 3638,
+     "5": 4334
+    },
+    "2027-08": {
+     "4": 3926,
+     "5": 4676
+    },
+    "2027-09": {
+     "4": 3462,
+     "5": 2204
+    },
+    "2027-10": {
+     "4": 2258,
+     "5": 2830
+    },
+    "2027-11": {
+     "4": 867
+    },
+    "2027-12": {
+     "4": 824
+    }
+   },
+   "checked": {
+    "2027-01": "2026-12-20",
+    "2027-02": "2026-12-20",
+    "2027-03": "2026-12-20",
+    "2027-04": "2026-12-20",
+    "2027-05": "2026-12-20",
+    "2027-06": "2026-12-20",
+    "2027-07": "2026-12-20",
+    "2027-08": "2026-12-20",
+    "2027-09": "2026-12-20",
+    "2027-10": "2026-12-20",
+    "2027-11": "2026-12-20",
+    "2027-12": "2026-12-20"
+   },
+   "hotels": [
+    {
+     "name": "Avalon Boutique Suites Hotel",
+     "stars": 4,
+     "rating": 4.6,
+     "reviews": 340,
+     "price": 802,
+     "month": "2027-02",
+     "prices": {
+      "2027-01": 856,
+      "2027-02": 802,
+      "2027-03": 802,
+      "2027-04": 1338,
+      "2027-05": 1316,
+      "2027-06": 1733,
+      "2027-07": 1723,
+      "2027-08": 1733,
+      "2027-09": 1733,
+      "2027-10": 1338,
+      "2027-11": 867,
+      "2027-12": 824
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g635613-d952334-Reviews-Avalon_Boutique_Suites_Hotel-Rhodes_Town_Rhodes_Dodecanese_South_Aegean.html"
+    },
+    {
+     "name": "Apollo Beach Hotel",
+     "stars": 4,
+     "rating": 4.3,
+     "reviews": 540,
+     "price": 2086,
+     "month": "2027-04",
+     "prices": {
+      "2027-04": 2086,
+      "2027-05": 3274,
+      "2027-06": 5061,
+      "2027-07": 5553,
+      "2027-08": 6120,
+      "2027-09": 5190,
+      "2027-10": 3178
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g635612-d472072-Reviews-Apollo_Beach_Hotel-Faliraki_Rhodes_Dodecanese_South_Aegean.html"
+    },
+    {
+     "name": "Rodos Palladium Leisure & Wellness",
+     "stars": 5,
+     "rating": 4.6,
+     "reviews": 2650,
+     "price": 1391,
+     "month": "2027-05",
+     "prices": {
+      "2027-05": 1391,
+      "2027-06": 1905,
+      "2027-07": 2375,
+      "2027-08": 2536,
+      "2027-09": 2204,
+      "2027-10": 1487
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g1012852-d292353-Reviews-Rodos_Palladium_Leisure_Wellness-Kallithea_Rhodes_Dodecanese_South_Aegean.html"
+    },
+    {
+     "name": "Apollo Blue Hotel",
+     "stars": 5,
+     "rating": 4.4,
+     "reviews": 543,
+     "price": 3007,
+     "month": "2027-04",
+     "prices": {
+      "2027-04": 3007,
+      "2027-05": 4173,
+      "2027-06": 5703,
+      "2027-07": 6292,
+      "2027-08": 6816,
+      "2027-10": 4173
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g635612-d1469127-Reviews-Apollo_Blue_Hotel-Faliraki_Rhodes_Dodecanese_South_Aegean.html"
+    }
+   ]
+  },
+  "pafos": {
+   "byStars": {
+    "2": {
+     "median": 653,
+     "min": 481,
+     "n": 1
+    },
+    "4": {
+     "median": 1161,
+     "min": 685,
+     "n": 2
+    },
+    "5": {
+     "median": 2728,
+     "min": 1637,
+     "n": 1
+    }
+   },
+   "months": {
+    "2027-01": {
+     "4": 754,
+     "5": 1637
+    },
+    "2027-02": {
+     "4": 754,
+     "5": 1712
+    },
+    "2027-03": {
+     "4": 834,
+     "5": 1947
+    },
+    "2027-04": {
+     "2": 481,
+     "4": 936,
+     "5": 2311
+    },
+    "2027-05": {
+     "2": 546,
+     "4": 1391,
+     "5": 2782
+    },
+    "2027-06": {
+     "2": 653,
+     "4": 1578,
+     "5": 2675
+    },
+    "2027-07": {
+     "2": 696,
+     "4": 1905,
+     "5": 3028
+    },
+    "2027-08": {
+     "2": 824,
+     "4": 1979,
+     "5": 3028
+    },
+    "2027-09": {
+     "2": 653,
+     "4": 2022,
+     "5": 3264
+    },
+    "2027-10": {
+     "2": 653,
+     "4": 1990,
+     "5": 3028
+    },
+    "2027-11": {
+     "4": 1434
+    },
+    "2027-12": {
+     "4": 1338
+    }
+   },
+   "checked": {
+    "2027-01": "2026-12-20",
+    "2027-02": "2026-12-20",
+    "2027-03": "2026-12-20",
+    "2027-04": "2026-12-20",
+    "2027-05": "2026-12-20",
+    "2027-06": "2026-12-20",
+    "2027-07": "2026-12-20",
+    "2027-08": "2026-12-20",
+    "2027-09": "2026-12-20",
+    "2027-10": "2026-12-20",
+    "2027-11": "2026-12-20",
+    "2027-12": "2026-12-20"
+   },
+   "hotels": [
+    {
+     "name": "Pyramos Hotel",
+     "stars": 2,
+     "rating": 4.2,
+     "reviews": 709,
+     "price": 481,
+     "month": "2027-04",
+     "prices": {
+      "2027-04": 481,
+      "2027-05": 546,
+      "2027-06": 653,
+      "2027-07": 696,
+      "2027-08": 824,
+      "2027-09": 653,
+      "2027-10": 653
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g190384-d285824-Reviews-Pyramos_Hotel-Paphos_Paphos_District.html"
+    },
+    {
+     "name": "Avlida Hotel",
+     "stars": 4,
+     "rating": 4.4,
+     "reviews": 4927,
+     "price": 685,
+     "month": "2027-01",
+     "prices": {
+      "2027-01": 685,
+      "2027-02": 685,
+      "2027-03": 770,
+      "2027-04": 867,
+      "2027-05": 1049,
+      "2027-06": 1273
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g190384-d296523-Reviews-Avlida_Hotel-Paphos_Paphos_District.html"
+    },
+    {
+     "name": "Aquamare Beach Hotel & Spa",
+     "stars": 4,
+     "rating": 4.2,
+     "reviews": 1881,
+     "price": 824,
+     "month": "2027-01",
+     "prices": {
+      "2027-01": 824,
+      "2027-02": 824,
+      "2027-03": 899,
+      "2027-04": 1006,
+      "2027-05": 1733,
+      "2027-06": 1883,
+      "2027-07": 1905,
+      "2027-08": 1979,
+      "2027-09": 2022,
+      "2027-10": 1990,
+      "2027-11": 1434,
+      "2027-12": 1338
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g190384-d629114-Reviews-Aquamare_Beach_Hotel_Spa-Paphos_Paphos_District.html"
+    },
+    {
+     "name": "Annabelle",
+     "stars": 5,
+     "rating": 4.8,
+     "reviews": 2499,
+     "price": 1637,
+     "month": "2027-01",
+     "prices": {
+      "2027-01": 1637,
+      "2027-02": 1712,
+      "2027-03": 1947,
+      "2027-04": 2311,
+      "2027-05": 2782,
+      "2027-06": 2675,
+      "2027-07": 3028,
+      "2027-08": 3028,
+      "2027-09": 3264,
+      "2027-10": 3028
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g190384-d232040-Reviews-Annabelle-Paphos_Paphos_District.html"
+    }
+   ]
+  },
+  "dubrovnik": {
+   "byStars": {
+    "4": {
+     "median": 2065,
+     "min": 663,
+     "n": 2
+    },
+    "5": {
+     "median": 3285,
+     "min": 909,
+     "n": 2
+    }
+   },
+   "months": {
+    "2027-01": {
+     "4": 663,
+     "5": 1658
+    },
+    "2027-02": {
+     "4": 8720,
+     "5": 1669
+    },
+    "2027-03": {
+     "4": 1460,
+     "5": 1289
+    },
+    "2027-04": {
+     "4": 2150,
+     "5": 2482
+    },
+    "2027-05": {
+     "4": 4665,
+     "5": 3370
+    },
+    "2027-06": {
+     "4": 3349,
+     "5": 4130
+    },
+    "2027-07": {
+     "4": 3301,
+     "5": 3991
+    },
+    "2027-08": {
+     "4": 3290,
+     "5": 3895
+    },
+    "2027-09": {
+     "4": 3370,
+     "5": 3991
+    },
+    "2027-10": {
+     "4": 2910,
+     "5": 3060
+    },
+    "2027-11": {
+     "4": 728,
+     "5": 1541
+    },
+    "2027-12": {
+     "4": 728,
+     "5": 1808
+    }
+   },
+   "checked": {
+    "2027-01": "2026-12-20",
+    "2027-02": "2026-12-20",
+    "2027-03": "2026-12-20",
+    "2027-04": "2026-12-20",
+    "2027-05": "2026-12-20",
+    "2027-06": "2026-12-20",
+    "2027-07": "2026-12-20",
+    "2027-08": "2026-12-20",
+    "2027-09": "2026-12-20",
+    "2027-10": "2026-12-20",
+    "2027-11": "2026-12-20",
+    "2027-12": "2026-12-20"
+   },
+   "hotels": [
+    {
+     "name": "Hotel Lero",
+     "stars": 4,
+     "rating": 4.1,
+     "reviews": 1811,
+     "price": 663,
+     "month": "2027-01",
+     "prices": {
+      "2027-01": 663,
+      "2027-02": 674,
+      "2027-03": 685,
+      "2027-04": 984,
+      "2027-06": 2054,
+      "2027-07": 1937,
+      "2027-08": 1937,
+      "2027-09": 2076,
+      "2027-10": 1156,
+      "2027-11": 728,
+      "2027-12": 728
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g295371-d313157-Reviews-Hotel_Lero-Dubrovnik_Dubrovnik_Neretva_County_Dalmatia.html"
+    },
+    {
+     "name": "Hotel Excelsior Dubrovnik",
+     "stars": 4,
+     "rating": 4.6,
+     "reviews": 891,
+     "price": 2236,
+     "month": "2027-03",
+     "prices": {
+      "2027-02": 16767,
+      "2027-03": 2236,
+      "2027-04": 3317,
+      "2027-05": 4665,
+      "2027-06": 4644,
+      "2027-07": 4665,
+      "2027-08": 4644,
+      "2027-09": 4665,
+      "2027-10": 4665
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g295371-d303138-Reviews-Hotel_Excelsior_Dubrovnik-Dubrovnik_Dubrovnik_Neretva_County_Dalmatia.html"
+    },
+    {
+     "name": "Hotel Dubrovnik Palace",
+     "stars": 5,
+     "rating": 4.4,
+     "reviews": 3137,
+     "price": 909,
+     "month": "2027-03",
+     "prices": {
+      "2027-03": 909,
+      "2027-04": 1552,
+      "2027-05": 2493,
+      "2027-06": 3285,
+      "2027-07": 3477,
+      "2027-08": 3285,
+      "2027-09": 3477,
+      "2027-10": 2493
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g295371-d497462-Reviews-Hotel_Dubrovnik_Palace-Dubrovnik_Dubrovnik_Neretva_County_Dalmatia.html"
+    },
+    {
+     "name": "The Pucic Palace",
+     "stars": 5,
+     "rating": 4.5,
+     "reviews": 667,
+     "price": 1541,
+     "month": "2027-11",
+     "prices": {
+      "2027-01": 1658,
+      "2027-02": 1669,
+      "2027-03": 1669,
+      "2027-04": 3413,
+      "2027-05": 4248,
+      "2027-06": 4976,
+      "2027-07": 4505,
+      "2027-08": 4505,
+      "2027-09": 4505,
+      "2027-10": 3627,
+      "2027-11": 1541,
+      "2027-12": 1808
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g295371-d501275-Reviews-The_Pucic_Palace-Dubrovnik_Dubrovnik_Neretva_County_Dalmatia.html"
+    }
+   ]
+  },
+  "split": {
+   "byStars": {
+    "3": {
+     "median": 2825,
+     "min": 1156,
+     "n": 1
+    },
+    "4": {
+     "median": 1605,
+     "min": 974,
+     "n": 2
+    },
+    "5": {
+     "median": 2696,
+     "min": 1209,
+     "n": 2
+    }
+   },
+   "months": {
+    "2027-01": {
+     "3": 1156,
+     "4": 1032,
+     "5": 1520
+    },
+    "2027-02": {
+     "3": 1209,
+     "4": 1048,
+     "5": 1476
+    },
+    "2027-03": {
+     "3": 1444,
+     "4": 1022,
+     "5": 1552
+    },
+    "2027-04": {
+     "3": 2258,
+     "4": 1418,
+     "5": 2199
+    },
+    "2027-05": {
+     "3": 2878,
+     "4": 2038,
+     "5": 4012
+    },
+    "2027-06": {
+     "3": 2825,
+     "4": 3386,
+     "5": 3194
+    },
+    "2027-07": {
+     "3": 3264,
+     "4": 3290,
+     "5": 3616
+    },
+    "2027-08": {
+     "3": 2868,
+     "4": 3692,
+     "5": 3467
+    },
+    "2027-09": {
+     "3": 2825,
+     "4": 3044,
+     "5": 3446
+    },
+    "2027-10": {
+     "3": 2825,
+     "4": 2194,
+     "5": 2788
+    },
+    "2027-11": {
+     "3": 3477,
+     "4": 1322,
+     "5": 1444
+    },
+    "2027-12": {
+     "4": 1188,
+     "5": 1273
+    }
+   },
+   "checked": {
+    "2027-01": "2026-12-20",
+    "2027-02": "2026-12-20",
+    "2027-03": "2026-12-20",
+    "2027-04": "2026-12-20",
+    "2027-05": "2026-12-20",
+    "2027-06": "2026-12-20",
+    "2027-07": "2026-12-20",
+    "2027-08": "2026-12-20",
+    "2027-09": "2026-12-20",
+    "2027-10": "2026-12-20",
+    "2027-11": "2026-12-20",
+    "2027-12": "2026-12-20"
+   },
+   "hotels": [
+    {
+     "name": "Hotel Slavija, Split",
+     "stars": 3,
+     "rating": 4.4,
+     "reviews": 514,
+     "price": 1156,
+     "month": "2027-01",
+     "prices": {
+      "2027-01": 1156,
+      "2027-02": 1209,
+      "2027-03": 1444,
+      "2027-04": 2258,
+      "2027-05": 2878,
+      "2027-06": 2825,
+      "2027-07": 3264,
+      "2027-08": 2868,
+      "2027-09": 2825,
+      "2027-10": 2825,
+      "2027-11": 3477
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g295370-d547683-Reviews-Hotel_Slavija_Split-Split_Split_Dalmatia_County_Dalmatia.html"
+    },
+    {
+     "name": "Hotel Cvita Split",
+     "stars": 4,
+     "rating": 4.2,
+     "reviews": 184,
+     "price": 974,
+     "month": "2027-03",
+     "prices": {
+      "2027-01": 1027,
+      "2027-02": 1027,
+      "2027-03": 974,
+      "2027-04": 1230,
+      "2027-05": 1605,
+      "2027-06": 1947,
+      "2027-07": 2354,
+      "2027-08": 2322,
+      "2027-09": 1915,
+      "2027-10": 1605,
+      "2027-11": 1038,
+      "2027-12": 1038
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g295370-d15019563-Reviews-Hotel_Cvita_Split-Split_Split_Dalmatia_County_Dalmatia.html"
+    },
+    {
+     "name": "Radisson Blu Resort & Spa, Split",
+     "stars": 4,
+     "rating": 4.3,
+     "reviews": 3724,
+     "price": 1038,
+     "month": "2027-01",
+     "prices": {
+      "2027-01": 1038,
+      "2027-02": 1070,
+      "2027-03": 1070,
+      "2027-04": 1605,
+      "2027-05": 2472,
+      "2027-06": 4826,
+      "2027-07": 4226,
+      "2027-08": 5061,
+      "2027-09": 4173,
+      "2027-10": 2782,
+      "2027-11": 1605,
+      "2027-12": 1338
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g295370-d304333-Reviews-Radisson_Blu_Resort_Spa_Split-Split_Split_Dalmatia_County_Dalmatia.html"
+    },
+    {
+     "name": "Briig Boutique Hotel",
+     "stars": 5,
+     "rating": 4.4,
+     "reviews": 203,
+     "price": 1209,
+     "month": "2027-01",
+     "prices": {
+      "2027-01": 1209,
+      "2027-02": 1273,
+      "2027-03": 1273,
+      "2027-04": 1926,
+      "2027-05": 2921,
+      "2027-06": 2996,
+      "2027-07": 3542,
+      "2027-08": 3542,
+      "2027-09": 3189,
+      "2027-10": 3189
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g295370-d14064211-Reviews-Briig_Boutique_Hotel-Split_Split_Dalmatia_County_Dalmatia.html"
+    },
+    {
+     "name": "Cornaro Hotel",
+     "stars": 5,
+     "rating": 4.7,
+     "reviews": 1425,
+     "price": 1273,
+     "month": "2027-12",
+     "prices": {
+      "2027-01": 1830,
+      "2027-02": 1680,
+      "2027-03": 1830,
+      "2027-04": 2472,
+      "2027-05": 5104,
+      "2027-06": 3392,
+      "2027-07": 3691,
+      "2027-08": 3392,
+      "2027-09": 3702,
+      "2027-10": 2386,
+      "2027-11": 1444,
+      "2027-12": 1273
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g295370-d6871450-Reviews-Cornaro_Hotel-Split_Split_Dalmatia_County_Dalmatia.html"
+    }
+   ]
+  },
+  "antalya": {
+   "byStars": {
+    "4": {
+     "median": 1038,
+     "min": 663,
+     "n": 2
+    },
+    "5": {
+     "median": 1460,
+     "min": 717,
+     "n": 2
+    }
+   },
+   "months": {
+    "2027-01": {
+     "4": 706,
+     "5": 1092
+    },
+    "2027-02": {
+     "4": 701,
+     "5": 1086
+    },
+    "2027-03": {
+     "4": 770,
+     "5": 781
+    },
+    "2027-04": {
+     "4": 910,
+     "5": 1134
+    },
+    "2027-05": {
+     "4": 1038,
+     "5": 1338
+    },
+    "2027-06": {
+     "4": 1284,
+     "5": 1519
+    },
+    "2027-07": {
+     "4": 1509,
+     "5": 1883
+    },
+    "2027-08": {
+     "4": 1504,
+     "5": 2054
+    },
+    "2027-09": {
+     "4": 1541,
+     "5": 1819
+    },
+    "2027-10": {
+     "4": 1316,
+     "5": 1519
+    },
+    "2027-11": {
+     "4": 770
+    },
+    "2027-12": {
+     "4": 663
+    }
+   },
+   "checked": {
+    "2027-01": "2026-12-20",
+    "2027-02": "2026-12-20",
+    "2027-03": "2026-12-20",
+    "2027-04": "2026-12-20",
+    "2027-05": "2026-12-20",
+    "2027-06": "2026-12-20",
+    "2027-07": "2026-12-20",
+    "2027-08": "2026-12-20",
+    "2027-09": "2026-12-20",
+    "2027-10": "2026-12-20",
+    "2027-11": "2026-12-20",
+    "2027-12": "2026-12-20"
+   },
+   "hotels": [
+    {
+     "name": "Falcon Hotel",
+     "stars": 4,
+     "rating": 4.4,
+     "reviews": 1948,
+     "price": 663,
+     "month": "2027-12",
+     "prices": {
+      "2027-01": 685,
+      "2027-02": 674,
+      "2027-03": 802,
+      "2027-04": 1038,
+      "2027-05": 1113,
+      "2027-06": 1455,
+      "2027-07": 1830,
+      "2027-08": 1830,
+      "2027-09": 1830,
+      "2027-10": 1316,
+      "2027-11": 770,
+      "2027-12": 663
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g297962-d295921-Reviews-Falcon_Hotel-Antalya_Turkish_Mediterranean_Coast.html"
+    },
+    {
+     "name": "Hampton By Hilton Antalya Airport",
+     "stars": 4,
+     "rating": 4.4,
+     "reviews": 58,
+     "price": 728,
+     "month": "2027-01",
+     "prices": {
+      "2027-01": 728,
+      "2027-02": 728,
+      "2027-03": 738,
+      "2027-04": 781,
+      "2027-05": 963,
+      "2027-06": 1113,
+      "2027-07": 1188,
+      "2027-08": 1177,
+      "2027-09": 1252
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g297962-d26828252-Reviews-Hampton_By_Hilton_Antalya_Airport-Antalya_Turkish_Mediterranean_Coast.html"
+    },
+    {
+     "name": "Ramada Plaza by Wyndham Antalya",
+     "stars": 5,
+     "rating": 4.4,
+     "reviews": 4401,
+     "price": 717,
+     "month": "2027-01",
+     "prices": {
+      "2027-01": 717,
+      "2027-02": 717,
+      "2027-03": 781,
+      "2027-04": 1134,
+      "2027-05": 1338,
+      "2027-06": 1519,
+      "2027-07": 1883,
+      "2027-08": 2054,
+      "2027-09": 1819,
+      "2027-10": 1519
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g15300585-d1563900-Reviews-Ramada_Plaza_by_Wyndham_Antalya-Muratpasa_Antalya_Turkish_Mediterranean_Coast.html"
+    },
+    {
+     "name": "Adalya Elite Lara",
+     "stars": 5,
+     "rating": 4.6,
+     "reviews": 3587,
+     "price": 1455,
+     "month": "2027-02",
+     "prices": {
+      "2027-01": 1466,
+      "2027-02": 1455
+     },
+     "url": "https://www.tripadvisor.com/Hotel_Review-g20116893-d9453482-Reviews-Adalya_Elite_Lara-Kemeragzi_Antalya_Turkish_Mediterranean_Coast.html"
     }
    ]
   }
