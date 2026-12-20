@@ -24,14 +24,14 @@ COMMONS_API = "https://commons.wikimedia.org/w/api.php"
 HODE = {"User-Agent": "Reisescreener/1.0 (privat hobbyprosjekt)"}
 CACHE = Path(__file__).resolve().parent / "cache" / "wiki"
 PAUSE = 1.5
-SJEKK_URL = True  # HEAD-sjekk av hver URL (429 = rate-limit, ikke død lenke)
+SJEKK_URL = False  # HEAD-sjekk av hver URL. Av: upload.wikimedia.org gir 429 (robot policy) på skript uten kontaktinfo i User-Agent
 
 # Manuelle valg etter visuell kontroll: id -> "File:...". Brukes når det automatiske
 # valget ikke er et pent, representativt foto av stedet.
 VALG: dict[str, str] = {}
 
 # Filer som aldri skal velges (funnet ved kontroll).
-UTELAT: set[str] = set()
+UTELAT: set[str] = {"File:São Miguel, Azores ESA399763.jpg"}  # satellittbilde
 
 FORBUDT_ORD = re.compile(
     r"\b(map|karte|carte|mapa|flag|coat of arms|wappen|logo|plan|diagram|locator|location|"

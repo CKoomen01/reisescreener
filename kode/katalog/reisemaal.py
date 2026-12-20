@@ -65,7 +65,7 @@ REISEMAAL = [
         om="Svolvær og Leknes har kortbanefly fra Bodø, og ferjen går fra Bodø til Moskenes. Fra Svolvær til Å er det rundt 130 km langs E10. Midnattssola står over horisonten fra slutten av mai til midten av juli.",
         hoydepunkt=["Reinebringen", "Kvalvika", "Henningsvær", "Unstad", "Nusfjord"],
         sesong=[1, 1, 2, 2, 2, 3, 3, 3, 2, 1, 1, 1],
-        bilde=("Reine", "Rorbuer og fjell i Reine"),
+        bilde=("Lofoten", "Fjell og hav i Lofoten"),
     ),
     dict(
         id="are", navn="Åre", land="Sverige", cc="SE", region="Norden",
@@ -75,7 +75,7 @@ REISEMAAL = [
         om="Åre Östersund lufthavn ligger 100 km unna, og toget fra Trondheim tar rundt to og en halv time. Heisene går rett fra torget opp mot Åreskutan på 1420 meter. Om sommeren går heisene for stisykling og fjellturer.",
         hoydepunkt=["Åreskutan (1420 moh.)", "Tegefjäll og Duved", "Åre Bike Park om sommeren", "Tännforsen"],
         sesong=[3, 3, 3, 3, 1, 1, 2, 2, 1, 0, 1, 2],
-        bilde=("Åreskutan", "Åreskutan over Åre"),
+        bilde=("Åre", "Åre og Åreskutan"),
     ),
     # ---------------- Britiske øyer ----------------
     dict(
@@ -329,7 +329,7 @@ REISEMAAL = [
         om="Taubanen på Teide går opp til 3555 meter, og stien til toppen krever tillatelse som må søkes om på forhånd. Sørsiden er tørr og solrik, mens nordsiden med Puerto de la Cruz er grønnere. Mellom Tenerife og La Gomera lever grindhval hele året.",
         hoydepunkt=["Teide nasjonalpark", "Masca-kløfta", "Los Gigantes", "Hvalsafari", "La Laguna"],
         sesong=[3, 3, 3, 3, 3, 2, 2, 2, 3, 3, 3, 3],
-        bilde=("Teide National Park", "Teide og lavalandskapet i nasjonalparken"),
+        bilde=("Teide", "Teide på Tenerife"),
     ),
     dict(
         id="madeira", navn="Madeira", land="Portugal", cc="PT", region="Atlanterhavsøyene",
@@ -347,7 +347,7 @@ REISEMAAL = [
         om="São Miguel er den største av de ni øyene, og Ponta Delgada nås med fly via Lisboa. Kratersjøene Sete Cidades og Lagoa do Fogo ligger en halvtime fra byen. Været skifter mange ganger om dagen, og sommeren er tørrest.",
         hoydepunkt=["Sete Cidades", "Lagoa do Fogo", "Furnas og Terra Nostra", "Hvalsafari", "Teplantasjen Gorreana"],
         sesong=[1, 1, 2, 2, 3, 3, 3, 3, 3, 2, 1, 1],
-        bilde=("Sete Cidades", "Kratersjøene ved Sete Cidades"),
+        bilde=("São Miguel Island", "Landskap på São Miguel"),
     ),
     # ---------------- Italia og Malta ----------------
     dict(
@@ -412,7 +412,7 @@ REISEMAAL = [
         om="Dolomiti Superski dekker 1200 km løyper på ett heiskort. Sella Ronda er en runde på rundt 40 km rundt Sella-massivet som kan kjøres på en dag. Om sommeren går heisene opp til turområder som Seceda og Alpe di Siusi.",
         hoydepunkt=["Sella Ronda", "Seceda", "Alpe di Siusi", "Tre Cime di Lavaredo", "Ortisei"],
         sesong=[3, 3, 3, 2, 1, 2, 3, 3, 3, 1, 0, 2],
-        bilde=("Seceda", "Tindene på Seceda i Val Gardena"),
+        bilde=("Val Gardena", "Val Gardena i Dolomittene"),
     ),
     dict(
         id="cinque-terre", navn="Cinque Terre", land="Italia", cc="IT", region="Italia og Malta",
