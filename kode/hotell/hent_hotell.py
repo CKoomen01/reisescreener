@@ -318,7 +318,7 @@ def main() -> int:
 
     xo = kilder.Klient("xotelo", pause=a.pause)
     wd = kilder.Klient("wikidata", pause=1.5, maks_feil_paa_rad=4)
-    osmk = kilder.Klient("overpass", pause=5, maks_feil_paa_rad=3, tidsavbrudd=150)
+    osmk = kilder.Klient("overpass", pause=5, maks_feil_paa_rad=3, tidsavbrudd=60)
 
     # 1) Klargjøring: aldri klargjort først, så eldste liste. Bruker høyst ~40 % av tiden.
     def trenger(b):

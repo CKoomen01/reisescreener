@@ -173,12 +173,12 @@ def wikidata_steder(k: Klient, lat: float, lon: float, radius_km: int = 25) -> l
 
 def osm_overnatting(k: Klient, sor: float, vest: float, nord: float, ost: float) -> list[dict] | None:
     """Alle navngitte overnattingssteder i et område, med tags (inkl. `stars` der det finnes)."""
-    q = (f'[out:json][timeout:120];nwr["tourism"~"^(hotel|guest_house|hostel|apartment|motel|chalet)$"]'
+    q = (f'[out:json][timeout:50];nwr["tourism"~"^(hotel|guest_house|hostel|apartment|motel|chalet)$"]'
          f'["name"]({sor:.4f},{vest:.4f},{nord:.4f},{ost:.4f});out center tags;')
     for url in OVERPASS:
         if k.stoppet:
             break
-        r = k.hent("POST", url, data={"data": q}, forsok=2)
+        r = k.hent("POST", url, data={"data": q}, forsok=1)
         if r is not None and r.status_code == 200:
             try:
                 return r.json().get("elements", [])
