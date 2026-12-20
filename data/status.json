@@ -5,21 +5,21 @@
    "routes": 218,
    "checked": 6330,
    "errors": 0,
-   "calls": 1052,
-   "units": 240,
-   "minutes": 43.0,
+   "calls": 0,
+   "units": 0,
+   "minutes": 0.0,
    "source": "Kiwi.com",
    "note": null,
-   "at": "2026-12-20T14:58:59Z"
+   "at": "2026-12-20T15:41:42Z"
   },
   "hotell": {
    "ok": true,
    "cities": 40,
-   "checked": 1613,
-   "noOffer": 220,
+   "checked": 1406,
+   "noOffer": 151,
    "errors": 0,
-   "calls": 1857,
-   "minutes": 40.1,
+   "calls": 1561,
+   "minutes": 40.0,
    "fullRoundCalls": 2832,
    "missingCities": [
     "are",
@@ -37,7 +37,7 @@
     "zermatt"
    ],
    "stopped": false,
-   "at": "2026-12-20T15:39:06Z"
+   "at": "2026-12-20T16:21:44Z"
   },
   "katalog": {
    "ok": true,
@@ -54,5 +54,5 @@
    "at": "2026-12-20T13:02:46Z"
   }
  },
- "updated": "2026-12-20T15:39:06Z"
+ "updated": "2026-12-20T16:21:44Z"
 }
