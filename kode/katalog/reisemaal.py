@@ -94,7 +94,7 @@ REISEMAAL = [
         om="Gamlebyen og den georgianske nybyen står sammen på UNESCOs verdensarvliste. Arthur's Seat er 251 meter høy og tar en knapp time å gå opp fra Holyrood. I august fyller festivalene byen, og hotellprisene stiger kraftig.",
         hoydepunkt=["Edinburgh Castle", "Royal Mile", "Arthur's Seat", "Dean Village", "Festivalene i august"],
         sesong=[1, 1, 2, 2, 3, 3, 3, 2, 2, 2, 1, 2],
-        bilde=("Edinburgh Castle", "Edinburgh Castle på klippen over byen"),
+        bilde=("Edinburgh Castle", "Hustak i New Town i kveldssol, sett fra Calton Hill"),
     ),
     dict(
         id="dublin", navn="Dublin", land="Irland", cc="IE", region="Britiske øyer",
@@ -113,7 +113,7 @@ REISEMAAL = [
         om="Metroen når det meste innen 20 minutter, og RER B går fra Charles de Gaulle til sentrum på rundt 35 minutter. Musée d'Orsay har kveldsåpent på torsdager. I august stenger mange små restauranter for ferie.",
         hoydepunkt=["Louvre og Tuileriene", "Montmartre", "Le Marais", "Musée d'Orsay", "Versailles (dagstur)"],
         sesong=[1, 2, 2, 3, 3, 3, 2, 2, 3, 3, 2, 2],
-        bilde=("Eiffel Tower", "Eiffeltårnet over Paris"),
+        bilde=("Eiffel Tower", "Seinen og Île de la Cité sett fra Notre-Dame, med Eiffeltårnet i bakgrunnen"),
     ),
     dict(
         id="amsterdam", navn="Amsterdam", land="Nederland", cc="NL", region="Vest-Europa",
@@ -430,7 +430,7 @@ REISEMAAL = [
         om="Hovedstaden Valletta er en festningsby fra 1500-tallet, rundt en kilometer lang. Ferjen til Gozo tar 25 minutter, og Blue Lagoon på Comino nås med båt fra begge øyene. Engelsk er offisielt språk, og det er venstrekjøring.",
         hoydepunkt=["Valletta", "Mdina", "Gozo", "Blue Lagoon på Comino", "Marsaxlokk"],
         sesong=[2, 2, 2, 3, 3, 3, 2, 2, 3, 3, 2, 2],
-        bilde=("Valletta", "Valletta sett fra havnen"),
+        bilde=("Valletta", "Grand Harbour med festningsbyen Vittoriosa"),
     ),
     # ---------------- Hellas og Kypros ----------------
     dict(
@@ -495,7 +495,7 @@ REISEMAAL = [
         om="Gamlebyen i Split er bygget inne i keiser Diokletians palass fra rundt år 300. Katamaranen til Hvar tar en time, og til Bol på Brač med stranden Zlatni Rat rundt 50 minutter. Krka nasjonalpark ligger en time nord.",
         hoydepunkt=["Diokletians palass", "Hvar", "Zlatni Rat på Brač", "Krka nasjonalpark", "Marjan-høyden"],
         sesong=[0, 1, 1, 2, 3, 3, 3, 3, 3, 2, 1, 0],
-        bilde=("Hvar (town)", "Hvar by og havnen sett fra festningen"),
+        bilde=("Hvar (town)", "Palmepromenaden Riva langs havnen i Split"),
     ),
     dict(
         id="kotor", navn="Kotor", land="Montenegro", cc="ME", region="Balkan og Tyrkia",
@@ -504,7 +504,7 @@ REISEMAAL = [
         om="Kotor ligger innerst i en bukt omgitt av bratte fjell. Stien til festningen San Giovanni har rundt 1350 trinn og 260 høydemeter. Tivat lufthavn ligger 10 minutter unna, og Dubrovnik 90 km mot nordvest.",
         hoydepunkt=["Gamlebyen", "Festningen San Giovanni", "Perast og Vår Frue på skjæret", "Budva", "Lovćen"],
         sesong=[0, 1, 1, 2, 3, 3, 2, 2, 3, 2, 1, 0],
-        bilde=("Bay of Kotor", "Kotorbukta omgitt av fjell"),
+        bilde=("Bay of Kotor", "Kotorbukta sett fra stien opp til festningen"),
     ),
     dict(
         id="istanbul", navn="Istanbul", land="Tyrkia", cc="TR", region="Balkan og Tyrkia",
