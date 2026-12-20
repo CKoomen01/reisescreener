@@ -16,14 +16,14 @@ Alle agenter/skript følger den. Endringer i formatet skal skrives inn her førs
 - Stil: reisemagasin – store bilder i full bredde, kraftig typografi, rolige farger.
 - Historikk: egen daglig logg fra 2026-12-20 + Google Flights sitt prisnivå (lav/normal/høy) og laveste pris per måned de neste 12 månedene.
 - Bilder: Wikimedia Commons, med fotograf og lisens.
-- Språk i siden: norsk bokmål. Navnet «Emma» staves med én m.
+- Språk i siden: norsk bokmål. Navnet «Ema» staves med én m.
 - Repo: offentlig `CKoomen01/reisescreener`, GitHub Pages fra `main` (rot). Daglig GitHub Actions-jobb.
 
 ## Mapper
 
 ```
 Reisescreener/
-  index.html              nettsiden (det Emma åpner via lenken)
+  index.html              nettsiden (det Ema åpner via lenken)
   assets/css/             stil
   assets/js/              JavaScript-moduler (ingen byggesteg, vanlige ES-moduler)
   assets/ikoner/          favicon o.l.
