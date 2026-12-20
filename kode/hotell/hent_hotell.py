@@ -41,7 +41,8 @@ import koble  # noqa: E402
 CACHE = HER / "cache.json"
 OBS = HER / "observasjoner.json"
 
-KLASSER = (2, 3, 4, 5)
+KLASSER = (0, 2, 3, 4, 5)   # 0 = «uten stjerner»: brukes bare der få hoteller har stjerner i OSM (f.eks. Norge)
+MIN_MED_STJERNER = 3          # færre hoteller med 2–5 stjerner enn dette → ta med klasse 0
 MIN_VURDERING = 4.0
 MIN_ANMELDELSER = 30
 PER_KLASSE_I_POOL = 6
@@ -190,15 +191,21 @@ def bygg_pool(by: dict, liste: list[dict], osm: list[dict]) -> tuple[list[dict],
     kand = [dict(h, rank=i) for i, h in enumerate(liste) if egnet(h)]
     koble.sett_stjerner(kand, osm, navn)
     pool = []
+    med_stjerner = sum(1 for h in kand if h["stars"] in (2, 3, 4, 5))
     for s in KLASSER:
-        i_klasse = [h for h in kand if h["stars"] == s][:PER_KLASSE_I_POOL]
+        if s == 0:
+            if med_stjerner >= MIN_MED_STJERNER:
+                continue
+            i_klasse = [h for h in kand if h["stars"] is None][:PER_KLASSE_I_POOL]
+        else:
+            i_klasse = [h for h in kand if h["stars"] == s][:PER_KLASSE_I_POOL]
         for h in i_klasse:
             pool.append({
                 "key": h["key"], "name": h["name"], "stars": s,
                 "rating": h["review_summary"]["rating"], "reviews": h["review_summary"]["count"],
                 "url": h["url"], "type": h.get("accommodation_type"), "rank": h["rank"], "osm": h["osm"],
             })
-    return pool, sum(1 for h in kand if h["stars"] in KLASSER)
+    return pool, med_stjerner
 
 
 def klargjor_by(by: dict, post: dict, wd, xo, osmk, idag: date) -> None:
@@ -238,7 +245,7 @@ def klargjor_by(by: dict, post: dict, wd, xo, osmk, idag: date) -> None:
         return
     pool, med = bygg_pool(by, liste, osm)
     # dekning: hvor mange av de egnede hotellene som fikk stjerner (2–5) fra OSM
-    post.update(hotellerHentet=iso, stjernerHentet=iso, hoteller=pool,
+    post.update(hotellerHentet=iso, stjernerHentet=iso, hoteller=pool, klasse0=any(h["stars"] == 0 for h in pool),
                 dekning={"egnet": sum(1 for h in liste if egnet(h)), "medStjerner": med})
     per = {s: sum(1 for h in pool if h["stars"] == s) for s in KLASSER}
     logg(f"  {by['id']}: {post['locationKey']}, {len(liste)} i lista, {len(naer)} egnet, pool {per}")
@@ -320,6 +327,8 @@ def main() -> int:
             return True
         if not p.get("locationKey"):
             return dager_siden(p.get("stedSjekket"), idag) >= 7
+        if p.get("hotellerHentet") and not p.get("hoteller") and p.get("klasse0") is None:
+            return True  # tom pool fra før klasse 0 fantes: prøv igjen nå
         return (dager_siden(p.get("hotellerHentet"), idag) >= LISTE_MAKS_ALDER
                 or dager_siden(p.get("stjernerHentet"), idag) >= STJERNER_MAKS_ALDER)
 

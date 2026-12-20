@@ -155,10 +155,15 @@ export function hotellPris(hotell, sted, mnd, stjerner) {
   if (funn) return { pris: funn.verdi[s], ca: !funn.eksakt, mndBrukt: funn.key, stjerner };
   if (by.byStars?.[s]?.median != null) return { pris: by.byStars[s].median, ca: true, mndBrukt: null, stjerner };
   // Mangler klassen helt: bruk nærmeste stjerneklasse som finnes, merket ca.
-  for (const alt of [stjerner - 1, stjerner + 1, stjerner - 2, stjerner + 2]) {
+  const naere = [stjerner - 1, stjerner + 1, stjerner - 2, stjerner + 2, stjerner - 3, stjerner + 3].filter((x) => x >= 2 && x <= 5);
+  for (const alt of naere) {
     const m = by.byStars?.[String(alt)]?.median;
     if (m != null) return { pris: m, ca: true, mndBrukt: null, stjerner: alt, annenKlasse: true };
   }
+  // Ingen hoteller med stjerner (f.eks. Lofoten): klassen «uten stjerner» (0)
+  const f0 = naermeste(by.months, mnd, (m) => m["0"] != null);
+  if (f0) return { pris: f0.verdi["0"], ca: !f0.eksakt, mndBrukt: f0.key, stjerner: 0, annenKlasse: true };
+  if (by.byStars?.["0"]?.median != null) return { pris: by.byStars["0"].median, ca: true, mndBrukt: null, stjerner: 0, annenKlasse: true };
   return null;
 }
 
@@ -167,7 +172,8 @@ export function hotellForslag(hotell, sted, mnd, stjerner) {
   const liste = hotell?.cities?.[sted.id]?.hotels ?? [];
   const god = liste.filter((h) => (h.rating ?? 0) >= 4 && h.price != null);
   const kandidater = god.filter((h) => h.stars === stjerner);
-  const pool = kandidater.length ? kandidater : god.filter((h) => Math.abs((h.stars ?? 0) - stjerner) === 1);
+  let pool = kandidater.length ? kandidater : god.filter((h) => h.stars && Math.abs(h.stars - stjerner) === 1);
+  if (!pool.length && !god.some((h) => h.stars >= 2)) pool = god.filter((h) => !h.stars);
   return pool
     .slice()
     .sort((a, b) => {

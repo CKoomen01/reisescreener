@@ -131,10 +131,10 @@ function hotellLinje(p, sted, sok, data) {
   if (!h) return `<div class="post"><div class="post-hode"><h4>Hotell</h4><span class="post-sum mangler-pris">mangler pris</span></div><p class="post-info">Hotell mangler pris. Totalen er ${p.medOpphold ? "fly + opphold" : "bare fly"}.</p></div>`;
   const forslag = hotellForslag(data.hotell, sted, p.mnd, sok.stjerner);
   const liste = forslag.length
-    ? `<ul class="hoteller">${forslag.map((x) => `<li><a href="${esc(x.url)}" target="_blank" rel="noopener"><span class="h-navn">${esc(x.name)}</span><span class="h-info">${"★".repeat(x.stars ?? 0)} · ${desimal(x.rating, 1)}/5${x.reviews ? ` · ${tall(x.reviews)} omtaler` : ""}</span><span class="h-pris">${kr(x.price)}/natt</span></a></li>`).join("")}</ul>`
+    ? `<ul class="hoteller">${forslag.map((x) => `<li><a href="${esc(x.url)}" target="_blank" rel="noopener"><span class="h-navn">${esc(x.name)}</span><span class="h-info">${x.stars ? "★".repeat(x.stars) : "uten stjerner"} · ${desimal(x.rating, 1)}/5${x.reviews ? ` · ${tall(x.reviews)} omtaler` : ""}</span><span class="h-pris">${kr(x.price)}/natt</span></a></li>`).join("")}</ul>`
     : "";
   return `<div class="post">
-    <div class="post-hode"><h4>Hotell <span>${h.stjerner}★${h.annenKlasse ? " (nærmeste klasse)" : ""}</span></h4><span class="post-sum">${h.ca ? "ca. " : ""}${tall(p.deler.hotell)}</span></div>
+    <div class="post-hode"><h4>Hotell <span>${h.stjerner ? `${h.stjerner}★${h.annenKlasse ? " (nærmeste klasse)" : ""}` : "uten stjerneklasse"}</span></h4><span class="post-sum">${h.ca ? "ca. " : ""}${tall(p.deler.hotell)}</span></div>
     <p class="post-regn">${kr(h.pris)} per natt × ${p.netter} netter × ${sok.rom} rom · typisk pris i klassen</p>
     ${liste}
   </div>`;

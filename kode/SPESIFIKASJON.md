@@ -161,6 +161,7 @@ Pris er **per rom per natt, NOK**, for 2 voksne.
 }
 ```
 
+- Klasse `"0"` = hoteller uten stjerneklasse i OpenStreetMap. Hentes bare der færre enn 3 hoteller har 2–5 stjerner (f.eks. Lofoten), og brukes i siden bare når ingen stjerneklasse finnes.
 - `byStars`: siste kjente nivå på tvers av måneder. `months`: median per stjerneklasse per måned der sjekket.
 - `hotels`: opptil 15 konkrete hoteller med god vurdering, brukes i pakkeforslaget.
 
