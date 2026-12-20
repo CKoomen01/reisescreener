@@ -659,7 +659,9 @@ def main() -> int:
         hotels.sort(key=lambda h: (NIVAAER.index(h["level"]), h["index"]))
         byer_ut[by_id] = {"byLevel": by_level, "months": months, "checked": checked,
                           "monthsWeekday": months_hv, "checkedWeekday": checked_hv,
-                          "weekdayFactor": round(statistics.median(forhold), 2) if len(forhold) >= 3 else None,
+                          # minst 5 par, og faktoren holdes mellom 0,6 og 1,4 så én dyr helg ikke drar alt
+                          "weekdayFactor": (round(min(1.4, max(0.6, statistics.median(forhold))), 2)
+                                            if len(forhold) >= 5 else None),
                           "weekdayPairs": len(forhold),
                           "hotels": hotels}
 

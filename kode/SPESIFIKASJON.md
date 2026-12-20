@@ -237,8 +237,8 @@ Felter:
   på hverdag ennå. Bare hoteller med helgepris (og dermed nivå) får hverdagspris; nivået regnes bare fra helgepriser.
 - `months[måned][nivå]`: median av helgeprisene i nivået den måneden. `monthsWeekday`: det samme for hverdagspriser.
 - `checked` / `checkedWeekday`: dato hver måned sist ble sjekket for helg / hverdag.
-- `weekdayFactor`: median av (hverdagspris / helgepris) for samme hotell og måned i byen, eller `null` når det finnes
-  færre enn 3 slike par (`weekdayPairs` = antall par). Under 1 = hverdag billigere enn helg (typisk feriested),
+- `weekdayFactor`: median av (hverdagspris / helgepris) for samme hotell og måned i byen (begrenset til 0,6–1,4), eller `null` når det finnes
+  færre enn 5 slike par (`weekdayPairs` = antall par). Under 1 = hverdag billigere enn helg (typisk feriested),
   over 1 = hverdag dyrere (typisk forretningsby).
 - `byLevel[nivå]`: median og laveste helgepris over alle måneder, `n` = antall hoteller i nivået.
 
