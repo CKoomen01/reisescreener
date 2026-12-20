@@ -1,0 +1,65 @@
+{
+ "oppdatert": "2026-12-20",
+ "selskaper": [
+  {
+   "selskap": "Norwegian",
+   "matcher": [
+    "Norwegian"
+   ],
+   "fra": 299,
+   "typisk": 399,
+   "valuta": "NOK",
+   "per": "person per vei",
+   "notat": "Eksempel: 20 kg, kjøpt på forhånd.",
+   "kilde": "https://www.norwegian.com/no/reiseinformasjon/bagasje/"
+  },
+  {
+   "selskap": "SAS",
+   "matcher": [
+    "SAS"
+   ],
+   "fra": 350,
+   "typisk": 450,
+   "valuta": "NOK",
+   "per": "person per vei",
+   "notat": "Eksempel: 23 kg i SAS Go Light.",
+   "kilde": "https://www.flysas.com/"
+  },
+  {
+   "selskap": "Widerøe",
+   "matcher": [
+    "Widerøe"
+   ],
+   "fra": null,
+   "typisk": 400,
+   "valuta": "NOK",
+   "per": "person per vei",
+   "notat": "Eksempel.",
+   "kilde": "https://www.wideroe.no/"
+  },
+  {
+   "selskap": "KLM",
+   "matcher": [
+    "KLM"
+   ],
+   "fra": 420,
+   "typisk": null,
+   "valuta": "NOK",
+   "per": "person per vei",
+   "notat": "Eksempel.",
+   "kilde": "https://www.klm.no/"
+  },
+  {
+   "selskap": "Ryanair",
+   "matcher": [
+    "Ryanair"
+   ],
+   "fra": 260,
+   "typisk": 380,
+   "valuta": "NOK",
+   "per": "person per vei",
+   "notat": "Eksempel.",
+   "kilde": "https://www.ryanair.com/"
+  }
+ ]
+}

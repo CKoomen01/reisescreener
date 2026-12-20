@@ -4,7 +4,14 @@ Kilde: Kiwi.com sin offentlige MCP-server (se kiwi.py for begrunnelse).
 
 Én «enhet» = avreise × måned × turlengde. En enhet dekker alle reisemål med
 ceil(antall mål / 15) kall, fordi ett kall gir billigste tur per by for opptil 15 mål
-over en hel måned. Full kjøring: 5 × 12 × 4 = 240 enheter ≈ 1200–1400 kall (roteres over flere netter ved behov).
+over en hel måned (maks 1 stopp per vei). Mål uten treff får deretter ett nytt søk med maks
+2 stopp per vei (ceil(mål uten treff / 15) kall); treffet lagres med `stops` = 2 (eller 1).
+
+Kjøretid (målt 2026-12-20: 1052 kall på 43 min = 2,45 s per kall inkl. 1,5 s pause):
+  5 × 12 × 4 = 240 enheter. Med ~90 mål: 6 vanlige kall + ~0,7 ekstra (feil avreiseflyplass)
+  + ~3 kall med 2 stopp (≈ 45 % av målene mangler treff per enhet) ≈ 10 kall per enhet
+  ≈ 2400 kall ≈ 100 min for alt. Hver kjøring stopper etter --maks-minutter (75 i daglig.py);
+  jobben går 2× i døgnet, så alt rekker å bli sjekket hver dag (2 × 75 = 150 min kapasitet).
 
 Rotasjon: enhetene sorteres etter hvor lenge siden de ble sjekket, hvor nær måneden er,
 og om avreisen er OSL/BGO. Med --maks-sok / --maks-minutter kjøres bare de viktigste;
@@ -15,6 +22,7 @@ Bruk (fra repo-roten):
     python kode/fly/hent_fly.py                       # full daglig kjøring
     python kode/fly/hent_fly.py --test --opphav OSL,BGO
     python kode/fly/hent_fly.py --maks-sok 300 --maks-minutter 60
+    python kode/fly/hent_fly.py --uten-2stopp         # bare maks 1 stopp
 """
 from __future__ import annotations
 
@@ -156,31 +164,31 @@ def prioriter(enheter, sist_sjekket: dict, i_dag: date) -> list:
 
 # --- kjøring ----------------------------------------------------------------
 
-def kjor_enhet(kiwi: Kiwi, opphav, mnd, lengde, mal, i_dag: date, stat: dict) -> dict:
-    """Returnerer {primær_flyplass: oppføring} for én enhet."""
-    grunn = lag_soketekst(opphav, mnd, lengde, i_dag)
-    if grunn is None:
-        return {}
-    mal = [a for a in mal if opphav not in a]
+def _sok_mal(kiwi: Kiwi, grunn: dict, opphav: str, mal: list[list[str]], dag: str, stat: dict,
+             merke: str = "") -> dict:
+    """Søker billigste tur for en liste mål (15 per kall). Returnerer {primær_flyplass: oppføring}."""
     tilbake = {fp: a[0] for a in mal for fp in a}   # alle flyplasser -> primær
     funnet: dict[str, dict] = {}
     feil_opphav: list[str] = []
-    dag = i_dag.isoformat()
 
-    for i in range(0, len(mal), MAKS_PER_KALL):
-        gruppe = mal[i:i + MAKS_PER_KALL]
+    def kall(**ekstra):
         try:
-            itins = kiwi.sok(**grunn, flyTo=",".join(a[0] for a in gruppe), one_for_city=True)
-            stat["ok"] += 1
+            itins = kiwi.sok(**grunn, **ekstra)
         except KiwiFeil as e:
             stat["feil"] += 1
             stat["feil_pa_rad"] += 1
-            print(f"  ! {opphav} {mnd} {lengde}: {e}", flush=True)
+            print(f"  ! {opphav}{merke} {ekstra.get('flyTo', '')[:40]}: {e}", flush=True)
             if stat["feil_pa_rad"] >= 5:
                 raise
-            continue
+            return None
+        stat["ok"] += 1
         stat["feil_pa_rad"] = 0
-        for it in itins:
+        return itins
+
+    for i in range(0, len(mal), MAKS_PER_KALL):
+        gruppe = mal[i:i + MAKS_PER_KALL]
+        itins = kall(flyTo=",".join(a[0] for a in gruppe), one_for_city=True)
+        for it in itins or []:
             ut = it.get("outbound") or {}
             dest = tilbake.get((ut.get("route") or [None])[-1]) or tilbake.get(((it.get("inbound") or {}).get("route") or [None])[0])
             if not dest:
@@ -196,21 +204,32 @@ def kjor_enhet(kiwi: Kiwi, opphav, mnd, lengde, mal, i_dag: date, stat: dict) ->
         if dest in funnet:
             continue
         stat["ekstra"] += 1
-        try:
-            itins = kiwi.sok(**grunn, flyTo=dest)
-            stat["ok"] += 1
-            stat["feil_pa_rad"] = 0
-        except KiwiFeil as e:
-            stat["feil"] += 1
-            stat["feil_pa_rad"] += 1
-            print(f"  ! {opphav}-{dest} {mnd} {lengde}: {e}", flush=True)
-            if stat["feil_pa_rad"] >= 5:
-                raise
-            continue
-        for it in itins:  # sortert på pris
+        for it in kall(flyTo=dest) or []:  # sortert på pris
             if riktig_opphav(it, opphav):
                 funnet[dest] = til_oppforing(it, dag)
                 break
+    return funnet
+
+
+def kjor_enhet(kiwi: Kiwi, opphav, mnd, lengde, mal, i_dag: date, stat: dict, to_stopp: bool = True) -> dict:
+    """Returnerer {primær_flyplass: oppføring} for én enhet.
+
+    Først vanlig søk (maks 1 stopp per vei). Deretter, for mål uten treff, et nytt søk med
+    maks 2 stopp per vei (`stops` blir da 1 eller 2; siden skjuler 2 som standard).
+    """
+    grunn = lag_soketekst(opphav, mnd, lengde, i_dag)
+    if grunn is None:
+        return {}
+    mal = [a for a in mal if opphav not in a]
+    dag = i_dag.isoformat()
+    funnet = _sok_mal(kiwi, grunn, opphav, mal, dag, stat)
+    if to_stopp:
+        mangler = [a for a in mal if a[0] not in funnet]
+        if mangler:
+            n_for = len(funnet)
+            funnet.update(_sok_mal(kiwi, {**grunn, "max_sector_stopovers": 2}, opphav, mangler, dag, stat, " (2 stopp)"))
+            stat["to_stopp_kall"] += math.ceil(len(mangler) / MAKS_PER_KALL)
+            stat["to_stopp_funnet"] += len(funnet) - n_for
     return funnet
 
 
@@ -264,6 +283,7 @@ def main() -> int:
     ap.add_argument("--maks-minutter", type=float, default=80, help="stopp pent etter så mange minutter")
     ap.add_argument("--pause", type=float, default=1.5, help="sekunder mellom kall")
     ap.add_argument("--test", action="store_true", help="bruk innebygd testliste med 15 mål")
+    ap.add_argument("--uten-2stopp", action="store_true", help="dropp ekstrasøket med maks 2 stopp for mål uten treff")
     a = ap.parse_args()
 
     start = time.monotonic()
@@ -289,7 +309,7 @@ def main() -> int:
     kall_per_enhet = math.ceil(len(mal) / MAKS_PER_KALL)
 
     kiwi = Kiwi(pause=a.pause)
-    stat = {"ok": 0, "feil": 0, "feil_pa_rad": 0, "ekstra": 0, "enheter": 0}
+    stat = {"ok": 0, "feil": 0, "feil_pa_rad": 0, "ekstra": 0, "enheter": 0, "to_stopp_kall": 0, "to_stopp_funnet": 0}
     historikk_nye: dict[str, int] = {}
     avbrutt = None
     for opph, mnd, lengde, _ in enheter:
@@ -303,7 +323,7 @@ def main() -> int:
             break
         t0 = time.monotonic()
         try:
-            funnet = kjor_enhet(kiwi, opph, mnd, lengde, mal, i_dag, stat)
+            funnet = kjor_enhet(kiwi, opph, mnd, lengde, mal, i_dag, stat, to_stopp=not a.uten_2stopp)
         except KiwiFeil:
             avbrutt = "for mange feil på rad – beholder forrige data"
             break
@@ -361,11 +381,13 @@ def main() -> int:
     lagring.oppdater_status("fly", {
         "ok": stat["feil"] <= max(3, stat["ok"] // 10) and avbrutt != "for mange feil på rad – beholder forrige data",
         "routes": len(ruter), "checked": sjekket, "errors": stat["feil"],
-        "calls": kiwi.kall, "units": stat["enheter"], "minutes": round(minutter, 1),
+        "calls": kiwi.kall, "units": stat["enheter"],
+        "twoStopCalls": stat["to_stopp_kall"], "twoStopFound": stat["to_stopp_funnet"], "minutes": round(minutter, 1),
         "source": "Kiwi.com", "note": avbrutt,
     })
     print(f"Ferdig: {kiwi.kall} kall ({stat['ekstra']} ekstra for feil avreiseflyplass), {stat['feil']} feil, "
-          f"{stat['enheter']} enheter, {sjekket} priser oppdatert, {len(ruter)} ruter, "
+          f"{stat['enheter']} enheter, {stat['to_stopp_kall']} kall med 2 stopp ({stat['to_stopp_funnet']} treff), "
+          f"{sjekket} priser oppdatert, {len(ruter)} ruter, "
           f"{minutter:.1f} min, snitt {snitt:.2f} s svartid per kall" + (f" – {avbrutt}" if avbrutt else ""), flush=True)
     return 0
 

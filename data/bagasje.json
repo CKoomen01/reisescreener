@@ -1,0 +1,640 @@
+{
+ "oppdatert": "2026-12-20",
+ "merknad": "Én innsjekket koffert (20–23 kg). «fra» = laveste publiserte forhåndspris. Selskaper som tar betalt per flyvning (Norwegian, KLM, lavpris) koster mer ved mellomlanding.",
+ "selskaper": [
+  {
+   "selskap": "Norwegian",
+   "matcher": [
+    "Norwegian"
+   ],
+   "fra": 209,
+   "typisk": null,
+   "til": 459,
+   "valuta": "NOK",
+   "per": "person per vei",
+   "notat": "Første kolli (23 kg) kjøpt før innsjekk, internasjonale flyvninger: 209–459 kr per flyvning. Ved mellomlanding betales per flyvning. På flyplassen 500–700 kr.",
+   "kilde": "https://www.norwegian.com/no/booking/bestillingsinformasjon/tilleggstjenester/",
+   "sjekket": "2026-12-20",
+   "kildegrunnlag": "lest direkte på selskapets side"
+  },
+  {
+   "selskap": "SAS",
+   "matcher": [
+    "SAS"
+   ],
+   "fra": 295,
+   "typisk": 345,
+   "til": 690,
+   "valuta": "NOK",
+   "per": "person per vei",
+   "notat": "Light-billett, 23 kg, per vei. Europa: 295 kr til 8 dager før (Sør-Europa: 14 dager), 345 kr fram til 22 t før, 690 kr senere. Kanariøyene/Madeira/Innsbruck/Salzburg/Torino: 345/395 kr.",
+   "kilde": "https://www.sas.no/juridisk-info/optional-services-fees/gebyr-ekstra-bagasje",
+   "sjekket": "2026-12-20",
+   "kildegrunnlag": "lest direkte på selskapets side"
+  },
+  {
+   "selskap": "Widerøe",
+   "matcher": [
+    "Widerøe"
+   ],
+   "fra": 300,
+   "typisk": null,
+   "til": 400,
+   "valuta": "NOK",
+   "per": "person per vei",
+   "notat": "23 kg, utenlands: fra 300 kr mer enn 22 t før avgang, fra 400 kr etter at innsjekk har åpnet.",
+   "kilde": "https://www.wideroe.no/reiseinformasjon/bagasje/innsjekket-bagasje",
+   "sjekket": "2026-12-20",
+   "kildegrunnlag": "lest direkte på selskapets side"
+  },
+  {
+   "selskap": "KLM",
+   "matcher": [
+    "KLM"
+   ],
+   "fra": 214,
+   "typisk": null,
+   "til": 749,
+   "valuta": "NOK",
+   "per": "person per vei",
+   "notat": "Ekstra innsjekket kolli (23 kg) innen Europa kjøpt minst 24 t før: EUR 20–70 per kolli; avhenger bl.a. av flytid.",
+   "kilde": "https://www.klm.no/en/information/baggage/extra-oversized-overweight-baggage",
+   "sjekket": "2026-12-20",
+   "kildegrunnlag": "lest direkte på selskapets side",
+   "original": {
+    "valuta": "EUR",
+    "fra": 20,
+    "til": 70,
+    "kurs": 10.7
+   }
+  },
+  {
+   "selskap": "Air France",
+   "matcher": [
+    "Air France"
+   ],
+   "fra": null,
+   "typisk": null,
+   "til": null,
+   "valuta": "NOK",
+   "per": "person per vei",
+   "notat": "Air France oppgir ikke tall for Europa – pris vises først i bestillingen («rates … displayed upon purchasing»).",
+   "kilde": "https://wwws.airfrance.fr/en/information/bagages/bagages-supplementaires-plus-grands-plus-lourds",
+   "sjekket": "2026-12-20",
+   "kildegrunnlag": "tall fra søkemotorens utdrag av selskapets side (siden blokkerer automatisk lesing)",
+   "original": {
+    "valuta": "EUR",
+    "fra": null,
+    "til": null,
+    "kurs": 10.7
+   }
+  },
+  {
+   "selskap": "Finnair",
+   "matcher": [
+    "Finnair"
+   ],
+   "fra": 289,
+   "typisk": null,
+   "til": 588,
+   "valuta": "NOK",
+   "per": "person per vei",
+   "notat": "Economy Superlight/Light, 1. kolli forhåndsbetalt per vei: Norden/Baltikum EUR 27–50, resten av Europa EUR 32–55. På flyplassen EUR 65/70.",
+   "kilde": "https://www.finnair.com/en/baggage-on-finnair-flights/extra-baggage-fees",
+   "sjekket": "2026-12-20",
+   "kildegrunnlag": "lest direkte på selskapets side",
+   "original": {
+    "valuta": "EUR",
+    "fra": 27,
+    "til": 55,
+    "kurs": 10.7
+   }
+  },
+  {
+   "selskap": "Lufthansa",
+   "matcher": [
+    "Lufthansa"
+   ],
+   "fra": 374,
+   "typisk": null,
+   "til": 535,
+   "valuta": "NOK",
+   "per": "person per vei",
+   "notat": "Light-billett, første kolli til rabattpris, per vei: Europa EUR 35–50 på nett, EUR 65 ved innsjekk.",
+   "kilde": "https://www.lufthansa.com/no/en/uebergepaeck",
+   "sjekket": "2026-12-20",
+   "kildegrunnlag": "lest direkte på selskapets side",
+   "original": {
+    "valuta": "EUR",
+    "fra": 35,
+    "til": 50,
+    "kurs": 10.7
+   }
+  },
+  {
+   "selskap": "Swiss",
+   "matcher": [
+    "Swiss"
+   ],
+   "fra": 374,
+   "typisk": null,
+   "til": 535,
+   "valuta": "NOK",
+   "per": "person per vei",
+   "notat": "Light-billett, første kolli, per vei: Europa EUR 35–50 (CHF 40–55) på swiss.com, EUR 65 ved innsjekk.",
+   "kilde": "https://www.swiss.com/no/en/prepare/baggage/excess-baggage",
+   "sjekket": "2026-12-20",
+   "kildegrunnlag": "lest direkte på selskapets side",
+   "original": {
+    "valuta": "EUR",
+    "fra": 35,
+    "til": 50,
+    "kurs": 10.7
+   }
+  },
+  {
+   "selskap": "Austrian",
+   "matcher": [
+    "Austrian Airlines"
+   ],
+   "fra": 374,
+   "typisk": null,
+   "til": 535,
+   "valuta": "NOK",
+   "per": "person per vei",
+   "notat": "Light-billett, første kolli, per vei: Europa EUR 35–50 på austrian.com, EUR 65 ved innsjekk.",
+   "kilde": "https://www.austrian.com/no/en/excess-baggage",
+   "sjekket": "2026-12-20",
+   "kildegrunnlag": "lest direkte på selskapets side",
+   "original": {
+    "valuta": "EUR",
+    "fra": 35,
+    "til": 50,
+    "kurs": 10.7
+   }
+  },
+  {
+   "selskap": "Brussels Airlines",
+   "matcher": [
+    "Brussels Airlines"
+   ],
+   "fra": 374,
+   "typisk": null,
+   "til": 535,
+   "valuta": "NOK",
+   "per": "person per vei",
+   "notat": "Light-billett, første kolli, per vei: Europa EUR 35–50 på nett, EUR 65 ved innsjekk.",
+   "kilde": "https://www.brusselsairlines.com/us/en/extra-services/baggage/checked-baggage",
+   "sjekket": "2026-12-20",
+   "kildegrunnlag": "lest direkte på selskapets side",
+   "original": {
+    "valuta": "EUR",
+    "fra": 35,
+    "til": 50,
+    "kurs": 10.7
+   }
+  },
+  {
+   "selskap": "ITA Airways",
+   "matcher": [
+    "ITA Airways"
+   ],
+   "fra": 749,
+   "typisk": null,
+   "til": null,
+   "valuta": "NOK",
+   "per": "person per vei",
+   "notat": "Economy Light, første ekstra kolli (23 kg), «prices from» for avreise i Europa: EUR 70 (fra Italia EUR 60).",
+   "kilde": "https://www.ita-airways.com/us/en/manage-my-bookings/extra-services/extra-baggage",
+   "sjekket": "2026-12-20",
+   "kildegrunnlag": "tall fra søkemotorens utdrag av selskapets side (siden blokkerer automatisk lesing)",
+   "original": {
+    "valuta": "EUR",
+    "fra": 70,
+    "til": null,
+    "kurs": 10.7
+   }
+  },
+  {
+   "selskap": "TAP",
+   "matcher": [
+    "TAP"
+   ],
+   "fra": 321,
+   "typisk": null,
+   "til": null,
+   "valuta": "NOK",
+   "per": "person per vei",
+   "notat": "Ekstra kolli (23 kg) kjøpt på nett i forkant: fra EUR 30 per kolli.",
+   "kilde": "https://www.flytap.com/en-pt/information/baggage/hold-baggage",
+   "sjekket": "2026-12-20",
+   "kildegrunnlag": "lest direkte på selskapets side",
+   "original": {
+    "valuta": "EUR",
+    "fra": 30,
+    "til": null,
+    "kurs": 10.7
+   }
+  },
+  {
+   "selskap": "LOT",
+   "matcher": [
+    "LOT Polish Airlines"
+   ],
+   "fra": 374,
+   "typisk": null,
+   "til": null,
+   "valuta": "NOK",
+   "per": "person per vei",
+   "notat": "Saver-billett, første kolli, internasjonale flyvninger: EUR 35 (minstepris, kan være høyere på enkelte datoer).",
+   "kilde": "https://www.lot.com/pl/en/help-center/baggage/what-is-the-cost-of-the-additional-baggage",
+   "sjekket": "2026-12-20",
+   "kildegrunnlag": "tall fra søkemotorens utdrag av selskapets side (siden blokkerer automatisk lesing)",
+   "original": {
+    "valuta": "EUR",
+    "fra": 35,
+    "til": null,
+    "kurs": 10.7
+   }
+  },
+  {
+   "selskap": "Croatia Airlines",
+   "matcher": [
+    "Croatia Airlines"
+   ],
+   "fra": 321,
+   "typisk": null,
+   "til": 428,
+   "valuta": "NOK",
+   "per": "person per vei",
+   "notat": "FlyEasy, første kolli (23 kg) internasjonalt: EUR 30 per vei til 24 t før, EUR 40 senere.",
+   "kilde": "https://www.croatiaairlines.com/ancillary-services/additional-baggage",
+   "sjekket": "2026-12-20",
+   "kildegrunnlag": "tall fra søkemotorens utdrag av selskapets side (siden blokkerer automatisk lesing)",
+   "original": {
+    "valuta": "EUR",
+    "fra": 30,
+    "til": 40,
+    "kurs": 10.7
+   }
+  },
+  {
+   "selskap": "airBaltic",
+   "matcher": [
+    "airBaltic"
+   ],
+   "fra": 267,
+   "typisk": null,
+   "til": null,
+   "valuta": "NOK",
+   "per": "person per vei",
+   "notat": "23 kg, fra EUR 24,99 per vei ved bestilling på airbaltic.com.",
+   "kilde": "https://www.airbaltic.com/en/before-you-fly/ticket-types",
+   "sjekket": "2026-12-20",
+   "kildegrunnlag": "tall fra søkemotorens utdrag av selskapets side (siden blokkerer automatisk lesing)",
+   "original": {
+    "valuta": "EUR",
+    "fra": 24.99,
+    "til": null,
+    "kurs": 10.7
+   }
+  },
+  {
+   "selskap": "Eurowings",
+   "matcher": [
+    "Eurowings"
+   ],
+   "fra": 193,
+   "typisk": null,
+   "til": null,
+   "valuta": "NOK",
+   "per": "person per vei",
+   "notat": "BASIC: 23 kg fra EUR 18 (avhenger av rute, bestilt på nett).",
+   "kilde": "https://www.eurowings.com/en/information/baggage/checked-baggage.html",
+   "sjekket": "2026-12-20",
+   "kildegrunnlag": "tall fra søkemotorens utdrag av selskapets side (siden blokkerer automatisk lesing)",
+   "original": {
+    "valuta": "EUR",
+    "fra": 18,
+    "til": null,
+    "kurs": 10.7
+   }
+  },
+  {
+   "selskap": "Iberia",
+   "matcher": [
+    "Iberia Airlines"
+   ],
+   "fra": 214,
+   "typisk": null,
+   "til": 867,
+   "valuta": "NOK",
+   "per": "person per vei",
+   "notat": "Første kolli 23 kg på nett, Europa: EUR 20–81 (flyplass EUR 45–110). Iberia sine land-sider viser ulike tak (81/95).",
+   "kilde": "https://www.iberia.com/es/baggage/additional-baggage/",
+   "sjekket": "2026-12-20",
+   "kildegrunnlag": "tall fra søkemotorens utdrag av selskapets side (siden blokkerer automatisk lesing)",
+   "original": {
+    "valuta": "EUR",
+    "fra": 20,
+    "til": 81,
+    "kurs": 10.7
+   }
+  },
+  {
+   "selskap": "Aer Lingus",
+   "matcher": [
+    "Aer Lingus"
+   ],
+   "fra": 300,
+   "typisk": null,
+   "til": 642,
+   "valuta": "NOK",
+   "per": "person per vei",
+   "notat": "Saver, 20 kg ved bestilling: EUR 28/45/60 for kort/middels/lang rute; flyplass EUR 38–70.",
+   "kilde": "https://www.aerlingus.com/prepare/bags/checked-baggage/",
+   "sjekket": "2026-12-20",
+   "kildegrunnlag": "tall fra søkemotorens utdrag av selskapets side (siden blokkerer automatisk lesing)",
+   "original": {
+    "valuta": "EUR",
+    "fra": 28,
+    "til": 60,
+    "kurs": 10.7
+   }
+  },
+  {
+   "selskap": "Transavia",
+   "matcher": [
+    "Transavia"
+   ],
+   "fra": 139,
+   "typisk": null,
+   "til": 835,
+   "valuta": "NOK",
+   "per": "person per vei",
+   "notat": "20 kg på nett: varierer mye med marked/rute (EUR 13–35 på partnersiden, EUR 27–78 for HV-flyvninger); per flyvning.",
+   "kilde": "https://www.transavia.com/help/en-eu/luggage/hold-luggage/fares-hold-luggage",
+   "sjekket": "2026-12-20",
+   "kildegrunnlag": "tall fra søkemotorens utdrag av selskapets side (siden blokkerer automatisk lesing)",
+   "original": {
+    "valuta": "EUR",
+    "fra": 13,
+    "til": 78,
+    "kurs": 10.7
+   }
+  },
+  {
+   "selskap": "Vueling",
+   "matcher": [
+    "Vueling"
+   ],
+   "fra": 193,
+   "typisk": null,
+   "til": 1059,
+   "valuta": "NOK",
+   "per": "person per vei",
+   "notat": "Vueling selger ikke 23 kg; 25 kg-kolli på nett EUR 18–99 per flyvning.",
+   "kilde": "https://www.vueling.com/en/vueling-services/supplementary-service-rates",
+   "sjekket": "2026-12-20",
+   "kildegrunnlag": "tall fra søkemotorens utdrag av selskapets side (siden blokkerer automatisk lesing)",
+   "original": {
+    "valuta": "EUR",
+    "fra": 18,
+    "til": 99,
+    "kurs": 10.7
+   }
+  },
+  {
+   "selskap": "Ryanair",
+   "matcher": [
+    "Ryanair"
+   ],
+   "fra": 230,
+   "typisk": null,
+   "til": 642,
+   "valuta": "NOK",
+   "per": "person per vei",
+   "notat": "20 kg-kolli på nett: EUR 21,49–59,99 per flyvning (rute og dato).",
+   "kilde": "https://www.ryanair.com/us/en/useful-info/help-centre/fees",
+   "sjekket": "2026-12-20",
+   "kildegrunnlag": "tall fra søkemotorens utdrag av selskapets side (siden blokkerer automatisk lesing)",
+   "original": {
+    "valuta": "EUR",
+    "fra": 21.49,
+    "til": 59.99,
+    "kurs": 10.7
+   }
+  },
+  {
+   "selskap": "easyJet",
+   "matcher": [
+    "easyJet"
+   ],
+   "fra": 121,
+   "typisk": null,
+   "til": null,
+   "valuta": "NOK",
+   "per": "person per vei",
+   "notat": "23 kg hold bag fra £9,49 på nett per flyvning (varierer med rute/tidspunkt); £40 ved bag drop.",
+   "kilde": "https://www.easyjet.com/en/terms-and-conditions/fees",
+   "sjekket": "2026-12-20",
+   "kildegrunnlag": "tall fra søkemotorens utdrag av selskapets side (siden blokkerer automatisk lesing)",
+   "original": {
+    "valuta": "GBP",
+    "fra": 9.49,
+    "til": null,
+    "kurs": 12.7917
+   }
+  },
+  {
+   "selskap": "Wizz Air",
+   "matcher": [
+    "Wizz Air",
+    "Wizz Air Malta"
+   ],
+   "fra": null,
+   "typisk": null,
+   "til": null,
+   "valuta": "NOK",
+   "per": "person per vei",
+   "notat": "Wizz Air publiserer ingen fast pris – avhenger av dato, sesong og kanal; vises bare i bestillingen.",
+   "kilde": "https://www.wizzair.com/en-gb/help-centre/booking-information-and-services/baggage/baggage-allowance/checked-in-baggage",
+   "sjekket": "2026-12-20",
+   "kildegrunnlag": "tall fra søkemotorens utdrag av selskapets side (siden blokkerer automatisk lesing)",
+   "original": {
+    "valuta": "EUR",
+    "fra": null,
+    "til": null,
+    "kurs": 10.7
+   }
+  },
+  {
+   "selskap": "Turkish",
+   "matcher": [
+    "Turkish"
+   ],
+   "fra": null,
+   "typisk": null,
+   "til": null,
+   "valuta": "NOK",
+   "per": "person per vei",
+   "notat": "Fant ingen publisert pris for første kolli i Europa (bare USD-satser for ekstra/overvekt); avhenger av rute.",
+   "kilde": "https://www.turkishairlines.com/en-int/any-questions/excess-baggage/",
+   "sjekket": "2026-12-20",
+   "kildegrunnlag": "tall fra søkemotorens utdrag av selskapets side (siden blokkerer automatisk lesing)",
+   "original": {
+    "valuta": "EUR",
+    "fra": null,
+    "til": null,
+    "kurs": 10.7
+   }
+  },
+  {
+   "selskap": "Icelandair",
+   "matcher": [
+    "Icelandair"
+   ],
+   "fra": null,
+   "typisk": null,
+   "til": null,
+   "valuta": "NOK",
+   "per": "person per vei",
+   "notat": "Economy Light: innsjekket bagasje «for purchase», men pris oppgis ikke på sidene.",
+   "kilde": "https://www.icelandair.com/support/baggage/allowance/",
+   "sjekket": "2026-12-20",
+   "kildegrunnlag": "tall fra søkemotorens utdrag av selskapets side (siden blokkerer automatisk lesing)",
+   "original": {
+    "valuta": "EUR",
+    "fra": null,
+    "til": null,
+    "kurs": 10.7
+   }
+  },
+  {
+   "selskap": "Aegean",
+   "matcher": [
+    "Aegean"
+   ],
+   "fra": null,
+   "typisk": null,
+   "til": null,
+   "valuta": "NOK",
+   "per": "person per vei",
+   "notat": "Aegean sin nåværende side gir ingen tall (avhenger av billett, rute og dato); eldre, udaterte tabeller viser EUR 20–30 forhåndsbetalt.",
+   "kilde": "https://en.aegeanair.com/travel-info/travelling-with-aegean/baggage/add-baggage/",
+   "sjekket": "2026-12-20",
+   "kildegrunnlag": "tall fra søkemotorens utdrag av selskapets side (siden blokkerer automatisk lesing)",
+   "original": {
+    "valuta": "EUR",
+    "fra": null,
+    "til": null,
+    "kurs": 10.7
+   }
+  },
+  {
+   "selskap": "Air Serbia",
+   "matcher": [
+    "Air Serbia"
+   ],
+   "fra": null,
+   "typisk": null,
+   "til": null,
+   "valuta": "NOK",
+   "per": "person per vei",
+   "notat": "Prislisten (PDF fra 17.04.2026) kunne ikke leses entydig per rute/billettype.",
+   "kilde": "https://www.airserbia.com/Documents/Baggage%20prices%20from%2017APR26-memo.pdf",
+   "sjekket": "2026-12-20",
+   "kildegrunnlag": "tall fra søkemotorens utdrag av selskapets side (siden blokkerer automatisk lesing)",
+   "original": {
+    "valuta": "EUR",
+    "fra": null,
+    "til": null,
+    "kurs": 10.7
+   }
+  },
+  {
+   "selskap": "Pegasus",
+   "matcher": [
+    "Pegasus"
+   ],
+   "fra": null,
+   "typisk": null,
+   "til": null,
+   "valuta": "NOK",
+   "per": "person per vei",
+   "notat": "Pristabellen per land og tid før avreise kunne ikke leses entydig; avhenger av rute.",
+   "kilde": "https://www.flypgs.com/en/travel-services/flight-services/additional-baggage",
+   "sjekket": "2026-12-20",
+   "kildegrunnlag": "tall fra søkemotorens utdrag av selskapets side (siden blokkerer automatisk lesing)",
+   "original": {
+    "valuta": "EUR",
+    "fra": null,
+    "til": null,
+    "kurs": 10.7
+   }
+  },
+  {
+   "selskap": "Smartwings",
+   "matcher": [
+    "Smartwings"
+   ],
+   "fra": null,
+   "typisk": null,
+   "til": null,
+   "valuta": "NOK",
+   "per": "person per vei",
+   "notat": "Ikke sjekket (få ruter i datasettet).",
+   "kilde": null,
+   "sjekket": null,
+   "kildegrunnlag": null,
+   "original": {
+    "valuta": "EUR",
+    "fra": null,
+    "til": null,
+    "kurs": 10.7
+   }
+  },
+  {
+   "selskap": "Ethiopian Airlines",
+   "matcher": [
+    "Ethiopian Airlines"
+   ],
+   "fra": null,
+   "typisk": null,
+   "til": null,
+   "valuta": "NOK",
+   "per": "person per vei",
+   "notat": "Ikke sjekket (få ruter; Europa-strekninger med Ethiopian har ofte bagasje inkludert, men ikke bekreftet).",
+   "kilde": null,
+   "sjekket": null,
+   "kildegrunnlag": null,
+   "original": {
+    "valuta": "EUR",
+    "fra": null,
+    "til": null,
+    "kurs": 10.7
+   }
+  },
+  {
+   "selskap": "Jet2",
+   "matcher": [
+    "Jet2"
+   ],
+   "fra": null,
+   "typisk": null,
+   "til": null,
+   "valuta": "NOK",
+   "per": "person per vei",
+   "notat": "Ikke sjekket (bare 1 rute i datasettet).",
+   "kilde": null,
+   "sjekket": null,
+   "kildegrunnlag": null,
+   "original": {
+    "valuta": "EUR",
+    "fra": null,
+    "til": null,
+    "kurs": 10.7
+   }
+  }
+ ]
+}

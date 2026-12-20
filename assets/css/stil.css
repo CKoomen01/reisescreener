@@ -512,3 +512,61 @@ body.eksempel .topp-status::before { content: ""; display: inline-block; width: 
 .post-rabatt .post-regn a, .rabatt-info a { color: var(--aksent); }
 .rabatt-info { margin-top: 8px; padding-left: 18px; list-style: disc; display: grid; gap: 6px; font-size: 13px; color: var(--blekk-2); }
 .post-ung .post-sum { font: 500 13px/1 var(--sans); color: var(--graa); }
+
+/* ---------- Liste/kart, delt liste, bagasje, fersk pris ---------- */
+.res-valg { display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px 28px; }
+.visning { display: flex; border: 1px solid var(--blekk); }
+.visning button { background: none; border: 0; padding: 6px 14px; font-size: 14px; font-weight: 500; }
+.visning button + button { border-left: 1px solid var(--blekk); }
+.visning button[aria-pressed="true"] { background: var(--blekk); color: var(--hvit); }
+.visning button:not([aria-pressed="true"]):hover { background: var(--hvit); }
+
+.del-liste { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin: calc(clamp(24px, 4vw, 44px) * -0.5) 0 clamp(24px, 4vw, 40px); padding: 12px 0; border-top: 1px solid var(--linje); border-bottom: 1px solid var(--linje); font-size: 14px; color: var(--blekk-2); }
+.del-liste p { margin-right: auto; }
+.liste-lenke { width: min(100%, 360px); padding: 7px 10px; border: 1px solid var(--linje); background: var(--hvit); font: 400 13px/1.2 var(--sans); color: var(--blekk-2); }
+
+.kart { height: min(72vh, 760px); min-height: 420px; background: #f2f2ee; border-top: 3px solid var(--blekk); }
+.kart.leaflet-container { font: 400 13px/1.4 var(--sans); }
+.kart .leaflet-control-attribution { font-size: 10.5px; background: rgba(245, 245, 242, .85); color: var(--graa); }
+.kart .leaflet-control-attribution a { color: var(--blekk-2); }
+.kart .leaflet-bar { border: 1px solid var(--blekk); border-radius: 0; box-shadow: none; }
+.kart .leaflet-bar a { border-radius: 0 !important; color: var(--blekk); }
+.kart .leaflet-tile-pane { filter: grayscale(1) contrast(.82) brightness(1.08); }
+.kart-feil { padding: 48px 24px; color: var(--graa); }
+.kart-merke { background: none; border: 0; }
+.kart-etikett {
+  position: absolute; left: 0; top: 0; transform: translate(-50%, -100%) translateY(-6px);
+  display: inline-flex; align-items: baseline; gap: 6px; white-space: nowrap; width: max-content;
+  padding: 3px 7px 4px; background: var(--hvit); color: var(--blekk); border: 1px solid var(--blekk);
+  font: 700 13px/1 var(--serif); font-variant-numeric: lining-nums tabular-nums; cursor: pointer;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, .08);
+}
+.kart-etikett::after {
+  content: ""; position: absolute; left: 50%; bottom: -6px; width: 1px; height: 6px; background: var(--blekk);
+}
+.kart-etikett small { font: 500 10px/1 var(--sans); color: var(--graa); margin-right: 2px; }
+.kart-navn { display: none; font: 600 11.5px/1 var(--sans); letter-spacing: .02em; }
+.kart-etikett.topp { background: var(--aksent); border-color: var(--aksent); color: var(--hvit); }
+.kart-etikett.topp small { color: rgba(255, 255, 255, .75); }
+.kart-etikett.topp::after { background: var(--aksent); }
+.kart-etikett.uten { font: 500 11px/1 var(--sans); color: var(--graa); border-color: var(--graa-2); padding: 2px 5px; }
+.kart-etikett.uten::after { background: var(--graa-2); }
+.leaflet-marker-icon:hover .kart-etikett, .leaflet-marker-icon:focus .kart-etikett { background: var(--blekk); color: var(--hvit); border-color: var(--blekk); z-index: 2; }
+.leaflet-marker-icon:hover .kart-navn, .leaflet-marker-icon:focus .kart-navn { display: inline; }
+.leaflet-marker-icon:focus { outline: none; }
+.leaflet-marker-icon:focus-visible .kart-etikett { outline: 2px solid var(--aksent); outline-offset: 2px; }
+
+.merke-stopp { background: var(--linje-2); color: var(--blekk-2); }
+.fersk { margin-top: 6px; font-size: 12.5px; color: var(--graa); }
+.fersk-ok { padding: 8px 10px; margin: 8px -10px 0; background: var(--aksent-lys); color: var(--blekk); font-size: 13px; }
+.fersk-ok strong { color: var(--aksent); }
+.fersk-ok a { color: var(--aksent); }
+.post-bagasje .post-regn a { color: var(--aksent); }
+.natt-regn { color: var(--blekk-2); }
+
+@media (max-width: 760px) {
+  .res-valg { width: 100%; justify-content: space-between; }
+  .kart { height: 68svh; min-height: 360px; margin: 0 calc(var(--kant) * -1); }
+  .kart-etikett { font-size: 12px; padding: 3px 6px; }
+  .del-liste { margin-top: 0; }
+}

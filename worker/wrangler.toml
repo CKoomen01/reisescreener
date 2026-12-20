@@ -1,0 +1,17 @@
+name = "reisescreener-api"
+main = "src/index.js"
+compatibility_date = "2026-10-01"
+
+# Felles lagret liste (GET/PUT /liste/:id)
+[[kv_namespaces]]
+binding = "LISTER"
+id = "df546cdda56d417cbe1f2ae76797aded"
+
+# Rate-limit per IP: 30 kall per minutt (Cloudflare sin innebygde, gratis)
+[[ratelimits]]
+name = "BEGRENS"
+namespace_id = "2611"
+
+  [ratelimits.simple]
+  limit = 30
+  period = 60

@@ -55,6 +55,9 @@
      "url": "https://www.tripadvisor.com/Search?q=Lisboa+Casa",
      "prices": {
       "2027-07": 890
+     },
+     "pricesWeekday": {
+      "2027-07": 730
      }
     },
     {
@@ -65,6 +68,9 @@
      "url": "https://www.tripadvisor.com/Search?q=Hotel+Centro+Lisboa",
      "prices": {
       "2027-03": 590
+     },
+     "pricesWeekday": {
+      "2027-03": 484
      }
     },
     {
@@ -75,6 +81,9 @@
      "url": "https://www.tripadvisor.com/Search?q=Lisboa+Residence",
      "prices": {
       "2027-08": 2090
+     },
+     "pricesWeekday": {
+      "2027-08": 1714
      }
     },
     {
@@ -85,6 +94,9 @@
      "url": "https://www.tripadvisor.com/Search?q=Harbour+Inn+Lisboa",
      "prices": {
       "2027-09": 790
+     },
+     "pricesWeekday": {
+      "2027-09": 648
      }
     },
     {
@@ -95,6 +107,9 @@
      "url": "https://www.tripadvisor.com/Search?q=Lisboa+Grand",
      "prices": {
       "2027-02": 2520
+     },
+     "pricesWeekday": {
+      "2027-02": 2066
      }
     },
     {
@@ -105,6 +120,9 @@
      "url": "https://www.tripadvisor.com/Search?q=Studio+Lisboa",
      "prices": {
       "2027-02": 1290
+     },
+     "pricesWeekday": {
+      "2027-02": 1058
      }
     },
     {
@@ -115,6 +133,9 @@
      "url": "https://www.tripadvisor.com/Search?q=Lisboa+Garden+Rooms",
      "prices": {
       "2027-08": 2120
+     },
+     "pricesWeekday": {
+      "2027-08": 1738
      }
     },
     {
@@ -125,6 +146,9 @@
      "url": "https://www.tripadvisor.com/Search?q=Old+Town+Suites+Lisboa",
      "prices": {
       "2027-03": 2120
+     },
+     "pricesWeekday": {
+      "2027-03": 1738
      }
     }
    ],
@@ -143,6 +167,48 @@
      "median": 1350,
      "min": 1010,
      "n": 11
+    }
+   },
+   "monthsWeekday": {
+    "2026-12": {
+     "budsjett": 508,
+     "middels": 820,
+     "hoy": 1287
+    },
+    "2027-01": {
+     "budsjett": 508,
+     "middels": 795,
+     "hoy": 1148
+    },
+    "2027-04": {
+     "budsjett": 599,
+     "middels": 828,
+     "hoy": 1435
+    },
+    "2027-05": {
+     "budsjett": 549,
+     "middels": 828,
+     "hoy": 1214
+    },
+    "2027-08": {
+     "budsjett": 533,
+     "middels": 845,
+     "hoy": 1238
+    },
+    "2027-09": {
+     "budsjett": 599,
+     "middels": 861,
+     "hoy": 1279
+    },
+    "2027-10": {
+     "budsjett": 656,
+     "middels": 812,
+     "hoy": 1328
+    },
+    "2027-11": {
+     "budsjett": 500,
+     "middels": 746,
+     "hoy": 1115
     }
    }
   },
@@ -198,6 +264,9 @@
      "url": "https://www.tripadvisor.com/Search?q=Barcelona+Casa",
      "prices": {
       "2027-03": 1240
+     },
+     "pricesWeekday": {
+      "2027-03": 1017
      }
     },
     {
@@ -208,6 +277,9 @@
      "url": "https://www.tripadvisor.com/Search?q=Hotel+Centro+Barcelona",
      "prices": {
       "2027-11": 1650
+     },
+     "pricesWeekday": {
+      "2027-11": 1353
      }
     },
     {
@@ -218,6 +290,9 @@
      "url": "https://www.tripadvisor.com/Search?q=Barcelona+Residence",
      "prices": {
       "2027-08": 1100
+     },
+     "pricesWeekday": {
+      "2027-08": 902
      }
     },
     {
@@ -228,6 +303,9 @@
      "url": "https://www.tripadvisor.com/Search?q=Harbour+Inn+Barcelona",
      "prices": {
       "2027-08": 1200
+     },
+     "pricesWeekday": {
+      "2027-08": 984
      }
     },
     {
@@ -238,6 +316,9 @@
      "url": "https://www.tripadvisor.com/Search?q=Barcelona+Grand",
      "prices": {
       "2027-06": 1240
+     },
+     "pricesWeekday": {
+      "2027-06": 1017
      }
     },
     {
@@ -248,6 +329,9 @@
      "url": "https://www.tripadvisor.com/Search?q=Studio+Barcelona",
      "prices": {
       "2027-04": 1870
+     },
+     "pricesWeekday": {
+      "2027-04": 1533
      }
     },
     {
@@ -258,6 +342,9 @@
      "url": "https://www.tripadvisor.com/Search?q=Barcelona+Garden+Rooms",
      "prices": {
       "2027-10": 4200
+     },
+     "pricesWeekday": {
+      "2027-10": 3444
      }
     },
     {
@@ -268,6 +355,9 @@
      "url": "https://www.tripadvisor.com/Search?q=Old+Town+Suites+Barcelona",
      "prices": {
       "2027-06": 1550
+     },
+     "pricesWeekday": {
+      "2027-06": 1271
      }
     }
    ],
@@ -286,6 +376,48 @@
      "median": 1950,
      "min": 1460,
      "n": 12
+    }
+   },
+   "monthsWeekday": {
+    "2027-01": {
+     "budsjett": 615,
+     "middels": 1058,
+     "hoy": 1394
+    },
+    "2027-03": {
+     "budsjett": 836,
+     "middels": 1017,
+     "hoy": 1697
+    },
+    "2027-04": {
+     "budsjett": 804,
+     "middels": 1271,
+     "hoy": 1853
+    },
+    "2027-05": {
+     "budsjett": 935,
+     "middels": 1222,
+     "hoy": 1804
+    },
+    "2027-06": {
+     "budsjett": 795,
+     "middels": 1312,
+     "hoy": 1755
+    },
+    "2027-07": {
+     "budsjett": 812,
+     "middels": 1164,
+     "hoy": 1648
+    },
+    "2027-08": {
+     "budsjett": 828,
+     "middels": 1041,
+     "hoy": 1837
+    },
+    "2027-10": {
+     "budsjett": 935,
+     "middels": 1279,
+     "hoy": 1870
     }
    }
   },
@@ -346,6 +478,9 @@
      "url": "https://www.tripadvisor.com/Search?q=Roma+Casa",
      "prices": {
       "2027-03": 1090
+     },
+     "pricesWeekday": {
+      "2027-03": 894
      }
     },
     {
@@ -356,6 +491,9 @@
      "url": "https://www.tripadvisor.com/Search?q=Hotel+Centro+Roma",
      "prices": {
       "2027-01": 780
+     },
+     "pricesWeekday": {
+      "2027-01": 640
      }
     },
     {
@@ -366,6 +504,9 @@
      "url": "https://www.tripadvisor.com/Search?q=Roma+Residence",
      "prices": {
       "2027-01": 1100
+     },
+     "pricesWeekday": {
+      "2027-01": 902
      }
     },
     {
@@ -376,6 +517,9 @@
      "url": "https://www.tripadvisor.com/Search?q=Harbour+Inn+Roma",
      "prices": {
       "2027-04": 1530
+     },
+     "pricesWeekday": {
+      "2027-04": 1255
      }
     },
     {
@@ -386,6 +530,9 @@
      "url": "https://www.tripadvisor.com/Search?q=Roma+Grand",
      "prices": {
       "2027-03": 720
+     },
+     "pricesWeekday": {
+      "2027-03": 590
      }
     },
     {
@@ -396,6 +543,9 @@
      "url": "https://www.tripadvisor.com/Search?q=Studio+Roma",
      "prices": {
       "2027-09": 1410
+     },
+     "pricesWeekday": {
+      "2027-09": 1156
      }
     },
     {
@@ -406,6 +556,9 @@
      "url": "https://www.tripadvisor.com/Search?q=Roma+Garden+Rooms",
      "prices": {
       "2027-03": 1200
+     },
+     "pricesWeekday": {
+      "2027-03": 984
      }
     },
     {
@@ -416,6 +569,9 @@
      "url": "https://www.tripadvisor.com/Search?q=Old+Town+Suites+Roma",
      "prices": {
       "2027-11": 1040
+     },
+     "pricesWeekday": {
+      "2027-11": 853
      }
     }
    ],
@@ -434,6 +590,53 @@
      "median": 1800,
      "min": 1350,
      "n": 7
+    }
+   },
+   "monthsWeekday": {
+    "2026-12": {
+     "budsjett": 730,
+     "middels": 1107,
+     "hoy": 1599
+    },
+    "2027-02": {
+     "budsjett": 607,
+     "middels": 951,
+     "hoy": 1255
+    },
+    "2027-03": {
+     "budsjett": 754,
+     "middels": 1123,
+     "hoy": 1566
+    },
+    "2027-04": {
+     "budsjett": 787,
+     "middels": 1263,
+     "hoy": 1681
+    },
+    "2027-05": {
+     "budsjett": 771,
+     "middels": 1099,
+     "hoy": 1722
+    },
+    "2027-07": {
+     "budsjett": 607,
+     "middels": 918,
+     "hoy": 1271
+    },
+    "2027-08": {
+     "budsjett": 664,
+     "middels": 877,
+     "hoy": 1435
+    },
+    "2027-09": {
+     "budsjett": 722,
+     "middels": 1263,
+     "hoy": 1927
+    },
+    "2027-10": {
+     "budsjett": 795,
+     "middels": 1189,
+     "hoy": 1599
     }
    }
   },

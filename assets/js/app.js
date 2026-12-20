@@ -1,12 +1,15 @@
 // Reisescreener – tilstand, URL og hendelser.
 
-import { lastAlt } from "./data.js";
-import { HELG, HOTELLNIVAA, vurderSted, sorter, regnPakke, aaret, maanederISok, tolvMnd, egneDatoer, FLYPLASSER } from "./pakke.js";
+import { lastAlt, workerUrl } from "./data.js";
+import { HELG, HOTELLNIVAA, vurderSted, sorter, regnPakke, aaret, maanederISok, tolvMnd, egneDatoer, FLYPLASSER, medFerskFly } from "./pakke.js";
+import { visKart } from "./kart.js";
 import { forside, kort, detalj, statusTekst, bunnStatus, tomtilstand, kreditering } from "./visning.js";
 import { mndKort, delMnd, tall, isoDato } from "./format.js";
 
 const REGIONER = ["Norden", "Britiske øyer", "Vest-Europa", "Sentral-Europa", "Øst-Europa", "Iberia", "Italia og Malta", "Hellas og Kypros", "Balkan og Tyrkia", "Atlanterhavsøyene"];
 const LAGRET_NOKKEL = "reisescreener-lagret";
+const LISTE_NOKKEL = "reisescreener-liste";        // id for delt liste i Worker-KV
+const LISTE_SIST_NOKKEL = "reisescreener-liste-sist"; // sist synkede innhold (for sammenslåing)
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -25,7 +28,9 @@ const STANDARD = {
   reisende: 2, rom: 1, hotell: "middels", budsjett: null, direkte: false, sort: "pris", nivaa: "mid",
   opphold: false, // false = totalpris er fly + hotell
   ung: false,     // true = Under 26 / student (data/rabatter.json)
-
+  stopp2: false,  // true = ta med fly med 2 stopp
+  bagasje: false, // true = legg til innsjekket bagasje (data/bagasje.json)
+  vis: "liste",   // "liste" eller "kart"
 };
 
 let data = null;
@@ -33,7 +38,14 @@ let sok = { ...STANDARD };
 let aapen = null;      // id for stedet i detaljvisning
 let detaljMnd = null;  // valgt måned i detaljvisning
 let visLagret = false;
-let lagret = new Set(JSON.parse(localStorage.getItem(LAGRET_NOKKEL) || "[]"));
+let lagret = new Set(lesJson(LAGRET_NOKKEL, []));
+let WORKER = "";       // fra assets/js/config.js; tom = ingen Worker
+let listeId = null;    // delt liste (Worker-KV)
+const fersk = new Map(); // nøkkel → {status, svar}
+
+function lesJson(nokkel, std) {
+  try { return JSON.parse(localStorage.getItem(nokkel) || "null") ?? std; } catch { return std; }
+}
 
 // ---------- URL ----------
 
@@ -53,6 +65,9 @@ function tilUrl() {
   if (sok.hotell !== S.hotell) q.set("hotell", sok.hotell);
   if (sok.budsjett) q.set("maks", sok.budsjett);
   if (sok.direkte) q.set("direkte", "1");
+  if (sok.stopp2) q.set("stopp2", "1");
+  if (sok.bagasje) q.set("bagasje", "1");
+  if (sok.vis === "kart") q.set("vis", "kart");
   if (sok.sort !== S.sort) q.set("sort", sok.sort);
   if (sok.nivaa !== S.nivaa) q.set("opphold", sok.nivaa);
   if (visLagret) q.set("lagret", "1");
@@ -90,6 +105,9 @@ function fraUrl() {
     hotell: HOTELLNIVAA[q.get("hotell")] ? q.get("hotell") : fraStjerner(q.get("stj")),
     budsjett: q.get("maks") ? heltall("maks", 1000, 10000000, null) : null,
     direkte: q.get("direkte") === "1",
+    stopp2: q.get("stopp2") === "1",
+    bagasje: q.get("bagasje") === "1",
+    vis: q.get("vis") === "kart" ? "kart" : "liste",
     sort: ["pris", "vaer", "verdi"].includes(q.get("sort")) ? q.get("sort") : STANDARD.sort,
     nivaa: q.get("opphold") === "low" ? "low" : "mid",
   };
@@ -145,15 +163,20 @@ function visSkjema() {
   $("#ut-rom").value = sok.rom;
   if (document.activeElement !== $("#budsjett")) $("#budsjett").value = sok.budsjett ? tall(sok.budsjett) : "";
   $("#direkte").checked = sok.direkte;
+  $("#stopp2").checked = sok.stopp2;
+  $("#bagasje").checked = sok.bagasje;
   const sammendrag = [
     `${sok.reisende} ${sok.reisende === 1 ? "voksen" : "voksne"}`,
     `${sok.rom} rom`,
     `hotell ${HOTELLNIVAA[sok.hotell].navn.toLowerCase()}`,
     sok.budsjett ? `maks ${tall(sok.budsjett)} kr` : null,
     sok.direkte ? "direkte" : null,
+    sok.stopp2 ? "inntil 2 stopp" : null,
+    sok.bagasje ? "med bagasje" : null,
   ].filter(Boolean).join(" · ");
   $("#flere-sammendrag").textContent = sammendrag;
   $$(".sortering button").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.sort === sok.sort)));
+  $$(".visning button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.vis === sok.vis)));
   $("#knapp-lagret").setAttribute("aria-pressed", String(visLagret));
   $("#antall-lagret").textContent = lagret.size;
 }
@@ -232,6 +255,9 @@ function koblSkjema() {
   });
   $("#budsjett").addEventListener("blur", visSkjema);
   $("#direkte").addEventListener("change", (e) => { sok.direkte = e.target.checked; oppdater(); });
+  $("#stopp2").addEventListener("change", (e) => { sok.stopp2 = e.target.checked; oppdater(); });
+  $("#bagasje").addEventListener("change", (e) => { sok.bagasje = e.target.checked; oppdater(); });
+  $$(".visning button").forEach((b) => b.addEventListener("click", () => { sok.vis = b.dataset.vis; oppdater(); }));
 
   $$(".sortering button").forEach((b) => b.addEventListener("click", () => { sok.sort = b.dataset.sort; oppdater(); }));
   $("#knapp-lagret").addEventListener("click", () => {
@@ -263,7 +289,10 @@ function beregn() {
 
 function visResultater() {
   const liste = $("#liste");
+  visDelListe();
   if (!data.steder.length) {
+    $("#kart").hidden = true;
+    liste.hidden = false;
     $("#res-antall").innerHTML = "";
     liste.innerHTML = tomtilstand(
       "Prisene er ikke hentet ennå.",
@@ -277,10 +306,16 @@ function visResultater() {
   $("#res-antall").innerHTML = visLagret
     ? `<span class="tall">${n}</span> lagret`
     : `<span class="tall">${n}</span> ${n === 1 ? "reisemål" : "reisemål"}`;
+  const kartVis = sok.vis === "kart" && n > 0;
+  liste.hidden = kartVis;
+  $("#kart").hidden = !kartVis;
   if (!n) {
     liste.innerHTML = visLagret
-      ? tomtilstand("Ingen lagrede ennå.", "Trykk på hjertet på et reisemål for å legge det her. Listen ligger i denne nettleseren.")
+      ? tomtilstand("Ingen lagrede ennå.", `Trykk på hjertet på et reisemål for å legge det her. ${listeId ? "Listen deles med den som har lenken." : "Listen ligger i denne nettleseren."}`)
       : tomtilstand("Ingen treff.", "Prøv en annen periode, flere typer eller fjern budsjettet.");
+  } else if (kartVis) {
+    liste.innerHTML = "";
+    visKart($("#kart"), treff, aapne);
   } else {
     liste.innerHTML = treff.map((t, i) => kort(t, i + 1, lagret)).join("");
   }
@@ -321,10 +356,21 @@ function visDetalj() {
     const v = vurderSted(sted, { ...sok, typer: [], regioner: [], budsjett: null }, data);
     pakke = v?.pakke ?? aar.filter((p) => p.total != null).sort((a, b) => a.total - b.total)[0] ?? regnPakke(sted, maanederISok(sok)[0], sok, data);
   }
+  // Fersk flypris fra Worker for akkurat disse datoene
+  let ferskStatus = null;
+  const nokkel = ferskNokkel(sted, pakke);
+  if (nokkel) {
+    const f = fersk.get(nokkel);
+    if (!f) { hentFersk(nokkel, sted, pakke); ferskStatus = { status: "henter" }; }
+    else {
+      ferskStatus = f;
+      if (f.status === "ok") pakke = medFerskFly(sted, pakke, sok, data, f.svar);
+    }
+  }
   const innhold = $("#detalj-innhold");
   const varAapen = !boks.hidden;
   const rull = boks.scrollTop;
-  innhold.innerHTML = detalj(sted, pakke, aar, sok, data, lagret);
+  innhold.innerHTML = detalj(sted, pakke, aar, sok, data, lagret, ferskStatus);
   if (!varAapen) {
     boks.hidden = false;
     boks.scrollTop = 0;
@@ -361,7 +407,36 @@ function koblDetalj() {
   });
 }
 
+// ---------- Fersk flypris (Worker /fly) ----------
+
+function ferskNokkel(sted, pakke) {
+  if (!WORKER || !pakke?.fly || !pakke.ut || !pakke.hjem || !sted.airports?.[0]) return null;
+  return [pakke.fly.fra, sted.airports[0], pakke.ut, pakke.hjem, sok.stopp2 ? 2 : 1].join("|");
+}
+
+async function hentFersk(nokkel, sted, pakke) {
+  fersk.set(nokkel, { status: "henter" });
+  const [fra, til, ut, hjem, maks] = nokkel.split("|");
+  const q = new URLSearchParams({ fra, til, ut, hjem, maksStopp: maks });
+  const ctl = new AbortController();
+  const t = setTimeout(() => ctl.abort(), 8000);
+  let svar = null;
+  try {
+    const r = await fetch(`${WORKER}/fly?${q}`, { signal: ctl.signal });
+    svar = r.ok ? await r.json() : { error: `HTTP ${r.status}` };
+  } catch {
+    svar = { error: "tidsavbrudd" };
+  } finally {
+    clearTimeout(t);
+  }
+  const ok = svar && !svar.error && Number(svar.price) > 0;
+  fersk.set(nokkel, ok ? { status: "ok", svar: { ...svar, price: Number(svar.price) } } : { status: svar && !svar.error ? "ingen" : "feil" });
+  // Oppdater bare hvis samme pakke fortsatt vises
+  if (aapen === sted.id) visDetalj();
+}
+
 function aapne(id) {
+  for (const [k, v] of fersk) if (v.status === "feil") fersk.delete(k); // prøv igjen ved ny åpning
   aapen = id;
   detaljMnd = null;
   history.pushState({ fraListe: true }, "", tilUrl());
@@ -413,6 +488,122 @@ function veksleLagret(id) {
   if (lagret.has(id)) lagret.delete(id);
   else lagret.add(id);
   localStorage.setItem(LAGRET_NOKKEL, JSON.stringify([...lagret]));
+  if (listeId) {
+    clearTimeout(veksleLagret.t);
+    veksleLagret.t = setTimeout(() => sendListe(), 400);
+  }
+}
+
+// ---------- Delt liste (Worker /liste/:id) ----------
+
+const gyldigId = (id) => typeof id === "string" && /^[a-z0-9]{12,32}$/.test(id);
+
+function nyListeId() {
+  const tegn = "abcdefghijklmnopqrstuvwxyz0123456789";
+  const b = crypto.getRandomValues(new Uint8Array(20));
+  return [...b].map((x) => tegn[x % tegn.length]).join("");
+}
+
+const listeLenke = () => `${location.origin}${location.pathname}?liste=${listeId}`;
+
+async function listeKall(metode, ids) {
+  const ctl = new AbortController();
+  const t = setTimeout(() => ctl.abort(), 8000);
+  try {
+    const r = await fetch(`${WORKER}/liste/${listeId}`, {
+      method: metode,
+      signal: ctl.signal,
+      ...(metode === "PUT" ? { headers: { "content-type": "application/json" }, body: JSON.stringify({ ids }) } : {}),
+    });
+    if (metode === "GET" && r.status === 404) return { ids: [] };
+    if (!r.ok) return null;
+    return await r.json().catch(() => ({}));
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(t);
+  }
+}
+
+function settLagret(ids) {
+  lagret = new Set(ids);
+  localStorage.setItem(LAGRET_NOKKEL, JSON.stringify([...lagret]));
+}
+
+async function sendListe() {
+  const ids = [...lagret];
+  const svar = await listeKall("PUT", ids);
+  if (svar) localStorage.setItem(LISTE_SIST_NOKKEL, JSON.stringify(ids));
+  else melding("Fikk ikke lagret den delte listen. Prøver igjen ved neste endring.");
+  return !!svar;
+}
+
+// Treveis sammenslåing: fjernt − det som er fjernet her + det som er lagt til her siden sist.
+async function synkListe() {
+  if (!WORKER || !listeId) return;
+  const fjernt = await listeKall("GET");
+  if (!fjernt || !Array.isArray(fjernt.ids)) return;
+  const sist = new Set(lesJson(LISTE_SIST_NOKKEL, []));
+  const lagtTil = [...lagret].filter((id) => !sist.has(id));
+  const fjernet = new Set([...sist].filter((id) => !lagret.has(id)));
+  const ny = [...new Set([...fjernt.ids.filter((id) => !fjernet.has(id)), ...lagtTil])];
+  const endret = ny.length !== lagret.size || ny.some((id) => !lagret.has(id));
+  settLagret(ny);
+  const ulikFjernt = ny.length !== fjernt.ids.length || ny.some((id) => !fjernt.ids.includes(id));
+  if (ulikFjernt) await sendListe();
+  else localStorage.setItem(LISTE_SIST_NOKKEL, JSON.stringify(ny));
+  if (endret && data) oppdater();
+}
+
+async function delListe() {
+  if (!WORKER) return;
+  if (!listeId) {
+    listeId = nyListeId();
+    if (!(await sendListe())) {
+      listeId = null;
+      melding("Fikk ikke laget delt liste nå. Prøv igjen senere.");
+      return;
+    }
+    localStorage.setItem(LISTE_NOKKEL, listeId);
+    visDelListe();
+  }
+  const url = listeLenke();
+  if (navigator.share && matchMedia("(pointer: coarse)").matches) {
+    try { await navigator.share({ title: "Lagrede reisemål – Reisescreener", url }); return; } catch { /* avbrutt */ }
+  }
+  try {
+    await navigator.clipboard.writeText(url);
+    melding("Lenken til den delte listen er kopiert");
+  } catch {
+    $(".liste-lenke")?.select();
+    melding("Kopier lenken fra feltet");
+  }
+}
+
+function forlatListe() {
+  listeId = null;
+  localStorage.removeItem(LISTE_NOKKEL);
+  localStorage.removeItem(LISTE_SIST_NOKKEL);
+  const u = new URL(location.href);
+  if (u.searchParams.has("liste")) {
+    u.searchParams.delete("liste");
+    history.replaceState(history.state, "", u.pathname + u.search + u.hash);
+  }
+  melding("Listen er ikke delt lenger her. Hjertene ligger igjen i denne nettleseren.");
+  visDelListe();
+}
+
+function visDelListe() {
+  const boks = $("#del-liste");
+  if (!WORKER || !visLagret) { boks.hidden = true; return; }
+  boks.hidden = false;
+  boks.innerHTML = listeId
+    ? `<p>Delt liste: hjertene synkes med alle som har lenken.</p>
+       <input class="liste-lenke" type="text" readonly value="${listeLenke()}" aria-label="Lenke til delt liste" onfocus="this.select()">
+       <button type="button" class="del" data-del-liste>Kopier lenken</button>
+       <button type="button" class="lenkeknapp" data-forlat-liste>Slutt å dele her</button>`
+    : `<p>Listen ligger bare i denne nettleseren.</p>
+       <button type="button" class="del" data-del-liste>Del liste med Ema</button>`;
 }
 
 function oppdater() {
@@ -426,6 +617,8 @@ function koblFelles() {
   document.addEventListener("click", (e) => {
     const a = e.target.closest("[data-aapne]");
     if (a) { e.preventDefault(); aapne(a.dataset.aapne); return; }
+    if (e.target.closest("[data-del-liste]")) { delListe(); return; }
+    if (e.target.closest("[data-forlat-liste]")) { forlatListe(); return; }
     const h = e.target.closest("[data-lagre]");
     if (h) {
       e.preventDefault();
@@ -439,7 +632,14 @@ function koblFelles() {
   window.addEventListener("popstate", () => { fraUrl(); oppdater(); });
   window.addEventListener("hashchange", () => { fraUrl(); oppdater(); });
   window.addEventListener("storage", (e) => {
-    if (e.key === LAGRET_NOKKEL) { lagret = new Set(JSON.parse(e.newValue || "[]")); oppdater(); }
+    if (e.key === LAGRET_NOKKEL) {
+      try { lagret = new Set(JSON.parse(e.newValue || "[]")); } catch { lagret = new Set(); }
+      oppdater();
+    }
+  });
+  // Hent endringer i den delte listen når siden blir synlig igjen
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") synkListe();
   });
 }
 
@@ -449,12 +649,25 @@ async function start() {
   koblSkjema();
   koblDetalj();
   koblFelles();
-  data = await lastAlt();
+  const [d, w] = await Promise.all([lastAlt(), workerUrl()]);
+  data = d;
+  WORKER = /^https:\/\//.test(w) || /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(w) ? w : "";
+  const fraLenke = new URLSearchParams(location.search).get("liste");
+  if (gyldigId(fraLenke)) {
+    if (fraLenke !== localStorage.getItem(LISTE_NOKKEL)) localStorage.removeItem(LISTE_SIST_NOKKEL);
+    localStorage.setItem(LISTE_NOKKEL, fraLenke);
+  }
+  const lagretId = localStorage.getItem(LISTE_NOKKEL);
+  listeId = WORKER && gyldigId(lagretId) ? lagretId : null;
   $("#topp-status").textContent = data.eksempel ? "Eksempeldata" : statusTekst(data);
   $("#bunn-status").innerHTML = bunnStatus(data);
   if (data.eksempel) document.body.classList.add("eksempel");
   document.body.classList.remove("laster");
   oppdater();
+  if (listeId) {
+    if (fraLenke === listeId) { visLagret = true; oppdater(); }
+    synkListe();
+  }
 }
 
 start();

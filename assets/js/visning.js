@@ -14,26 +14,38 @@ const bilde = (sted, i = 0) => sted.images?.[i] ?? null;
 
 export function kreditering(b) {
   if (!b) return "";
-  return `Foto: <a href="${esc(b.source)}" target="_blank" rel="noopener">${esc(b.credit || "ukjent")}</a>, ${esc(b.license || "")}`;
+  const navn = String(b.credit ?? "").replace(/^\s*(foto|photo)\s*:\s*/i, "").trim() || "ukjent fotograf";
+  const lisens = String(b.license ?? "").trim();
+  const lenke = b.source ? `<a href="${esc(b.source)}" target="_blank" rel="noopener">${esc(navn)}</a>` : esc(navn);
+  return `Foto: ${lenke}${lisens ? ` · ${esc(lisens)}` : ""}`;
 }
 
 const FLYSTATUS = {
   "ingen-rute": "Ingen flyrute funnet (maks 1 stopp)",
   "ikke-direkte": "Ingen direktefly funnet",
+  "bare-2-stopp": "Bare fly med 2 stopp",
   hentes: "Flypris hentes snart",
 };
 const FLYSTATUS_FORKLARING = {
   "ingen-rute": "Søket fant ingen tur–retur med høyst 1 stopp fra valgte flyplasser for denne måneden og turlengden.",
   "ikke-direkte": "Det finnes fly med stopp. Slå av «Bare direktefly» under «Mer» for å se dem.",
+  "bare-2-stopp": "Det finnes bare fly med 2 stopp denne måneden. Slå på «Tillat 2 stopp» under «Mer» for å se dem.",
   hentes: "Ruten er ikke sjekket ennå for valgt måned og turlengde.",
 };
-const flyStatusTekst = (p) => FLYSTATUS[p.flyStatus] ?? FLYSTATUS.hentes;
+const flyStatusTekst = (p) => {
+  if (p.flyStatus === "ingen-rute" && p.maksStopp === 2) return "Ingen flyrute funnet (maks 2 stopp)";
+  return FLYSTATUS[p.flyStatus] ?? FLYSTATUS.hentes;
+};
+const flyStatusForklaring = (p) => {
+  if (p.flyStatus === "ingen-rute" && p.maksStopp === 2) return "Søket fant ingen tur–retur med høyst 2 stopp fra valgte flyplasser for denne måneden og turlengden.";
+  return FLYSTATUS_FORKLARING[p.flyStatus] ?? FLYSTATUS_FORKLARING.hentes;
+};
 
 function belop(p) {
   if (p.total == null) return p.fly
     ? `<span class="belop mangler">Pris kommer</span>`
     : `<span class="belop mangler status">${flyStatusTekst(p)}</span>`;
-  return `<span class="belop">${p.ca ? `<small>ca.</small>` : ""}${tall(p.total)}<span class="valuta">kr</span></span>${p.hotellMangler ? `<span class="uten-hotell">uten hotell</span>` : ""}${p.deler.rabatt > 0 ? `<span class="merke merke-rabatt">Ungdomsrabatt −${tall(p.deler.rabatt)}</span>` : ""}`;
+  return `<span class="belop">${p.ca ? `<small>ca.</small>` : ""}${tall(p.total)}<span class="valuta">kr</span></span>${p.hotellMangler ? `<span class="uten-hotell">uten hotell</span>` : ""}${p.bagasje && !p.bagasje.kjent ? `<span class="uten-hotell">bagasjepris ukjent</span>` : ""}${p.deler.rabatt > 0 ? `<span class="merke merke-rabatt">Ungdomsrabatt −${tall(p.deler.rabatt)}</span>` : ""}`;
 }
 
 const sumBelop = (liste) => (liste ?? []).reduce((s, r) => s + r.belop, 0);
@@ -49,7 +61,8 @@ function naarTekst(p, sok) {
 
 function fordeling(p) {
   // Med ungdomsrabatt vises fly og hotell etter rabatt, så delene summerer til totalen.
-  const fly = p.deler.fly - sumBelop(p.rabatt?.fly);
+  // Innsjekket bagasje regnes inn i fly-delen.
+  const fly = p.deler.fly + (p.deler.bagasje ?? 0) - sumBelop(p.rabatt?.fly);
   const hotell = p.deler.hotell == null ? null : p.deler.hotell - sumBelop(p.rabatt?.hotell);
   const opphold = p.deler.opphold;
   if (p.total == null) return "";
@@ -57,7 +70,7 @@ function fordeling(p) {
   const med = p.medOpphold;
   return `<div class="fordeling">
     <div class="fordeling-strek" aria-hidden="true"><i class="d-fly" style="width:${pst(fly)}%"></i><i class="d-hotell" style="width:${pst(hotell)}%"></i>${med ? `<i class="d-opphold" style="width:${pst(opphold)}%"></i>` : ""}</div>
-    <dl><div><dt>Fly</dt><dd>${tall(fly)}</dd></div><div><dt>Hotell</dt><dd>${hotell == null ? "mangler pris" : tall(hotell)}</dd></div>${med ? `<div><dt>Opphold</dt><dd>${tall(opphold)}</dd></div>` : ""}</dl>
+    <dl><div><dt>${p.deler.bagasje ? "Fly + bag." : "Fly"}</dt><dd>${tall(fly)}</dd></div><div><dt>Hotell</dt><dd>${hotell == null ? "mangler pris" : tall(hotell)}</dd></div>${med ? `<div><dt>Opphold</dt><dd>${tall(opphold)}</dd></div>` : ""}</dl>
   </div>`;
 }
 
@@ -101,7 +114,7 @@ export function kort(t, nr, lagret) {
         <p class="kort-linje">${esc(s.tagline ?? "")}</p>
         <p class="kort-pris">${belop(p)}</p>
         ${fordeling(p)}
-        <p class="kort-naar">${esc(naarTekst(p))}${p.sesong === 3 ? ` <span class="merke">Beste sesong</span>` : ""}</p>
+        <p class="kort-naar">${esc(naarTekst(p))}${p.fly?.stopp >= 2 ? ` <span class="merke merke-stopp">2 stopp</span>` : ""}${p.sesong === 3 ? ` <span class="merke">Beste sesong</span>` : ""}</p>
       </div>
     </a>
     <button type="button" class="hjerte${paa ? " paa" : ""}" data-lagre="${esc(s.id)}" aria-pressed="${paa}">${hjerte(paa)}</button>
@@ -110,9 +123,25 @@ export function kort(t, nr, lagret) {
 
 // ---------- Detalj ----------
 
-function flyLinje(p, sted, sok) {
+// Fersk pris fra Worker: fersk = {status: "henter"|"ok"|"feil"|"ingen"} (null = ingen Worker)
+function ferskLinje(p, sok, fersk) {
   const f = p.fly;
-  if (!f) return `<div class="post"><div class="post-hode"><h4>Fly</h4><span class="post-sum">–</span></div><p class="post-info">${flyStatusTekst(p)}.</p><p class="post-regn">${FLYSTATUS_FORKLARING[p.flyStatus] ?? FLYSTATUS_FORKLARING.hentes}</p></div>`;
+  if (f?.fersk) {
+    const diff = (f.pris - f.lagretPris) * sok.reisende;
+    const forskjell = diff === 0 ? "samme som lagret pris" : `${diff > 0 ? "+" : "−"}${kr(Math.abs(diff))} mot lagret pris (${kr(f.lagretPris)} per person)`;
+    const lenke = f.ferskUrl ? ` · <a href="${esc(f.ferskUrl)}" target="_blank" rel="noopener">se på ${esc(f.ferskKilde || "kilden")}</a>` : "";
+    return `<p class="fersk fersk-ok"><strong>Fersk pris nå: ${kr(f.pris)} per person</strong> (oppdatert nå) · ${forskjell}${lenke}</p>`;
+  }
+  if (!fersk) return "";
+  if (fersk.status === "henter") return `<p class="fersk">Henter fersk pris …</p>`;
+  if (fersk.status === "feil") return `<p class="fersk">Fikk ikke hentet fersk pris nå. Viser lagret pris.</p>`;
+  if (fersk.status === "ingen") return `<p class="fersk">Fant ingen fersk pris for disse datoene. Viser lagret pris.</p>`;
+  return "";
+}
+
+function flyLinje(p, sted, sok, fersk) {
+  const f = p.fly;
+  if (!f) return `<div class="post"><div class="post-hode"><h4>Fly</h4><span class="post-sum">–</span></div><p class="post-info">${flyStatusTekst(p)}.</p><p class="post-regn">${flyStatusForklaring(p)}</p></div>`;
   const stopp = f.stopp === 0 ? "direkte" : f.stopp == null ? "" : `${f.stopp} stopp`;
   const info = [f.selskap, stopp, varighet(f.minutter)].filter(Boolean).join(" · ");
   const alt = p.flyAlternativer.length
@@ -121,8 +150,27 @@ function flyLinje(p, sted, sok) {
   return `<div class="post">
     <div class="post-hode"><h4>Fly <span>${esc(f.fra)} – ${esc(sted.airports?.[0] ?? "")}</span></h4><span class="post-sum">${p.flyCa ? "ca. " : ""}${tall(p.deler.fly)}</span></div>
     <p class="post-info">${p.ut ? `${ukedag(p.ut)} ${periode(p.ut, p.hjem)}` : ""}${info ? ` · ${esc(info)}` : ""}</p>
-    <p class="post-regn">${sok.reisende} × ${kr(f.pris)} · <span class="alder">${alder(f.sjekket)}</span>${f.ca ? ` · pris fra ${mndLang(delMnd(f.mndBrukt).mnd)}` : ""}</p>
+    <p class="post-regn">${sok.reisende} × ${kr(f.pris)} · ${f.fersk ? `<span class="alder">fersk pris</span>` : `<span class="alder">${alder(f.sjekket)}</span>`}${f.ca ? ` · pris fra ${mndLang(delMnd(f.mndBrukt).mnd)}` : ""}</p>
+    ${ferskLinje(p, sok, fersk)}
     ${alt}
+  </div>`;
+}
+
+function bagasjeLinje(p, sok) {
+  const b = p.bagasje;
+  if (!b) return "";
+  if (!b.kjent) return `<div class="post post-bagasje">
+    <div class="post-hode"><h4>Innsjekket bagasje</h4><span class="post-sum mangler-pris">pris ukjent</span></div>
+    <p class="post-regn">Bagasjepris ukjent for ${esc(b.selskaper.join(" + ") || "selskapet")}. Ikke med i totalen.</p>
+  </div>`;
+  const hvem = b.kombinert
+    ? ` · ${b.alleKjent ? "høyeste av selskapene" : "eneste kjente av selskapene"}: ${esc(b.selskap)}`
+    : ` · ${esc(b.selskap)}`;
+  const kilde = b.kilde ? ` · <a href="${esc(b.kilde)}" target="_blank" rel="noopener">kilde</a>` : "";
+  return `<div class="post post-bagasje">
+    <div class="post-hode"><h4>Innsjekket bagasje</h4><span class="post-sum">${tall(b.belop)}</span></div>
+    <p class="post-regn">${b.brukte === "fra" ? "fra " : "typisk "}${kr(b.perVei)} × 2 veier × ${sok.reisende} pers.${hvem}${kilde}</p>
+    ${b.notat ? `<p class="post-regn">${esc(b.notat)}</p>` : ""}
   </div>`;
 }
 
@@ -149,9 +197,21 @@ function hotellLinje(p, sted, sok) {
   return `<div class="post">
     <div class="post-hode"><h4>Hotell <span>${esc(nivaaTekst)}</span></h4><span class="post-sum">${h.ca ? "ca. " : ""}${tall(p.deler.hotell)}</span></div>
     <p class="post-regn">${regn}</p>
+    ${nattSammensetning(h)}
     ${valgt}
     ${alt}
   </div>`;
+}
+
+// Hvordan nattprisen er satt sammen av helge- og hverdagspris.
+function nattSammensetning(h) {
+  const n = h.natt, v = n?.vekt;
+  if (!n || !v) return "";
+  const natt = (x) => `${x} ${x === 1 ? "natt" : "netter"}`;
+  if (!v.hverdag) return `<p class="post-regn natt-regn">Nattpris: helgepris (fre–lør)</p>`;
+  if (!v.helg) return `<p class="post-regn natt-regn">Nattpris: ${n.harHverdag ? "hverdagspris" : "helgepris (hverdagspris mangler)"}</p>`;
+  if (!n.harHverdag) return `<p class="post-regn natt-regn">Nattpris: helgepris for alle netter (hverdagspris mangler)</p>`;
+  return `<p class="post-regn natt-regn">Nattpris: ${natt(v.helg)} helg à ${kr(n.helg)} + ${natt(v.hverdag)} hverdag à ${kr(n.hverdag)}, snitt ${kr(n.pris)}</p>`;
 }
 
 function oppholdLinje(p, sok) {
@@ -253,7 +313,7 @@ function lenker(p, sted, sok) {
   return ut.length ? `<div class="ut-lenker">${ut.join("")}</div>` : "";
 }
 
-export function detalj(sted, p, aar, sok, data, lagret) {
+export function detalj(sted, p, aar, sok, data, lagret, fersk = null) {
   const bilder = sted.images ?? [];
   const b0 = bilder[0];
   const paa = lagret.has(sted.id);
@@ -289,7 +349,8 @@ export function detalj(sted, p, aar, sok, data, lagret) {
 
     <aside class="pakken" aria-label="Pakken">
       <p class="pakken-hode"><span>Pakken</span><span>${m} ${aarTall} · ${sok.reisende} ${sok.reisende === 1 ? "person" : "pers."} · ${sok.rom} rom · ${p.netter} netter</span></p>
-      ${flyLinje(p, sted, sok)}
+      ${flyLinje(p, sted, sok, fersk)}
+      ${bagasjeLinje(p, sok)}
       ${hotellLinje(p, sted, sok)}
       ${oppholdLinje(p, sok)}
       ${rabattBlokk(p, sok)}

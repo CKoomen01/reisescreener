@@ -11782,8 +11782,8 @@
       "price": 3140,
       "out": "2027-01-22",
       "back": "2027-01-24",
-      "stops": 1,
-      "airline": "Widerøe",
+      "stops": 2,
+      "airline": "SAS + Lufthansa + Aegean",
       "durationMin": 382,
       "checked": "2026-12-15"
      },
@@ -11791,8 +11791,8 @@
       "price": 3130,
       "out": "2027-01-02",
       "back": "2027-01-09",
-      "stops": 1,
-      "airline": "SAS",
+      "stops": 2,
+      "airline": "SAS + Lufthansa + Aegean",
       "durationMin": 382,
       "checked": "2026-12-19"
      }
@@ -11802,8 +11802,8 @@
       "price": 3630,
       "out": "2027-02-26",
       "back": "2027-02-28",
-      "stops": 1,
-      "airline": "Lufthansa",
+      "stops": 2,
+      "airline": "SAS + Lufthansa + Aegean",
       "durationMin": 382,
       "checked": "2026-12-20"
      },
@@ -11812,7 +11812,7 @@
       "out": "2027-02-06",
       "back": "2027-02-13",
       "stops": 2,
-      "airline": "Norwegian",
+      "airline": "SAS + Lufthansa + Aegean",
       "durationMin": 492,
       "checked": "2026-12-19"
      }
@@ -11822,8 +11822,8 @@
       "price": 2910,
       "out": "2027-03-26",
       "back": "2027-03-29",
-      "stops": 1,
-      "airline": "Norwegian",
+      "stops": 2,
+      "airline": "SAS + Lufthansa + Aegean",
       "durationMin": 382,
       "checked": "2026-12-20"
      },
@@ -11831,8 +11831,8 @@
       "price": 2850,
       "out": "2027-03-20",
       "back": "2027-03-27",
-      "stops": 1,
-      "airline": "Ryanair",
+      "stops": 2,
+      "airline": "SAS + Lufthansa + Aegean",
       "durationMin": 382,
       "checked": "2026-12-15"
      }
@@ -11842,8 +11842,8 @@
       "price": 3190,
       "out": "2027-04-02",
       "back": "2027-04-04",
-      "stops": 1,
-      "airline": "Norwegian",
+      "stops": 2,
+      "airline": "SAS + Lufthansa + Aegean",
       "durationMin": 382,
       "checked": "2026-12-18"
      },
@@ -11852,7 +11852,7 @@
       "out": "2027-04-17",
       "back": "2027-04-24",
       "stops": 2,
-      "airline": "Norwegian",
+      "airline": "SAS + Lufthansa + Aegean",
       "durationMin": 492,
       "checked": "2026-12-18"
      }
@@ -11863,7 +11863,7 @@
       "out": "2027-05-28",
       "back": "2027-05-30",
       "stops": 2,
-      "airline": "Ryanair",
+      "airline": "SAS + Lufthansa + Aegean",
       "durationMin": 492,
       "checked": "2026-12-20"
      },
@@ -11872,7 +11872,7 @@
       "out": "2027-05-01",
       "back": "2027-05-08",
       "stops": 2,
-      "airline": "SAS",
+      "airline": "SAS + Lufthansa + Aegean",
       "durationMin": 492,
       "checked": "2026-12-20"
      }
@@ -11882,8 +11882,8 @@
       "price": 4100,
       "out": "2027-06-18",
       "back": "2027-06-20",
-      "stops": 1,
-      "airline": "Norwegian",
+      "stops": 2,
+      "airline": "SAS + Lufthansa + Aegean",
       "durationMin": 382,
       "checked": "2026-12-18"
      },
@@ -11891,8 +11891,8 @@
       "price": 5560,
       "out": "2027-06-19",
       "back": "2027-06-26",
-      "stops": 1,
-      "airline": "SAS",
+      "stops": 2,
+      "airline": "SAS + Lufthansa + Aegean",
       "durationMin": 382,
       "checked": "2026-12-19"
      }
@@ -11902,8 +11902,8 @@
       "price": 5140,
       "out": "2027-07-02",
       "back": "2027-07-04",
-      "stops": 1,
-      "airline": "SAS",
+      "stops": 2,
+      "airline": "SAS + Lufthansa + Aegean",
       "durationMin": 382,
       "checked": "2026-12-20"
      },
@@ -11912,7 +11912,7 @@
       "out": "2027-07-10",
       "back": "2027-07-17",
       "stops": 2,
-      "airline": "Lufthansa",
+      "airline": "SAS + Lufthansa + Aegean",
       "durationMin": 492,
       "checked": "2026-12-17"
      }
@@ -11923,7 +11923,7 @@
       "out": "2027-08-13",
       "back": "2027-08-15",
       "stops": 2,
-      "airline": "Ryanair",
+      "airline": "SAS + Lufthansa + Aegean",
       "durationMin": 492,
       "checked": "2026-12-20"
      },
@@ -11931,8 +11931,8 @@
       "price": 4620,
       "out": "2027-08-21",
       "back": "2027-08-28",
-      "stops": 1,
-      "airline": "Wizz Air",
+      "stops": 2,
+      "airline": "SAS + Lufthansa + Aegean",
       "durationMin": 382,
       "checked": "2026-12-17"
      }
@@ -11943,7 +11943,7 @@
       "out": "2027-09-24",
       "back": "2027-09-26",
       "stops": 2,
-      "airline": "SAS",
+      "airline": "SAS + Lufthansa + Aegean",
       "durationMin": 492,
       "checked": "2026-12-20"
      },
@@ -11952,7 +11952,7 @@
       "out": "2027-09-18",
       "back": "2027-09-25",
       "stops": 2,
-      "airline": "Ryanair",
+      "airline": "SAS + Lufthansa + Aegean",
       "durationMin": 492,
       "checked": "2026-12-15"
      }
@@ -11962,8 +11962,8 @@
       "price": 3950,
       "out": "2027-10-08",
       "back": "2027-10-11",
-      "stops": 1,
-      "airline": "Wizz Air",
+      "stops": 2,
+      "airline": "SAS + Lufthansa + Aegean",
       "durationMin": 382,
       "checked": "2026-12-19"
      },
@@ -11971,8 +11971,8 @@
       "price": 5950,
       "out": "2027-10-02",
       "back": "2027-10-09",
-      "stops": 1,
-      "airline": "Widerøe",
+      "stops": 2,
+      "airline": "SAS + Lufthansa + Aegean",
       "durationMin": 382,
       "checked": "2026-12-19"
      }
@@ -11982,8 +11982,8 @@
       "price": 2940,
       "out": "2027-11-19",
       "back": "2027-11-21",
-      "stops": 1,
-      "airline": "Norwegian",
+      "stops": 2,
+      "airline": "SAS + Lufthansa + Aegean",
       "durationMin": 382,
       "checked": "2026-12-20"
      }

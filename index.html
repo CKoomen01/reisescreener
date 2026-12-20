@@ -150,6 +150,14 @@
             <input type="checkbox" id="direkte">
             <span>Bare direktefly</span>
           </label>
+          <label class="bryter">
+            <input type="checkbox" id="stopp2">
+            <span>Tillat 2 stopp</span>
+          </label>
+          <label class="bryter">
+            <input type="checkbox" id="bagasje">
+            <span>Innsjekket bagasje</span>
+          </label>
         </div>
       </details>
     </form>
@@ -157,20 +165,28 @@
     <section class="resultater" id="resultater" aria-live="polite">
       <header class="res-topp">
         <h2 class="res-antall" id="res-antall"></h2>
-        <div class="sortering" role="tablist" aria-label="Sorter">
-          <button type="button" data-sort="pris" role="tab">Billigst</button>
-          <button type="button" data-sort="vaer" role="tab">Best vær</button>
-          <button type="button" data-sort="verdi" role="tab">Best verdi</button>
+        <div class="res-valg">
+          <div class="sortering" role="tablist" aria-label="Sorter">
+            <button type="button" data-sort="pris" role="tab">Billigst</button>
+            <button type="button" data-sort="vaer" role="tab">Best vær</button>
+            <button type="button" data-sort="verdi" role="tab">Best verdi</button>
+          </div>
+          <div class="visning" role="group" aria-label="Vis som">
+            <button type="button" data-vis="liste">Liste</button>
+            <button type="button" data-vis="kart">Kart</button>
+          </div>
         </div>
       </header>
+      <div class="del-liste" id="del-liste" hidden></div>
       <ol class="liste" id="liste"></ol>
+      <div class="kart" id="kart" hidden aria-label="Kart over reisemålene med totalpris"></div>
     </section>
   </main>
 
   <footer class="bunn">
     <div class="bunn-kol">
       <h3>Slik regnes prisen</h3>
-      <p>Fly tur–retur per person × reisende, pluss nattprisen for et konkret hotell × netter × rom: det billigste med TripAdvisor-vurdering 4,0 eller bedre i valgt prisnivå som har pris for måneden. Prisnivå (budsjett, middels, høy) er tredjedeler av hotellene vi følger i byen, sortert etter hvor dyre de er i forhold til de andre samme måned. Mangler hotellet pris for måneden, brukes nivåets typiske pris, merket «ca.». Velger du «med opphold», kommer mat, lokaltransport og inngang per person per dag i tillegg. «ca.» betyr at prisen er lånt fra nærmeste måned eller en annen turlengde. Med «Under 26 / student» trekkes bare rabatter med fast sats som selskapet selv oppgir; egne ungdomspriser uten fast sats vises som lenke.</p>
+      <p>Fly tur–retur per person × reisende, pluss nattprisen for et konkret hotell × netter × rom: det billigste med TripAdvisor-vurdering 4,0 eller bedre i valgt prisnivå som har pris for måneden. Prisnivå (budsjett, middels, høy) er tredjedeler av hotellene vi følger i byen, sortert etter hvor dyre de er i forhold til de andre samme måned. Mangler hotellet pris for måneden, brukes nivåets typiske pris, merket «ca.». Hotellprisene er hentet for en helg (fre–søn) og for hverdager; nattprisen blandes etter hvor mange av nettene som er fredag og lørdag. Velger du «med opphold», kommer mat, lokaltransport og inngang per person per dag i tillegg. Med «Innsjekket bagasje» legges selskapets laveste oppgitte bagasjepris til, tur–retur per person. «ca.» betyr at prisen er lånt fra nærmeste måned eller en annen turlengde. Med «Under 26 / student» trekkes bare rabatter med fast sats som selskapet selv oppgir; egne ungdomspriser uten fast sats vises som lenke.</p>
     </div>
     <div class="bunn-kol">
       <h3>Kilder</h3>

@@ -14,9 +14,10 @@ async function hent(navn, mappe = MAPPE) {
 }
 
 export async function lastAlt() {
-  const [destinasjoner, fly, hotell, historikk, status, rabatter] = await Promise.all([
+  const [destinasjoner, fly, hotell, historikk, status, rabatter, bagasje] = await Promise.all([
     ...["destinasjoner", "fly", "hotell", "historikk", "status"].map((n) => hent(n)),
     hent("rabatter", "data/"), // rabattlista er lik for ekte data og eksempeldata
+    hent("bagasje").then((b) => b ?? (EKSEMPEL ? hent("bagasje", "data/") : null)), // bagasjepriser per selskap (kan mangle)
   ]);
   return {
     eksempel: EKSEMPEL,
@@ -26,5 +27,16 @@ export async function lastAlt() {
     historikk: historikk ?? null,
     status: status ?? null,
     rabatter: rabatter ?? null,
+    bagasje: bagasje?.selskaper ? bagasje : null,
   };
+}
+
+// Worker-adresse fra assets/js/config.js (kan mangle). Tom streng = ingen Worker.
+export async function workerUrl() {
+  try {
+    const m = await import("./config.js");
+    return String(m.WORKER_URL ?? "").trim().replace(/\/+$/, "");
+  } catch {
+    return "";
+  }
 }
