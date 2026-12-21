@@ -371,7 +371,8 @@ def main() -> int:
         "origins": alle_opphav,
         "routes": dict(sorted(ruter.items())),
         "lastChecked": dict(sorted(sist_sjekket.items())),
-        "targets": maal_naa if not avbrutt else sorted(set(gammel.get("targets") or [])),
+        # tidsgrense er normalt (rotasjonen tar resten); bare ved feilstopp beholdes forrige målliste
+        "targets": sorted(set(gammel.get("targets") or [])) if avbrutt and avbrutt.startswith("for mange feil") else maal_naa,
     }
     lagring.skriv_json("fly.json", ut, kompakt=True)
 
