@@ -3,34 +3,34 @@
   "fly": {
    "ok": true,
    "routes": 357,
-   "checked": 10147,
+   "checked": 8751,
    "errors": 0,
-   "calls": 1962,
-   "units": 180,
-   "twoStopCalls": 608,
-   "twoStopFound": 1120,
-   "minutes": 75.6,
+   "calls": 2035,
+   "units": 186,
+   "twoStopCalls": 637,
+   "twoStopFound": 1158,
+   "minutes": 75.1,
    "source": "Kiwi.com",
    "note": "tidsgrense nådd",
-   "at": "2026-12-21T00:26:44Z"
+   "at": "2026-12-21T04:58:11Z"
   },
   "hotell": {
    "ok": true,
    "cities": 93,
-   "checked": 1792,
-   "checkedWeekend": 422,
-   "checkedWeekday": 1370,
-   "cityMonthsWeekday": 715,
-   "noOffer": 202,
+   "checked": 1618,
+   "checkedWeekend": 528,
+   "checkedWeekday": 1090,
+   "cityMonthsWeekday": 921,
+   "noOffer": 275,
    "errors": 0,
-   "calls": 1994,
-   "minutes": 35.0,
+   "calls": 1893,
+   "minutes": 35.1,
    "fullRoundCalls": 13296,
    "missingCities": [],
    "missingReasons": {},
    "stopped": false,
    "timeUp": true,
-   "at": "2026-12-21T01:01:47Z"
+   "at": "2026-12-21T05:33:16Z"
   },
   "katalog": {
    "ok": true,
@@ -47,5 +47,5 @@
    "at": "2026-12-20T20:03:12Z"
   }
  },
- "updated": "2026-12-21T01:01:47Z"
+ "updated": "2026-12-21T05:33:16Z"
 }
