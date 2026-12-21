@@ -645,6 +645,8 @@ async function assistent(req, env) {
         filtre = j.filtre;
     } catch { /* ugyldig blokk – bare tekst */ }
   }
+  // modellen skriver av og til «(ID: lisboa)» i teksten – fjern det
+  svar = svar.replace(/\s*\((?:id|ID|Id)\s*:?\s*`?[a-z0-9_-]+`?\)/g, "").replace(/`([a-z0-9_-]+)`/g, "$1");
   return json(req, { svar, steder, filtre, modell }, 200, { "Cache-Control": "no-store" });
 }
 
