@@ -1,10 +1,12 @@
 // Reisescreener – tilstand, URL og hendelser.
 
-import { lastAlt, workerUrl } from "./data.js";
-import { HELG, HOTELLNIVAA, vurderSted, sorter, regnPakke, aaret, maanederISok, tolvMnd, egneDatoer, FLYPLASSER, medFerskFly } from "./pakke.js";
+import { lastAlt, workerUrl, hentApi } from "./data.js";
+import { HELG, HOTELLNIVAA, AARSTIDER, LENGDER, vurderSted, sorter, regnPakke, aaret, maanederISok, tolvMnd, egneDatoer, FLYPLASSER, medFerskFly, medKalenderFly, rundreiseAnslag, standardUt } from "./pakke.js";
 import { visKart } from "./kart.js";
-import { forside, kort, detalj, statusTekst, bunnStatus, tomtilstand, kreditering } from "./visning.js";
-import { mndKort, delMnd, tall, isoDato } from "./format.js";
+import { forside, kort, detalj, statusTekst, bunnStatus, tomtilstand, kreditering, gyldigeBilder } from "./visning.js";
+import { rundreiseKort } from "./tillegg.js";
+import { startAssistent } from "./assistent.js";
+import { mndKort, delMnd, tall, isoDato, leggTilDager, periode, ukedag } from "./format.js";
 
 const REGIONER = ["Norden", "Britiske øyer", "Vest-Europa", "Sentral-Europa", "Øst-Europa", "Iberia", "Italia og Malta", "Hellas og Kypros", "Balkan og Tyrkia", "Atlanterhavsøyene"];
 const LAGRET_NOKKEL = "reisescreener-lagret";
@@ -42,6 +44,13 @@ let lagret = new Set(lesJson(LAGRET_NOKKEL, []));
 let WORKER = "";       // fra assets/js/config.js; tom = ingen Worker
 let listeId = null;    // delt liste (Worker-KV)
 const fersk = new Map(); // nøkkel → {status, svar}
+let bildeNr = 0;         // valgt bilde i galleriet
+const kalender = new Map(); // «fra|til|lengde|maksStopp» → {status, uker, checked, source}
+let valgtUke = null;     // {nokkel, id} – uke valgt i priskalenderen
+let sisteKal = null;     // kalenderinfo for detaljvisningen som vises
+let kalObs = null;       // IntersectionObserver for lat henting
+const rrPris = new Map(); // rundreise-nøkkel → {status, svar}
+let sisteRundreiser = [];
 
 function lesJson(nokkel, std) {
   try { return JSON.parse(localStorage.getItem(nokkel) || "null") ?? std; } catch { return std; }
@@ -67,7 +76,7 @@ function tilUrl() {
   if (sok.direkte) q.set("direkte", "1");
   if (sok.stopp2) q.set("stopp2", "1");
   if (sok.bagasje) q.set("bagasje", "1");
-  if (sok.vis === "kart") q.set("vis", "kart");
+  if (sok.vis !== "liste") q.set("vis", sok.vis);
   if (sok.sort !== S.sort) q.set("sort", sok.sort);
   if (sok.nivaa !== S.nivaa) q.set("opphold", sok.nivaa);
   if (visLagret) q.set("lagret", "1");
@@ -107,7 +116,7 @@ function fraUrl() {
     direkte: q.get("direkte") === "1",
     stopp2: q.get("stopp2") === "1",
     bagasje: q.get("bagasje") === "1",
-    vis: q.get("vis") === "kart" ? "kart" : "liste",
+    vis: ["kart", "rundreiser"].includes(q.get("vis")) ? q.get("vis") : "liste",
     sort: ["pris", "vaer", "verdi"].includes(q.get("sort")) ? q.get("sort") : STANDARD.sort,
     nivaa: q.get("opphold") === "low" ? "low" : "mid",
   };
@@ -303,6 +312,14 @@ function visResultater() {
   }
   const treff = beregn();
   const n = treff.length;
+  $("#vis-rundreiser").hidden = !data.rundreiser.length;
+  const rundreiseVis = sok.vis === "rundreiser" && data.rundreiser.length && !visLagret;
+  $(".sortering").hidden = !!rundreiseVis;
+  if (rundreiseVis) {
+    visRundreiser();
+    visForside(treff);
+    return;
+  }
   $("#res-antall").innerHTML = visLagret
     ? `<span class="tall">${n}</span> lagret`
     : `<span class="tall">${n}</span> ${n === 1 ? "reisemål" : "reisemål"}`;
@@ -320,6 +337,36 @@ function visResultater() {
     liste.innerHTML = treff.map((t, i) => kort(t, i + 1, lagret)).join("");
   }
   visForside(treff);
+}
+
+// ---------- Rundreiser (lista) ----------
+
+// Måned for en rundreise: første måned i søket som er i rundreisens sesong, ellers neste sesongmåned.
+function rundreiseMnd(r) {
+  const ses = Array.isArray(r.sesong) ? r.sesong.map(Number).filter(Boolean) : [];
+  const iSok = maanederISok(sok);
+  if (!ses.length) return iSok[0];
+  return iSok.find((m) => ses.includes(delMnd(m).mnd))
+    ?? tolvMnd().slice(1).find((m) => ses.includes(delMnd(m).mnd))
+    ?? iSok[0];
+}
+
+function visRundreiser() {
+  const liste = $("#liste");
+  $("#kart").hidden = true;
+  liste.hidden = false;
+  const rader = data.rundreiser
+    .map((r) => {
+      const mnd = rundreiseMnd(r);
+      return { r, a: rundreiseAnslag(r, data, sok, standardUt(mnd)) };
+    })
+    .filter((x) => x.a.A && x.a.B)
+    .sort((x, y) => (x.a.utenFly || Infinity) - (y.a.utenFly || Infinity));
+  $("#res-antall").innerHTML = `<span class="tall">${rader.length}</span> ${rader.length === 1 ? "rundreise" : "rundreiser"}`;
+  liste.innerHTML = rader.length
+    ? `<li class="rr-intro"><p>Fly inn til ett sted og hjem fra et annet, med tog, buss eller båt mellom. Prisen her er hotell og transport for ${sok.reisende} ${sok.reisende === 1 ? "person" : "personer"}; flyprisen hentes når du åpner rundreisen og trykker «Finn pris».</p></li>`
+      + rader.map((x, i) => rundreiseKort(x, i + 1, sok).replace("data-rundreise=", `data-rr-mnd="${x.a.mnd}" data-rundreise=`)).join("")
+    : tomtilstand("Ingen rundreiser ennå.", "Rundreisene legges inn for hånd og kommer etter hvert.");
 }
 
 function visForside(treff) {
@@ -356,10 +403,21 @@ function visDetalj() {
     const v = vurderSted(sted, { ...sok, typer: [], regioner: [], budsjett: null }, data);
     pakke = v?.pakke ?? aar.filter((p) => p.total != null).sort((a, b) => a.total - b.total)[0] ?? regnPakke(sted, maanederISok(sok)[0], sok, data);
   }
+  // Priskalender (Worker /kalender): valgt uke erstatter månedens pakke
+  const kal = kalenderInfo(sted, pakke);
+  sisteKal = kal;
+  let kalPakke = null;
+  if (kal && valgtUke?.nokkel === kal.nokkel) {
+    const st = kalender.get(kal.nokkel);
+    const u = st?.uker?.find((x) => (x.week || x.out) === valgtUke.id);
+    if (u) kalPakke = medKalenderFly(sted, sok, data, kal.flyLengde, { ...u, fra: kal.fra, checked: st.checked, source: st.source });
+  }
   // Fersk flypris fra Worker for akkurat disse datoene
   let ferskStatus = null;
-  const nokkel = ferskNokkel(sted, pakke);
-  if (nokkel) {
+  const nokkel = kalPakke ? null : ferskNokkel(sted, pakke);
+  if (kalPakke) pakke = kalPakke;
+  const rundreiser = rundreiserFor(sted, pakke);
+  if (!kalPakke && nokkel) {
     const f = fersk.get(nokkel);
     if (!f) { hentFersk(nokkel, sted, pakke); ferskStatus = { status: "henter" }; }
     else {
@@ -370,7 +428,10 @@ function visDetalj() {
   const innhold = $("#detalj-innhold");
   const varAapen = !boks.hidden;
   const rull = boks.scrollTop;
-  innhold.innerHTML = detalj(sted, pakke, aar, sok, data, lagret, ferskStatus);
+  const bilder = gyldigeBilder(sted);
+  if (bildeNr >= bilder.length) bildeNr = 0;
+  innhold.innerHTML = detalj(sted, pakke, aar, sok, data, lagret, ferskStatus, { bildeNr, kalender: kal, rundreiser, workerPaa: !!WORKER });
+  observerKalender();
   if (!varAapen) {
     boks.hidden = false;
     boks.scrollTop = 0;
@@ -388,23 +449,173 @@ function koblDetalj() {
   boks.addEventListener("click", (e) => {
     if (e.target.closest("[data-lukk]")) return lukk();
     const mnd = e.target.closest("[data-mnd]");
-    if (mnd && !mnd.disabled) { detaljMnd = mnd.dataset.mnd; lagre(); visDetalj(); return; }
+    if (mnd && !mnd.disabled) { detaljMnd = mnd.dataset.mnd; valgtUke = null; lagre(); visDetalj(); return; }
+    const uke = e.target.closest("[data-uke]");
+    if (uke) { velgUke(uke); return; }
+    if (e.target.closest("[data-kalender-nullstill]")) { valgtUke = null; visDetalj(); return; }
+    if (e.target.closest("[data-kalender-igjen]")) { if (sisteKal) { kalender.delete(sisteKal.nokkel); hentKalender(sisteKal); } return; }
+    const rr = e.target.closest("[data-rr-pris]");
+    if (rr) { hentRundreise(rr.dataset.rrPris); return; }
+    const bla = e.target.closest("[data-bla]");
+    if (bla) { visBilde(bildeNr + Number(bla.dataset.bla)); return; }
     const niv = e.target.closest("[data-nivaa]");
     if (niv) { sok.nivaa = niv.dataset.nivaa; oppdater(); return; }
     if (e.target.closest("[data-medopphold]")) { sok.opphold = true; oppdater(); return; }
     const bilde = e.target.closest("[data-bilde]");
-    if (bilde) {
-      const sted = data.steder.find((s) => s.id === aapen);
-      const b = sted.images[Number(bilde.dataset.bilde)];
-      const img = $("#galleri-img");
-      img.src = b.url;
-      img.alt = b.alt || sted.name;
-      $("#galleri-kred").innerHTML = kreditering(b);
-      $$("[data-bilde]", boks).forEach((x) => x.setAttribute("aria-pressed", String(x === bilde)));
-      return;
-    }
+    if (bilde) { visBilde(Number(bilde.dataset.bilde)); return; }
     if (e.target.closest("[data-del]")) return del();
   });
+
+  // Sveip i galleriet (mobil)
+  let start = null;
+  boks.addEventListener("touchstart", (e) => {
+    const g = e.target.closest(".galleri-hoved");
+    start = g && e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null;
+  }, { passive: true });
+  boks.addEventListener("touchend", (e) => {
+    if (!start) return;
+    const t = e.changedTouches[0];
+    const dx = t.clientX - start.x, dy = t.clientY - start.y;
+    start = null;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.3) visBilde(bildeNr + (dx < 0 ? 1 : -1));
+  }, { passive: true });
+}
+
+// ---------- Bildegalleri ----------
+
+function visBilde(nr) {
+  const sted = aapen && data.steder.find((s) => s.id === aapen);
+  const bilder = sted ? gyldigeBilder(sted) : [];
+  if (bilder.length < 2) return;
+  bildeNr = ((nr % bilder.length) + bilder.length) % bilder.length;
+  const b = bilder[bildeNr];
+  const img = $("#galleri-img");
+  if (!img) return;
+  img.style.animation = "none";
+  void img.offsetWidth; // start toningen på nytt
+  img.style.animation = "";
+  img.src = b.url;
+  img.alt = b.alt || sted.name;
+  $("#galleri-kred").innerHTML = kreditering(b);
+  const teller = $("#galleri-teller");
+  if (teller) teller.textContent = `${bildeNr + 1} / ${bilder.length}`;
+  $$("#detalj [data-bilde]").forEach((x) => x.setAttribute("aria-pressed", String(Number(x.dataset.bilde) === bildeNr)));
+  // Last neste bilde i bakgrunnen, så blaingen går raskt
+  const neste = bilder[(bildeNr + 1) % bilder.length];
+  if (neste) new Image().src = neste.url;
+}
+
+// ---------- Priskalender (Worker /kalender) ----------
+
+const KAL_LENGDER = ["helg", "helg-tor", "helg-man", "uke"];
+
+function kalenderInfo(sted, p) {
+  if (!WORKER || !sted.airports?.[0]) return null;
+  const fra = p?.fly?.fra ?? sok.fra[0];
+  const flyLengde = KAL_LENGDER.includes(p?.flyLengde) ? p.flyLengde : sok.lengde === "helg" ? "helg" : "uke";
+  const maksStopp = sok.stopp2 ? 2 : 1;
+  const nokkel = [fra, sted.airports[0], flyLengde, maksStopp].join("|");
+  const st = kalender.get(nokkel);
+  return {
+    nokkel, fra, til: sted.airports[0], flyLengde, maksStopp,
+    status: st?.status ?? "venter", uker: st?.uker ?? [], checked: st?.checked ?? null, source: st?.source ?? null,
+    valgt: valgtUke?.nokkel === nokkel ? valgtUke.id : null,
+  };
+}
+
+const gyldigDato = (d) => (typeof d === "string" && /^\d{4}-\d{2}-\d{2}/.test(d) ? d.slice(0, 10) : null);
+
+function normUke(u) {
+  if (!u || typeof u !== "object") return null;
+  const out = gyldigDato(u.out ?? u.ut), back = gyldigDato(u.back ?? u.hjem);
+  const pris = Number(u.price ?? u.pris);
+  return {
+    week: typeof u.week === "string" ? u.week : typeof u.uke === "string" ? u.uke : null,
+    out, back,
+    price: pris > 0 && out && back ? Math.round(pris) : null,
+    stops: Number.isFinite(Number(u.stops)) && u.stops != null ? Number(u.stops) : null,
+    airline: typeof u.airline === "string" ? u.airline : "",
+    durationMin: Number(u.durationMin) > 0 ? Number(u.durationMin) : null,
+    url: typeof u.url === "string" ? u.url : null,
+  };
+}
+
+async function hentKalender(k) {
+  if (!k || kalender.get(k.nokkel)?.status === "henter") return;
+  kalender.set(k.nokkel, { status: "henter" });
+  const q = new URLSearchParams({ fra: k.fra, til: k.til, lengde: k.flyLengde, uker: "12", maksStopp: String(k.maksStopp) });
+  const r = await hentApi(`${WORKER}/kalender?${q}`, { timeout: 12000 });
+  const j = r.json;
+  const raa = Array.isArray(j?.weeks) ? j.weeks : Array.isArray(j?.uker) ? j.uker : null;
+  if (!r.ok || !raa) kalender.set(k.nokkel, { status: "feil" });
+  else {
+    const idag = isoDato(new Date());
+    const uker = raa.map(normUke).filter((u) => u && (u.week || u.out)).filter((u) => !u.out || u.out >= idag).slice(0, 12);
+    kalender.set(k.nokkel, { status: "ok", uker, checked: gyldigDato(j.checked), source: typeof j.source === "string" ? j.source : null });
+  }
+  if (aapen && sisteKal?.nokkel === k.nokkel) visDetalj();
+}
+
+function observerKalender() {
+  kalObs?.disconnect();
+  kalObs = null;
+  const el = $("#d-kalender");
+  if (!el || !sisteKal || sisteKal.status !== "venter") return;
+  const k = sisteKal;
+  if (!("IntersectionObserver" in window)) { hentKalender(k); return; }
+  kalObs = new IntersectionObserver((e) => {
+    if (!e.some((x) => x.isIntersecting)) return;
+    kalObs?.disconnect();
+    kalObs = null;
+    hentKalender(k);
+  }, { root: $("#detalj"), rootMargin: "300px 0px" });
+  kalObs.observe(el);
+}
+
+function velgUke(knapp) {
+  const nokkel = knapp.closest("[data-kalender]")?.dataset.kalender;
+  const id = knapp.dataset.uke;
+  if (!nokkel || !id) return;
+  valgtUke = valgtUke?.nokkel === nokkel && valgtUke.id === id ? null : { nokkel, id };
+  visDetalj();
+  if (!valgtUke) return;
+  const u = kalender.get(nokkel)?.uker?.find((x) => (x.week || x.out) === id);
+  if (u?.out) melding(`Pakken er regnet for ${ukedag(u.out)} ${periode(u.out, u.back)}`);
+  // På smal skjerm ligger pakken over kalenderen: vis totalen
+  if (matchMedia("(max-width: 760px)").matches) $("#detalj .pakken-total")?.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+
+// ---------- Rundreiser (Worker /rundreise) ----------
+
+function rundreiserFor(sted, p) {
+  const rr = (data.rundreiser ?? []).filter((r) => r.fra === sted.id || r.til === sted.id);
+  if (!rr.length) { sisteRundreiser = []; return []; }
+  const fra = p?.fly?.fra ?? sok.fra[0];
+  const grense = leggTilDager(isoDato(new Date()), 3);
+  const maks = sok.stopp2 ? 2 : 1;
+  sisteRundreiser = rr.map((r) => {
+    const ut = p?.ut && p.ut >= grense ? p.ut : standardUt(p?.mnd ?? maanederISok(sok)[0]);
+    const a = rundreiseAnslag(r, data, sok, ut);
+    if (!a.A || !a.B) return null;
+    const nokkel = [r.id, fra, r.inn, r.ut, a.ut, a.hjem, maks].join("|");
+    return { r, a, fra, nokkel, pris: rrPris.get(nokkel) };
+  }).filter(Boolean);
+  return sisteRundreiser;
+}
+
+async function hentRundreise(id) {
+  const x = sisteRundreiser.find((y) => y.r.id === id);
+  if (!x || !WORKER || rrPris.get(x.nokkel)?.status === "henter") return;
+  rrPris.set(x.nokkel, { status: "henter" });
+  visDetalj();
+  const [, fra, inn, ut, utDato, hjemDato, maks] = x.nokkel.split("|");
+  const q = new URLSearchParams({ fra, til: inn, hjemFra: ut, ut: utDato, hjem: hjemDato, maksStopp: maks });
+  const r = await hentApi(`${WORKER}/rundreise?${q}`, { timeout: 20000 });
+  const j = r.json;
+  const pris = Number(j?.price ?? j?.pris);
+  if (r.ok && j && !j.error && pris > 0) rrPris.set(x.nokkel, { status: "ok", svar: { ...j, price: pris } });
+  else rrPris.set(x.nokkel, { status: r.status === 404 ? "ingen" : "feil" });
+  if (aapen) visDetalj();
 }
 
 // ---------- Fersk flypris (Worker /fly) ----------
@@ -435,10 +646,14 @@ async function hentFersk(nokkel, sted, pakke) {
   if (aapen === sted.id) visDetalj();
 }
 
-function aapne(id) {
+function aapne(id, mnd = null) {
   for (const [k, v] of fersk) if (v.status === "feil") fersk.delete(k); // prøv igjen ved ny åpning
+  for (const [k, v] of kalender) if (v.status === "feil") kalender.delete(k);
+  for (const [k, v] of rrPris) if (v.status === "feil") rrPris.delete(k);
   aapen = id;
-  detaljMnd = null;
+  detaljMnd = mnd;
+  bildeNr = 0;
+  valgtUke = null;
   history.pushState({ fraListe: true }, "", tilUrl());
   visDetalj();
 }
@@ -616,7 +831,16 @@ function oppdater() {
 function koblFelles() {
   document.addEventListener("click", (e) => {
     const a = e.target.closest("[data-aapne]");
-    if (a) { e.preventDefault(); aapne(a.dataset.aapne); return; }
+    if (a) {
+      e.preventDefault();
+      aapne(a.dataset.aapne, a.dataset.rrMnd || null);
+      if (a.dataset.rundreise) {
+        // Detaljvisningen kan tegnes på nytt (fersk pris), så elementet hentes først når vi ruller
+        const id = CSS.escape(a.dataset.rundreise);
+        setTimeout(() => $(`#detalj [data-rr="${id}"]`)?.scrollIntoView({ block: "start" }), 40);
+      }
+      return;
+    }
     if (e.target.closest("[data-del-liste]")) { delListe(); return; }
     if (e.target.closest("[data-forlat-liste]")) { forlatListe(); return; }
     const h = e.target.closest("[data-lagre]");
@@ -628,6 +852,14 @@ function koblFelles() {
   });
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && aapen) lukk();
+    // Piltaster blar i galleriet når detaljvisningen er åpen (ikke i skjemafelt)
+    if ((e.key === "ArrowLeft" || e.key === "ArrowRight") && aapen && !e.altKey && !e.ctrlKey && !e.metaKey
+        && !e.target.closest?.("input, textarea, select, .assistent, .aarsgraf")) {
+      if (gyldigeBilder(data?.steder.find((s) => s.id === aapen) ?? {}).length > 1) {
+        e.preventDefault();
+        visBilde(bildeNr + (e.key === "ArrowRight" ? 1 : -1));
+      }
+    }
   });
   window.addEventListener("popstate", () => { fraUrl(); oppdater(); });
   window.addEventListener("hashchange", () => { fraUrl(); oppdater(); });
@@ -641,6 +873,85 @@ function koblFelles() {
   document.addEventListener("visibilitychange", () => {
     if (document.visibilityState === "visible") synkListe();
   });
+}
+
+// ---------- Reiseassistent ----------
+
+const TYPER = ["storby", "strand", "natur", "ski", "kultur"];
+
+function assistentKontekst() {
+  const treff = data.steder.length ? beregn().slice(0, 40) : [];
+  return {
+    idag: isoDato(new Date()),
+    filtre: {
+      naar: sok.naar, lengde: sok.lengde, helg: sok.lengde === "helg" ? sok.helg : null,
+      typer: sok.typer, regioner: sok.regioner, fra: sok.fra, reisende: sok.reisende, rom: sok.rom,
+      hotell: sok.hotell, budsjett: sok.budsjett, direkte: sok.direkte, stopp2: sok.stopp2,
+      opphold: sok.opphold, ung: sok.ung, sort: sok.sort, bareLagret: visLagret,
+    },
+    valg: {
+      naar: [...Object.keys(AARSTIDER), "mnd:YYYY-MM"], lengde: Object.keys(LENGDER), typer: TYPER,
+      regioner: REGIONER, fra: Object.keys(FLYPLASSER), hotell: Object.keys(HOTELLNIVAA), sort: ["pris", "vaer", "verdi"],
+    },
+    treff: treff.map(({ sted: s, pakke: p }) => ({
+      id: s.id, navn: s.name, land: s.country, region: s.region, typer: s.types,
+      total: p.total != null ? Math.round(p.total) : null, ca: p.ca || undefined,
+      fly: p.deler.fly != null ? Math.round(p.deler.fly) : null,
+      hotell: p.deler.hotell != null ? Math.round(p.deler.hotell) : null,
+      maaned: p.mnd, ut: p.ut, hjem: p.hjem, netter: p.netter,
+      fraFlyplass: p.fly?.fra ?? null, stopp: p.fly?.stopp ?? null, flytid: p.fly?.minutter ?? null,
+      temp: p.klima?.tmax != null ? Math.round(p.klima.tmax) : null,
+      sol: p.klima?.sunHours != null ? Math.round(p.klima.sunHours * 10) / 10 : null,
+      sesong: p.sesong,
+    })),
+    rundreiser: data.rundreiser.map((r) => ({ id: r.id, fra: r.fra, til: r.til, forslag: r.forslag, netter: r.netter, sesong: r.sesong })),
+  };
+}
+
+function assistentSted(id) {
+  const s = data.steder.find((x) => x.id === id);
+  if (!s) return null;
+  const v = vurderSted(s, { ...sok, typer: [], regioner: [], budsjett: null }, data);
+  const b = s.images?.[0];
+  return { id: s.id, name: s.name, country: s.country, thumb: b?.thumb || b?.url || null, total: v?.pakke?.total ?? null, ca: !!v?.pakke?.ca };
+}
+
+// Filtre fra assistenten: bare kjente felt med gyldige verdier brukes. Gir antall felt som ble satt.
+function brukFiltre(f) {
+  let n = 0;
+  const sett = (k, v) => { sok[k] = v; n++; };
+  const liste = (v) => (Array.isArray(v) ? v : typeof v === "string" && v ? v.split(",") : []).map((x) => String(x).trim());
+  const tolv = tolvMnd();
+  let naar = f.naar ?? f.maaned ?? f.mnd ?? null;
+  if (typeof naar === "string") {
+    naar = naar.trim();
+    if (/^\d{4}-\d{2}$/.test(naar)) naar = `mnd:${naar}`;
+    if (AARSTIDER[naar] || (naar.startsWith("mnd:") && tolv.includes(naar.slice(4)))) sett("naar", naar);
+  }
+  if (["helg", "uke", "touker"].includes(f.lengde)) sett("lengde", f.lengde);
+  if (HELG[f.helg]) sett("helg", f.helg);
+  if (f.typer != null) { const t = liste(f.typer).filter((x) => TYPER.includes(x)); sett("typer", t); }
+  if (f.regioner != null) { const r = liste(f.regioner).filter((x) => REGIONER.includes(x)); sett("regioner", r); }
+  if (f.fra != null) { const fr = liste(f.fra).map((x) => x.toUpperCase()).filter((x) => FLYPLASSER[x]); if (fr.length) sett("fra", fr); }
+  const heltall = (v, min, max) => { const x = parseInt(v, 10); return Number.isFinite(x) ? Math.min(max, Math.max(min, x)) : null; };
+  if (heltall(f.reisende, 1, 6) != null) sett("reisende", heltall(f.reisende, 1, 6));
+  if (heltall(f.rom, 1, 3) != null) sett("rom", Math.min(heltall(f.rom, 1, 3), sok.reisende));
+  if (HOTELLNIVAA[f.hotell]) sett("hotell", f.hotell);
+  const maks = f.budsjett ?? f.maks;
+  if (maks === null) sett("budsjett", null);
+  else if (heltall(maks, 1000, 10000000) != null) sett("budsjett", heltall(maks, 1000, 10000000));
+  for (const k of ["direkte", "stopp2", "opphold", "ung"]) if (typeof f[k] === "boolean") sett(k, f[k]);
+  if (["pris", "vaer", "verdi"].includes(f.sort)) sett("sort", f.sort);
+  if (!n) return 0;
+  visLagret = false;
+  if (f.rundreiser === true && data.rundreiser.length) sok.vis = "rundreiser";
+  else if (sok.vis === "rundreiser") sok.vis = "liste";
+  if (aapen) { aapen = null; detaljMnd = null; skjulDetalj(); }
+  $("#egen-tid").dataset.aapen = sok.naar.startsWith("mnd:") ? "1" : "";
+  oppdater();
+  melding("Filtrene fra assistenten er brukt");
+  $("#resultater").scrollIntoView({ behavior: "smooth", block: "start" });
+  return n;
 }
 
 async function start() {
@@ -663,6 +974,8 @@ async function start() {
   $("#bunn-status").innerHTML = bunnStatus(data);
   if (data.eksempel) document.body.classList.add("eksempel");
   document.body.classList.remove("laster");
+  if (sok.vis === "rundreiser" && !data.rundreiser.length) sok.vis = "liste";
+  startAssistent({ worker: WORKER, kontekst: assistentKontekst, sted: assistentSted, brukFiltre, aapne });
   oppdater();
   if (listeId) {
     if (fraLenke === listeId) { visLagret = true; oppdater(); }

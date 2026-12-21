@@ -18,6 +18,7 @@
   <header class="topp">
     <a class="ordmerke" href="./" id="hjem">Reise<span>screener</span></a>
     <p class="topp-status" id="topp-status"></p>
+    <button type="button" class="topp-assistent" id="knapp-assistent" aria-expanded="false" aria-controls="assistent" hidden><span class="lang-tekst">Spør assistenten</span><span class="kort-tekst" aria-hidden="true">Assistent</span></button>
     <button type="button" class="topp-lagret" id="knapp-lagret" aria-pressed="false">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z"/></svg>
       Lagret <span id="antall-lagret">0</span>
@@ -174,6 +175,7 @@
           <div class="visning" role="group" aria-label="Vis som">
             <button type="button" data-vis="liste">Liste</button>
             <button type="button" data-vis="kart">Kart</button>
+            <button type="button" data-vis="rundreiser" id="vis-rundreiser" hidden>Rundreiser</button>
           </div>
         </div>
       </header>
@@ -190,7 +192,7 @@
     </div>
     <div class="bunn-kol">
       <h3>Kilder</h3>
-      <p id="bunn-kilder">Flypriser: Google Flights. Hotell: TripAdvisor via Xotelo. Klima: Open-Meteo. Bilder: Wikimedia Commons, fotograf og lisens står ved hvert bilde.</p>
+      <p id="bunn-kilder">Flypriser: Kiwi.com (lagret to ganger i døgnet, fersk pris når dere åpner et sted). Bagasje: flyselskapenes egne sider. Hotell: TripAdvisor via Xotelo. Klima: Open-Meteo. Bilder: Wikimedia Commons, fotograf og lisens står ved hvert bilde.</p>
     </div>
     <div class="bunn-kol">
       <h3>Data</h3>
@@ -201,6 +203,24 @@
   <div class="detalj" id="detalj" hidden role="dialog" aria-modal="true" aria-labelledby="detalj-navn">
     <div class="detalj-innhold" id="detalj-innhold"></div>
   </div>
+
+  <aside class="assistent" id="assistent" hidden role="dialog" aria-labelledby="assistent-tittel">
+    <div class="assistent-hode">
+      <h2 id="assistent-tittel">Spør assistenten</h2>
+      <button type="button" class="lenkeknapp" data-assistent-tom>Ny samtale</button>
+      <button type="button" class="assistent-lukk" data-assistent-lukk aria-label="Lukk assistenten">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg>
+      </button>
+    </div>
+    <p class="assistent-intro">Spør om reisemålene her. Assistenten ser filtrene dine og de 40 første treffene i lista nå, med pris, vær og datoer.</p>
+    <div class="assistent-samtale" id="assistent-samtale" aria-live="polite"></div>
+    <div class="assistent-eksempler" id="assistent-eksempler"></div>
+    <form class="assistent-skjema" id="assistent-skjema">
+      <label class="sr" for="assistent-tekst">Spørsmål</label>
+      <textarea id="assistent-tekst" rows="2" maxlength="600" placeholder="Hva lurer dere på?"></textarea>
+      <button type="submit">Spør</button>
+    </form>
+  </aside>
 
   <div class="melding" id="melding" role="status" hidden></div>
 </body>

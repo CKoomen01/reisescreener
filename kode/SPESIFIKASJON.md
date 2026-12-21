@@ -173,6 +173,19 @@ URL i `assets/js/config.js` (`export const WORKER_URL = "…"`).
 - `GET /liste/:id` → `{"ids": [...], "updated": ISO}` (tom liste hvis ukjent). `PUT /liste/:id` med `{"ids": [...]}`
   lagrer (Workers KV). `id`: 12–32 tegn `[a-z0-9]`; maks 200 id-er à ≤ 40 tegn `[a-z0-9_-]`.
 - CORS: `https://ckoomen01.github.io`, `http://localhost:*`, `http://127.0.0.1:*`. Maks 30 kall per minutt per IP.
+- `GET /kalender?fra=BGO&til=LIS&lengde=helg|helg-tor|helg-man|uke&uker=12&maksStopp=1` → billigste reise per ISO-uke
+  de neste `uker` (1–16) ukene, samme ukedager som `LENGDER` i hent_fly.py. Svar
+  `{"weeks":[{"week":"2027-W03","out","back","price","stops","airline","url"} | {"week","price":null}],"lengde","checked","source","calls"}`
+  (+ `"incomplete": true` hvis noen Kiwi-kall feilet). Ett Kiwi-kall per 4 uker + ett per uke som mangler i et avkortet svar
+  (typisk 3–6 kall for 12 uker). Cache 3 t.
+- `GET /rundreise?fra=OSL&til=FCO&hjemFra=NAP&ut=…&hjem=…&maksStopp=1&fleks=0` → åpen kjeve som to enveisbilletter
+  (Kiwi MCP støtter ikke åpen kjeve). `fleks` 0–3 = ± dager på begge datoer (billigste kombinasjon). Svar
+  `{"price","out","back","outbound":{…},"inbound":{…},"separate":true,"fleks","checked","source","urls":[ut,hjem]}`, der hver vei er
+  `{"from","to","date","departure","arrival","price","stops","airline","durationMin","url"}`. 404 `{"error"}` hvis ingen. Cache 30 min.
+- `POST /assistent` med `{"sporsmal": "…" (≤ 4000 tegn), "kontekst": {…} (≤ 60 kB)}` → `{"svar","steder":[≤5 id-er],"filtre":{…}|null,"modell"}`.
+  Gemini (`gemini-3.8-flash`, kan overstyres med variabelen `GEMINI_MODEL`) via secret `GEMINI_API_KEY`; uten nøkkel 503
+  `{"error":"assistenten er ikke satt opp"}`. `steder` filtreres til id-er som finnes i konteksten. Maks 10/min per IP og 200/døgn totalt
+  (KV-teller). Spørsmål logges ikke.
 
 ## data/hotell.json  (skrives av kode/hotell/)
 

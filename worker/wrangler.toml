@@ -15,3 +15,14 @@ namespace_id = "2611"
   [ratelimits.simple]
   limit = 30
   period = 60
+
+# Strengere rate-limit for /assistent: 10 spørsmål per minutt per IP
+[[ratelimits]]
+name = "BEGRENS_AI"
+namespace_id = "2612"
+
+  [ratelimits.simple]
+  limit = 10
+  period = 60
+
+# Gemini-nøkkel: npx wrangler secret put GEMINI_API_KEY  (settes av brukeren, ligger ikke her)

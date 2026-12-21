@@ -14,20 +14,27 @@ async function hent(navn, mappe = MAPPE) {
 }
 
 export async function lastAlt() {
-  const [destinasjoner, fly, hotell, historikk, status, rabatter, bagasje] = await Promise.all([
+  const [destinasjoner, fly, hotell, historikk, status, rabatter, bagasje, rundreiser] = await Promise.all([
     ...["destinasjoner", "fly", "hotell", "historikk", "status"].map((n) => hent(n)),
     hent("rabatter", "data/"), // rabattlista er lik for ekte data og eksempeldata
     hent("bagasje").then((b) => b ?? (EKSEMPEL ? hent("bagasje", "data/") : null)), // bagasjepriser per selskap (kan mangle)
+    hent("rundreiser").then((r) => r ?? (EKSEMPEL ? hent("rundreiser", "data/") : null)), // kan mangle
   ]);
+  const steder = destinasjoner?.destinations ?? [];
+  const ids = new Set(steder.map((s) => s.id));
+  // Rundreiser uten gyldige steder eller flyplasser tas ikke med
+  const gyldigeRundreiser = (Array.isArray(rundreiser?.rundreiser) ? rundreiser.rundreiser : [])
+    .filter((r) => r && r.id && ids.has(r.fra) && ids.has(r.til) && /^[A-Z]{3}$/.test(r.inn ?? "") && /^[A-Z]{3}$/.test(r.ut ?? ""));
   return {
     eksempel: EKSEMPEL,
-    steder: destinasjoner?.destinations ?? [],
+    steder,
     fly: fly?.routes ? fly : null,
     hotell: hotell?.cities ? hotell : null,
     historikk: historikk ?? null,
     status: status ?? null,
     rabatter: rabatter ?? null,
     bagasje: bagasje?.selskaper ? bagasje : null,
+    rundreiser: gyldigeRundreiser,
   };
 }
 
@@ -38,5 +45,24 @@ export async function workerUrl() {
     return String(m.WORKER_URL ?? "").trim().replace(/\/+$/, "");
   } catch {
     return "";
+  }
+}
+
+// Kall mot Worker med tidsavbrudd. Gir alltid {ok, status, json}; json er null ved feil.
+export async function hentApi(url, { timeout = 12000, method = "GET", body = null } = {}) {
+  const ctl = new AbortController();
+  const t = setTimeout(() => ctl.abort(), timeout);
+  try {
+    const r = await fetch(url, {
+      method,
+      signal: ctl.signal,
+      ...(body != null ? { headers: { "content-type": "application/json" }, body: JSON.stringify(body) } : {}),
+    });
+    const json = await r.json().catch(() => null);
+    return { ok: r.ok, status: r.status, json };
+  } catch (e) {
+    return { ok: false, status: e?.name === "AbortError" ? "tidsavbrudd" : "nett", json: null };
+  } finally {
+    clearTimeout(t);
   }
 }

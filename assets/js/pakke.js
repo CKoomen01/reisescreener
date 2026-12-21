@@ -294,6 +294,85 @@ export function medFerskFly(sted, pakke, sok, data, fersk) {
   return regnEn(sted, pakke.mnd, sok, data, pakke.helg, true, f);
 }
 
+// Pakke for bestemte datoer fra priskalenderen (Worker /kalender). uke: {fra, price, out, back,
+// stops, airline, durationMin, url, source, checked}. Hotellet regnes for måneden turen starter i.
+// flyLengde: helg | helg-tor | helg-man | uke.
+export const KALENDER_HELG = { helg: "fre-son", "helg-tor": "tor-son", "helg-man": "fre-man" };
+
+export function medKalenderFly(sted, sok, data, flyLengde, uke) {
+  if (!uke?.out || !uke?.back || !(Number(uke.price) > 0)) return null;
+  const mnd = uke.out.slice(0, 7);
+  const helg = KALENDER_HELG[flyLengde] ?? null;
+  const s = { ...sok, naar: `mnd:${mnd}`, lengde: helg ? "helg" : sok.lengde === "touker" ? "touker" : "uke" };
+  const base = regnEn(sted, mnd, s, data, helg, true);
+  const f = {
+    fra: uke.fra,
+    pris: Number(uke.price),
+    ut: uke.out,
+    hjem: uke.back,
+    stopp: uke.stops ?? null,
+    selskap: uke.airline ?? "",
+    minutter: uke.durationMin ?? null,
+    sjekket: uke.checked ?? isoDato(new Date()),
+    mndBrukt: mnd,
+    ca: false,
+    fersk: true,
+    kalender: true,
+    lagretPris: base.fly && base.fly.fra === uke.fra && !base.fly.ca && base.flyLengde === flyLengde ? base.fly.pris : null,
+    ferskUrl: /^https:\/\//.test(uke.url ?? "") ? uke.url : null,
+    ferskKilde: uke.source ?? null,
+    nivaa: base.fly?.fra === uke.fra ? base.fly.nivaa : null,
+    typisk: base.fly?.fra === uke.fra ? base.fly.typisk : null,
+  };
+  const p = regnEn(sted, mnd, s, data, helg, true, f);
+  p.flyLengde = flyLengde;
+  return p;
+}
+
+// ---------- Rundreiser (data/rundreiser.json) ----------
+// Hotell for netter[0] i sted A og netter[1] i sted B (samme nivå- og månedslogikk som pakken),
+// pluss transport mellom stedene. Flyprisen (inn til A, hjem fra B) hentes fra Worker /rundreise.
+
+// Første lørdag fra og med den 8. i måneden, men aldri nærmere enn 7 dager fra i dag.
+export function standardUt(mnd, idag = new Date()) {
+  const { aar, mnd: m } = delMnd(mnd);
+  const d = new Date(aar, m - 1, 8);
+  while (d.getDay() !== 6) d.setDate(d.getDate() + 1);
+  const grense = new Date(idag.getFullYear(), idag.getMonth(), idag.getDate() + 7);
+  while (d < grense) d.setDate(d.getDate() + 7);
+  return isoDato(d);
+}
+
+export function rundreiseAnslag(r, data, sok, ut) {
+  const finn = (id) => data.steder.find((s) => s.id === id) ?? null;
+  const A = finn(r.fra), B = finn(r.til);
+  const [nA, nB] = (Array.isArray(r.netter) ? r.netter : [3, 3]).map((n) => Math.max(1, Number(n) || 1));
+  const R = sok.reisende, K = sok.rom;
+  const utB = leggTilDager(ut, nA);
+  const hjem = leggTilDager(utB, nB);
+  const hotell = (sted, start, n) => {
+    if (!sted) return null;
+    const h = hotellPris(data.hotell, sted, start.slice(0, 7), sok.hotell, nattVekt(start, n));
+    return h ? { ...h, netter: n, belop: Math.round(h.pris * n * K) } : null;
+  };
+  const hA = hotell(A, ut, nA), hB = hotell(B, utB, nB);
+  const tp = r.transport?.pris;
+  const iNok = tp && Number(tp.fra) > 0 && (!tp.valuta || tp.valuta === "NOK");
+  const perPerson = !tp?.per || /person|pers/i.test(tp.per);
+  const transport = iNok ? Math.round(Number(tp.fra) * (perPerson ? R : 1)) : null;
+  const nivaa = sok.nivaa === "low" ? "low" : "mid";
+  const opphold = sok.opphold && A?.dailySpend?.[nivaa] != null && B?.dailySpend?.[nivaa] != null
+    ? A.dailySpend[nivaa] * R * nA + B.dailySpend[nivaa] * R * (nB + 1)
+    : null;
+  const utenFly = (hA?.belop ?? 0) + (hB?.belop ?? 0) + (transport ?? 0) + (opphold ?? 0);
+  return {
+    A, B, ut, utB, hjem, netter: nA + nB, nA, nB, mnd: ut.slice(0, 7),
+    hotellA: hA, hotellB: hB, transport, transportPerPerson: perPerson, opphold,
+    utenFly, komplett: !!hA && !!hB && (transport != null || !tp),
+    ca: !!(hA?.ca || hB?.ca),
+  };
+}
+
 function regnEn(sted, mnd, sok, data, helg, laan, ferskFly = null) {
   const egne = egneDatoer(sok);
   const L = LENGDER[sok.lengde] ?? LENGDER.helg;
@@ -387,6 +466,7 @@ function regnEn(sted, mnd, sok, data, helg, laan, ferskFly = null) {
     fly, flyAlternativer: tilbud.slice(1),
     flyStatus: status, // null når flypris finnes
     maksStopp: sok.stopp2 ? 2 : 1,
+    flyLengde: fly && laant ? "helg" : flyLengde, // nøkkel i fly.json/historikk.json
     rabatt,
     flyCa: !!fly && !fly.fersk && (fly.ca || laant || datoCa || (!H && L.fly !== sok.lengde)),
     bagasje,

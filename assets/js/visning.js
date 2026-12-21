@@ -3,6 +3,7 @@
 import { esc, kr, tall, desimal, periode, ukedag, alder, mndLang, mndKort, delMnd, varighet, tidspunkt } from "./format.js";
 import { FLYPLASSER, LENGDER, AARSTIDER, HOTELLNIVAA, egneDatoer } from "./pakke.js";
 import { aarsgraf } from "./graf.js";
+import { kalenderBlokk, kalenderValgtLinje, prisutvikling, rundreiseBlokk } from "./tillegg.js";
 
 const TYPENAVN = { storby: "Storby", strand: "Strand", natur: "Natur", ski: "Ski", kultur: "Kultur" };
 const SESONGORD = ["Frarådes", "Greit", "Bra", "Best"];
@@ -126,6 +127,13 @@ export function kort(t, nr, lagret) {
 // Fersk pris fra Worker: fersk = {status: "henter"|"ok"|"feil"|"ingen"} (null = ingen Worker)
 function ferskLinje(p, sok, fersk) {
   const f = p.fly;
+  if (f?.kalender) {
+    const lagret = f.lagretPris != null
+      ? ` · ${f.pris === f.lagretPris ? "samme som lagret pris" : `${f.pris > f.lagretPris ? "+" : "−"}${kr(Math.abs(f.pris - f.lagretPris) * sok.reisende)} mot lagret pris for måneden`}`
+      : "";
+    const lenke = f.ferskUrl ? ` · <a href="${esc(f.ferskUrl)}" target="_blank" rel="noopener">se på ${esc(f.ferskKilde || "kilden")}</a>` : "";
+    return `<p class="fersk fersk-ok"><strong>Fra priskalenderen: ${kr(f.pris)} per person</strong>${lagret}${lenke}</p>`;
+  }
   if (f?.fersk) {
     const diff = (f.pris - f.lagretPris) * sok.reisende;
     const forskjell = diff === 0 ? "samme som lagret pris" : `${diff > 0 ? "+" : "−"}${kr(Math.abs(diff))} mot lagret pris (${kr(f.lagretPris)} per person)`;
@@ -313,9 +321,31 @@ function lenker(p, sted, sok) {
   return ut.length ? `<div class="ut-lenker">${ut.join("")}</div>` : "";
 }
 
-export function detalj(sted, p, aar, sok, data, lagret, fersk = null) {
-  const bilder = sted.images ?? [];
-  const b0 = bilder[0];
+// Bildegalleri: hovedbildet lastes, de andre først når de vises. Piler, sveip og piltaster (app.js).
+const gyldigeBilder = (sted) => (sted.images ?? []).filter((b) => b && b.url);
+
+export function galleri(sted, nr = 0) {
+  const bilder = gyldigeBilder(sted);
+  if (!bilder.length) return "";
+  const i = ((nr % bilder.length) + bilder.length) % bilder.length;
+  const b = bilder[i];
+  const n = bilder.length;
+  const pilSvg = (retning) => `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="${retning < 0 ? "M10 3 5 8l5 5" : "M6 3l5 5-5 5"}"/></svg>`;
+  return `<figure class="galleri" data-antall="${n}">
+    <div class="galleri-hoved"${n > 1 ? ` tabindex="0" aria-roledescription="bildevisning" aria-label="Bilder av ${esc(sted.name)}. Bruk piltastene for å bla."` : ""}>
+      <img id="galleri-img" src="${esc(b.url)}" alt="${esc(b.alt || sted.name)}" decoding="async">
+      ${n > 1 ? `<button type="button" class="galleri-pil forrige" data-bla="-1" aria-label="Forrige bilde">${pilSvg(-1)}</button>
+      <button type="button" class="galleri-pil neste" data-bla="1" aria-label="Neste bilde">${pilSvg(1)}</button>
+      <span class="galleri-teller" id="galleri-teller" aria-live="polite">${i + 1} / ${n}</span>` : ""}
+    </div>
+    <figcaption id="galleri-kred">${kreditering(b)}</figcaption>
+    ${n > 1 ? `<div class="galleri-rad">${bilder.map((x, j) => `<button type="button" data-bilde="${j}" aria-pressed="${j === i}" aria-label="Bilde ${j + 1} av ${n}"><img src="${esc(x.thumb || x.url)}" alt="" loading="lazy" decoding="async"></button>`).join("")}</div>` : ""}
+  </figure>`;
+}
+export { gyldigeBilder };
+
+// ekstra: {bildeNr, kalender, rundreiser, workerPaa}
+export function detalj(sted, p, aar, sok, data, lagret, fersk = null, ekstra = {}) {
   const paa = lagret.has(sted.id);
   const m = mndLang(delMnd(p.mnd).mnd);
   const aarTall = delMnd(p.mnd).aar;
@@ -334,11 +364,7 @@ export function detalj(sted, p, aar, sok, data, lagret, fersk = null) {
     <p class="d-linje">${esc(sted.tagline ?? "")}</p>
   </header>
 
-  <figure class="galleri">
-    <div class="galleri-hoved">${b0 ? `<img id="galleri-img" src="${esc(b0.url)}" alt="${esc(b0.alt || sted.name)}">` : ""}</div>
-    <figcaption id="galleri-kred">${kreditering(b0)}</figcaption>
-    ${bilder.length > 1 ? `<div class="galleri-rad">${bilder.map((b, i) => `<button type="button" data-bilde="${i}" aria-pressed="${i === 0}" aria-label="Bilde ${i + 1}"><img src="${esc(b.thumb || b.url)}" alt="" loading="lazy"></button>`).join("")}</div>` : ""}
-  </figure>
+  ${galleri(sted, ekstra.bildeNr ?? 0)}
 
   <div class="d-oppslag">
     <div class="d-venstre">
@@ -349,19 +375,23 @@ export function detalj(sted, p, aar, sok, data, lagret, fersk = null) {
 
     <aside class="pakken" aria-label="Pakken">
       <p class="pakken-hode"><span>Pakken</span><span>${m} ${aarTall} · ${sok.reisende} ${sok.reisende === 1 ? "person" : "pers."} · ${sok.rom} rom · ${p.netter} netter</span></p>
+      ${kalenderValgtLinje(p)}
       ${flyLinje(p, sted, sok, fersk)}
       ${bagasjeLinje(p, sok)}
       ${hotellLinje(p, sted, sok)}
       ${oppholdLinje(p, sok)}
       ${rabattBlokk(p, sok)}
       <div class="pakken-total">
-        <span>Totalt${p.deler.rabatt > 0 ? " etter rabatt" : ""}</span>
+        <span>Totalt${p.deler.rabatt > 0 ? " etter rabatt" : ""}${p.fly?.kalender ? `<small class="total-merke">valgt ${p.flyLengde === "uke" ? "uke" : "helg"}</small>` : ""}</span>
         <span class="pakken-belop">${p.total != null ? `${p.ca ? "<small>ca.</small>" : ""}${tall(p.total)}<span class="valuta">kr</span>` : "–"}</span>
       </div>
       ${p.perPerson != null && sok.reisende > 1 ? `<p class="pakken-pp">${kr(p.perPerson)} per person</p>` : ""}
       ${lenker(p, sted, sok)}
+      ${prisutvikling(p, sted, data)}
     </aside>
   </div>
+
+  ${kalenderBlokk(ekstra.kalender)}
 
   <section class="d-aar">
     <h3 class="seksjon-tittel">Når er det billigst? <span>Totalpris for samme pakke, tusen kr. Trykk på en måned.</span></h3>
@@ -369,6 +399,8 @@ export function detalj(sted, p, aar, sok, data, lagret, fersk = null) {
     <p class="graf-forklaring"><span class="fk-billig"></span>billigst <span class="fk-ca"></span>ca. (nærmeste måned) <span class="fk-sesong"><i class="paa"></i><i class="paa"></i><i></i></span>sesong, tre er best</p>
     ${prisnivaa(p)}
   </section>
+
+  ${rundreiseBlokk(ekstra.rundreiser, sok, !!ekstra.workerPaa)}
 
   `;
 }
