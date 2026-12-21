@@ -105,7 +105,7 @@ async function kiwiSok(args) {
       "Content-Type": "application/json",
     },
     body: JSON.stringify(body),
-    signal: AbortSignal.timeout(25_000),
+    signal: AbortSignal.timeout(30_000),
   });
   if (!r.ok) throw new Error(`Kiwi svarte HTTP ${r.status}`);
   let tekst = await r.text();
@@ -524,8 +524,8 @@ async function rundreise(req, url, ctx, env) {
 // Modell: gemini-3.8-flash (nyeste stabile Flash med gratisnivå i Gemini-dokumentasjonen, des. 2026).
 // Kan overstyres med Worker-variabelen GEMINI_MODEL. Faller tilbake til Flash-Lite hvis modellen er borte.
 
-const GEMINI_MODELL = "gemini-3.8-flash";
-const GEMINI_RESERVE = "gemini-3.5-flash-lite";
+const GEMINI_MODELL = "gemini-3.5-flash-lite"; // 3.8-flash var for treg (over 25 s / HTTP 503) i test 22.12.2026
+const GEMINI_RESERVE = "gemini-3.8-flash";
 const AI_PER_MIN = 10;
 const AI_PER_DOGN = 200;
 const treffAi = new Map();
@@ -534,6 +534,7 @@ const SYSTEMINSTRUKS = `Du er reiseassistenten i «Reisescreener», en privat si
 Regler:
 - Bruk BARE tallene og stedene i KONTEKST (aktive filtre og treff med id, navn, land, type, totalpris, fly, hotell, måned, datoer, temperatur/sol). Finn aldri på priser, datoer, temperaturer eller steder som ikke står der. Mangler et tall, si at det ikke finnes i dataene.
 - Priser er i NOK slik de står i konteksten; ikke regn om eller anslå nye priser.
+- Skriv stedsnavn, aldri id-er, i selve svarteksten. Id-ene hører bare hjemme i json-blokken til slutt.
 - Svar kort og konkret på norsk bokmål (helst under 150 ord), gjerne med en kort punktliste.
 - Avslutt ALLTID med en egen kodeblokk som starter med \`\`\`json og inneholder {"steder": [inntil 5 id-er fra konteksten, beste først], "filtre": {valgfritt, bare hvis et filter bør endres, ellers null}}.`;
 
@@ -571,7 +572,7 @@ async function geminiKall(env, modell, innhold) {
       contents: [{ role: "user", parts: [{ text: innhold }] }],
       generationConfig: { maxOutputTokens: 4096, thinkingConfig: { thinkingLevel: "LOW" } },
     }),
-    signal: AbortSignal.timeout(25_000),
+    signal: AbortSignal.timeout(30_000),
   });
 }
 
@@ -615,8 +616,11 @@ async function assistent(req, env) {
     return json(req, { error: e.name === "TimeoutError" ? "assistenten brukte for lang tid" : "fikk ikke kontakt med Gemini" }, 504);
   }
   if (r.status === 429) return json(req, { error: "Gemini-kvoten er brukt opp for nå – prøv igjen senere" }, 429);
-  if (r.status === 400 || r.status === 401 || r.status === 403)
-    return json(req, { error: `Gemini avviste kallet (HTTP ${r.status}) – sjekk nøkkelen` }, 502);
+  if (r.status === 400 || r.status === 401 || r.status === 403) {
+    let grunn = "";
+    try { grunn = String((await r.json())?.error?.message || "").slice(0, 300); } catch {}
+    return json(req, { error: `Gemini avviste kallet (HTTP ${r.status})`, grunn, modell }, 502);
+  }
   if (!r.ok) return json(req, { error: `Gemini svarte HTTP ${r.status}` }, 502);
 
   let d;
