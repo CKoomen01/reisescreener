@@ -471,15 +471,6 @@ REISEMAAL = [
         sesong=[0, 0, 1, 2, 3, 3, 3, 3, 3, 3, 1, 0],
         bilde=("Lindos", "Lindos med akropolis over landsbyen"),
     ),
-    dict(
-        id="pafos", navn="Pafos", land="Kypros", cc="CY", region="Hellas og Kypros",
-        lat=34.77, lon=32.42, fly=["PFO", "LCA"], typer=["strand", "kultur"], turer=["uke"], pris=1.0,
-        tagline="Romerske mosaikker, Afrodites klippe og sol fra mars til november.",
-        om="Den arkeologiske parken i Pafos har romerske gulvmosaikker og står på UNESCOs verdensarvliste. Afrodites klippe, Petra tou Romiou, ligger 25 km øst. Akamas-halvøya med Blue Lagoon er en dagstur nordover.",
-        hoydepunkt=["Arkeologisk park", "Kongegravene", "Petra tou Romiou", "Akamas og Blue Lagoon", "Troodos-fjellene"],
-        sesong=[2, 2, 3, 3, 3, 3, 2, 2, 3, 3, 3, 2],
-        bilde=("Petra tou Romiou", "Afrodites klippe, Petra tou Romiou"),
-    ),
     # ---------------- Balkan og Tyrkia ----------------
     dict(
         id="dubrovnik", navn="Dubrovnik", land="Kroatia", cc="HR", region="Balkan og Tyrkia",
@@ -594,16 +585,6 @@ REISEMAAL = [
         hoydepunkt=["Liseberg", "Den sørlige skjærgården", "Haga", "Feskekörka", "Slottsskogen"],
         sesong=[1, 1, 1, 2, 3, 3, 3, 3, 2, 1, 1, 2],
         bilde=("Gothenburg", "Stora Hamnkanalen i sentrum av Göteborg"),
-    ),
-    # ---------------- Britiske øyer ----------------
-    dict(
-        id="inverness", navn="Inverness og høylandet", land="Storbritannia", cc="GB", region="Britiske øyer",
-        lat=57.48, lon=-4.22, fly=["INV"], typer=["natur", "kultur"], turer=["uke", "helg"], pris=1.05,
-        tagline="Utgangspunkt for Loch Ness, Isle of Skye og whiskydestilleriene i Speyside.",
-        om="Inverness ligger der elva Ness renner ut i Moray Firth. Loch Ness begynner 10 km sørvest for byen, og Isle of Skye er rundt to og en halv time med bil. Leiebil gjør det enklest, siden bussene går sjelden utenfor byene.",
-        hoydepunkt=["Loch Ness og Urquhart Castle", "Isle of Skye", "Speyside-destilleriene", "Culloden", "Cairngorms nasjonalpark"],
-        sesong=[1, 1, 1, 2, 3, 3, 3, 3, 3, 2, 1, 1],
-        bilde=("Urquhart Castle", "Ruinene av Urquhart Castle ved Loch Ness"),
     ),
     # ---------------- Vest-Europa ----------------
     dict(
