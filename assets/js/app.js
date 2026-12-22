@@ -609,7 +609,7 @@ async function hentRundreise(id) {
   rrPris.set(x.nokkel, { status: "henter" });
   visDetalj();
   const [, fra, inn, ut, utDato, hjemDato, maks] = x.nokkel.split("|");
-  const q = new URLSearchParams({ fra, til: inn, hjemFra: ut, ut: utDato, hjem: hjemDato, maksStopp: maks });
+  const q = new URLSearchParams({ fra, til: inn, hjemFra: ut, ut: utDato, hjem: hjemDato, maksStopp: maks, fleks: "2" });
   const r = await hentApi(`${WORKER}/rundreise?${q}`, { timeout: 20000 });
   const j = r.json;
   const pris = Number(j?.price ?? j?.pris);

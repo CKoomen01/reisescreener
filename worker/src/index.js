@@ -458,45 +458,53 @@ async function rundreise(req, url, ctx, env) {
   const ip = req.headers.get("CF-Connecting-IP") || "ukjent";
   if (await forMange(env, ip)) return json(req, { error: "for mange søk – vent litt" }, 429, { "Retry-After": "60" });
 
-  const f = Number(fleks), ms = Number(maksStopp);
+  const f = Number(fleks), ms0 = Number(maksStopp);
+  const onsketDager = (dHjem - dUt) / DAG_MS;
   const vindu = (d) => [new Date(Math.max(plussDager(d, -f), iDag)), plussDager(d, f)];
   const [utFra, utTil] = vindu(dUt), [hjFra, hjTil] = vindu(dHjem);
-  const enVei = (a, b, d1, d2) => kiwiSok({
-    ...KIWI_GRUNN, flyFrom: a, flyTo: b,
-    departureDate: kiwidato(iso(d1)), departureDateTo: kiwidato(iso(d2)), max_sector_stopovers: ms,
-  });
-  let utItins, hjItins;
+
+  // Søk og kombiner for et gitt stopptak. Finnes ingenting, prøves ett stopp mer (maks 2).
+  const sok = async (ms) => {
+    const enVei = (a, b, d1, d2) => kiwiSok({
+      ...KIWI_GRUNN, flyFrom: a, flyTo: b,
+      departureDate: kiwidato(iso(d1)), departureDateTo: kiwidato(iso(d2)), max_sector_stopovers: ms,
+    });
+    const [utItins, hjItins] = await Promise.all([enVei(fra, til, utFra, utTil), enVei(hjemFra, fra, hjFra, hjTil)]);
+    // Billigste per dato for hver vei, med riktig flyplass i begge ender
+    const perDato = (itins, fraListe, tilListe, d1, d2) => {
+      const m = {};
+      for (const it of itins) {
+        const o = it.outbound || {};
+        const d = (o.departureTime || "").slice(0, 10);
+        if (!fraListe.includes((o.route || [])[0]) || !tilListe.includes((o.route || []).slice(-1)[0])) continue;
+        if (d < iso(d1) || d > iso(d2) || (o.stops || 0) > ms) continue;
+        if (!m[d] || it.price < m[d].price) m[d] = it;
+      }
+      return Object.values(m);
+    };
+    const utvalg = perDato(utItins, [fra], til.split(","), utFra, utTil);
+    const hjvalg = perDato(hjItins, hjemFra.split(","), [fra], hjFra, hjTil);
+    let best = null;
+    for (const a of utvalg) {
+      for (const b of hjvalg) {
+        const ankomst = a.outbound.arrivalTime || a.outbound.departureTime;
+        if ((b.outbound.departureTime || "") <= ankomst) continue;
+        const dager = (gyldigDato(b.outbound.departureTime.slice(0, 10)) - gyldigDato(a.outbound.departureTime.slice(0, 10))) / DAG_MS;
+        // fleksible datoer skal ikke endre turlengden mer enn ± fleks dager
+        if (dager > 30 || Math.abs(dager - onsketDager) > f) continue;
+        const sum = Number(a.price) + Number(b.price);
+        if (!best || sum < best.sum) best = { sum, a, b };
+      }
+    }
+    return best;
+  };
+
+  let best = null, brukteStopp = ms0;
   try {
-    [utItins, hjItins] = await Promise.all([enVei(fra, til, utFra, utTil), enVei(hjemFra, fra, hjFra, hjTil)]);
+    best = await sok(ms0);
+    if (!best && ms0 < 2) { brukteStopp = 2; best = await sok(2); }
   } catch (e) {
     return json(req, { error: `fikk ikke svar fra Kiwi.com (${e.message})` }, 502);
-  }
-
-  // Billigste per dato for hver vei, med riktig flyplass i begge ender
-  const perDato = (itins, fraListe, tilListe, d1, d2) => {
-    const m = {};
-    for (const it of itins) {
-      const o = it.outbound || {};
-      const d = (o.departureTime || "").slice(0, 10);
-      if (!fraListe.includes((o.route || [])[0]) || !tilListe.includes((o.route || []).slice(-1)[0])) continue;
-      if (d < iso(d1) || d > iso(d2) || (o.stops || 0) > ms) continue;
-      if (!m[d] || it.price < m[d].price) m[d] = it;
-    }
-    return Object.values(m);
-  };
-  const utvalg = perDato(utItins, [fra], til.split(","), utFra, utTil);
-  const hjvalg = perDato(hjItins, hjemFra.split(","), [fra], hjFra, hjTil);
-
-  let best = null;
-  for (const a of utvalg) {
-    for (const b of hjvalg) {
-      const ankomst = a.outbound.arrivalTime || a.outbound.departureTime;
-      if ((b.outbound.departureTime || "") <= ankomst) continue;
-      const dager = (gyldigDato(b.outbound.departureTime.slice(0, 10)) - gyldigDato(a.outbound.departureTime.slice(0, 10))) / DAG_MS;
-      if (dager > 30) continue;
-      const sum = Number(a.price) + Number(b.price);
-      if (!best || sum < best.sum) best = { sum, a, b };
-    }
   }
 
   let data, status = 200;
@@ -512,6 +520,8 @@ async function rundreise(req, url, ctx, env) {
       outbound, inbound,
       separate: true,
       fleks: f,
+      maksStopp: brukteStopp,
+      flereStopp: brukteStopp > ms0,
       checked, source: "Kiwi.com",
       urls: [outbound.url, inbound.url],
     };

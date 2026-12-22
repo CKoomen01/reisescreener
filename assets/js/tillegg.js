@@ -146,7 +146,7 @@ export function rundreiseBlokk(liste, sok, workerPaa) {
     else if (workerPaa) flyDd = `<button type="button" class="rr-knapp" data-rr-pris="${esc(r.id)}">Finn pris</button>`;
     else flyDd = `<span class="mangler-pris">ikke hentet</span>`;
     const flyInfo = p
-      ? `${R} × ${kr(p.price)}${p.separate ? " · to enveisbilletter" : ""}${rundreiseFly(p) ? ` · ${rundreiseFly(p)}` : ""}`
+      ? `${R} × ${kr(p.price)}${p.separate ? " · to enveisbilletter" : ""}${p.flereStopp ? " · bare funnet med 2 stopp" : ""}${p.out && p.back ? ` · ${p.out.slice(8,10)}.${p.out.slice(5,7)}.–${p.back.slice(8,10)}.${p.back.slice(5,7)}.` : ""}${rundreiseFly(p) ? ` · ${rundreiseFly(p)}` : ""}`
       : pris?.status === "feil" ? "Fikk ikke hentet flypris nå. Prøv igjen."
       : pris?.status === "ingen" ? "Fant ingen fly for disse datoene."
       : `${ukedag(a.ut)} ${periode(a.ut, a.hjem)}`;
