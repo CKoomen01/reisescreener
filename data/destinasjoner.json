@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-20",
+ "generated": "2026-12-22",
  "destinations": [
   {
    "id": "stockholm",
@@ -141,6 +141,30 @@
      "license": "CC BY-SA 4.0",
      "source": "https://commons.wikimedia.org/wiki/File:Gamla_stan_September_2014_01.jpg",
      "alt": "Gamla stan i Stockholm sett fra vannet"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/The_Warship_Vasa_-_Bow_side.JPG/1280px-The_Warship_Vasa_-_Bow_side.JPG",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/The_Warship_Vasa_-_Bow_side.JPG/960px-The_Warship_Vasa_-_Bow_side.JPG",
+     "credit": "Davisbc",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:The_Warship_Vasa_-_Bow_side.JPG",
+     "alt": "Orlogsskipet Vasa fra 1628 i Vasamuseet"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/Kors%C3%B6_Kroks%C3%B6_Sand%C3%B6n_February_2013.jpg/1280px-Kors%C3%B6_Kroks%C3%B6_Sand%C3%B6n_February_2013.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/Kors%C3%B6_Kroks%C3%B6_Sand%C3%B6n_February_2013.jpg/960px-Kors%C3%B6_Kroks%C3%B6_Sand%C3%B6n_February_2013.jpg",
+     "credit": "Arild Vågen",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Kors%C3%B6_Kroks%C3%B6_Sand%C3%B6n_February_2013.jpg",
+     "alt": "Øyer i Stockholms skjærgård sett fra lufta"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Vaxholm_fortress.jpg/1280px-Vaxholm_fortress.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Vaxholm_fortress.jpg/960px-Vaxholm_fortress.jpg",
+     "credit": "Tomiwoj",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Vaxholm_fortress.jpg",
+     "alt": "Vaxholm festning på en holme i skjærgården"
     }
    ]
   },
@@ -283,6 +307,30 @@
      "license": "CC BY 4.0",
      "source": "https://commons.wikimedia.org/wiki/File:The_Nyhavn_Canal_3.jpg",
      "alt": "Fargerike hus langs kanalen i Nyhavn"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/Tivoli_Gardens_4.jpg/1280px-Tivoli_Gardens_4.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/Tivoli_Gardens_4.jpg/960px-Tivoli_Gardens_4.jpg",
+     "credit": "European Commission",
+     "license": "CC BY 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Tivoli_Gardens_4.jpg",
+     "alt": "Hovedinngangen til Tivoli sett ovenfra"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f2/Islands_Brygge_CPH.jpg/1280px-Islands_Brygge_CPH.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f2/Islands_Brygge_CPH.jpg/960px-Islands_Brygge_CPH.jpg",
+     "credit": "james j8246",
+     "license": "CC BY 2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Islands_Brygge_CPH.jpg",
+     "alt": "Havnefronten ved Islands Brygge i kveldslys"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/2018_-_Christiansborg_from_the_Marble_Bridge.jpg/1280px-2018_-_Christiansborg_from_the_Marble_Bridge.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/2018_-_Christiansborg_from_the_Marble_Bridge.jpg/960px-2018_-_Christiansborg_from_the_Marble_Bridge.jpg",
+     "credit": "Moahim",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:2018_-_Christiansborg_from_the_Marble_Bridge.jpg",
+     "alt": "Christiansborg slott sett fra Marmorbroen i blåtimen"
     }
    ]
   },
@@ -426,6 +474,30 @@
      "license": "CC BY 4.0",
      "source": "https://commons.wikimedia.org/wiki/File:Iceland_-_2017-02-22_-_Gullfoss_-_3684.jpg",
      "alt": "Fossen Gullfoss på Island"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/Exterior_of_Hallgr%C3%ADmskirkja_in_Reykjav%C3%ADk%2C_Iceland_April_2016_03.jpg/1280px-Exterior_of_Hallgr%C3%ADmskirkja_in_Reykjav%C3%ADk%2C_Iceland_April_2016_03.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/Exterior_of_Hallgr%C3%ADmskirkja_in_Reykjav%C3%ADk%2C_Iceland_April_2016_03.jpg/960px-Exterior_of_Hallgr%C3%ADmskirkja_in_Reykjav%C3%ADk%2C_Iceland_April_2016_03.jpg",
+     "credit": "Geraldshields11",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Exterior_of_Hallgr%C3%ADmskirkja_in_Reykjav%C3%ADk,_Iceland_April_2016_03.jpg",
+     "alt": "Hallgrímskirkja i Reykjavík"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/BlueLagoon_Noface.jpg/1280px-BlueLagoon_Noface.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/BlueLagoon_Noface.jpg/960px-BlueLagoon_Noface.jpg",
+     "credit": "Prosthetic Head",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:BlueLagoon_Noface.jpg",
+     "alt": "Badende i det melkeblå vannet i Blå lagune"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dc/Vik_Cliffs.jpg/1280px-Vik_Cliffs.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dc/Vik_Cliffs.jpg/960px-Vik_Cliffs.jpg",
+     "credit": "Anjali Kiggal",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Vik_Cliffs.jpg",
+     "alt": "Svart sandstrand og klippesøylene Reynisdrangar ved Vík"
     }
    ]
   },
@@ -571,6 +643,30 @@
      "license": "CC BY 4.0",
      "source": "https://commons.wikimedia.org/wiki/File:Moskenes_Reinebringen_lub_2025-07-21_img09_Aussicht.jpg",
      "alt": "Fjell og hav i Lofoten"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Henningsv%C3%A6r_marina_buildings.jpg/1280px-Henningsv%C3%A6r_marina_buildings.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Henningsv%C3%A6r_marina_buildings.jpg/960px-Henningsv%C3%A6r_marina_buildings.jpg",
+     "credit": "Giladtop",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Henningsv%C3%A6r_marina_buildings.jpg",
+     "alt": "Hus og brygger speiler seg i havna i Henningsvær"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/Nusfjord.jpg/1280px-Nusfjord.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/Nusfjord.jpg/960px-Nusfjord.jpg",
+     "credit": "Ukjent fotograf",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Nusfjord.jpg",
+     "alt": "Røde rorbuer på påler i Nusfjord"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Hamn%C3%B8ya%2C_Topp%C3%B8ya%2C_Olenils%C3%B8ya_and_other_islands_of_Reinefjorden_in_Moskenes%2C_Nordland%2C_Norway%2C_2022_June.jpg/1280px-Hamn%C3%B8ya%2C_Topp%C3%B8ya%2C_Olenils%C3%B8ya_and_other_islands_of_Reinefjorden_in_Moskenes%2C_Nordland%2C_Norway%2C_2022_June.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Hamn%C3%B8ya%2C_Topp%C3%B8ya%2C_Olenils%C3%B8ya_and_other_islands_of_Reinefjorden_in_Moskenes%2C_Nordland%2C_Norway%2C_2022_June.jpg/960px-Hamn%C3%B8ya%2C_Topp%C3%B8ya%2C_Olenils%C3%B8ya_and_other_islands_of_Reinefjorden_in_Moskenes%2C_Nordland%2C_Norway%2C_2022_June.jpg",
+     "credit": "Ximonic (Simo Räsänen)",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Hamn%C3%B8ya,_Topp%C3%B8ya,_Olenils%C3%B8ya_and_other_islands_of_Reinefjorden_in_Moskenes,_Nordland,_Norway,_2022_June.jpg",
+     "alt": "Rorbuene på Hamnøy med fjellene bak i kveldssol"
     }
    ]
   },
@@ -714,6 +810,30 @@
      "license": "Public domain",
      "source": "https://commons.wikimedia.org/wiki/File:%C3%85re_torg.jpg",
      "alt": "Åre og Åreskutan"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/%C3%85re_kabinbana.JPG/1280px-%C3%85re_kabinbana.JPG",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/%C3%85re_kabinbana.JPG/960px-%C3%85re_kabinbana.JPG",
+     "credit": "Skistar ( talk · contribs )",
+     "license": "Public domain",
+     "source": "https://commons.wikimedia.org/wiki/File:%C3%85re_kabinbana.JPG",
+     "alt": "Kabinbanen opp Åreskutan over snødekte bakker"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/T%C3%A4nnforsen.jpg/1280px-T%C3%A4nnforsen.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/T%C3%A4nnforsen.jpg/960px-T%C3%A4nnforsen.jpg",
+     "credit": "Pierre Nordique from Seattle",
+     "license": "CC BY 2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:T%C3%A4nnforsen.jpg",
+     "alt": "Fossen Tännforsen med regnbue i sprøytet"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/%C3%85re_gondolen.JPG/1280px-%C3%85re_gondolen.JPG",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/%C3%85re_gondolen.JPG/960px-%C3%85re_gondolen.JPG",
+     "credit": "My self",
+     "license": "Public domain",
+     "source": "https://commons.wikimedia.org/wiki/File:%C3%85re_gondolen.JPG",
+     "alt": "Gondolheis over en preparert bakke i Åre"
     }
    ],
    "liftPass": 600
@@ -860,6 +980,30 @@
      "license": "CC BY-SA 3.0",
      "source": "https://commons.wikimedia.org/wiki/File:Tower_Bridge_at_Dawn.jpg",
      "alt": "Tower Bridge over Themsen"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/London_2018_March_IMG_0663.jpg/1280px-London_2018_March_IMG_0663.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/London_2018_March_IMG_0663.jpg/960px-London_2018_March_IMG_0663.jpg",
+     "credit": "Øyvind Holmstad",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:London_2018_March_IMG_0663.jpg",
+     "alt": "Folk og matboder under glasstaket i Borough Market"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/Tate_Modern_-_Bankside_Power_Station.jpg/1280px-Tate_Modern_-_Bankside_Power_Station.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/Tate_Modern_-_Bankside_Power_Station.jpg/960px-Tate_Modern_-_Bankside_Power_Station.jpg",
+     "credit": "Acabashi",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Tate_Modern_-_Bankside_Power_Station.jpg",
+     "alt": "Tate Modern i det gamle kraftverket ved Themsen"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/Palace_of_Westminster_as_seen_from_Westminster_Bridge.jpg/1280px-Palace_of_Westminster_as_seen_from_Westminster_Bridge.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/Palace_of_Westminster_as_seen_from_Westminster_Bridge.jpg/960px-Palace_of_Westminster_as_seen_from_Westminster_Bridge.jpg",
+     "credit": "ThatsTheBoss",
+     "license": "CC0",
+     "source": "https://commons.wikimedia.org/wiki/File:Palace_of_Westminster_as_seen_from_Westminster_Bridge.jpg",
+     "alt": "Parlamentet og Big Ben sett fra Westminster Bridge"
     }
    ]
   },
@@ -1003,6 +1147,30 @@
      "license": "CC BY-SA 2.0",
      "source": "https://commons.wikimedia.org/wiki/File:Calton_Hill_Edinburgh_Dn_ideann_Scotland_Alba_UK_(27347191938).jpg",
      "alt": "Hustak i New Town i kveldssol, sett fra Calton Hill"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/Edinburgh_Castle_Rock.jpg/1280px-Edinburgh_Castle_Rock.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/Edinburgh_Castle_Rock.jpg/960px-Edinburgh_Castle_Rock.jpg",
+     "credit": "Saffron Blaze",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Edinburgh_Castle_Rock.jpg",
+     "alt": "Edinburgh Castle på borgklippen over byen"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/High_Street%2C_Edinburgh.JPG/1280px-High_Street%2C_Edinburgh.JPG",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/High_Street%2C_Edinburgh.JPG/960px-High_Street%2C_Edinburgh.JPG",
+     "credit": "Kim Traynor",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:High_Street,_Edinburgh.JPG",
+     "alt": "High Street på Royal Mile med kirketårnet til Tron Kirk"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Dean_Village%2C_Edinburgh_%2837952869852%29.jpg/1280px-Dean_Village%2C_Edinburgh_%2837952869852%29.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Dean_Village%2C_Edinburgh_%2837952869852%29.jpg/960px-Dean_Village%2C_Edinburgh_%2837952869852%29.jpg",
+     "credit": "Gary Campbell-Hall from Edinburgh, UK",
+     "license": "CC BY 2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Dean_Village,_Edinburgh_(37952869852).jpg",
+     "alt": "Elva Water of Leith gjennom Dean Village"
     }
    ]
   },
@@ -1145,6 +1313,30 @@
      "license": "Public domain",
      "source": "https://commons.wikimedia.org/wiki/File:HalfPennyBridge.jpg",
      "alt": "Ha'penny Bridge over elva Liffey"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/The_entrance_of_the_historic_Trinity_College_%28Unsplash%29.jpg/1280px-The_entrance_of_the_historic_Trinity_College_%28Unsplash%29.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/The_entrance_of_the_historic_Trinity_College_%28Unsplash%29.jpg/960px-The_entrance_of_the_historic_Trinity_College_%28Unsplash%29.jpg",
+     "credit": "Stephen Bergin steve_",
+     "license": "CC0",
+     "source": "https://commons.wikimedia.org/wiki/File:The_entrance_of_the_historic_Trinity_College_(Unsplash).jpg",
+     "alt": "Inngangen til Trinity College fra College Green"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/Howth_-_aerial_-_2025-08-02_12.jpg/1280px-Howth_-_aerial_-_2025-08-02_12.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/Howth_-_aerial_-_2025-08-02_12.jpg/960px-Howth_-_aerial_-_2025-08-02_12.jpg",
+     "credit": "瑞丽江的河水",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Howth_-_aerial_-_2025-08-02_12.jpg",
+     "alt": "Havna i Howth og øya Ireland's Eye sett fra lufta"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/St._Kevin%27s_Kitchen%2C_Glendalough%2C_Co._Wicklow_%282023%29.jpg/1280px-St._Kevin%27s_Kitchen%2C_Glendalough%2C_Co._Wicklow_%282023%29.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/St._Kevin%27s_Kitchen%2C_Glendalough%2C_Co._Wicklow_%282023%29.jpg/960px-St._Kevin%27s_Kitchen%2C_Glendalough%2C_Co._Wicklow_%282023%29.jpg",
+     "credit": "Denzillacey",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:St._Kevin%27s_Kitchen,_Glendalough,_Co._Wicklow_(2023).jpg",
+     "alt": "Steinkirken St. Kevin's Kitchen og rundtårnet i Glendalough"
     }
    ]
   },
@@ -1289,6 +1481,30 @@
      "license": "CC BY-SA 3.0",
      "source": "https://commons.wikimedia.org/wiki/File:01_vue_Paris_depuis_Notre-Dame.jpg",
      "alt": "Seinen og Île de la Cité sett fra Notre-Dame, med Eiffeltårnet i bakgrunnen"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/View_from_Notre-Dame_de_Paris%2C_24_June_2014_004.jpg/1280px-View_from_Notre-Dame_de_Paris%2C_24_June_2014_004.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/View_from_Notre-Dame_de_Paris%2C_24_June_2014_004.jpg/960px-View_from_Notre-Dame_de_Paris%2C_24_June_2014_004.jpg",
+     "credit": "Navin75",
+     "license": "CC BY-SA 2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:View_from_Notre-Dame_de_Paris,_24_June_2014_004.jpg",
+     "alt": "Takene i Paris mot Montmartre og Sacré-Cœur"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/Crowd_in_the_Jardin_des_Tuileries%2C_Paris_July_2014.jpg/1280px-Crowd_in_the_Jardin_des_Tuileries%2C_Paris_July_2014.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/Crowd_in_the_Jardin_des_Tuileries%2C_Paris_July_2014.jpg/960px-Crowd_in_the_Jardin_des_Tuileries%2C_Paris_July_2014.jpg",
+     "credit": "Guilhem Vellut from Tokyo, Japan",
+     "license": "CC BY 2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Crowd_in_the_Jardin_des_Tuileries,_Paris_July_2014.jpg",
+     "alt": "Folk i parkgangen i Tuileriene"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/Sous_la_Tour_Eiffel_1.jpg/1280px-Sous_la_Tour_Eiffel_1.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/Sous_la_Tour_Eiffel_1.jpg/960px-Sous_la_Tour_Eiffel_1.jpg",
+     "credit": "Jebulon",
+     "license": "CC0",
+     "source": "https://commons.wikimedia.org/wiki/File:Sous_la_Tour_Eiffel_1.jpg",
+     "alt": "Jernkonstruksjonen i Eiffeltårnet sett nedenfra"
     }
    ]
   },
@@ -1431,6 +1647,30 @@
      "license": "CC BY 2.5",
      "source": "https://commons.wikimedia.org/wiki/File:Amsterdam_Canals_-_July_2006.jpg",
      "alt": "Kanal og gavlhus i Amsterdam"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/Eerste_Leliedwarsstraat.jpg/1280px-Eerste_Leliedwarsstraat.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/Eerste_Leliedwarsstraat.jpg/960px-Eerste_Leliedwarsstraat.jpg",
+     "credit": "Jvhertum",
+     "license": "Public domain",
+     "source": "https://commons.wikimedia.org/wiki/File:Eerste_Leliedwarsstraat.jpg",
+     "alt": "Smal gate i Jordaan med tårnet på Westerkerk"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Zaanstad_Zaanse_Schans_22.jpg/1280px-Zaanstad_Zaanse_Schans_22.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Zaanstad_Zaanse_Schans_22.jpg/960px-Zaanstad_Zaanse_Schans_22.jpg",
+     "credit": "Zairon",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Zaanstad_Zaanse_Schans_22.jpg",
+     "alt": "Vindmøller og grønne hus i Zaanse Schans"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Amsterdam%2C_Vondelpark%2C_at_the_pond-2.jpg/1280px-Amsterdam%2C_Vondelpark%2C_at_the_pond-2.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Amsterdam%2C_Vondelpark%2C_at_the_pond-2.jpg/960px-Amsterdam%2C_Vondelpark%2C_at_the_pond-2.jpg",
+     "credit": "Dguendel",
+     "license": "CC BY 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Amsterdam,_Vondelpark,_at_the_pond-2.jpg",
+     "alt": "Dam med trær og plen i Vondelpark"
     }
    ]
   },
@@ -1574,6 +1814,30 @@
      "license": "Public domain",
      "source": "https://commons.wikimedia.org/wiki/File:Villefranche-s-Mer-VueSurLeVillage-20071102.jpg",
      "alt": "Villefranche-sur-Mer ved Rivieraen"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/Promenade_des_Anglais_in_Nice.jpg/1280px-Promenade_des_Anglais_in_Nice.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/Promenade_des_Anglais_in_Nice.jpg/960px-Promenade_des_Anglais_in_Nice.jpg",
+     "credit": "Staeiou",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Promenade_des_Anglais_in_Nice.jpg",
+     "alt": "Folk på Promenade des Anglais langs stranda i Nice"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/%C3%88ze_Alpes_Maritimes_France_%28261171069%29.jpeg/1280px-%C3%88ze_Alpes_Maritimes_France_%28261171069%29.jpeg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/%C3%88ze_Alpes_Maritimes_France_%28261171069%29.jpeg/960px-%C3%88ze_Alpes_Maritimes_France_%28261171069%29.jpeg",
+     "credit": "Jean Pierre Lozi",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:%C3%88ze_Alpes_Maritimes_France_(261171069).jpeg",
+     "alt": "Landsbyen Èze på en klippetopp over havet"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6a/Port_Hercules%2C_Monaco.jpg/1280px-Port_Hercules%2C_Monaco.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6a/Port_Hercules%2C_Monaco.jpg/960px-Port_Hercules%2C_Monaco.jpg",
+     "credit": "Uhooep",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Port_Hercules,_Monaco.jpg",
+     "alt": "Båthavnen Port Hercule i Monaco"
     }
    ]
   },
@@ -1716,6 +1980,30 @@
      "license": "CC BY-SA 4.0",
      "source": "https://commons.wikimedia.org/wiki/File:1_gordes_pano_2016.jpg",
      "alt": "Landsbyen Gordes i Luberon"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/Lavender_fileds_in_Valensole.jpg/1280px-Lavender_fileds_in_Valensole.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/Lavender_fileds_in_Valensole.jpg/960px-Lavender_fileds_in_Valensole.jpg",
+     "credit": "Nuno Alves",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Lavender_fileds_in_Valensole.jpg",
+     "alt": "Lavendelåker i solnedgang på Valensole-platået"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Pont_du_Gard_HDR_2.jpg/1280px-Pont_du_Gard_HDR_2.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Pont_du_Gard_HDR_2.jpg/960px-Pont_du_Gard_HDR_2.jpg",
+     "credit": "Jan Hager",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Pont_du_Gard_HDR_2.jpg",
+     "alt": "Romerske Pont du Gard over elva Gardon"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/En-Vau_calanque_4.jpg/1280px-En-Vau_calanque_4.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/En-Vau_calanque_4.jpg/960px-En-Vau_calanque_4.jpg",
+     "credit": "kallerna",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:En-Vau_calanque_4.jpg",
+     "alt": "Turkist vann i Calanque d'En-Vau mellom kalksteinsklipper"
     }
    ]
   },
@@ -1859,6 +2147,30 @@
      "license": "CC BY-SA 3.0",
      "source": "https://commons.wikimedia.org/wiki/File:AiguilleDuMidiTM.jpg",
      "alt": "Aiguille du Midi i Mont Blanc-massivet"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/Chamonix_valley_from_la_Fl%C3%A9g%C3%A8re%2C2010_07.JPG/1280px-Chamonix_valley_from_la_Fl%C3%A9g%C3%A8re%2C2010_07.JPG",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/Chamonix_valley_from_la_Fl%C3%A9g%C3%A8re%2C2010_07.JPG/960px-Chamonix_valley_from_la_Fl%C3%A9g%C3%A8re%2C2010_07.JPG",
+     "credit": "Ximonic , Simo Räsänen",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Chamonix_valley_from_la_Fl%C3%A9g%C3%A8re,2010_07.JPG",
+     "alt": "Chamonix-dalen og Mont Blanc-massivet sett fra La Flégère"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/Mont_Blanc_%C3%A9t%C3%A9_2026.jpg/1280px-Mont_Blanc_%C3%A9t%C3%A9_2026.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/Mont_Blanc_%C3%A9t%C3%A9_2026.jpg/960px-Mont_Blanc_%C3%A9t%C3%A9_2026.jpg",
+     "credit": "Wikibphil",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Mont_Blanc_%C3%A9t%C3%A9_2026.jpg",
+     "alt": "Mont Blanc i kveldslys"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/Mer_de_Glace_4.JPG/1280px-Mer_de_Glace_4.JPG",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/Mer_de_Glace_4.JPG/960px-Mer_de_Glace_4.JPG",
+     "credit": "Kristoferb",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Mer_de_Glace_4.JPG",
+     "alt": "Isbreen Mer de Glace mellom tindene"
     }
    ],
    "liftPass": 800
@@ -2002,6 +2314,30 @@
      "license": "CC0",
      "source": "https://commons.wikimedia.org/wiki/File:View_of_Val_Thorens_in_the_morning_from_Boismint_1.jpg",
      "alt": "Skibakker i Val Thorens"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/94/Station_et_chapelle_de_Val_Thorens_vues_du_t%C3%A9l%C3%A9si%C3%A8ge_%28hiver_2019%29.JPG/1280px-Station_et_chapelle_de_Val_Thorens_vues_du_t%C3%A9l%C3%A9si%C3%A8ge_%28hiver_2019%29.JPG",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/94/Station_et_chapelle_de_Val_Thorens_vues_du_t%C3%A9l%C3%A9si%C3%A8ge_%28hiver_2019%29.JPG/960px-Station_et_chapelle_de_Val_Thorens_vues_du_t%C3%A9l%C3%A9si%C3%A8ge_%28hiver_2019%29.JPG",
+     "credit": "Florian Pépellin",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Station_et_chapelle_de_Val_Thorens_vues_du_t%C3%A9l%C3%A9si%C3%A8ge_(hiver_2019).JPG",
+     "alt": "Val Thorens og kapellet sett fra stolheisen om vinteren"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Station_de_Val_Thorens_en_hiver_%28f%C3%A9vrier_2024%29_1.JPG/1280px-Station_de_Val_Thorens_en_hiver_%28f%C3%A9vrier_2024%29_1.JPG",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Station_de_Val_Thorens_en_hiver_%28f%C3%A9vrier_2024%29_1.JPG/960px-Station_de_Val_Thorens_en_hiver_%28f%C3%A9vrier_2024%29_1.JPG",
+     "credit": "Florian Pépellin",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Station_de_Val_Thorens_en_hiver_(f%C3%A9vrier_2024)_1.JPG",
+     "alt": "Skistasjonen Val Thorens i februar"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/Val_Thorens_%40_Lac_de_la_Portette_01.jpg/1280px-Val_Thorens_%40_Lac_de_la_Portette_01.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/Val_Thorens_%40_Lac_de_la_Portette_01.jpg/960px-Val_Thorens_%40_Lac_de_la_Portette_01.jpg",
+     "credit": "Rémih",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Val_Thorens_@_Lac_de_la_Portette_01.jpg",
+     "alt": "Lac de la Portette ved Val Thorens"
     }
    ],
    "liftPass": 850
@@ -2145,6 +2481,30 @@
      "license": "CC BY-SA 3.0",
      "source": "https://commons.wikimedia.org/wiki/File:Brandenburger_Tor_abends.jpg",
      "alt": "Brandenburger Tor i Berlin"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/Berlin_Museumsinsel_Fernsehturm.jpg/1280px-Berlin_Museumsinsel_Fernsehturm.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/Berlin_Museumsinsel_Fernsehturm.jpg/960px-Berlin_Museumsinsel_Fernsehturm.jpg",
+     "credit": "Thomas Wolf , www.foto-tw.de",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Berlin_Museumsinsel_Fernsehturm.jpg",
+     "alt": "Bode-museet på Museumsinsel med TV-tårnet bak"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/Segment_with_Graffiti_of_the_Berlin_Wall_%283_of_4%29_%28cropped%29.jpg/1280px-Segment_with_Graffiti_of_the_Berlin_Wall_%283_of_4%29_%28cropped%29.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/Segment_with_Graffiti_of_the_Berlin_Wall_%283_of_4%29_%28cropped%29.jpg/960px-Segment_with_Graffiti_of_the_Berlin_Wall_%283_of_4%29_%28cropped%29.jpg",
+     "credit": "Lklundin",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Segment_with_Graffiti_of_the_Berlin_Wall_(3_of_4)_(cropped).jpg",
+     "alt": "Veggmaleri med «broderkysset» på East Side Gallery"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/Schloss_Sanssouci_2014.jpg/1280px-Schloss_Sanssouci_2014.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/Schloss_Sanssouci_2014.jpg/960px-Schloss_Sanssouci_2014.jpg",
+     "credit": "ernstol",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Schloss_Sanssouci_2014.jpg",
+     "alt": "Slottet Sanssouci i Potsdam over vinterrassene"
     }
    ]
   },
@@ -2287,6 +2647,30 @@
      "license": "CC BY-SA 4.0",
      "source": "https://commons.wikimedia.org/wiki/File:Schoenbrunn_Palace_as_seen_from_Neptune_Fountain,_September_2016.jpg",
      "alt": "Slottet Schönbrunn i Wien"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/Palacio_Belvedere%2C_Viena%2C_Austria%2C_2020-02-01%2C_DD_93-95_HDR.jpg/1280px-Palacio_Belvedere%2C_Viena%2C_Austria%2C_2020-02-01%2C_DD_93-95_HDR.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/Palacio_Belvedere%2C_Viena%2C_Austria%2C_2020-02-01%2C_DD_93-95_HDR.jpg/960px-Palacio_Belvedere%2C_Viena%2C_Austria%2C_2020-02-01%2C_DD_93-95_HDR.jpg",
+     "credit": "Diego Delso",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Palacio_Belvedere,_Viena,_Austria,_2020-02-01,_DD_93-95_HDR.jpg",
+     "alt": "Øvre Belvedere speiler seg i dammen i skumringen"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/Wien_-_Neue_Hofburg.JPG/1280px-Wien_-_Neue_Hofburg.JPG",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/Wien_-_Neue_Hofburg.JPG/960px-Wien_-_Neue_Hofburg.JPG",
+     "credit": "C.Stadler/Bwag",
+     "license": "CC BY-SA 3.0 at",
+     "source": "https://commons.wikimedia.org/wiki/File:Wien_-_Neue_Hofburg.JPG",
+     "alt": "Neue Hofburg og rytterstatuen på Heldenplatz"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/Otto_Wagner_Pavillon_-_Karlsplatz.jpg/1280px-Otto_Wagner_Pavillon_-_Karlsplatz.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/Otto_Wagner_Pavillon_-_Karlsplatz.jpg/960px-Otto_Wagner_Pavillon_-_Karlsplatz.jpg",
+     "credit": "Pudelek",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Otto_Wagner_Pavillon_-_Karlsplatz.jpg",
+     "alt": "Otto Wagners jugendpaviljong på Karlsplatz"
     }
    ]
   },
@@ -2431,6 +2815,30 @@
      "license": "CC BY-SA 4.0",
      "source": "https://commons.wikimedia.org/wiki/File:1_lauterbrunnen_valley_wengen_2022.jpg",
      "alt": "Lauterbrunnen-dalen med fossen Staubbach"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/Grindelwald_View_02.jpg/1280px-Grindelwald_View_02.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/Grindelwald_View_02.jpg/960px-Grindelwald_View_02.jpg",
+     "credit": "Cristo Vlahos",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Grindelwald_View_02.jpg",
+     "alt": "Grindelwald med Eiger bak"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/1_M%C3%BCrren_2022.jpg/1280px-1_M%C3%BCrren_2022.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/1_M%C3%BCrren_2022.jpg/960px-1_M%C3%BCrren_2022.jpg",
+     "credit": "Chensiyuan",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:1_M%C3%BCrren_2022.jpg",
+     "alt": "Landsbyen Mürren på fjellhylla over Lauterbrunnen-dalen"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Sphinx_et_Jungfrau_-_img_06980.jpg/1280px-Sphinx_et_Jungfrau_-_img_06980.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Sphinx_et_Jungfrau_-_img_06980.jpg/960px-Sphinx_et_Jungfrau_-_img_06980.jpg",
+     "credit": "Pmau",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Sphinx_et_Jungfrau_-_img_06980.jpg",
+     "alt": "Sphinx-observatoriet på Jungfraujoch med Jungfrau"
     }
    ],
    "liftPass": 900
@@ -2575,6 +2983,30 @@
      "license": "CC BY-SA 3.0",
      "source": "https://commons.wikimedia.org/wiki/File:Matterhorn_from_Domh%C3%BCtte_-_2.jpg",
      "alt": "Matterhorn sett fra Zermatt-siden"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/03/Panorama_vom_Gornergrat-Zermatt.jpg/1280px-Panorama_vom_Gornergrat-Zermatt.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/03/Panorama_vom_Gornergrat-Zermatt.jpg/960px-Panorama_vom_Gornergrat-Zermatt.jpg",
+     "credit": "Tobi 87",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Panorama_vom_Gornergrat-Zermatt.jpg",
+     "alt": "Panoramautsikt fra Gornergrat over fjellene ved Zermatt"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/1_zermatt_night_2012.jpg/1280px-1_zermatt_night_2012.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/1_zermatt_night_2012.jpg/960px-1_zermatt_night_2012.jpg",
+     "credit": "chensiyuan",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:1_zermatt_night_2012.jpg",
+     "alt": "Zermatt i kveldsmørket med Matterhorn bak"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/Pfarrkirche_St_Mauritius_Zermatt_20110605.jpg/1280px-Pfarrkirche_St_Mauritius_Zermatt_20110605.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/Pfarrkirche_St_Mauritius_Zermatt_20110605.jpg/960px-Pfarrkirche_St_Mauritius_Zermatt_20110605.jpg",
+     "credit": "Nbltsgndpfrdbrms",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Pfarrkirche_St_Mauritius_Zermatt_20110605.jpg",
+     "alt": "Kirken St. Mauritius midt i Zermatt"
     }
    ],
    "liftPass": 1100
@@ -2718,6 +3150,30 @@
      "license": "CC BY-SA 3.0",
      "source": "https://commons.wikimedia.org/wiki/File:View_from_Kapall.jpg",
      "alt": "St. Anton am Arlberg om vinteren"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Lech_am_Arlberg_2006.jpg/1280px-Lech_am_Arlberg_2006.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Lech_am_Arlberg_2006.jpg/960px-Lech_am_Arlberg_2006.jpg",
+     "credit": "Florian Lindner",
+     "license": "CC BY 2.5",
+     "source": "https://commons.wikimedia.org/wiki/File:Lech_am_Arlberg_2006.jpg",
+     "alt": "Snødekte Lech am Arlberg mellom fjellene"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Sonnenkopf_Ski_Arlberg_%28203037195%29.jpeg/1280px-Sonnenkopf_Ski_Arlberg_%28203037195%29.jpeg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Sonnenkopf_Ski_Arlberg_%28203037195%29.jpeg/960px-Sonnenkopf_Ski_Arlberg_%28203037195%29.jpeg",
+     "credit": "Martin Weinhardt",
+     "license": "CC BY 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Sonnenkopf_Ski_Arlberg_(203037195).jpeg",
+     "alt": "Brede pister i Ski Arlberg-området"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/37/Valluga_aus_Almajurtal.jpg/1280px-Valluga_aus_Almajurtal.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/37/Valluga_aus_Almajurtal.jpg/960px-Valluga_aus_Almajurtal.jpg",
+     "credit": "Whgler",
+     "license": "CC BY 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Valluga_aus_Almajurtal.jpg",
+     "alt": "Valluga sett fra Almajurtal"
     }
    ],
    "liftPass": 850
@@ -2861,6 +3317,30 @@
      "license": "CC BY-SA 4.0",
      "source": "https://commons.wikimedia.org/wiki/File:Charles_Bridge_(Karl%C5%AFv_most),_Vltava_River,_Prague,_2015.jpg",
      "alt": "Karlsbroen og Praha slott"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/Prague_from_Powder_Tower_01.jpg/1280px-Prague_from_Powder_Tower_01.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/Prague_from_Powder_Tower_01.jpg/960px-Prague_from_Powder_Tower_01.jpg",
+     "credit": "Jiuguang Wang",
+     "license": "CC BY-SA 2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Prague_from_Powder_Tower_01.jpg",
+     "alt": "Týnkirken og gamlebyen i skumring, sett fra Kruttårnet"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/Parn%C3%ADk_Vy%C5%A1ehrad_pod_Vy%C5%A1ehradem.jpg/1280px-Parn%C3%ADk_Vy%C5%A1ehrad_pod_Vy%C5%A1ehradem.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/Parn%C3%ADk_Vy%C5%A1ehrad_pod_Vy%C5%A1ehradem.jpg/960px-Parn%C3%ADk_Vy%C5%A1ehrad_pod_Vy%C5%A1ehradem.jpg",
+     "credit": "Stanislav Jelen",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Parn%C3%ADk_Vy%C5%A1ehrad_pod_Vy%C5%A1ehradem.jpg",
+     "alt": "Vyšehrad på klippen over Vltava med en elvebåt"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Prague_-_New_Royal_Palace_gate.jpg/1280px-Prague_-_New_Royal_Palace_gate.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Prague_-_New_Royal_Palace_gate.jpg/960px-Prague_-_New_Royal_Palace_gate.jpg",
+     "credit": "Tiia Monto",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Prague_-_New_Royal_Palace_gate.jpg",
+     "alt": "Vakter ved porten til Praha slott"
     }
    ]
   },
@@ -3003,6 +3483,30 @@
      "license": "CC BY 2.0",
      "source": "https://commons.wikimedia.org/wiki/File:Sukiennice_and_Main_Market_Square_Krakow_Poland.JPG",
      "alt": "Rynek Główny med Tøyhallen i Kraków"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Wawel_%284%29.jpg/1280px-Wawel_%284%29.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Wawel_%284%29.jpg/960px-Wawel_%284%29.jpg",
+     "credit": "Monika Towiańska",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Wawel_(4).jpg",
+     "alt": "Wawel-slottet og katedralen ved Wisła sett fra lufta"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/Old_Synagogue%2C_24_Szeroka_Street%2C_Kazimierz%2C_Krak%C3%B3w%2C_Poland.jpg/1280px-Old_Synagogue%2C_24_Szeroka_Street%2C_Kazimierz%2C_Krak%C3%B3w%2C_Poland.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/Old_Synagogue%2C_24_Szeroka_Street%2C_Kazimierz%2C_Krak%C3%B3w%2C_Poland.jpg/960px-Old_Synagogue%2C_24_Szeroka_Street%2C_Kazimierz%2C_Krak%C3%B3w%2C_Poland.jpg",
+     "credit": "Jeremiah Z. Cockroach",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Old_Synagogue,_24_Szeroka_Street,_Kazimierz,_Krak%C3%B3w,_Poland.jpg",
+     "alt": "Den gamle synagogen i Szeroka-gata i Kazimierz"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/%CE%91%CE%BB%CE%B1%CF%84%CF%89%CF%81%CF%85%CF%87%CE%B5%CE%AF%CE%B1_%CE%92%CE%B9%CE%B5%CE%BB%CE%AF%CF%84%CF%83%CE%BA%CE%B1_5021.jpg/1280px-%CE%91%CE%BB%CE%B1%CF%84%CF%89%CF%81%CF%85%CF%87%CE%B5%CE%AF%CE%B1_%CE%92%CE%B9%CE%B5%CE%BB%CE%AF%CF%84%CF%83%CE%BA%CE%B1_5021.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/%CE%91%CE%BB%CE%B1%CF%84%CF%89%CF%81%CF%85%CF%87%CE%B5%CE%AF%CE%B1_%CE%92%CE%B9%CE%B5%CE%BB%CE%AF%CF%84%CF%83%CE%BA%CE%B1_5021.jpg/960px-%CE%91%CE%BB%CE%B1%CF%84%CF%89%CF%81%CF%85%CF%87%CE%B5%CE%AF%CE%B1_%CE%92%CE%B9%CE%B5%CE%BB%CE%AF%CF%84%CF%83%CE%BA%CE%B1_5021.jpg",
+     "credit": "C messier",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:%CE%91%CE%BB%CE%B1%CF%84%CF%89%CF%81%CF%85%CF%87%CE%B5%CE%AF%CE%B1_%CE%92%CE%B9%CE%B5%CE%BB%CE%AF%CF%84%CF%83%CE%BA%CE%B1_5021.jpg",
+     "alt": "Det underjordiske kapellet i saltgruva i Wieliczka"
     }
    ]
   },
@@ -3145,6 +3649,30 @@
      "license": "CC BY 4.0",
      "source": "https://commons.wikimedia.org/wiki/File:Hungarian_Parliament_Building_from_across_the_Danube,_2025-01-11.jpg",
      "alt": "Parlamentet ved Donau i Budapest"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/Budapest_Sz%C3%A9chenyi_Baths_R02.jpg/1280px-Budapest_Sz%C3%A9chenyi_Baths_R02.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/Budapest_Sz%C3%A9chenyi_Baths_R02.jpg/960px-Budapest_Sz%C3%A9chenyi_Baths_R02.jpg",
+     "credit": "Marc Ryckaert ( MJJR )",
+     "license": "CC BY 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Budapest_Sz%C3%A9chenyi_Baths_R02.jpg",
+     "alt": "Széchenyi-badet i Bypark"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/46/Fisherman%27s_Bastion%2C_Hungary_-_Budapest_%2828388298082%29.jpg/1280px-Fisherman%27s_Bastion%2C_Hungary_-_Budapest_%2828388298082%29.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/46/Fisherman%27s_Bastion%2C_Hungary_-_Budapest_%2828388298082%29.jpg/960px-Fisherman%27s_Bastion%2C_Hungary_-_Budapest_%2828388298082%29.jpg",
+     "credit": "Visions of Domino",
+     "license": "CC BY 2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Fisherman%27s_Bastion,_Hungary_-_Budapest_(28388298082).jpg",
+     "alt": "Trapper og tårn på Fiskerbastionen"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/Sz%C3%A9chenyi_Chain_Bridge_in_Budapest_at_night.jpg/1280px-Sz%C3%A9chenyi_Chain_Bridge_in_Budapest_at_night.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/Sz%C3%A9chenyi_Chain_Bridge_in_Budapest_at_night.jpg/960px-Sz%C3%A9chenyi_Chain_Bridge_in_Budapest_at_night.jpg",
+     "credit": "Wilfredo Rodríguez (Wilfredor)",
+     "license": "CC0",
+     "source": "https://commons.wikimedia.org/wiki/File:Sz%C3%A9chenyi_Chain_Bridge_in_Budapest_at_night.jpg",
+     "alt": "Kjedebroen over Donau i kveldsbelysning"
     }
    ]
   },
@@ -3287,6 +3815,30 @@
      "license": "CC BY-SA 3.0",
      "source": "https://commons.wikimedia.org/wiki/File:Old_Town_of_Tallinn,_Tallinn,_Estonia_-_panoramio_(58).jpg",
      "alt": "Takene i gamlebyen i Tallinn"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/Toompea_loss_2014.jpg/1280px-Toompea_loss_2014.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/Toompea_loss_2014.jpg/960px-Toompea_loss_2014.jpg",
+     "credit": "Abrget47j",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Toompea_loss_2014.jpg",
+     "alt": "Toompea slott med Lange Hermann-tårnet i snø"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/Kadriorg.JPG/1280px-Kadriorg.JPG",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/Kadriorg.JPG/960px-Kadriorg.JPG",
+     "credit": "ru:Участник:№231-567",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Kadriorg.JPG",
+     "alt": "Allé med høstløv i Kadriorg-parken"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Hommik_Viru_rabas.jpg/1280px-Hommik_Viru_rabas.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Hommik_Viru_rabas.jpg/960px-Hommik_Viru_rabas.jpg",
+     "credit": "Abrget47j",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Hommik_Viru_rabas.jpg",
+     "alt": "Plankesti gjennom furuskog i morgendis i Lahemaa"
     }
    ]
   },
@@ -3431,6 +3983,30 @@
      "license": "CC BY-SA 3.0 de",
      "source": "https://commons.wikimedia.org/wiki/File:Lisbon_alfalma.jpg",
      "alt": "Takene i Alfama ned mot Tejo"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Lisbon_Torre_de_Bel%C3%A9m_BW_2018-10-03_16-34-03.jpg/1280px-Lisbon_Torre_de_Bel%C3%A9m_BW_2018-10-03_16-34-03.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Lisbon_Torre_de_Bel%C3%A9m_BW_2018-10-03_16-34-03.jpg/960px-Lisbon_Torre_de_Bel%C3%A9m_BW_2018-10-03_16-34-03.jpg",
+     "credit": "Berthold Werner",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Lisbon_Torre_de_Bel%C3%A9m_BW_2018-10-03_16-34-03.jpg",
+     "alt": "Belém-tårnet ved Tejo"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/37/Views_of_the_cloisters_of_Mosteiro_dos_Jer%C3%B3nimos_8498.jpg/1280px-Views_of_the_cloisters_of_Mosteiro_dos_Jer%C3%B3nimos_8498.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/37/Views_of_the_cloisters_of_Mosteiro_dos_Jer%C3%B3nimos_8498.jpg/960px-Views_of_the_cloisters_of_Mosteiro_dos_Jer%C3%B3nimos_8498.jpg",
+     "credit": "Kent Wang",
+     "license": "CC BY 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Views_of_the_cloisters_of_Mosteiro_dos_Jer%C3%B3nimos_8498.jpg",
+     "alt": "Klostergangen i Jerónimos-klosteret"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Sintra_-_Palacio_da_Pena_%2820332995770%29.jpg/1280px-Sintra_-_Palacio_da_Pena_%2820332995770%29.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Sintra_-_Palacio_da_Pena_%2820332995770%29.jpg/960px-Sintra_-_Palacio_da_Pena_%2820332995770%29.jpg",
+     "credit": "Singa Hitam",
+     "license": "CC BY 2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Sintra_-_Palacio_da_Pena_(20332995770).jpg",
+     "alt": "Det fargerike Pena-palasset i skogen over Sintra"
     }
    ]
   },
@@ -3573,6 +4149,30 @@
      "license": "CC BY-SA 3.0",
      "source": "https://commons.wikimedia.org/wiki/File:Puente_Don_Luis_I,_Oporto,_Portugal,_2012-05-09,_DD_02.JPG",
      "alt": "Dom Luís I-broen over Douro i Porto"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/DouroVallei105923_2012.jpg/1280px-DouroVallei105923_2012.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/DouroVallei105923_2012.jpg/960px-DouroVallei105923_2012.jpg",
+     "credit": "Original uploader was Bernard bill5 at nl.wikipedia Later version(s) were uploaded by Kameraad Pjotr at nl.wikipedia . (",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:DouroVallei105923_2012.jpg",
+     "alt": "Vinterrasser i Douro-dalen"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Rabelos_en_el_r%C3%ADo_Duero%2C_Vila_Nova_de_Gaia%2C_Portugal%2C_2012-05-09%2C_DD_14.JPG/1280px-Rabelos_en_el_r%C3%ADo_Duero%2C_Vila_Nova_de_Gaia%2C_Portugal%2C_2012-05-09%2C_DD_14.JPG",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Rabelos_en_el_r%C3%ADo_Duero%2C_Vila_Nova_de_Gaia%2C_Portugal%2C_2012-05-09%2C_DD_14.JPG/960px-Rabelos_en_el_r%C3%ADo_Duero%2C_Vila_Nova_de_Gaia%2C_Portugal%2C_2012-05-09%2C_DD_14.JPG",
+     "credit": "Diego Delso",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Rabelos_en_el_r%C3%ADo_Duero,_Vila_Nova_de_Gaia,_Portugal,_2012-05-09,_DD_14.JPG",
+     "alt": "Rabelo-båter på Douro foran Ribeira"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Ayuntamiento_de_Oporto%2C_Portugal%2C_2012-05-09%2C_DD_03.JPG/1280px-Ayuntamiento_de_Oporto%2C_Portugal%2C_2012-05-09%2C_DD_03.JPG",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Ayuntamiento_de_Oporto%2C_Portugal%2C_2012-05-09%2C_DD_03.JPG/960px-Ayuntamiento_de_Oporto%2C_Portugal%2C_2012-05-09%2C_DD_03.JPG",
+     "credit": "Diego Delso",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Ayuntamiento_de_Oporto,_Portugal,_2012-05-09,_DD_03.JPG",
+     "alt": "Rådhuset i enden av Avenida dos Aliados"
     }
    ]
   },
@@ -3715,6 +4315,30 @@
      "license": "CC BY-SA 3.0 de",
      "source": "https://commons.wikimedia.org/wiki/File:Ponta_da_Piedade_aerial_view.jpg",
      "alt": "Klippene ved Ponta da Piedade nær Lagos"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/de/Praia_de_Marinha.jpg/1280px-Praia_de_Marinha.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/de/Praia_de_Marinha.jpg/960px-Praia_de_Marinha.jpg",
+     "credit": "Philippe Salgarolo",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Praia_de_Marinha.jpg",
+     "alt": "Sandstrand og turkist vann ved Praia da Marinha"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/Lagos_fortress_pic_01.jpg/1280px-Lagos_fortress_pic_01.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/Lagos_fortress_pic_01.jpg/960px-Lagos_fortress_pic_01.jpg",
+     "credit": "Oleksii.Mykus",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Lagos_fortress_pic_01.jpg",
+     "alt": "Byporten i festningsmuren i Lagos med palmer"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/Vista_Tavira.jpg/1280px-Vista_Tavira.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/Vista_Tavira.jpg/960px-Vista_Tavira.jpg",
+     "credit": "Panarria",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Vista_Tavira.jpg",
+     "alt": "Hvite hus og kirkekupler i Tavira"
     }
    ]
   },
@@ -3859,6 +4483,30 @@
      "license": "CC BY 3.0",
      "source": "https://commons.wikimedia.org/wiki/File:Parc_guell_-_panoramio.jpg",
      "alt": "Utsikt over Barcelona fra Park Güell"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Sagrada_Fam%C3%ADlia%2C_Columns.jpg/1280px-Sagrada_Fam%C3%ADlia%2C_Columns.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Sagrada_Fam%C3%ADlia%2C_Columns.jpg/960px-Sagrada_Fam%C3%ADlia%2C_Columns.jpg",
+     "credit": "Robertgombos",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Sagrada_Fam%C3%ADlia,_Columns.jpg",
+     "alt": "Søylene og hvelvet inne i Sagrada Família"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/Aerial_view_of_Barceloneta_Beach_and_Port_Vell_in_Barcelona%2C_Spain_%2851226238126%29.jpg/1280px-Aerial_view_of_Barceloneta_Beach_and_Port_Vell_in_Barcelona%2C_Spain_%2851226238126%29.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/Aerial_view_of_Barceloneta_Beach_and_Port_Vell_in_Barcelona%2C_Spain_%2851226238126%29.jpg/960px-Aerial_view_of_Barceloneta_Beach_and_Port_Vell_in_Barcelona%2C_Spain_%2851226238126%29.jpg",
+     "credit": "dronepicr",
+     "license": "CC BY 2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Barceloneta_Beach_and_Port_Vell_in_Barcelona,_Spain_(51226238126).jpg",
+     "alt": "Stranda i Barceloneta og byen sett fra lufta"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/Font_M%C3%A0gica_del_Montju%C3%AFc.jpg/1280px-Font_M%C3%A0gica_del_Montju%C3%AFc.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/Font_M%C3%A0gica_del_Montju%C3%AFc.jpg/960px-Font_M%C3%A0gica_del_Montju%C3%AFc.jpg",
+     "credit": "Till F. Teenck",
+     "license": "CC BY-SA 2.5",
+     "source": "https://commons.wikimedia.org/wiki/File:Font_M%C3%A0gica_del_Montju%C3%AFc.jpg",
+     "alt": "Den opplyste fontenen Font Màgica på Montjuïc"
     }
    ]
   },
@@ -4002,6 +4650,30 @@
      "license": "CC BY-SA 4.0",
      "source": "https://commons.wikimedia.org/wiki/File:Plaza_de_Espa%C3%B1a_(Sevilla)_-_01.jpg",
      "alt": "Plaza de España i Sevilla"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6a/Real_Alc%C3%A1zar_de_Sevilla%2C_Sevilla_%2842052074324%29.jpg/1280px-Real_Alc%C3%A1zar_de_Sevilla%2C_Sevilla_%2842052074324%29.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6a/Real_Alc%C3%A1zar_de_Sevilla%2C_Sevilla_%2842052074324%29.jpg/960px-Real_Alc%C3%A1zar_de_Sevilla%2C_Sevilla_%2842052074324%29.jpg",
+     "credit": "FlyingCrimsonPig",
+     "license": "CC BY 2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Real_Alc%C3%A1zar_de_Sevilla,_Sevilla_(42052074324).jpg",
+     "alt": "Gårdsplassen foran kongepalasset i Real Alcázar"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Metropolparasolnov2011001.jpg/1280px-Metropolparasolnov2011001.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Metropolparasolnov2011001.jpg/960px-Metropolparasolnov2011001.jpg",
+     "credit": "Anual",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Metropolparasolnov2011001.jpg",
+     "alt": "Treverket Metropol Parasol opplyst om kvelden"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Giralda_view_to_Real_Alcazar.jpg/1280px-Giralda_view_to_Real_Alcazar.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Giralda_view_to_Real_Alcazar.jpg/960px-Giralda_view_to_Real_Alcazar.jpg",
+     "credit": "Ajonesish344",
+     "license": "CC0",
+     "source": "https://commons.wikimedia.org/wiki/File:Giralda_view_to_Real_Alcazar.jpg",
+     "alt": "Takene i Sevilla sett fra Giralda-tårnet"
     }
    ]
   },
@@ -4146,6 +4818,30 @@
      "license": "CC BY-SA 4.0",
      "source": "https://commons.wikimedia.org/wiki/File:Alcazaba_de_M%C3%A1laga_overview.jpg",
      "alt": "Alcazaba-festningen i Málaga"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/94/Da_Gibralfaro_%28cropped%292.jpg/1280px-Da_Gibralfaro_%28cropped%292.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/94/Da_Gibralfaro_%28cropped%292.jpg/960px-Da_Gibralfaro_%28cropped%292.jpg",
+     "credit": "Kiban",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Da_Gibralfaro_(cropped)2.jpg",
+     "alt": "Utsikt fra Gibralfaro over havna og Málaga"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Caminito_del_Rey_4.jpg/1280px-Caminito_del_Rey_4.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Caminito_del_Rey_4.jpg/960px-Caminito_del_Rey_4.jpg",
+     "credit": "User Gabirulo on Flickr",
+     "license": "CC BY-SA 2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Caminito_del_Rey_4.jpg",
+     "alt": "Turgåere på gangbroen Caminito del Rey i fjellveggen"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Panorama_of_Ronda.jpg/1280px-Panorama_of_Ronda.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Panorama_of_Ronda.jpg/960px-Panorama_of_Ronda.jpg",
+     "credit": "Tesla Delacroix",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Panorama_of_Ronda.jpg",
+     "alt": "Ronda og broen Puente Nuevo over kløfta"
     }
    ]
   },
@@ -4289,6 +4985,30 @@
      "license": "CC BY-SA 3.0 de",
      "source": "https://commons.wikimedia.org/wiki/File:Cap_Formentor_2015_(Zuschnitt).jpg",
      "alt": "Klippene på Cap de Formentor"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Kathedrale_von_Palma_II.jpg/1280px-Kathedrale_von_Palma_II.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Kathedrale_von_Palma_II.jpg/960px-Kathedrale_von_Palma_II.jpg",
+     "credit": "Thomas Wolf , www.foto-tw.de",
+     "license": "CC BY-SA 3.0 de",
+     "source": "https://commons.wikimedia.org/wiki/File:Kathedrale_von_Palma_II.jpg",
+     "alt": "Katedralen La Seu i Palma"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/Deia_%28part_of%29_majorca_spain_arp.jpg/1280px-Deia_%28part_of%29_majorca_spain_arp.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/Deia_%28part_of%29_majorca_spain_arp.jpg/960px-Deia_%28part_of%29_majorca_spain_arp.jpg",
+     "credit": "Photographed by Adrian Pingstone",
+     "license": "Public domain",
+     "source": "https://commons.wikimedia.org/wiki/File:Deia_(part_of)_majorca_spain_arp.jpg",
+     "alt": "Steinhus i landsbyen Deià i Tramuntana-fjellene"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/Serra_de_Tramuntana_%282016.05.17%29.jpg/1280px-Serra_de_Tramuntana_%282016.05.17%29.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/Serra_de_Tramuntana_%282016.05.17%29.jpg/960px-Serra_de_Tramuntana_%282016.05.17%29.jpg",
+     "credit": "Geir Hval (www.MacWhale.eu)",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Serra_de_Tramuntana_(2016.05.17).jpg",
+     "alt": "Den svingete veien ned mot Sa Calobra i Serra de Tramuntana"
     }
    ]
   },
@@ -4431,6 +5151,30 @@
      "license": "Public domain",
      "source": "https://commons.wikimedia.org/wiki/File:Dunas_de_Maspalomas.jpg",
      "alt": "Sanddynene i Maspalomas"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/Roque_Nublo_2024-12-14.jpg/1280px-Roque_Nublo_2024-12-14.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/Roque_Nublo_2024-12-14.jpg/960px-Roque_Nublo_2024-12-14.jpg",
+     "credit": "MiljenkoSuljic",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Roque_Nublo_2024-12-14.jpg",
+     "alt": "Klippetårnet Roque Nublo"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/Puerto_de_Mog%C3%A1n%2C_May_2018_-02.jpg/1280px-Puerto_de_Mog%C3%A1n%2C_May_2018_-02.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/Puerto_de_Mog%C3%A1n%2C_May_2018_-02.jpg/960px-Puerto_de_Mog%C3%A1n%2C_May_2018_-02.jpg",
+     "credit": "Martin Falbisoner",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Puerto_de_Mog%C3%A1n,_May_2018_-02.jpg",
+     "alt": "Stranda og småbåthavna i Puerto de Mogán"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/Gran_Canaria%2C_Caldera_de_Tejeda.jpg/1280px-Gran_Canaria%2C_Caldera_de_Tejeda.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/Gran_Canaria%2C_Caldera_de_Tejeda.jpg/960px-Gran_Canaria%2C_Caldera_de_Tejeda.jpg",
+     "credit": "Tamara k",
+     "license": "CC BY-SA 3.0 es",
+     "source": "https://commons.wikimedia.org/wiki/File:Gran_Canaria,_Caldera_de_Tejeda.jpg",
+     "alt": "Fjellrygger i morgendis rundt Caldera de Tejeda"
     }
    ]
   },
@@ -4574,6 +5318,30 @@
      "license": "CC BY-SA 3.0 de",
      "source": "https://commons.wikimedia.org/wiki/File:Roque_Cinchado_und_Teide.jpg",
      "alt": "Teide på Tenerife"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/Masca08.jpg/1280px-Masca08.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/Masca08.jpg/960px-Masca08.jpg",
+     "credit": "Whiters",
+     "license": "Public domain",
+     "source": "https://commons.wikimedia.org/wiki/File:Masca08.jpg",
+     "alt": "Blomster og et hvitt hus i landsbyen Masca under fjellveggene"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/Los_Gigantes%2C_Tenerife%2C_Espa%C3%B1a%2C_2012-12-16%2C_DD_05.jpg/1280px-Los_Gigantes%2C_Tenerife%2C_Espa%C3%B1a%2C_2012-12-16%2C_DD_05.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/Los_Gigantes%2C_Tenerife%2C_Espa%C3%B1a%2C_2012-12-16%2C_DD_05.jpg/960px-Los_Gigantes%2C_Tenerife%2C_Espa%C3%B1a%2C_2012-12-16%2C_DD_05.jpg",
+     "credit": "Diego Delso",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Los_Gigantes,_Tenerife,_Espa%C3%B1a,_2012-12-16,_DD_05.jpg",
+     "alt": "Klippene Los Gigantes som stuper i havet"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/La_Laguna_BW_5.JPG/1280px-La_Laguna_BW_5.JPG",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/La_Laguna_BW_5.JPG/960px-La_Laguna_BW_5.JPG",
+     "credit": "Berthold Werner",
+     "license": "Public domain",
+     "source": "https://commons.wikimedia.org/wiki/File:La_Laguna_BW_5.JPG",
+     "alt": "Trær og fontene på et torg i La Laguna"
     }
    ]
   },
@@ -4715,6 +5483,30 @@
      "license": "CC BY-SA 4.0",
      "source": "https://commons.wikimedia.org/wiki/File:Pico_do_Areeiro,_2025.jpg",
      "alt": "Fjellstien fra Pico do Arieiro"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/Funchal%2C_Jardins_da_Quinta_Vigia_%28lookout%29.jpg/1280px-Funchal%2C_Jardins_da_Quinta_Vigia_%28lookout%29.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/Funchal%2C_Jardins_da_Quinta_Vigia_%28lookout%29.jpg/960px-Funchal%2C_Jardins_da_Quinta_Vigia_%28lookout%29.jpg",
+     "credit": "Dr. Thomas Liptak",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Funchal,_Jardins_da_Quinta_Vigia_(lookout).jpg",
+     "alt": "Funchal og havna sett fra Quinta Vigia med blomster i forgrunnen"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Porto_Moniz_from_the_south_2013.JPG/1280px-Porto_Moniz_from_the_south_2013.JPG",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Porto_Moniz_from_the_south_2013.JPG/960px-Porto_Moniz_from_the_south_2013.JPG",
+     "credit": "Bjørn Christian Tørrissen",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Porto_Moniz_from_the_south_2013.JPG",
+     "alt": "Porto Moniz på nordvestkysten av Madeira, sett ovenfra"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Ponta_de_S%C3%A3o_Louren%C3%A7o_north_north_east.jpg/1280px-Ponta_de_S%C3%A3o_Louren%C3%A7o_north_north_east.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Ponta_de_S%C3%A3o_Louren%C3%A7o_north_north_east.jpg/960px-Ponta_de_S%C3%A3o_Louren%C3%A7o_north_north_east.jpg",
+     "credit": "Richard Bartz",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Ponta_de_S%C3%A3o_Louren%C3%A7o_north_north_east.jpg",
+     "alt": "Klippene på halvøya Ponta de São Lourenço"
     }
    ]
   },
@@ -4856,6 +5648,30 @@
      "license": "Public domain",
      "source": "https://commons.wikimedia.org/wiki/File:Miradouro_da_Fonte_do_Buraco,_Maia,_ilha_de_S%C3%A3o_Miguel,_A%C3%A7ores.JPG",
      "alt": "Landskap på São Miguel"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Lagoa_do_Fogo%2C_Miradouro_da_Serra_da_Barrosa%2C_Vila_Franca_do_Campo%2C_ilha_de_S%C3%A3o_Miguel%2C_A%C3%A7ores.JPG/1280px-Lagoa_do_Fogo%2C_Miradouro_da_Serra_da_Barrosa%2C_Vila_Franca_do_Campo%2C_ilha_de_S%C3%A3o_Miguel%2C_A%C3%A7ores.JPG",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Lagoa_do_Fogo%2C_Miradouro_da_Serra_da_Barrosa%2C_Vila_Franca_do_Campo%2C_ilha_de_S%C3%A3o_Miguel%2C_A%C3%A7ores.JPG/960px-Lagoa_do_Fogo%2C_Miradouro_da_Serra_da_Barrosa%2C_Vila_Franca_do_Campo%2C_ilha_de_S%C3%A3o_Miguel%2C_A%C3%A7ores.JPG",
+     "credit": "José Luís Ávila Silveira/Pedro Noronha e Costa",
+     "license": "Public domain",
+     "source": "https://commons.wikimedia.org/wiki/File:Lagoa_do_Fogo,_Miradouro_da_Serra_da_Barrosa,_Vila_Franca_do_Campo,_ilha_de_S%C3%A3o_Miguel,_A%C3%A7ores.JPG",
+     "alt": "Kratersjøen Lagoa do Fogo under skyer"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/Vale_das_Furnas%2C_Povoa%C3%A7%C3%A3o%2C_ilha_de_S%C3%A3o_Miguel%2C_A%C3%A7ores.JPG/1280px-Vale_das_Furnas%2C_Povoa%C3%A7%C3%A3o%2C_ilha_de_S%C3%A3o_Miguel%2C_A%C3%A7ores.JPG",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/Vale_das_Furnas%2C_Povoa%C3%A7%C3%A3o%2C_ilha_de_S%C3%A3o_Miguel%2C_A%C3%A7ores.JPG/960px-Vale_das_Furnas%2C_Povoa%C3%A7%C3%A3o%2C_ilha_de_S%C3%A3o_Miguel%2C_A%C3%A7ores.JPG",
+     "credit": "José Luís Ávila Silveira/Pedro Noronha e Costa",
+     "license": "Public domain",
+     "source": "https://commons.wikimedia.org/wiki/File:Vale_das_Furnas,_Povoa%C3%A7%C3%A3o,_ilha_de_S%C3%A3o_Miguel,_A%C3%A7ores.JPG",
+     "alt": "Hus og grønne åser i Furnas-dalen"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Portas_da_Cidade%2C_Ponta_Delgada%2C_isla_de_San_Miguel%2C_Azores%2C_Portugal%2C_2020-07-29%2C_DD_123-125_HDR.jpg/1280px-Portas_da_Cidade%2C_Ponta_Delgada%2C_isla_de_San_Miguel%2C_Azores%2C_Portugal%2C_2020-07-29%2C_DD_123-125_HDR.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Portas_da_Cidade%2C_Ponta_Delgada%2C_isla_de_San_Miguel%2C_Azores%2C_Portugal%2C_2020-07-29%2C_DD_123-125_HDR.jpg/960px-Portas_da_Cidade%2C_Ponta_Delgada%2C_isla_de_San_Miguel%2C_Azores%2C_Portugal%2C_2020-07-29%2C_DD_123-125_HDR.jpg",
+     "credit": "Diego Delso",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Portas_da_Cidade,_Ponta_Delgada,_isla_de_San_Miguel,_Azores,_Portugal,_2020-07-29,_DD_123-125_HDR.jpg",
+     "alt": "Byporten Portas da Cidade i Ponta Delgada om kvelden"
     }
    ]
   },
@@ -5000,6 +5816,30 @@
      "license": "CC BY-SA 2.5",
      "source": "https://commons.wikimedia.org/wiki/File:Colosseum_in_Rome-April_2007-1-_copie_2B.jpg",
      "alt": "Colosseum i Roma"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Arch_Septimius_Severus_Column_Phocas_Forum_Romanum_Rome.jpg/1280px-Arch_Septimius_Severus_Column_Phocas_Forum_Romanum_Rome.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Arch_Septimius_Severus_Column_Phocas_Forum_Romanum_Rome.jpg/960px-Arch_Septimius_Severus_Column_Phocas_Forum_Romanum_Rome.jpg",
+     "credit": "Jebulon",
+     "license": "CC0",
+     "source": "https://commons.wikimedia.org/wiki/File:Arch_Septimius_Severus_Column_Phocas_Forum_Romanum_Rome.jpg",
+     "alt": "Septimius Severus-buen og søyler i Forum Romanum"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Basilica_di_San_Pietro_in_Vaticano_September_2015-1a.jpg/1280px-Basilica_di_San_Pietro_in_Vaticano_September_2015-1a.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Basilica_di_San_Pietro_in_Vaticano_September_2015-1a.jpg/960px-Basilica_di_San_Pietro_in_Vaticano_September_2015-1a.jpg",
+     "credit": "Alvesgaspar",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Basilica_di_San_Pietro_in_Vaticano_September_2015-1a.jpg",
+     "alt": "Peterskirken sett fra Petersplassen"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/Fontana_di_Trevi_di_notte.JPG/1280px-Fontana_di_Trevi_di_notte.JPG",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/Fontana_di_Trevi_di_notte.JPG/960px-Fontana_di_Trevi_di_notte.JPG",
+     "credit": "RoyFokker",
+     "license": "Public domain",
+     "source": "https://commons.wikimedia.org/wiki/File:Fontana_di_Trevi_di_notte.JPG",
+     "alt": "Trevifontenen opplyst om kvelden"
     }
    ]
   },
@@ -5143,6 +5983,30 @@
      "license": "CC BY-SA 4.0",
      "source": "https://commons.wikimedia.org/wiki/File:Florence_Cathedral_seen_from_Piazzale_Michelangelo_night_dllu.jpg",
      "alt": "Domkirken i Firenze over takene"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/Ponte_Vecchio_from_Ponte_alle_Grazie.jpg/1280px-Ponte_Vecchio_from_Ponte_alle_Grazie.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/Ponte_Vecchio_from_Ponte_alle_Grazie.jpg/960px-Ponte_Vecchio_from_Ponte_alle_Grazie.jpg",
+     "credit": "Ingo Mehling",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Ponte_Vecchio_from_Ponte_alle_Grazie.jpg",
+     "alt": "Ponte Vecchio over Arno"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/Florence%2C_Italy_-_panoramio_%28125%29.jpg/1280px-Florence%2C_Italy_-_panoramio_%28125%29.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/Florence%2C_Italy_-_panoramio_%28125%29.jpg/960px-Florence%2C_Italy_-_panoramio_%28125%29.jpg",
+     "credit": "Arek N.",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Florence,_Italy_-_panoramio_(125).jpg",
+     "alt": "Gården mellom Uffizi-galleriene mot Arno"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/Piazza_Signoria_-_Firenze.jpg/1280px-Piazza_Signoria_-_Firenze.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/Piazza_Signoria_-_Firenze.jpg/960px-Piazza_Signoria_-_Firenze.jpg",
+     "credit": "Zolli",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Piazza_Signoria_-_Firenze.jpg",
+     "alt": "Palazzo Vecchio på Piazza della Signoria"
     }
    ]
   },
@@ -5286,6 +6150,30 @@
      "license": "CC BY-SA 4.0",
      "source": "https://commons.wikimedia.org/wiki/File:I_cipressi_della_Val_D%27Orcia.jpg",
      "alt": "Åser og sypresser i Val d'Orcia"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/aa/Il_campo_view_from_torre.jpg/1280px-Il_campo_view_from_torre.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/aa/Il_campo_view_from_torre.jpg/960px-Il_campo_view_from_torre.jpg",
+     "credit": "Mark Sehnert",
+     "license": "Public domain",
+     "source": "https://commons.wikimedia.org/wiki/File:Il_campo_view_from_torre.jpg",
+     "alt": "Piazza del Campo i Siena sett fra rådhustårnet"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0f/San_Gimignano_Tramonto.jpg/1280px-San_Gimignano_Tramonto.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0f/San_Gimignano_Tramonto.jpg/960px-San_Gimignano_Tramonto.jpg",
+     "credit": "Maurizio Moro5153",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:San_Gimignano_Tramonto.jpg",
+     "alt": "Tårnene i San Gimignano i kveldslys"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/1_montepulciano_aerial_2024.jpg/1280px-1_montepulciano_aerial_2024.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/1_montepulciano_aerial_2024.jpg/960px-1_montepulciano_aerial_2024.jpg",
+     "credit": "Chensiyuan",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:1_montepulciano_aerial_2024.jpg",
+     "alt": "Montepulciano på åsen sett fra lufta"
     }
    ]
   },
@@ -5429,6 +6317,30 @@
      "license": "CC BY-SA 4.0",
      "source": "https://commons.wikimedia.org/wiki/File:Ponte_di_Rialto_Venice_1.jpg",
      "alt": "Canal Grande i Venezia"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/Piazza_San_Marco_%28Venice%29_at_night-msu-2021-6449-.jpg/1280px-Piazza_San_Marco_%28Venice%29_at_night-msu-2021-6449-.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/Piazza_San_Marco_%28Venice%29_at_night-msu-2021-6449-.jpg/960px-Piazza_San_Marco_%28Venice%29_at_night-msu-2021-6449-.jpg",
+     "credit": "Matthias Süßen",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Piazza_San_Marco_(Venice)_at_night-msu-2021-6449-.jpg",
+     "alt": "Markusplassen med kampanilen i blåtimen"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/Burano%2C_fondamenta_di_terranova_02.jpg/1280px-Burano%2C_fondamenta_di_terranova_02.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/Burano%2C_fondamenta_di_terranova_02.jpg/960px-Burano%2C_fondamenta_di_terranova_02.jpg",
+     "credit": "Sailko",
+     "license": "CC BY 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Burano,_fondamenta_di_terranova_02.jpg",
+     "alt": "Fargerike hus og båter langs kanalen på Burano"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Venice_Ponte_dell%27Accademia_Grand_Canal_santa_Maria_della_Salute_2.jpg/1280px-Venice_Ponte_dell%27Accademia_Grand_Canal_santa_Maria_della_Salute_2.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Venice_Ponte_dell%27Accademia_Grand_Canal_santa_Maria_della_Salute_2.jpg/960px-Venice_Ponte_dell%27Accademia_Grand_Canal_santa_Maria_della_Salute_2.jpg",
+     "credit": "kallerna",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Venice_Ponte_dell%27Accademia_Grand_Canal_santa_Maria_della_Salute_2.jpg",
+     "alt": "Canal Grande med kirken Santa Maria della Salute"
     }
    ]
   },
@@ -5571,6 +6483,30 @@
      "license": "CC BY 4.0",
      "source": "https://commons.wikimedia.org/wiki/File:Positano_Sunset.JPG",
      "alt": "Husene i Positano ned mot havet"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/Amalfi_sea_view_Italy.JPG/1280px-Amalfi_sea_view_Italy.JPG",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/Amalfi_sea_view_Italy.JPG/960px-Amalfi_sea_view_Italy.JPG",
+     "credit": "No machine-readable author provided. Sudodana2048 assumed (based on copyright claims).",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Amalfi_sea_view_Italy.JPG",
+     "alt": "Amalfi under fjellsidene, sett fra sjøen"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/Ravello%2C_Villa_Rufolo_-_panoramio.jpg/1280px-Ravello%2C_Villa_Rufolo_-_panoramio.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/Ravello%2C_Villa_Rufolo_-_panoramio.jpg/960px-Ravello%2C_Villa_Rufolo_-_panoramio.jpg",
+     "credit": "Daria",
+     "license": "CC BY 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Ravello,_Villa_Rufolo_-_panoramio.jpg",
+     "alt": "Pinjetre og utsikt over kysten fra Villa Rufolo i Ravello"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Habour_of_Capri.JPG/1280px-Habour_of_Capri.JPG",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Habour_of_Capri.JPG/960px-Habour_of_Capri.JPG",
+     "credit": "JonathanHeu",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Habour_of_Capri.JPG",
+     "alt": "Båter i havna på Capri med fjellene bak"
     }
    ]
   },
@@ -5714,6 +6650,30 @@
      "license": "CC BY-SA 4.0",
      "source": "https://commons.wikimedia.org/wiki/File:Aerial_image_of_the_coast_of_Taormina_(view_from_the_southeast).jpg",
      "alt": "Taormina over kysten med Etna i bakgrunnen"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/MountEtna_Erupting_as_seen_from_Taormina.jpg/1280px-MountEtna_Erupting_as_seen_from_Taormina.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/MountEtna_Erupting_as_seen_from_Taormina.jpg/960px-MountEtna_Erupting_as_seen_from_Taormina.jpg",
+     "credit": "Solomonn Levi",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:MountEtna_Erupting_as_seen_from_Taormina.jpg",
+     "alt": "Etna med askesky sett fra Taormina"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/Ortigia_dall%27alto.jpg/1280px-Ortigia_dall%27alto.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/Ortigia_dall%27alto.jpg/960px-Ortigia_dall%27alto.jpg",
+     "credit": "Agostino Artnoir Sella",
+     "license": "CC BY-SA 2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Ortigia_dall%27alto.jpg",
+     "alt": "Ortigia i Syracusa sett fra lufta"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/IsolaBella_as_seen_from_the_beach.jpg/1280px-IsolaBella_as_seen_from_the_beach.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/IsolaBella_as_seen_from_the_beach.jpg/960px-IsolaBella_as_seen_from_the_beach.jpg",
+     "credit": "Solomonn Levi",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:IsolaBella_as_seen_from_the_beach.jpg",
+     "alt": "Øya Isola Bella og stranda nedenfor Taormina"
     }
    ]
   },
@@ -5858,6 +6818,30 @@
      "license": "CC BY-SA 3.0",
      "source": "https://commons.wikimedia.org/wiki/File:Val_Gardena.jpg",
      "alt": "Val Gardena i Dolomittene"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Saslonch_udu_da_Mont_de_Seuc.jpg/1280px-Saslonch_udu_da_Mont_de_Seuc.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Saslonch_udu_da_Mont_de_Seuc.jpg/960px-Saslonch_udu_da_Mont_de_Seuc.jpg",
+     "credit": "This Photo was taken by Wolfgang Moroder . Feel free to use my photos, but please mention me as the author and send me a",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Saslonch_udu_da_Mont_de_Seuc.jpg",
+     "alt": "Langkofel-massivet i kveldssol over Seiser Alm"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Drei_Zinnen_Tre_Cime_di_Lavaredo_Dolomites.jpg/1280px-Drei_Zinnen_Tre_Cime_di_Lavaredo_Dolomites.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Drei_Zinnen_Tre_Cime_di_Lavaredo_Dolomites.jpg/960px-Drei_Zinnen_Tre_Cime_di_Lavaredo_Dolomites.jpg",
+     "credit": "This Photo was taken by Wolfgang Moroder . Feel free to use my photos, but please mention me as the author and send me a",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Drei_Zinnen_Tre_Cime_di_Lavaredo_Dolomites.jpg",
+     "alt": "De tre tindene Tre Cime di Lavaredo over skyene"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/Urtij%C3%ABi_cun_l_Sela_Y_Saslonch_da_Tlesura.jpg/1280px-Urtij%C3%ABi_cun_l_Sela_Y_Saslonch_da_Tlesura.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/Urtij%C3%ABi_cun_l_Sela_Y_Saslonch_da_Tlesura.jpg/960px-Urtij%C3%ABi_cun_l_Sela_Y_Saslonch_da_Tlesura.jpg",
+     "credit": "This Photo was taken by Wolfgang Moroder . Feel free to use my photos, but please mention me as the author and send me a",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Urtij%C3%ABi_cun_l_Sela_Y_Saslonch_da_Tlesura.jpg",
+     "alt": "Ortisei i Val Gardena med fjelltoppene bak"
     }
    ],
    "liftPass": 800
@@ -6003,6 +6987,30 @@
      "license": "CC BY-SA 4.0",
      "source": "https://commons.wikimedia.org/wiki/File:Manarola_NW_Cinque_Terre_Sep23_A7C_07233.jpg",
      "alt": "Manarola på klippene over havet"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/Vernazza_and_the_sea%2C_Cinque_Terre%2C_Italy.jpg/1280px-Vernazza_and_the_sea%2C_Cinque_Terre%2C_Italy.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/Vernazza_and_the_sea%2C_Cinque_Terre%2C_Italy.jpg/960px-Vernazza_and_the_sea%2C_Cinque_Terre%2C_Italy.jpg",
+     "credit": "https://www.flickr.com/photos/150594450@N07/",
+     "license": "CC BY 2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Vernazza_and_the_sea,_Cinque_Terre,_Italy.jpg",
+     "alt": "Vernazza ved havet i Cinque Terre"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/Riomaggiore_sea_view.jpg/1280px-Riomaggiore_sea_view.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/Riomaggiore_sea_view.jpg/960px-Riomaggiore_sea_view.jpg",
+     "credit": "Alet123",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Riomaggiore_sea_view.jpg",
+     "alt": "Riomaggiore sett fra sjøen"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2c/Monterosso_al_Mare-panorama-paese.jpg/1280px-Monterosso_al_Mare-panorama-paese.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2c/Monterosso_al_Mare-panorama-paese.jpg/960px-Monterosso_al_Mare-panorama-paese.jpg",
+     "credit": "Davide Papalini",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Monterosso_al_Mare-panorama-paese.jpg",
+     "alt": "Utsikt over Monterosso al Mare"
     }
    ]
   },
@@ -6146,6 +7154,30 @@
      "license": "CC BY 2.5",
      "source": "https://commons.wikimedia.org/wiki/File:Grand_Harbour_seen_from_Triq_Girolamo_Cassar_n02.jpg",
      "alt": "Grand Harbour med festningsbyen Vittoriosa"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/St_Sebastian_Curtain_%28cropped%29.jpg/1280px-St_Sebastian_Curtain_%28cropped%29.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/St_Sebastian_Curtain_%28cropped%29.jpg/960px-St_Sebastian_Curtain_%28cropped%29.jpg",
+     "credit": "Mandyy88",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:St_Sebastian_Curtain_(cropped).jpg",
+     "alt": "Festningsmuren St Sebastian Curtain i Valletta"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Malta_-_Mdina_%28Triq_San_Oswald%29_02_ies.jpg/1280px-Malta_-_Mdina_%28Triq_San_Oswald%29_02_ies.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Malta_-_Mdina_%28Triq_San_Oswald%29_02_ies.jpg/960px-Malta_-_Mdina_%28Triq_San_Oswald%29_02_ies.jpg",
+     "credit": "Frank Vincentz",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Malta_-_Mdina_(Triq_San_Oswald)_02_ies.jpg",
+     "alt": "Den befestede byen Mdina sett fra Mtarfa"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/Malta_-_Ghajnsielem_-_Comino_-_Quarantine_station_%28St._Mary%27s_Tower%29_01_ies.jpg/1280px-Malta_-_Ghajnsielem_-_Comino_-_Quarantine_station_%28St._Mary%27s_Tower%29_01_ies.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/Malta_-_Ghajnsielem_-_Comino_-_Quarantine_station_%28St._Mary%27s_Tower%29_01_ies.jpg/960px-Malta_-_Ghajnsielem_-_Comino_-_Quarantine_station_%28St._Mary%27s_Tower%29_01_ies.jpg",
+     "credit": "Frank Vincentz",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Malta_-_Ghajnsielem_-_Comino_-_Quarantine_station_(St._Mary%27s_Tower)_01_ies.jpg",
+     "alt": "Den gamle karantenestasjonen på Comino sett fra St. Mary's Tower"
     }
    ]
   },
@@ -6289,6 +7321,30 @@
      "license": "CC0",
      "source": "https://commons.wikimedia.org/wiki/File:Erechtheum_Acropolis_Athens.jpg",
      "alt": "Akropolis over Athen"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c6/Attica_06-13_Athens_50_View_from_Philopappos_-_Acropolis_Hill.jpg/1280px-Attica_06-13_Athens_50_View_from_Philopappos_-_Acropolis_Hill.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c6/Attica_06-13_Athens_50_View_from_Philopappos_-_Acropolis_Hill.jpg/960px-Attica_06-13_Athens_50_View_from_Philopappos_-_Acropolis_Hill.jpg",
+     "credit": "A.Savin",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Attica_06-13_Athens_50_View_from_Philopappos_-_Acropolis_Hill.jpg",
+     "alt": "Akropolis sett fra Filopappos-høyden"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Carrer_del_barri_de_Plaka%2C_Atenes.JPG/1280px-Carrer_del_barri_de_Plaka%2C_Atenes.JPG",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Carrer_del_barri_de_Plaka%2C_Atenes.JPG/960px-Carrer_del_barri_de_Plaka%2C_Atenes.JPG",
+     "credit": "Joanbanjo",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Carrer_del_barri_de_Plaka,_Atenes.JPG",
+     "alt": "Gate i bydelen Plaka i Athen"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/%CE%9B%CF%85%CE%BA%CE%B1%CE%B2%CE%B7%CF%84%CF%84%CF%8C%CF%82_-_Mount_Lycabettus.jpg/1280px-%CE%9B%CF%85%CE%BA%CE%B1%CE%B2%CE%B7%CF%84%CF%84%CF%8C%CF%82_-_Mount_Lycabettus.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/%CE%9B%CF%85%CE%BA%CE%B1%CE%B2%CE%B7%CF%84%CF%84%CF%8C%CF%82_-_Mount_Lycabettus.jpg/960px-%CE%9B%CF%85%CE%BA%CE%B1%CE%B2%CE%B7%CF%84%CF%84%CF%8C%CF%82_-_Mount_Lycabettus.jpg",
+     "credit": "Apaleutos25",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:%CE%9B%CF%85%CE%BA%CE%B1%CE%B2%CE%B7%CF%84%CF%84%CF%8C%CF%82_-_Mount_Lycabettus.jpg",
+     "alt": "Lykabettos-høyden i Athen"
     }
    ]
   },
@@ -6433,6 +7489,30 @@
      "license": "CC BY 2.0",
      "source": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_the_Old_Venetian_Harbour_in_Chania,_Greece.jpg",
      "alt": "Den venetianske havnen i Chania"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Walkers_in_the_Samari%C3%A1_Gorge_-_2022-07-25.jpg/1280px-Walkers_in_the_Samari%C3%A1_Gorge_-_2022-07-25.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Walkers_in_the_Samari%C3%A1_Gorge_-_2022-07-25.jpg/960px-Walkers_in_the_Samari%C3%A1_Gorge_-_2022-07-25.jpg",
+     "credit": "Bretwa",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Walkers_in_the_Samari%C3%A1_Gorge_-_2022-07-25.jpg",
+     "alt": "Turgåere i Samaria-kløfta"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/Afbeelding_175.jpg/1280px-Afbeelding_175.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/Afbeelding_175.jpg/960px-Afbeelding_175.jpg",
+     "credit": "Levenius",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Afbeelding_175.jpg",
+     "alt": "Den venetianske festningen på Gramvousa over havet ved Balos"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/Elafonissos_R01.jpg/1280px-Elafonissos_R01.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/Elafonissos_R01.jpg/960px-Elafonissos_R01.jpg",
+     "credit": "Marc Ryckaert",
+     "license": "CC BY 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Elafonissos_R01.jpg",
+     "alt": "Stranda og øya Elafonisi på Kreta"
     }
    ]
   },
@@ -6575,6 +7655,30 @@
      "license": "CC BY-SA 4.0",
      "source": "https://commons.wikimedia.org/wiki/File:Santorin_(GR),_Ia_--_2017_--_2698.jpg",
      "alt": "Hvite hus og blå kupler i Oia"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/FIRA-SANTORIN.JPG/1280px-FIRA-SANTORIN.JPG",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/FIRA-SANTORIN.JPG/960px-FIRA-SANTORIN.JPG",
+     "credit": "Georgios",
+     "license": "Public domain",
+     "source": "https://commons.wikimedia.org/wiki/File:FIRA-SANTORIN.JPG",
+     "alt": "Fira på kraterkanten på Santorini"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/37/Oia_sunset_-_panoramio_%282%29.jpg/1280px-Oia_sunset_-_panoramio_%282%29.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/37/Oia_sunset_-_panoramio_%282%29.jpg/960px-Oia_sunset_-_panoramio_%282%29.jpg",
+     "credit": "TomasEE",
+     "license": "CC BY 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Oia_sunset_-_panoramio_(2).jpg",
+     "alt": "Solnedgang over Oia på Santorini"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Ancient_Akrotiri.jpeg/1280px-Ancient_Akrotiri.jpeg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Ancient_Akrotiri.jpeg/960px-Ancient_Akrotiri.jpeg",
+     "credit": "Rt44",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Ancient_Akrotiri.jpeg",
+     "alt": "Utgravningene i oldtidsbyen Akrotiri"
     }
    ]
   },
@@ -6717,6 +7821,30 @@
      "license": "CC BY-SA 4.0",
      "source": "https://commons.wikimedia.org/wiki/File:20210826-Lindos-DJI_0205.jpg",
      "alt": "Lindos med akropolis over landsbyen"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/Fortifications_of_the_Medieval_City_of_Rhodes_Viewed_from_the_East.jpg/1280px-Fortifications_of_the_Medieval_City_of_Rhodes_Viewed_from_the_East.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/Fortifications_of_the_Medieval_City_of_Rhodes_Viewed_from_the_East.jpg/960px-Fortifications_of_the_Medieval_City_of_Rhodes_Viewed_from_the_East.jpg",
+     "credit": "Julian Lupyan",
+     "license": "CC0",
+     "source": "https://commons.wikimedia.org/wiki/File:Fortifications_of_the_Medieval_City_of_Rhodes_Viewed_from_the_East.jpg",
+     "alt": "Festningsmurene rundt middelalderbyen på Rhodos, sett fra øst"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/Lindos_View_of_the_Acropolis_and_town_from_the_north-east._Rhodes%2C_Greece.jpg/1280px-Lindos_View_of_the_Acropolis_and_town_from_the_north-east._Rhodes%2C_Greece.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/Lindos_View_of_the_Acropolis_and_town_from_the_north-east._Rhodes%2C_Greece.jpg/960px-Lindos_View_of_the_Acropolis_and_town_from_the_north-east._Rhodes%2C_Greece.jpg",
+     "credit": "Ввласенко",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Lindos_View_of_the_Acropolis_and_town_from_the_north-east._Rhodes,_Greece.jpg",
+     "alt": "Akropolis og landsbyen Lindos sett fra nordøst"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Colorful_houses_symi.jpg/1280px-Colorful_houses_symi.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Colorful_houses_symi.jpg/960px-Colorful_houses_symi.jpg",
+     "credit": "Jebulon",
+     "license": "CC0",
+     "source": "https://commons.wikimedia.org/wiki/File:Colorful_houses_symi.jpg",
+     "alt": "Fargerike hus på øya Symi"
     }
    ]
   },
@@ -6860,6 +7988,30 @@
      "license": "CC BY-SA 4.0",
      "source": "https://commons.wikimedia.org/wiki/File:Dubrovnik_s_24.jpg",
      "alt": "Bymuren og gamlebyen i Dubrovnik"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Shopping_street_Stradun_in_the_historical_center_of_Dubrovnik%2C_Croatia_%2848613019536%29.jpg/1280px-Shopping_street_Stradun_in_the_historical_center_of_Dubrovnik%2C_Croatia_%2848613019536%29.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Shopping_street_Stradun_in_the_historical_center_of_Dubrovnik%2C_Croatia_%2848613019536%29.jpg/960px-Shopping_street_Stradun_in_the_historical_center_of_Dubrovnik%2C_Croatia_%2848613019536%29.jpg",
+     "credit": "dronepicr",
+     "license": "CC BY 2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Shopping_street_Stradun_in_the_historical_center_of_Dubrovnik,_Croatia_(48613019536).jpg",
+     "alt": "Gata Stradun i gamlebyen i Dubrovnik"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Dubrovnik_2016-05-26_DSC06253_view_from_the_wall_twd_Lokrum.jpg/1280px-Dubrovnik_2016-05-26_DSC06253_view_from_the_wall_twd_Lokrum.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Dubrovnik_2016-05-26_DSC06253_view_from_the_wall_twd_Lokrum.jpg/960px-Dubrovnik_2016-05-26_DSC06253_view_from_the_wall_twd_Lokrum.jpg",
+     "credit": "Ponor",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Dubrovnik_2016-05-26_DSC06253_view_from_the_wall_twd_Lokrum.jpg",
+     "alt": "Utsikt fra bymuren i Dubrovnik mot Lokrum"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Bokar_Fortress%2C_Dubrovnik_01.jpg/1280px-Bokar_Fortress%2C_Dubrovnik_01.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Bokar_Fortress%2C_Dubrovnik_01.jpg/960px-Bokar_Fortress%2C_Dubrovnik_01.jpg",
+     "credit": "Bernard Gagnon",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Bokar_Fortress,_Dubrovnik_01.jpg",
+     "alt": "Festningen Bokar i bymuren i Dubrovnik"
     }
    ]
   },
@@ -7003,6 +8155,30 @@
      "license": "CC BY 2.0",
      "source": "https://commons.wikimedia.org/wiki/File:Riva_promenade_in_Split,_Croatia_(48693340418).jpg",
      "alt": "Palmepromenaden Riva langs havnen i Split"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/Split2006.2.JPG/1280px-Split2006.2.JPG",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/Split2006.2.JPG/960px-Split2006.2.JPG",
+     "credit": "Roberta F.",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Split2006.2.JPG",
+     "alt": "Vestibulen i Diokletians palass i Split"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/The_Spanish_Fortress_in_Hvar%2C_Croatia.jpg/1280px-The_Spanish_Fortress_in_Hvar%2C_Croatia.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/The_Spanish_Fortress_in_Hvar%2C_Croatia.jpg/960px-The_Spanish_Fortress_in_Hvar%2C_Croatia.jpg",
+     "credit": "Steve Jurvetson",
+     "license": "CC BY 2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:The_Spanish_Fortress_in_Hvar,_Croatia.jpg",
+     "alt": "Den spanske festningen over Hvar"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Goldenes_Horn_%28Bol%2C_Brac%29_IMG_8302.jpg/1280px-Goldenes_Horn_%28Bol%2C_Brac%29_IMG_8302.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Goldenes_Horn_%28Bol%2C_Brac%29_IMG_8302.jpg/960px-Goldenes_Horn_%28Bol%2C_Brac%29_IMG_8302.jpg",
+     "credit": "Hedwig Storch",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Goldenes_Horn_(Bol,_Brac)_IMG_8302.jpg",
+     "alt": "Stranda Zlatni Rat ved Bol på Brač"
     }
    ]
   },
@@ -7148,6 +8324,30 @@
      "license": "CC BY-SA 3.0",
      "source": "https://commons.wikimedia.org/wiki/File:20090719_Crkva_Gospa_od_Zdravlja_Kotor_Bay_Montenegro.jpg",
      "alt": "Kotorbukta sett fra stien opp til festningen"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/Monasterio_de_San_Jorge%2C_Perast%2C_Bah%C3%ADa_de_Kotor%2C_Montenegro%2C_2014-04-19%2C_DD_21.JPG/1280px-Monasterio_de_San_Jorge%2C_Perast%2C_Bah%C3%ADa_de_Kotor%2C_Montenegro%2C_2014-04-19%2C_DD_21.JPG",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/Monasterio_de_San_Jorge%2C_Perast%2C_Bah%C3%ADa_de_Kotor%2C_Montenegro%2C_2014-04-19%2C_DD_21.JPG/960px-Monasterio_de_San_Jorge%2C_Perast%2C_Bah%C3%ADa_de_Kotor%2C_Montenegro%2C_2014-04-19%2C_DD_21.JPG",
+     "credit": "Diego Delso",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Monasterio_de_San_Jorge,_Perast,_Bah%C3%ADa_de_Kotor,_Montenegro,_2014-04-19,_DD_21.JPG",
+     "alt": "Klosterøya St. George utenfor Perast i Kotorbukta"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/Budva_%2826871774051%29.jpg/1280px-Budva_%2826871774051%29.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/Budva_%2826871774051%29.jpg/960px-Budva_%2826871774051%29.jpg",
+     "credit": "Nick Savchenko from Kiev, Ukraine",
+     "license": "CC BY-SA 2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Budva_(26871774051).jpg",
+     "alt": "Budva ved Adriaterhavet"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/Kotor-Montenegro-Scurda.jpg/1280px-Kotor-Montenegro-Scurda.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/Kotor-Montenegro-Scurda.jpg/960px-Kotor-Montenegro-Scurda.jpg",
+     "credit": "Bjørn Christian Tørrissen",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Kotor-Montenegro-Scurda.jpg",
+     "alt": "Elva Škurda langs bymuren i Kotor"
     }
    ]
   },
@@ -7292,6 +8492,30 @@
      "license": "CC BY-SA 3.0",
      "source": "https://commons.wikimedia.org/wiki/File:Hagia_Sophia_(228968325).jpeg",
      "alt": "Hagia Sophia i Istanbul"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f2/Bazaar_Kapal%C4%B1%C3%A7ar%C5%9F%C4%B1_in_Istanbul%2C_15.jpg/1280px-Bazaar_Kapal%C4%B1%C3%A7ar%C5%9F%C4%B1_in_Istanbul%2C_15.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f2/Bazaar_Kapal%C4%B1%C3%A7ar%C5%9F%C4%B1_in_Istanbul%2C_15.jpg/960px-Bazaar_Kapal%C4%B1%C3%A7ar%C5%9F%C4%B1_in_Istanbul%2C_15.jpg",
+     "credit": "Mickey Mystique",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Bazaar_Kapal%C4%B1%C3%A7ar%C5%9F%C4%B1_in_Istanbul,_15.jpg",
+     "alt": "Overdekkede gater i Grand Bazaar i Istanbul"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Yavuz_Sultan_Selim_Bridge_%2830881432865%29.jpg/1280px-Yavuz_Sultan_Selim_Bridge_%2830881432865%29.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Yavuz_Sultan_Selim_Bridge_%2830881432865%29.jpg/960px-Yavuz_Sultan_Selim_Bridge_%2830881432865%29.jpg",
+     "credit": "Petty Officer 3rd Class Weston Jones",
+     "license": "Public domain",
+     "source": "https://commons.wikimedia.org/wiki/File:Yavuz_Sultan_Selim_Bridge_(30881432865).jpg",
+     "alt": "Yavuz Sultan Selim-broen over Bosporos"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/GALATA_KULES%C4%B0.jpg/1280px-GALATA_KULES%C4%B0.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/GALATA_KULES%C4%B0.jpg/960px-GALATA_KULES%C4%B0.jpg",
+     "credit": "ERHAN ALICI",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:GALATA_KULES%C4%B0.jpg",
+     "alt": "Galatatårnet i Istanbul"
     }
    ]
   },
@@ -7434,6 +8658,30 @@
      "license": "CC BY-SA 4.0",
      "source": "https://commons.wikimedia.org/wiki/File:Antalya_kalei%C3%A7i_2.jpg",
      "alt": "Den gamle havnen i Kaleiçi"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/Falezlerden_Antalya_Konyaalt%C4%B1_Plaj%C4%B1na_do%C4%9Fru_bir_g%C3%B6r%C3%BCn%C3%BCm.jpg/1280px-Falezlerden_Antalya_Konyaalt%C4%B1_Plaj%C4%B1na_do%C4%9Fru_bir_g%C3%B6r%C3%BCn%C3%BCm.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/Falezlerden_Antalya_Konyaalt%C4%B1_Plaj%C4%B1na_do%C4%9Fru_bir_g%C3%B6r%C3%BCn%C3%BCm.jpg/960px-Falezlerden_Antalya_Konyaalt%C4%B1_Plaj%C4%B1na_do%C4%9Fru_bir_g%C3%B6r%C3%BCn%C3%BCm.jpg",
+     "credit": "Esginmurat",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Falezlerden_Antalya_Konyaalt%C4%B1_Plaj%C4%B1na_do%C4%9Fru_bir_g%C3%B6r%C3%BCn%C3%BCm.jpg",
+     "alt": "Konyaaltı-stranda sett fra klippene i Antalya"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Aspendos_Basilica_Antalya_Turkey.jpg/1280px-Aspendos_Basilica_Antalya_Turkey.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Aspendos_Basilica_Antalya_Turkey.jpg/960px-Aspendos_Basilica_Antalya_Turkey.jpg",
+     "credit": "Saffron Blaze",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Aspendos_Basilica_Antalya_Turkey.jpg",
+     "alt": "Ruinene av basilikaen i Aspendos"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/Side_-_Vespasian_Gate.jpg/1280px-Side_-_Vespasian_Gate.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/Side_-_Vespasian_Gate.jpg/960px-Side_-_Vespasian_Gate.jpg",
+     "credit": "Ingo Mehling",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Side_-_Vespasian_Gate.jpg",
+     "alt": "Vespasian-porten i oldtidsbyen Side"
     }
    ]
   },
@@ -7576,6 +8824,30 @@
      "license": "CC BY 4.0",
      "source": "https://commons.wikimedia.org/wiki/File:Suomen_Ilmakuva_-_Aerial_photograph_from_the_center_of_Helsinki_to_the_sea_in_2015.jpg",
      "alt": "Sentrum av Helsinki og havnen sett fra lufta"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/da/Suomenlinna.jpg/1280px-Suomenlinna.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/da/Suomenlinna.jpg/960px-Suomenlinna.jpg",
+     "credit": "Michal Pise, Michal.Pise",
+     "license": "CC BY 2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Suomenlinna.jpg",
+     "alt": "Festningsmurer på Suomenlinna ved innseilingen"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Helsinki_July_2013-27a.jpg/1280px-Helsinki_July_2013-27a.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Helsinki_July_2013-27a.jpg/960px-Helsinki_July_2013-27a.jpg",
+     "credit": "Alvesgaspar",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Helsinki_July_2013-27a.jpg",
+     "alt": "Den hvite domkirken i Helsinki"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/Market_Square_in_Helsinki%2C_Finland%2C_2024_May.jpg/1280px-Market_Square_in_Helsinki%2C_Finland%2C_2024_May.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/Market_Square_in_Helsinki%2C_Finland%2C_2024_May.jpg/960px-Market_Square_in_Helsinki%2C_Finland%2C_2024_May.jpg",
+     "credit": "Tuula Sipilä",
+     "license": "CC BY 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Market_Square_in_Helsinki,_Finland,_2024_May.jpg",
+     "alt": "Torget og havna i Helsinki med båter"
     }
    ]
   },
@@ -7718,6 +8990,30 @@
      "license": "CC BY-SA 4.0",
      "source": "https://commons.wikimedia.org/wiki/File:Santa_Claus_Village.jpg",
      "alt": "Julenissens landsby ved polarsirkelen i Rovaniemi"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Arktikum_and_Northern_Lights.jpg/1280px-Arktikum_and_Northern_Lights.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Arktikum_and_Northern_Lights.jpg/960px-Arktikum_and_Northern_Lights.jpg",
+     "credit": "Pekka Koski",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Arktikum_and_Northern_Lights.jpg",
+     "alt": "Nordlys over glassgangen til Arktikum"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/%D0%A1%D0%B5%D0%B2%D0%B5%D1%80%D0%BD%D1%8B%D0%B9_%D0%BE%D0%BB%D0%B5%D0%BD%D1%8C_%D0%B2_%D1%83%D0%BF%D1%80%D1%8F%D0%B6%D0%BA%D0%B5.jpg/1280px-%D0%A1%D0%B5%D0%B2%D0%B5%D1%80%D0%BD%D1%8B%D0%B9_%D0%BE%D0%BB%D0%B5%D0%BD%D1%8C_%D0%B2_%D1%83%D0%BF%D1%80%D1%8F%D0%B6%D0%BA%D0%B5.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/%D0%A1%D0%B5%D0%B2%D0%B5%D1%80%D0%BD%D1%8B%D0%B9_%D0%BE%D0%BB%D0%B5%D0%BD%D1%8C_%D0%B2_%D1%83%D0%BF%D1%80%D1%8F%D0%B6%D0%BA%D0%B5.jpg/960px-%D0%A1%D0%B5%D0%B2%D0%B5%D1%80%D0%BD%D1%8B%D0%B9_%D0%BE%D0%BB%D0%B5%D0%BD%D1%8C_%D0%B2_%D1%83%D0%BF%D1%80%D1%8F%D0%B6%D0%BA%D0%B5.jpg",
+     "credit": "Alyunina",
+     "license": "CC BY 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:%D0%A1%D0%B5%D0%B2%D0%B5%D1%80%D0%BD%D1%8B%D0%B9_%D0%BE%D0%BB%D0%B5%D0%BD%D1%8C_%D0%B2_%D1%83%D0%BF%D1%80%D1%8F%D0%B6%D0%BA%D0%B5.jpg",
+     "alt": "Rein med slede ved en gamme i snøen"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/Floresta_na_Lap%C3%B4nia_Finlandesa.jpg/1280px-Floresta_na_Lap%C3%B4nia_Finlandesa.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/Floresta_na_Lap%C3%B4nia_Finlandesa.jpg/960px-Floresta_na_Lap%C3%B4nia_Finlandesa.jpg",
+     "credit": "Bia1957",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Floresta_na_Lap%C3%B4nia_Finlandesa.jpg",
+     "alt": "Snøtunge grantrær i Lappland"
     }
    ]
   },
@@ -7861,6 +9157,30 @@
      "license": "CC BY-SA 3.0",
      "source": "https://commons.wikimedia.org/wiki/File:Levi_-_panoramio.jpg",
      "alt": "Utsikt fra Levitunturi over snødekt skog og fjell"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/Gondola_in_Levi%2C_Finland.jpg/1280px-Gondola_in_Levi%2C_Finland.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/Gondola_in_Levi%2C_Finland.jpg/960px-Gondola_in_Levi%2C_Finland.jpg",
+     "credit": "DanielMichaelPerry",
+     "license": "CC0",
+     "source": "https://commons.wikimedia.org/wiki/File:Gondola_in_Levi,_Finland.jpg",
+     "alt": "Gondolheisen over snødekt skog i Levi"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Pallastunturi.jpg/1280px-Pallastunturi.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Pallastunturi.jpg/960px-Pallastunturi.jpg",
+     "credit": "Petr Vodička",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Pallastunturi.jpg",
+     "alt": "Snødekt fjellvidde på Pallastunturi"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/Levi_-_Snowmobiles_Safari.JPG/1280px-Levi_-_Snowmobiles_Safari.JPG",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/Levi_-_Snowmobiles_Safari.JPG/960px-Levi_-_Snowmobiles_Safari.JPG",
+     "credit": "Евгений Гранат",
+     "license": "Public domain",
+     "source": "https://commons.wikimedia.org/wiki/File:Levi_-_Snowmobiles_Safari.JPG",
+     "alt": "Snøscootere på en frossen myr i Levi"
     }
    ],
    "liftPass": 690
@@ -8004,6 +9324,22 @@
      "license": "CC BY 2.5",
      "source": "https://commons.wikimedia.org/wiki/File:Huippu-ravintola.JPG",
      "alt": "Frostdekt kafé på toppen av Kaunispää i Saariselkä"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/Paratiisikuru_waterfall.JPG/1280px-Paratiisikuru_waterfall.JPG",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/Paratiisikuru_waterfall.JPG/960px-Paratiisikuru_waterfall.JPG",
+     "credit": "MattiPaavola",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Paratiisikuru_waterfall.JPG",
+     "alt": "Foss i kløfta Paratiisikuru i Urho Kekkonens nasjonalpark"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Rumakurun_Tupa.jpg/1280px-Rumakurun_Tupa.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Rumakurun_Tupa.jpg/960px-Rumakurun_Tupa.jpg",
+     "credit": "Argus fin",
+     "license": "Public domain",
+     "source": "https://commons.wikimedia.org/wiki/File:Rumakurun_Tupa.jpg",
+     "alt": "Ødestue av tømmer ved Rumakuru"
     }
    ],
    "liftPass": 520
@@ -8148,6 +9484,30 @@
      "license": "CC BY 3.0",
      "source": "https://commons.wikimedia.org/wiki/File:Kuusamo,_Finland_-_panoramio_(32).jpg",
      "alt": "Snødekt skog og hoppbakken i Ruka"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/FI-Oulanka_NP1.jpg/1280px-FI-Oulanka_NP1.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/FI-Oulanka_NP1.jpg/960px-FI-Oulanka_NP1.jpg",
+     "credit": "Lysy",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:FI-Oulanka_NP1.jpg",
+     "alt": "Stryk og en gammel mølle i Oulanka nasjonalpark"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/Ruka.JPG/1280px-Ruka.JPG",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/Ruka.JPG/960px-Ruka.JPG",
+     "credit": "Alfred Dengan at fi.wikipedia",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Ruka.JPG",
+     "alt": "Skibakke på Rukatunturi i solnedgang"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Snow-covered_fir_trees.jpg/1280px-Snow-covered_fir_trees.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Snow-covered_fir_trees.jpg/960px-Snow-covered_fir_trees.jpg",
+     "credit": "photo taken by User:Muu-karhu",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Snow-covered_fir_trees.jpg",
+     "alt": "Snøkledde grantrær mot blå himmel"
     }
    ],
    "liftPass": 690
@@ -8292,6 +9652,30 @@
      "license": "CC BY 2.0",
      "source": "https://commons.wikimedia.org/wiki/File:S%C3%A4len_2019.jpg",
      "alt": "Skibakker og fjell i Sälen om vinteren"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/Sunset_and_snow_in_S%C3%A4len.JPG/1280px-Sunset_and_snow_in_S%C3%A4len.JPG",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/Sunset_and_snow_in_S%C3%A4len.JPG/960px-Sunset_and_snow_in_S%C3%A4len.JPG",
+     "credit": "Picture by me ( User:Notwist )",
+     "license": "CC BY 2.5",
+     "source": "https://commons.wikimedia.org/wiki/File:Sunset_and_snow_in_S%C3%A4len.JPG",
+     "alt": "Rosa solnedgang over snø og fjell i Sälen"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dc/Northern_lights_in_Lindvallen_-_Flickr_-_Joakim_Berndes.jpg/1280px-Northern_lights_in_Lindvallen_-_Flickr_-_Joakim_Berndes.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dc/Northern_lights_in_Lindvallen_-_Flickr_-_Joakim_Berndes.jpg/960px-Northern_lights_in_Lindvallen_-_Flickr_-_Joakim_Berndes.jpg",
+     "credit": "Joakim Berndes from Järvsö, Sweden",
+     "license": "CC BY-SA 2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Northern_lights_in_Lindvallen_-_Flickr_-_Joakim_Berndes.jpg",
+     "alt": "Nordlys over Lindvallen i Sälen"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/H%C3%B6gfj%C3%A4llet_S%C3%A4len.JPG/1280px-H%C3%B6gfj%C3%A4llet_S%C3%A4len.JPG",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/H%C3%B6gfj%C3%A4llet_S%C3%A4len.JPG/960px-H%C3%B6gfj%C3%A4llet_S%C3%A4len.JPG",
+     "credit": "Stephvvv",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:H%C3%B6gfj%C3%A4llet_S%C3%A4len.JPG",
+     "alt": "Högfjället i Sälen"
     }
    ],
    "liftPass": 600
@@ -8435,6 +9819,30 @@
      "license": "CC BY 2.0",
      "source": "https://commons.wikimedia.org/wiki/File:G%C3%B6teborg_2503_stitch_(28573994096).jpg",
      "alt": "Stora Hamnkanalen i sentrum av Göteborg"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/Lisebergsportal_kv%C3%A4ll.jpg/1280px-Lisebergsportal_kv%C3%A4ll.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/Lisebergsportal_kv%C3%A4ll.jpg/960px-Lisebergsportal_kv%C3%A4ll.jpg",
+     "credit": "Albin Olsson",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Lisebergsportal_kv%C3%A4ll.jpg",
+     "alt": "Inngangsporten til Liseberg om kvelden"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/Feskek%C3%B4rka%2C_2019_%2804%29.jpg/1280px-Feskek%C3%B4rka%2C_2019_%2804%29.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/Feskek%C3%B4rka%2C_2019_%2804%29.jpg/960px-Feskek%C3%B4rka%2C_2019_%2804%29.jpg",
+     "credit": "Bahnfrend",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Feskek%C3%B4rka,_2019_(04).jpg",
+     "alt": "Fiskehallen Feskekôrka ved kanalen"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/G%C3%B6teborg_Archipelago.JPG/1280px-G%C3%B6teborg_Archipelago.JPG",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/G%C3%B6teborg_Archipelago.JPG/960px-G%C3%B6teborg_Archipelago.JPG",
+     "credit": "Anditamas",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:G%C3%B6teborg_Archipelago.JPG",
+     "alt": "Skjærgården utenfor Göteborg"
     }
    ]
   },
@@ -8578,6 +9986,30 @@
      "license": "CC BY-SA 4.0",
      "source": "https://commons.wikimedia.org/wiki/File:Grand-Place,_Brussels_-_panorama,_June_2018.jpg",
      "alt": "Grand-Place i Brussel"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/Atomium_sphere_%28DSCF1211%29.jpg/1280px-Atomium_sphere_%28DSCF1211%29.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/Atomium_sphere_%28DSCF1211%29.jpg/960px-Atomium_sphere_%28DSCF1211%29.jpg",
+     "credit": "Trougnouf (Benoit Brummer)",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Atomium_sphere_(DSCF1211).jpg",
+     "alt": "En av kulene på Atomium sett nedenfra"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Br%C3%BCgge_Blick_vom_Belfried_4.jpg/1280px-Br%C3%BCgge_Blick_vom_Belfried_4.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Br%C3%BCgge_Blick_vom_Belfried_4.jpg/960px-Br%C3%BCgge_Blick_vom_Belfried_4.jpg",
+     "credit": "Zairon",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Br%C3%BCgge_Blick_vom_Belfried_4.jpg",
+     "alt": "Takene i Brugge sett fra klokketårnet"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/Graslei_gent_avondlicht.jpg/1280px-Graslei_gent_avondlicht.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/Graslei_gent_avondlicht.jpg/960px-Graslei_gent_avondlicht.jpg",
+     "credit": "Michiel Hendryckx",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Graslei_gent_avondlicht.jpg",
+     "alt": "Laugshusene langs Graslei i Gent speiler seg i elva"
     }
    ]
   },
@@ -8721,6 +10153,30 @@
      "license": "CC BY-SA 4.0",
      "source": "https://commons.wikimedia.org/wiki/File:Bordeaux_100_74.jpg",
      "alt": "Place de la Bourse med fontenen De tre gratier i Bordeaux"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/1_Saint-%C3%89milion_aerial_pano_2016.jpg/1280px-1_Saint-%C3%89milion_aerial_pano_2016.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/1_Saint-%C3%89milion_aerial_pano_2016.jpg/960px-1_Saint-%C3%89milion_aerial_pano_2016.jpg",
+     "credit": "Chensiyuan",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:1_Saint-%C3%89milion_aerial_pano_2016.jpg",
+     "alt": "Saint-Émilion omgitt av vinmarker, sett fra lufta"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/DunePyla.JPG/1280px-DunePyla.JPG",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/DunePyla.JPG/960px-DunePyla.JPG",
+     "credit": "Larrousiney at French Wikipedia",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:DunePyla.JPG",
+     "alt": "Sanddynen Dune du Pilat mellom havet og skogen"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/Cath%C3%A9drale_St_Andr%C3%A9_Bordeaux_3.jpg/1280px-Cath%C3%A9drale_St_Andr%C3%A9_Bordeaux_3.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/Cath%C3%A9drale_St_Andr%C3%A9_Bordeaux_3.jpg/960px-Cath%C3%A9drale_St_Andr%C3%A9_Bordeaux_3.jpg",
+     "credit": "Chabe01",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Cath%C3%A9drale_St_Andr%C3%A9_Bordeaux_3.jpg",
+     "alt": "Katedralen Saint-André i Bordeaux"
     }
    ]
   },
@@ -8863,6 +10319,30 @@
      "license": "CC BY-SA 2.5",
      "source": "https://commons.wikimedia.org/wiki/File:Lyon_St_Jean_Basilica_Notre_Dame_de_Fourviere.jpg",
      "alt": "Gamlebyen i Lyon ved Saône, med Fourvière-basilikaen over"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Principale_art%C3%A8re_du_quartier_m%C3%A9di%C3%A9val_et_Renai.jpg/1280px-Principale_art%C3%A8re_du_quartier_m%C3%A9di%C3%A9val_et_Renai.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Principale_art%C3%A8re_du_quartier_m%C3%A9di%C3%A9val_et_Renai.jpg/960px-Principale_art%C3%A8re_du_quartier_m%C3%A9di%C3%A9val_et_Renai.jpg",
+     "credit": "Own work",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Principale_art%C3%A8re_du_quartier_m%C3%A9di%C3%A9val_et_Renai.jpg",
+     "alt": "Restauranter i en gate i Vieux Lyon om kvelden"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/Colline-de-la-croix-rousse-.jpg/1280px-Colline-de-la-croix-rousse-.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/Colline-de-la-croix-rousse-.jpg/960px-Colline-de-la-croix-rousse-.jpg",
+     "credit": "Pline",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Colline-de-la-croix-rousse-.jpg",
+     "alt": "Fargerike hus i Croix-Rousse over Saône"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/Lyon-Basilique-de-Fourvi%C3%A8res.jpg/1280px-Lyon-Basilique-de-Fourvi%C3%A8res.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/Lyon-Basilique-de-Fourvi%C3%A8res.jpg/960px-Lyon-Basilique-de-Fourvi%C3%A8res.jpg",
+     "credit": "Ludovic Courtès",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Lyon-Basilique-de-Fourvi%C3%A8res.jpg",
+     "alt": "Basilikaen Notre-Dame de Fourvière"
     }
    ]
   },
@@ -9006,6 +10486,22 @@
      "license": "CC BY-SA 3.0",
      "source": "https://commons.wikimedia.org/wiki/File:Corsica_Lucciana_Bonifacio_citadelle_port_de_plaisance.jpg",
      "alt": "Småbåthavnen og citadellet i Bonifacio sør på Korsika"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/02_Calanche_Piana.jpg/1280px-02_Calanche_Piana.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/02_Calanche_Piana.jpg/960px-02_Calanche_Piana.jpg",
+     "credit": "Myrabella",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:02_Calanche_Piana.jpg",
+     "alt": "Røde granittklipper i Calanche de Piana over havet"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Corsica_Ajaccio_Golfe_Plage_du_Ricanto.jpg/1280px-Corsica_Ajaccio_Golfe_Plage_du_Ricanto.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Corsica_Ajaccio_Golfe_Plage_du_Ricanto.jpg/960px-Corsica_Ajaccio_Golfe_Plage_du_Ricanto.jpg",
+     "credit": "Isiwal",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Corsica_Ajaccio_Golfe_Plage_du_Ricanto.jpg",
+     "alt": "Lang sandstrand i Ajaccio-bukta"
     }
    ]
   },
@@ -9148,6 +10644,30 @@
      "license": "CC BY 3.0",
      "source": "https://commons.wikimedia.org/wiki/File:Neues_Rathaus_in_M%C3%BCnchen_-_Panorama.jpg",
      "alt": "Marienplatz og rådhuset i München"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/Schloss_Neuschwanstein_%2845_mm%29.jpg/1280px-Schloss_Neuschwanstein_%2845_mm%29.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/Schloss_Neuschwanstein_%2845_mm%29.jpg/960px-Schloss_Neuschwanstein_%2845_mm%29.jpg",
+     "credit": "AuHaidhausen",
+     "license": "CC BY 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Schloss_Neuschwanstein_(45_mm).jpg",
+     "alt": "Slottet Neuschwanstein på en skogkledd kolle"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Munich_-_Viktualienmarkt.jpg/1280px-Munich_-_Viktualienmarkt.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Munich_-_Viktualienmarkt.jpg/960px-Munich_-_Viktualienmarkt.jpg",
+     "credit": "Shootzurich",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Munich_-_Viktualienmarkt.jpg",
+     "alt": "Frukt og grønnsaker i en bod på Viktualienmarkt"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/Fall_foliage%2C_English_Garden%2C_Munich.jpg/1280px-Fall_foliage%2C_English_Garden%2C_Munich.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/Fall_foliage%2C_English_Garden%2C_Munich.jpg/960px-Fall_foliage%2C_English_Garden%2C_Munich.jpg",
+     "credit": "Jiuguang Wang",
+     "license": "CC BY-SA 2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Fall_foliage,_English_Garden,_Munich.jpg",
+     "alt": "Høstløv langs en bekk i Englischer Garten"
     }
    ]
   },
@@ -9290,6 +10810,30 @@
      "license": "CC BY-SA 3.0",
      "source": "https://commons.wikimedia.org/wiki/File:Speicherstadt_abends.jpg",
      "alt": "Lagerhusene i Speicherstadt i Hamburg"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/Elbphilharmonie_2025.jpg/1280px-Elbphilharmonie_2025.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/Elbphilharmonie_2025.jpg/960px-Elbphilharmonie_2025.jpg",
+     "credit": "Evgenii Salganik",
+     "license": "CC BY 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Elbphilharmonie_2025.jpg",
+     "alt": "Elbphilharmonie på kaia i HafenCity"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Hamburg%2C_Landungsbr%C3%BCcken_--_2016_--_3131-7.jpg/1280px-Hamburg%2C_Landungsbr%C3%BCcken_--_2016_--_3131-7.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Hamburg%2C_Landungsbr%C3%BCcken_--_2016_--_3131-7.jpg/960px-Hamburg%2C_Landungsbr%C3%BCcken_--_2016_--_3131-7.jpg",
+     "credit": "Dietmar Rabich",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Hamburg,_Landungsbr%C3%BCcken_--_2016_--_3131-7.jpg",
+     "alt": "Landungsbrücken ved Elben med klokketårnet"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Burchardkai-Nacht-%28Hamburg%29-msu-2021-4873-.jpg/1280px-Burchardkai-Nacht-%28Hamburg%29-msu-2021-4873-.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Burchardkai-Nacht-%28Hamburg%29-msu-2021-4873-.jpg/960px-Burchardkai-Nacht-%28Hamburg%29-msu-2021-4873-.jpg",
+     "credit": "Matthias Süßen",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Burchardkai-Nacht-(Hamburg)-msu-2021-4873-.jpg",
+     "alt": "Containerhavna Burchardkai opplyst om natta"
     }
    ]
   },
@@ -9432,6 +10976,30 @@
      "license": "CC BY-SA 4.0",
      "source": "https://commons.wikimedia.org/wiki/File:Salzburg_-_Festung_Hohensalzburg.JPG",
      "alt": "Festningen Hohensalzburg over Salzburg"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/Hallstatt_-_Zentrum_.JPG/1280px-Hallstatt_-_Zentrum_.JPG",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/Hallstatt_-_Zentrum_.JPG/960px-Hallstatt_-_Zentrum_.JPG",
+     "credit": "C.Stadler/Bwag",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Hallstatt_-_Zentrum_.JPG",
+     "alt": "Hallstatt mellom innsjøen og fjellet"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Salzburg_%2848489551981%29.jpg/1280px-Salzburg_%2848489551981%29.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Salzburg_%2848489551981%29.jpg/960px-Salzburg_%2848489551981%29.jpg",
+     "credit": "Jorge Franganillo",
+     "license": "CC BY 2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Salzburg_(48489551981).jpg",
+     "alt": "Gamlebyen i Salzburg ved Salzach med Alpene bak"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Plaza_residencial%2C_Salzburgo%2C_Austria%2C_2019-05-19%2C_DD_07.jpg/1280px-Plaza_residencial%2C_Salzburgo%2C_Austria%2C_2019-05-19%2C_DD_07.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Plaza_residencial%2C_Salzburgo%2C_Austria%2C_2019-05-19%2C_DD_07.jpg/960px-Plaza_residencial%2C_Salzburgo%2C_Austria%2C_2019-05-19%2C_DD_07.jpg",
+     "credit": "Diego Delso",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Plaza_residencial,_Salzburgo,_Austria,_2019-05-19,_DD_07.jpg",
+     "alt": "Residenzplatz med fontenen og klokketårnet"
     }
    ]
   },
@@ -9577,6 +11145,30 @@
      "license": "CC BY-SA 2.5",
      "source": "https://commons.wikimedia.org/wiki/File:Innsbruck_Panorama_Nordkette_3.jpg",
      "alt": "Innsbruck og Nordkette sett fra hoppbakken Bergisel"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Goldenes_Dachl_3950109736_571225b427_b.jpg/1280px-Goldenes_Dachl_3950109736_571225b427_b.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Goldenes_Dachl_3950109736_571225b427_b.jpg/960px-Goldenes_Dachl_3950109736_571225b427_b.jpg",
+     "credit": "Oberau-Online",
+     "license": "CC BY 2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Goldenes_Dachl_3950109736_571225b427_b.jpg",
+     "alt": "Folk foran Goldenes Dachl i gamlebyen"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/AUT_Hall_in_Tirol%2C_Burg_Hasegg_004.jpg/1280px-AUT_Hall_in_Tirol%2C_Burg_Hasegg_004.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/AUT_Hall_in_Tirol%2C_Burg_Hasegg_004.jpg/960px-AUT_Hall_in_Tirol%2C_Burg_Hasegg_004.jpg",
+     "credit": "-wuppertaler",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:AUT_Hall_in_Tirol,_Burg_Hasegg_004.jpg",
+     "alt": "Hall in Tirol med Burg Hasegg og fjellene bak"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Schloss_Ambras_-_panoramio_%282%29.jpg/1280px-Schloss_Ambras_-_panoramio_%282%29.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Schloss_Ambras_-_panoramio_%282%29.jpg/960px-Schloss_Ambras_-_panoramio_%282%29.jpg",
+     "credit": "Michael aus Halle",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Schloss_Ambras_-_panoramio_(2).jpg",
+     "alt": "Renessanseslottet Ambras med hagen foran"
     }
    ],
    "liftPass": 700
@@ -9724,6 +11316,30 @@
      "license": "CC BY-SA 4.0",
      "source": "https://commons.wikimedia.org/wiki/File:Sunrise_at_Lake_Bled.jpg",
      "alt": "Soloppgang over Bled med kirken på øya i innsjøen"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/Lake_Bohinj.jpg/1280px-Lake_Bohinj.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/Lake_Bohinj.jpg/960px-Lake_Bohinj.jpg",
+     "credit": "Stephen Turner",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Lake_Bohinj.jpg",
+     "alt": "Innsjøen Bohinj mellom skogkledde fjell"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/Postojna_%2822206343750%29.jpg/1280px-Postojna_%2822206343750%29.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/Postojna_%2822206343750%29.jpg/960px-Postojna_%2822206343750%29.jpg",
+     "credit": "Ivan Ivankovic from Dubrovnik, Croatia",
+     "license": "CC BY 2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Postojna_(22206343750).jpg",
+     "alt": "Dryppsteiner i Postojna-grotta"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Up_on_the_Castle_%2818056458349%29.jpg/1280px-Up_on_the_Castle_%2818056458349%29.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Up_on_the_Castle_%2818056458349%29.jpg/960px-Up_on_the_Castle_%2818056458349%29.jpg",
+     "credit": "Tom Mrazek",
+     "license": "CC BY 2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Up_on_the_Castle_(18056458349).jpg",
+     "alt": "Borggården i Ljubljana slott"
     }
    ]
   },
@@ -9866,6 +11482,30 @@
      "license": "CC BY-SA 3.0",
      "source": "https://commons.wikimedia.org/wiki/File:House_of_Blackheads_at_Dusk_3,_Riga,_Latvia_-_Diliff.jpg",
      "alt": "Schwarzhäupterhaus på rådhusplassen i Riga"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/Views_from_St._Peter%27s_Church_Spire%2C_Riga_20180808-2.jpg/1280px-Views_from_St._Peter%27s_Church_Spire%2C_Riga_20180808-2.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/Views_from_St._Peter%27s_Church_Spire%2C_Riga_20180808-2.jpg/960px-Views_from_St._Peter%27s_Church_Spire%2C_Riga_20180808-2.jpg",
+     "credit": "Suicasmo",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Views_from_St._Peter%27s_Church_Spire,_Riga_20180808-2.jpg",
+     "alt": "Gamlebyen i Riga og Daugava sett fra tårnet i Peterskirken"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/Riga_Dom_02.JPG/1280px-Riga_Dom_02.JPG",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/Riga_Dom_02.JPG/960px-Riga_Dom_02.JPG",
+     "credit": "Zairon",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Riga_Dom_02.JPG",
+     "alt": "Domkirken i Riga"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Riga_march%C3%A9.JPG/1280px-Riga_march%C3%A9.JPG",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Riga_march%C3%A9.JPG/960px-Riga_march%C3%A9.JPG",
+     "credit": "User:Bruno.Menetrier",
+     "license": "Public domain",
+     "source": "https://commons.wikimedia.org/wiki/File:Riga_march%C3%A9.JPG",
+     "alt": "Grønnsaksboder inne i en av hallene på Sentralmarkedet"
     }
    ]
   },
@@ -10008,6 +11648,30 @@
      "license": "CC BY-SA 4.0",
      "source": "https://commons.wikimedia.org/wiki/File:Vilnius_old_town_by_Augustas_Didzgalvis.jpg",
      "alt": "Takene i gamlebyen i Vilnius sett ovenfra"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Gedimino_pilis_by_Augustas_Didzgalvis.jpg/1280px-Gedimino_pilis_by_Augustas_Didzgalvis.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Gedimino_pilis_by_Augustas_Didzgalvis.jpg/960px-Gedimino_pilis_by_Augustas_Didzgalvis.jpg",
+     "credit": "BigHead",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Gedimino_pilis_by_Augustas_Didzgalvis.jpg",
+     "alt": "Gediminas-tårnet på borghøyden over Vilnius"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/Traku_pilis_by_Augustas_Didzgalvis.jpg/1280px-Traku_pilis_by_Augustas_Didzgalvis.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/Traku_pilis_by_Augustas_Didzgalvis.jpg/960px-Traku_pilis_by_Augustas_Didzgalvis.jpg",
+     "credit": "BigHead",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Traku_pilis_by_Augustas_Didzgalvis.jpg",
+     "alt": "Borgen i Trakai på en øy i innsjøen ved soloppgang"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/Vilnius_Cathedral_Exterior_2%2C_Vilnius%2C_Lithuania_-_Diliff.jpg/1280px-Vilnius_Cathedral_Exterior_2%2C_Vilnius%2C_Lithuania_-_Diliff.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/Vilnius_Cathedral_Exterior_2%2C_Vilnius%2C_Lithuania_-_Diliff.jpg/960px-Vilnius_Cathedral_Exterior_2%2C_Vilnius%2C_Lithuania_-_Diliff.jpg",
+     "credit": "Diliff",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Vilnius_Cathedral_Exterior_2,_Vilnius,_Lithuania_-_Diliff.jpg",
+     "alt": "Katedralen og det frittstående klokketårnet i Vilnius"
     }
    ]
   },
@@ -10151,6 +11815,30 @@
      "license": "CC BY-SA 3.0 pl",
      "source": "https://commons.wikimedia.org/wiki/File:Rynek_Starego_Miasta_w_Warszawie_Strona_Dekerta_2020a.jpg",
      "alt": "Torget i gamlebyen i Warszawa"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Castle_Square_%2822291p%29.jpg/1280px-Castle_Square_%2822291p%29.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Castle_Square_%2822291p%29.jpg/960px-Castle_Square_%2822291p%29.jpg",
+     "credit": "Rhododendrites",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Castle_Square_(22291p).jpg",
+     "alt": "Slottsplassen med Sigismund-søylen og Kongeslottet"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/Pa%C5%82ac_My%C5%9Blewicki_w_Warszawie_2019.jpg/1280px-Pa%C5%82ac_My%C5%9Blewicki_w_Warszawie_2019.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/Pa%C5%82ac_My%C5%9Blewicki_w_Warszawie_2019.jpg/960px-Pa%C5%82ac_My%C5%9Blewicki_w_Warszawie_2019.jpg",
+     "credit": "Adrian Grycuk",
+     "license": "CC BY-SA 3.0 pl",
+     "source": "https://commons.wikimedia.org/wiki/File:Pa%C5%82ac_My%C5%9Blewicki_w_Warszawie_2019.jpg",
+     "alt": "Myślewicki-palasset i Łazienki-parken"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/Warszawa%2C_ul._Nowomiejska%2C_Barbakan_20170516_007.jpg/1280px-Warszawa%2C_ul._Nowomiejska%2C_Barbakan_20170516_007.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/Warszawa%2C_ul._Nowomiejska%2C_Barbakan_20170516_007.jpg/960px-Warszawa%2C_ul._Nowomiejska%2C_Barbakan_20170516_007.jpg",
+     "credit": "Tilman2007",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Warszawa,_ul._Nowomiejska,_Barbakan_20170516_007.jpg",
+     "alt": "Barbakanen i bymuren rundt gamlebyen"
     }
    ]
   },
@@ -10294,6 +11982,30 @@
      "license": "CC BY-SA 3.0",
      "source": "https://commons.wikimedia.org/wiki/File:Calle_Dlugie_Pobrzeze,_Gdansk,_Polonia,_2013-05-20,_DD_06.jpg",
      "alt": "Kaia Długie Pobrzeże langs Motława i Gdańsk"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/2025-04_Gda%C5%84sk_Brama_%C5%BBuraw_%284%29.jpg/1280px-2025-04_Gda%C5%84sk_Brama_%C5%BBuraw_%284%29.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/2025-04_Gda%C5%84sk_Brama_%C5%BBuraw_%284%29.jpg/960px-2025-04_Gda%C5%84sk_Brama_%C5%BBuraw_%284%29.jpg",
+     "credit": "Marek Mróz",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:2025-04_Gda%C5%84sk_Brama_%C5%BBuraw_(4).jpg",
+     "alt": "Middelalderkranen Żuraw ved Motława"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/Sopot_Molo_and_main_square_2024_aerial.jpg/1280px-Sopot_Molo_and_main_square_2024_aerial.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/Sopot_Molo_and_main_square_2024_aerial.jpg/960px-Sopot_Molo_and_main_square_2024_aerial.jpg",
+     "credit": "Emptywords",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Sopot_Molo_and_main_square_2024_aerial.jpg",
+     "alt": "Moloen og torget i Sopot sett fra lufta"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/Gda%C5%84sk_Main_Town_Hall_2015_001.jpg/1280px-Gda%C5%84sk_Main_Town_Hall_2015_001.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/Gda%C5%84sk_Main_Town_Hall_2015_001.jpg/960px-Gda%C5%84sk_Main_Town_Hall_2015_001.jpg",
+     "credit": "Photograph by Mike Peel ( www.mikepeel.net ).",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Gda%C5%84sk_Main_Town_Hall_2015_001.jpg",
+     "alt": "Gata Długa med rådhustårnet"
     }
    ]
   },
@@ -10437,6 +12149,30 @@
      "license": "CC BY-SA 4.0",
      "source": "https://commons.wikimedia.org/wiki/File:Bratislava_-_Burg_(b).JPG",
      "alt": "Bratislava slott over Donau"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Hlavn%C3%A9_n%C3%A1mestie-The_napoleonic_soldier%2C_Old_Town_Hall_and_Roland_Fountain-Bratislava.JPG/1280px-Hlavn%C3%A9_n%C3%A1mestie-The_napoleonic_soldier%2C_Old_Town_Hall_and_Roland_Fountain-Bratislava.JPG",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Hlavn%C3%A9_n%C3%A1mestie-The_napoleonic_soldier%2C_Old_Town_Hall_and_Roland_Fountain-Bratislava.JPG/960px-Hlavn%C3%A9_n%C3%A1mestie-The_napoleonic_soldier%2C_Old_Town_Hall_and_Roland_Fountain-Bratislava.JPG",
+     "credit": "https://www.flickr.com/photos/jlascar/",
+     "license": "CC BY 2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Hlavn%C3%A9_n%C3%A1mestie-The_napoleonic_soldier,_Old_Town_Hall_and_Roland_Fountain-Bratislava.JPG",
+     "alt": "Hovedtorget Hlavné námestie i gamlebyen"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/Devin02.jpg/1280px-Devin02.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/Devin02.jpg/960px-Devin02.jpg",
+     "credit": "Ukjent fotograf",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Devin02.jpg",
+     "alt": "Borgruinen Devín på klippen"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Bratislava_-_Most_SNP_%28b%29.JPG/1280px-Bratislava_-_Most_SNP_%28b%29.JPG",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Bratislava_-_Most_SNP_%28b%29.JPG/960px-Bratislava_-_Most_SNP_%28b%29.JPG",
+     "credit": "C.Stadler/Bwag ( talk / email )",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Bratislava_-_Most_SNP_(b).JPG",
+     "alt": "Most SNP med UFO-tårnet over Donau"
     }
    ]
   },
@@ -10579,6 +12315,30 @@
      "license": "CC BY 2.0",
      "source": "https://commons.wikimedia.org/wiki/File:Madrid_Plaza_Mayor_(48733706273).jpg",
      "alt": "Plaza Mayor i Madrid"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/03/Atardece_en_El_Retiro%2C_Madrid_%2815457435472%29.jpg/1280px-Atardece_en_El_Retiro%2C_Madrid_%2815457435472%29.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/03/Atardece_en_El_Retiro%2C_Madrid_%2815457435472%29.jpg/960px-Atardece_en_El_Retiro%2C_Madrid_%2815457435472%29.jpg",
+     "credit": "Gregorio Puga Bailón from A Coruña, Spain",
+     "license": "CC BY-SA 2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Atardece_en_El_Retiro,_Madrid_(15457435472).jpg",
+     "alt": "Solnedgang over hagene i Retiro-parken"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/Toledo_%2837737041515%29.jpg/1280px-Toledo_%2837737041515%29.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/Toledo_%2837737041515%29.jpg/960px-Toledo_%2837737041515%29.jpg",
+     "credit": "Dmitry Dzhus from London",
+     "license": "CC BY 2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Toledo_(37737041515).jpg",
+     "alt": "Toledo over elva Tajo"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/Puerta_de_Alcal%C3%A1%2C_Madrid%2C_Espa%C3%B1a%2C_2017-05-18%2C_DD_14.jpg/1280px-Puerta_de_Alcal%C3%A1%2C_Madrid%2C_Espa%C3%B1a%2C_2017-05-18%2C_DD_14.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/Puerta_de_Alcal%C3%A1%2C_Madrid%2C_Espa%C3%B1a%2C_2017-05-18%2C_DD_14.jpg/960px-Puerta_de_Alcal%C3%A1%2C_Madrid%2C_Espa%C3%B1a%2C_2017-05-18%2C_DD_14.jpg",
+     "credit": "Diego Delso",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Puerta_de_Alcal%C3%A1,_Madrid,_Espa%C3%B1a,_2017-05-18,_DD_14.jpg",
+     "alt": "Puerta de Alcalá"
     }
    ]
   },
@@ -10723,6 +12483,30 @@
      "license": "CC BY-SA 3.0",
      "source": "https://commons.wikimedia.org/wiki/File:El_Palau_de_les_Arts_Reina_Sof%C3%ADa,_Valencia_-_Jan_2007.jpg",
      "alt": "Operahuset Palau de les Arts i Ciudad de las Artes y las Ciencias"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/Puerta_de_los_Serranos%2C_Valencia%2C_Espa%C3%B1a%2C_2014-06-30%2C_DD_86.JPG/1280px-Puerta_de_los_Serranos%2C_Valencia%2C_Espa%C3%B1a%2C_2014-06-30%2C_DD_86.JPG",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/Puerta_de_los_Serranos%2C_Valencia%2C_Espa%C3%B1a%2C_2014-06-30%2C_DD_86.JPG/960px-Puerta_de_los_Serranos%2C_Valencia%2C_Espa%C3%B1a%2C_2014-06-30%2C_DD_86.JPG",
+     "credit": "Diego Delso",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Puerta_de_los_Serranos,_Valencia,_Espa%C3%B1a,_2014-06-30,_DD_86.JPG",
+     "alt": "Byporten Torres de Serranos"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/Malvarrosa_Beach%2C_Valencia%2C_Spain_%2829812271043%29.jpg/1280px-Malvarrosa_Beach%2C_Valencia%2C_Spain_%2829812271043%29.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/Malvarrosa_Beach%2C_Valencia%2C_Spain_%2829812271043%29.jpg/960px-Malvarrosa_Beach%2C_Valencia%2C_Spain_%2829812271043%29.jpg",
+     "credit": "Boris Dzhingarov",
+     "license": "CC BY 2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Malvarrosa_Beach,_Valencia,_Spain_(29812271043).jpg",
+     "alt": "Folk på strandpromenaden ved Malvarrosa"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/L%27Umbracle%2C_Valencia%2C_Spain_-_Jan_2007.jpg/1280px-L%27Umbracle%2C_Valencia%2C_Spain_-_Jan_2007.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/L%27Umbracle%2C_Valencia%2C_Spain_-_Jan_2007.jpg/960px-L%27Umbracle%2C_Valencia%2C_Spain_-_Jan_2007.jpg",
+     "credit": "Diliff",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:L%27Umbracle,_Valencia,_Spain_-_Jan_2007.jpg",
+     "alt": "Palmer under buene i L'Umbracle"
     }
    ]
   },
@@ -10865,6 +12649,14 @@
      "license": "CC BY-SA 4.0",
      "source": "https://commons.wikimedia.org/wiki/File:Platges_de_Comte-Ibiza_Spain-Andres_Larin.jpg",
      "alt": "Stranden ved Cala Comte på Ibiza"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Cap_de_Barbaria%2C_Formentera_02.jpg/1280px-Cap_de_Barbaria%2C_Formentera_02.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Cap_de_Barbaria%2C_Formentera_02.jpg/960px-Cap_de_Barbaria%2C_Formentera_02.jpg",
+     "credit": "Beni Marull",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Cap_de_Barbaria,_Formentera_02.jpg",
+     "alt": "Fyret på Cap de Barbaria på Formentera"
     }
    ]
   },
@@ -11007,6 +12799,30 @@
      "license": "CC BY-SA 3.0",
      "source": "https://commons.wikimedia.org/wiki/File:Cala_Macarella_2.jpg",
      "alt": "Viken Cala Macarella på Menorca"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/CiutadellaPort.jpg/1280px-CiutadellaPort.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/CiutadellaPort.jpg/960px-CiutadellaPort.jpg",
+     "credit": "Prichardson",
+     "license": "Public domain",
+     "source": "https://commons.wikimedia.org/wiki/File:CiutadellaPort.jpg",
+     "alt": "Havna i Ciutadella på Menorca"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/Illa_del_Rei%2C_Mao_2011.jpg/1280px-Illa_del_Rei%2C_Mao_2011.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/Illa_del_Rei%2C_Mao_2011.jpg/960px-Illa_del_Rei%2C_Mao_2011.jpg",
+     "credit": "Dreizung",
+     "license": "CC BY 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Illa_del_Rei,_Mao_2011.jpg",
+     "alt": "Øya Illa del Rei i havna i Maó"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/Cala_Galdana_%2830097216346%29.jpg/1280px-Cala_Galdana_%2830097216346%29.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/Cala_Galdana_%2830097216346%29.jpg/960px-Cala_Galdana_%2830097216346%29.jpg",
+     "credit": "Ben Salter from Wales",
+     "license": "CC BY 2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Cala_Galdana_(30097216346).jpg",
+     "alt": "Viken Cala Galdana på Menorca"
     }
    ]
   },
@@ -11149,6 +12965,30 @@
      "license": "CC BY-SA 4.0",
      "source": "https://commons.wikimedia.org/wiki/File:Timanfaya_National_Park_landscape.jpg",
      "alt": "Vulkanlandskap i Timanfaya på Lanzarote"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Manto_de_la_Virgen.jpg/1280px-Manto_de_la_Virgen.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Manto_de_la_Virgen.jpg/960px-Manto_de_la_Virgen.jpg",
+     "credit": "-jkb-",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Manto_de_la_Virgen.jpg",
+     "alt": "Vulkankrateret Manto de la Virgen i Timanfaya"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/Har%C3%ADa_-_MNLC_-_LZ-1_-_Jameos_del_Agua_12_ies.jpg/1280px-Har%C3%ADa_-_MNLC_-_LZ-1_-_Jameos_del_Agua_12_ies.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/Har%C3%ADa_-_MNLC_-_LZ-1_-_Jameos_del_Agua_12_ies.jpg/960px-Har%C3%ADa_-_MNLC_-_LZ-1_-_Jameos_del_Agua_12_ies.jpg",
+     "credit": "Frank Vincentz",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Har%C3%ADa_-_MNLC_-_LZ-1_-_Jameos_del_Agua_12_ies.jpg",
+     "alt": "Jameos del Agua i Haría på Lanzarote"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Lanzarote_1_Luc_Viatour.jpg/1280px-Lanzarote_1_Luc_Viatour.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Lanzarote_1_Luc_Viatour.jpg/960px-Lanzarote_1_Luc_Viatour.jpg",
+     "credit": "Lviatour",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Lanzarote_1_Luc_Viatour.jpg",
+     "alt": "Papagayo-stranda på Lanzarote"
     }
    ]
   },
@@ -11291,6 +13131,30 @@
      "license": "CC BY-SA 3.0",
      "source": "https://commons.wikimedia.org/wiki/File:Blick_auf_Morro_Jable.jpg",
      "alt": "Stranden ved Morro Jable sør på Fuerteventura"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Cofete_-_View_from_Pico_de_la_Zarza.jpg/1280px-Cofete_-_View_from_Pico_de_la_Zarza.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Cofete_-_View_from_Pico_de_la_Zarza.jpg/960px-Cofete_-_View_from_Pico_de_la_Zarza.jpg",
+     "credit": "H. Zell",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Cofete_-_View_from_Pico_de_la_Zarza.jpg",
+     "alt": "Landsbyen Cofete på Jandía sett fra Pico de la Zarza"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/%2B_Betancuria_war_fr%C3%BCher_die_Hauptstadt_der_Insel_Fuerteventura._12.jpg/1280px-%2B_Betancuria_war_fr%C3%BCher_die_Hauptstadt_der_Insel_Fuerteventura._12.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/%2B_Betancuria_war_fr%C3%BCher_die_Hauptstadt_der_Insel_Fuerteventura._12.jpg/960px-%2B_Betancuria_war_fr%C3%BCher_die_Hauptstadt_der_Insel_Fuerteventura._12.jpg",
+     "credit": "Holger Uwe Schmitt",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:%2B_Betancuria_war_fr%C3%BCher_die_Hauptstadt_der_Insel_Fuerteventura._12.jpg",
+     "alt": "Betancuria, den gamle hovedstaden på Fuerteventura"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/Playa_de_Cofete_-_El_Cofete_-_Jandia_-_Fuerteventura_-_08.jpg/1280px-Playa_de_Cofete_-_El_Cofete_-_Jandia_-_Fuerteventura_-_08.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/Playa_de_Cofete_-_El_Cofete_-_Jandia_-_Fuerteventura_-_08.jpg/960px-Playa_de_Cofete_-_El_Cofete_-_Jandia_-_Fuerteventura_-_08.jpg",
+     "credit": "Norbert Nagel",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Playa_de_Cofete_-_El_Cofete_-_Jandia_-_Fuerteventura_-_08.jpg",
+     "alt": "Stranda ved Cofete på Jandía"
     }
    ]
   },
@@ -11435,6 +13299,30 @@
      "license": "CC BY-SA 3.0",
      "source": "https://commons.wikimedia.org/wiki/File:View_west_along_Duomo_roof,_Milan.jpg",
      "alt": "Spirene på taket av domkirken i Milano"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/Milan_Cathedral_from_Piazza_del_Duomo.jpg/1280px-Milan_Cathedral_from_Piazza_del_Duomo.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/Milan_Cathedral_from_Piazza_del_Duomo.jpg/960px-Milan_Cathedral_from_Piazza_del_Duomo.jpg",
+     "credit": "Jiuguang Wang",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Milan_Cathedral_from_Piazza_del_Duomo.jpg",
+     "alt": "Domkirken i Milano sett fra Piazza del Duomo"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/Galleria_Milano_%28179532365%29.jpeg/1280px-Galleria_Milano_%28179532365%29.jpeg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/Galleria_Milano_%28179532365%29.jpeg/960px-Galleria_Milano_%28179532365%29.jpeg",
+     "credit": "Marco Pagani",
+     "license": "CC BY 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Galleria_Milano_(179532365).jpeg",
+     "alt": "Galleria Vittorio Emanuele II i Milano"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Naviglio_Grande%2C_Milano.jpg/1280px-Naviglio_Grande%2C_Milano.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Naviglio_Grande%2C_Milano.jpg/960px-Naviglio_Grande%2C_Milano.jpg",
+     "credit": "Flavmi",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Naviglio_Grande,_Milano.jpg",
+     "alt": "Kanalen Naviglio Grande i Milano"
     }
    ]
   },
@@ -11577,6 +13465,30 @@
      "license": "CC BY-SA 4.0",
      "source": "https://commons.wikimedia.org/wiki/File:Piazza_Maggiore,_World_Food_Day_2015.jpg",
      "alt": "Piazza Maggiore i Bologna"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Cmglee_Bologna_Torre_Garisenda_from_Torre_Asinelli.jpg/1280px-Cmglee_Bologna_Torre_Garisenda_from_Torre_Asinelli.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Cmglee_Bologna_Torre_Garisenda_from_Torre_Asinelli.jpg/960px-Cmglee_Bologna_Torre_Garisenda_from_Torre_Asinelli.jpg",
+     "credit": "Cmglee",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Cmglee_Bologna_Torre_Garisenda_from_Torre_Asinelli.jpg",
+     "alt": "Torre Garisenda sett fra Torre degli Asinelli i Bologna"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Portici-1.jpg/1280px-Portici-1.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Portici-1.jpg/960px-Portici-1.jpg",
+     "credit": "Ivan Riccardi",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Portici-1.jpg",
+     "alt": "Buegang i Bologna"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Santuario_della_Beata_Vergine_di_San_Luca.jpg/1280px-Santuario_della_Beata_Vergine_di_San_Luca.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Santuario_della_Beata_Vergine_di_San_Luca.jpg/960px-Santuario_della_Beata_Vergine_di_San_Luca.jpg",
+     "credit": "Alex.J.Collins",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Santuario_della_Beata_Vergine_di_San_Luca.jpg",
+     "alt": "Helligdommen San Luca på Colle della Guardia over Bologna"
     }
    ]
   },
@@ -11720,6 +13632,22 @@
      "license": "CC BY-SA 4.0",
      "source": "https://commons.wikimedia.org/wiki/File:Costa_Smeralda_1.jpg",
      "alt": "Bukt med båter på Costa Smeralda"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/46/Isola_Tavolara.jpg/1280px-Isola_Tavolara.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/46/Isola_Tavolara.jpg/960px-Isola_Tavolara.jpg",
+     "credit": "kallerna",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Isola_Tavolara.jpg",
+     "alt": "Øya Tavolara sett fra lufta"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Tavolara_1.JPG/1280px-Tavolara_1.JPG",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Tavolara_1.JPG/960px-Tavolara_1.JPG",
+     "credit": "No machine-readable author provided. Shardan assumed (based on copyright claims).",
+     "license": "CC BY 2.5",
+     "source": "https://commons.wikimedia.org/wiki/File:Tavolara_1.JPG",
+     "alt": "Tavolara sett fra Cala Ginepro ved San Teodoro"
     }
    ]
   },
@@ -11864,6 +13792,30 @@
      "license": "CC0",
      "source": "https://commons.wikimedia.org/wiki/File:Palermo_Cathedral_Facade.jpg",
      "alt": "Katedralen i Palermo"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Palermo_0613_2013.jpg/1280px-Palermo_0613_2013.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Palermo_0613_2013.jpg/960px-Palermo_0613_2013.jpg",
+     "credit": "Bengt Nyman",
+     "license": "CC BY 2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Palermo_0613_2013.jpg",
+     "alt": "Quattro Canti og Via Maqueda i Palermo"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/MonrealeCathedral-pjt1.jpg/1280px-MonrealeCathedral-pjt1.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/MonrealeCathedral-pjt1.jpg/960px-MonrealeCathedral-pjt1.jpg",
+     "credit": "pjt56 ---",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:MonrealeCathedral-pjt1.jpg",
+     "alt": "Katedralen i Monreale"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Il_golfo_di_Mondello.jpg/1280px-Il_golfo_di_Mondello.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Il_golfo_di_Mondello.jpg/960px-Il_golfo_di_Mondello.jpg",
+     "credit": "Andrea Calcagno from PALERMO, Italia",
+     "license": "CC BY-SA 2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Il_golfo_di_Mondello.jpg",
+     "alt": "Mondello-bukta sett fra Monte Pellegrino"
     }
    ]
   },
@@ -12009,6 +13961,30 @@
      "license": "CC BY-SA 2.0",
      "source": "https://commons.wikimedia.org/wiki/File:Sentiero_del_Viandante_DSC_6340_(14020554463).jpg",
      "alt": "Comosjøen mellom fjellene, sett fra Sentiero del Viandante"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Varenna_20260811.jpg/1280px-Varenna_20260811.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Varenna_20260811.jpg/960px-Varenna_20260811.jpg",
+     "credit": "DD991",
+     "license": "CC0",
+     "source": "https://commons.wikimedia.org/wiki/File:Varenna_20260811.jpg",
+     "alt": "Varenna sett fra Comosjøen"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/Tremezzina_-_Villa_del_Balbianello_-_2024-09-08_16-26-39_007.jpg/1280px-Tremezzina_-_Villa_del_Balbianello_-_2024-09-08_16-26-39_007.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/Tremezzina_-_Villa_del_Balbianello_-_2024-09-08_16-26-39_007.jpg/960px-Tremezzina_-_Villa_del_Balbianello_-_2024-09-08_16-26-39_007.jpg",
+     "credit": "Emibuzz",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Tremezzina_-_Villa_del_Balbianello_-_2024-09-08_16-26-39_007.jpg",
+     "alt": "Villa del Balbianello ved Comosjøen"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Monte_San_Primo_-_lago_di_Como.jpg/1280px-Monte_San_Primo_-_lago_di_Como.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Monte_San_Primo_-_lago_di_Como.jpg/960px-Monte_San_Primo_-_lago_di_Como.jpg",
+     "credit": "Mario Falcetti",
+     "license": "CC BY 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Monte_San_Primo_-_lago_di_Como.jpg",
+     "alt": "Monte San Primo mellom de to armene av Comosjøen"
     }
    ]
   },
@@ -12152,6 +14128,30 @@
      "license": "CC BY-SA 3.0",
      "source": "https://commons.wikimedia.org/wiki/File:70044_Polignano_A_Mare_BA,_Italy_-_panoramio_(4).jpg",
      "alt": "Polignano a Mare på klippene over Adriaterhavet"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/Alberobello_con_il_drone.jpg/1280px-Alberobello_con_il_drone.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/Alberobello_con_il_drone.jpg/960px-Alberobello_con_il_drone.jpg",
+     "credit": "ParisTaras",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Alberobello_con_il_drone.jpg",
+     "alt": "Trulli-husene i Alberobello sett fra lufta"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Ostuni_col_drone.jpg/1280px-Ostuni_col_drone.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Ostuni_col_drone.jpg/960px-Ostuni_col_drone.jpg",
+     "credit": "ParisTaras",
+     "license": "CC BY 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Ostuni_col_drone.jpg",
+     "alt": "Den hvite gamlebyen i Ostuni sett fra lufta"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Monopoli_Cathedral_the_Basilica_of_the_Madonna_della_Madia_Dec062021_02.jpg/1280px-Monopoli_Cathedral_the_Basilica_of_the_Madonna_della_Madia_Dec062021_02.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Monopoli_Cathedral_the_Basilica_of_the_Madonna_della_Madia_Dec062021_02.jpg/960px-Monopoli_Cathedral_the_Basilica_of_the_Madonna_della_Madia_Dec062021_02.jpg",
+     "credit": "Hagai Agmon-Snir حچاي اچمون-سنير חגי אגמון-שניר",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Monopoli_Cathedral_the_Basilica_of_the_Madonna_della_Madia_Dec062021_02.jpg",
+     "alt": "Katedralen i Monopoli"
     }
    ]
   },
@@ -12295,6 +14295,30 @@
      "license": "CC BY-SA 3.0",
      "source": "https://commons.wikimedia.org/wiki/File:Bay_of_Palaiokastritsa_from_Bellavista.JPG",
      "alt": "Buktene ved Paleokastritsa på Korfu"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/Stgeorgetemple.jpg/1280px-Stgeorgetemple.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/Stgeorgetemple.jpg/960px-Stgeorgetemple.jpg",
+     "credit": "Vince Smith",
+     "license": "CC BY-SA 2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Stgeorgetemple.jpg",
+     "alt": "St. George-kirken i den gamle festningen i Korfu by"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/Sidari_Monastery_%28Corfu%29.JPG/1280px-Sidari_Monastery_%28Corfu%29.JPG",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/Sidari_Monastery_%28Corfu%29.JPG/960px-Sidari_Monastery_%28Corfu%29.JPG",
+     "credit": "Arbustum",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Sidari_Monastery_(Corfu).JPG",
+     "alt": "Hagen ved klosteret i Sidari på Korfu"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/MountPantokrator.jpg/1280px-MountPantokrator.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/MountPantokrator.jpg/960px-MountPantokrator.jpg",
+     "credit": "Benjamin Janecke ( Rectifier99 )",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:MountPantokrator.jpg",
+     "alt": "Fjellet Pantokrator på Korfu"
     }
    ]
   },
@@ -12437,6 +14461,30 @@
      "license": "CC BY-SA 4.0",
      "source": "https://commons.wikimedia.org/wiki/File:Navagio,_Zante_02.jpg",
      "alt": "Navagio-bukta med skipsvraket på Zakynthos"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Navagio_Beach_aerial_Zakynthos_Greece_%2846470564281%29.jpg/1280px-Navagio_Beach_aerial_Zakynthos_Greece_%2846470564281%29.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Navagio_Beach_aerial_Zakynthos_Greece_%2846470564281%29.jpg/960px-Navagio_Beach_aerial_Zakynthos_Greece_%2846470564281%29.jpg",
+     "credit": "dronepicr",
+     "license": "CC BY 2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Navagio_Beach_aerial_Zakynthos_Greece_(46470564281).jpg",
+     "alt": "Navagio-stranda sett fra lufta"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/Zakintos_-_panorama.jpg/1280px-Zakintos_-_panorama.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/Zakintos_-_panorama.jpg/960px-Zakintos_-_panorama.jpg",
+     "credit": "Mich973",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Zakintos_-_panorama.jpg",
+     "alt": "Zakynthos by sett fra festningen"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Elation_290_91%2C_Greece_-_panoramio_%2839%29.jpg/1280px-Elation_290_91%2C_Greece_-_panoramio_%2839%29.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Elation_290_91%2C_Greece_-_panoramio_%2839%29.jpg/960px-Elation_290_91%2C_Greece_-_panoramio_%2839%29.jpg",
+     "credit": "Kell Kell",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Elation_290_91,_Greece_-_panoramio_(39).jpg",
+     "alt": "Landskap ved Elation på Zakynthos"
     }
    ]
   },
@@ -12579,6 +14627,30 @@
      "license": "CC BY-SA 3.0",
      "source": "https://commons.wikimedia.org/wiki/File:Bodrum_Castle_-_panoramio.jpg",
      "alt": "Borgen St. Peter og marinaen i Bodrum"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Sunset_over_Bodrum_I.jpg/1280px-Sunset_over_Bodrum_I.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Sunset_over_Bodrum_I.jpg/960px-Sunset_over_Bodrum_I.jpg",
+     "credit": "The 3B's",
+     "license": "CC BY 2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Sunset_over_Bodrum_I.jpg",
+     "alt": "Solnedgang over Bodrum"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/Koyunbaba%2C_48970_G%C3%BCm%C3%BC%C5%9Fl%C3%BCk-Bodrum-Mu%C4%9Fla%2C_Turkey_-_panoramio_%287%29.jpg/1280px-Koyunbaba%2C_48970_G%C3%BCm%C3%BC%C5%9Fl%C3%BCk-Bodrum-Mu%C4%9Fla%2C_Turkey_-_panoramio_%287%29.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/Koyunbaba%2C_48970_G%C3%BCm%C3%BC%C5%9Fl%C3%BCk-Bodrum-Mu%C4%9Fla%2C_Turkey_-_panoramio_%287%29.jpg/960px-Koyunbaba%2C_48970_G%C3%BCm%C3%BC%C5%9Fl%C3%BCk-Bodrum-Mu%C4%9Fla%2C_Turkey_-_panoramio_%287%29.jpg",
+     "credit": "Haluk Comertel",
+     "license": "CC BY 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Koyunbaba,_48970_G%C3%BCm%C3%BC%C5%9Fl%C3%BCk-Bodrum-Mu%C4%9Fla,_Turkey_-_panoramio_(7).jpg",
+     "alt": "Kysten ved Koyunbaba nær Gümüşlük"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/Yal%C4%B1kavak_bay%2C_taken_from_hilltop_to_the_south%2C_Sept_2011.jpg/1280px-Yal%C4%B1kavak_bay%2C_taken_from_hilltop_to_the_south%2C_Sept_2011.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/Yal%C4%B1kavak_bay%2C_taken_from_hilltop_to_the_south%2C_Sept_2011.jpg/960px-Yal%C4%B1kavak_bay%2C_taken_from_hilltop_to_the_south%2C_Sept_2011.jpg",
+     "credit": "DoubleGrazing",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Yal%C4%B1kavak_bay,_taken_from_hilltop_to_the_south,_Sept_2011.jpg",
+     "alt": "Yalıkavak-bukta sett fra en høyde i sør"
     }
    ]
   },
@@ -12721,6 +14793,30 @@
      "license": "CC BY-SA 3.0",
      "source": "https://commons.wikimedia.org/wiki/File:Skanderbeg_square_from_the_Municipality_building_rooftop.jpeg",
      "alt": "Skanderbeg-plassen i Tirana sett fra rådhustaket"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Pyramid_of_Tirana_October_2023.jpg/1280px-Pyramid_of_Tirana_October_2023.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Pyramid_of_Tirana_October_2023.jpg/960px-Pyramid_of_Tirana_October_2023.jpg",
+     "credit": "BBB2021",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Pyramid_of_Tirana_October_2023.jpg",
+     "alt": "Pyramiden i Tirana med høyhus bak"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/Tirana_gjate_festave_%281%29.jpg/1280px-Tirana_gjate_festave_%281%29.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/Tirana_gjate_festave_%281%29.jpg/960px-Tirana_gjate_festave_%281%29.jpg",
+     "credit": "Liridon",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Tirana_gjate_festave_(1).jpg",
+     "alt": "Tirana i festpynt"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/Mali_i_Dajtit.jpg/1280px-Mali_i_Dajtit.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/Mali_i_Dajtit.jpg/960px-Mali_i_Dajtit.jpg",
+     "credit": "Edvini",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Mali_i_Dajtit.jpg",
+     "alt": "Fjellet Dajti ved Tirana"
     }
    ]
   },
@@ -12864,6 +14960,30 @@
      "license": "CC BY 3.0",
      "source": "https://commons.wikimedia.org/wiki/File:Ksamil_Albania_-_panoramio_(8).jpg",
      "alt": "Badeplass og båter i Ksamil"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Amphitheatre_of_Butrint_2009.jpg/1280px-Amphitheatre_of_Butrint_2009.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Amphitheatre_of_Butrint_2009.jpg/960px-Amphitheatre_of_Butrint_2009.jpg",
+     "credit": "Geoff Wong",
+     "license": "CC BY 2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Amphitheatre_of_Butrint_2009.jpg",
+     "alt": "Teateret i oldtidsbyen Butrint"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/Ksamil_albania_2016.jpg/1280px-Ksamil_albania_2016.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/Ksamil_albania_2016.jpg/960px-Ksamil_albania_2016.jpg",
+     "credit": "savagecat - @Flickr: https://www.flickr.com/photos/catrionasavage/",
+     "license": "CC BY 2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Ksamil_albania_2016.jpg",
+     "alt": "Kysten ved Ksamil"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Albania_%E2%80%93_Piqeras.jpg/1280px-Albania_%E2%80%93_Piqeras.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Albania_%E2%80%93_Piqeras.jpg/960px-Albania_%E2%80%93_Piqeras.jpg",
+     "credit": "Albinfo",
+     "license": "CC BY 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Albania_%E2%80%93_Piqeras.jpg",
+     "alt": "Landsbyen Piqeras på kysten sør i Albania"
     }
    ]
   },
@@ -13006,6 +15126,30 @@
      "license": "CC BY-SA 2.0",
      "source": "https://commons.wikimedia.org/wiki/File:Bansko_ski_resort_(23917454674).jpg",
      "alt": "Bansko om vinteren med Pirin-fjellene bak"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/42/Bansko_in_the_winter_01.jpg/1280px-Bansko_in_the_winter_01.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/42/Bansko_in_the_winter_01.jpg/960px-Bansko_in_the_winter_01.jpg",
+     "credit": "Интерпрайм Банско Недвижими Имоти",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Bansko_in_the_winter_01.jpg",
+     "alt": "Skianlegget i Bansko om vinteren"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/Pirin_-_Gergiyski_ezera_-_IMG_4439.jpg/1280px-Pirin_-_Gergiyski_ezera_-_IMG_4439.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/Pirin_-_Gergiyski_ezera_-_IMG_4439.jpg/960px-Pirin_-_Gergiyski_ezera_-_IMG_4439.jpg",
+     "credit": "Dido3",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Pirin_-_Gergiyski_ezera_-_IMG_4439.jpg",
+     "alt": "Gergijski-sjøene i Pirin nasjonalpark"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/46/Rila_Monastery%2C_August_2013.jpg/1280px-Rila_Monastery%2C_August_2013.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/46/Rila_Monastery%2C_August_2013.jpg/960px-Rila_Monastery%2C_August_2013.jpg",
+     "credit": "Raggatt2000",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Rila_Monastery,_August_2013.jpg",
+     "alt": "Rila-klosteret"
     }
    ],
    "liftPass": 700

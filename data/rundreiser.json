@@ -1,0 +1,1125 @@
+{
+ "oppdatert": "2026-12-21",
+ "rundreiser": [
+  {
+   "id": "roma-amalfi",
+   "fra": "roma",
+   "til": "amalfi",
+   "inn": "FCO",
+   "ut": "NAP",
+   "transport": {
+    "type": "tog",
+    "tid": "1 t 10 min",
+    "pris": {
+     "fra": 200,
+     "valuta": "NOK",
+     "per": "person",
+     "original": {
+      "belop": 18.9,
+      "valuta": "EUR"
+     }
+    },
+    "selskap": "Trenitalia (Frecciarossa)",
+    "kilde": "https://www.lefrecce.it",
+    "grunnlag": "Trenitalia sitt bestillingssystem (lefrecce.it), søk 10.02.2027 og 12.03.2027, laveste pris blant tog innenfor 20 % av raskeste reisetid, direkte tog",
+    "merknad": "Toget går Roma Termini–Napoli Centrale. Videre til Positano/Amalfi med ferje eller SITA-buss er ikke med i prisen."
+   },
+   "forslag": "3 netter Roma, 4 netter Amalfikysten",
+   "netter": [
+    3,
+    4
+   ],
+   "typer": [
+    "kultur",
+    "natur",
+    "storby",
+    "strand"
+   ],
+   "sesong": [
+    0,
+    1,
+    1,
+    3,
+    3,
+    2,
+    1,
+    1,
+    3,
+    2,
+    1,
+    0
+   ]
+  },
+  {
+   "id": "firenze-roma",
+   "fra": "firenze",
+   "til": "roma",
+   "inn": "FLR",
+   "ut": "FCO",
+   "transport": {
+    "type": "tog",
+    "tid": "1 t 33 min",
+    "pris": {
+     "fra": 210,
+     "valuta": "NOK",
+     "per": "person",
+     "original": {
+      "belop": 19.9,
+      "valuta": "EUR"
+     }
+    },
+    "selskap": "Trenitalia (Frecciarossa)",
+    "kilde": "https://www.lefrecce.it",
+    "grunnlag": "Trenitalia sitt bestillingssystem (lefrecce.it), søk 10.02.2027 og 12.03.2027, laveste pris blant tog innenfor 20 % av raskeste reisetid, direkte tog"
+   },
+   "forslag": "3 netter Firenze, 3 netter Roma",
+   "netter": [
+    3,
+    3
+   ],
+   "typer": [
+    "kultur",
+    "storby"
+   ],
+   "sesong": [
+    1,
+    2,
+    3,
+    3,
+    3,
+    2,
+    1,
+    1,
+    3,
+    3,
+    2,
+    1
+   ]
+  },
+  {
+   "id": "milano-venezia",
+   "fra": "milano",
+   "til": "venezia",
+   "inn": "MXP",
+   "ut": "VCE",
+   "transport": {
+    "type": "tog",
+    "tid": "2 t 28 min",
+    "pris": {
+     "fra": 210,
+     "valuta": "NOK",
+     "per": "person",
+     "original": {
+      "belop": 19.9,
+      "valuta": "EUR"
+     }
+    },
+    "selskap": "Trenitalia (Frecciarossa)",
+    "kilde": "https://www.lefrecce.it",
+    "grunnlag": "Trenitalia sitt bestillingssystem (lefrecce.it), søk 10.02.2027 og 12.03.2027, laveste pris blant tog innenfor 20 % av raskeste reisetid, direkte tog"
+   },
+   "forslag": "2 netter Milano, 3 netter Venezia",
+   "netter": [
+    2,
+    3
+   ],
+   "typer": [
+    "kultur",
+    "storby"
+   ],
+   "sesong": [
+    1,
+    1,
+    2,
+    3,
+    3,
+    2,
+    1,
+    1,
+    3,
+    3,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "firenze-venezia",
+   "fra": "firenze",
+   "til": "venezia",
+   "inn": "FLR",
+   "ut": "VCE",
+   "transport": {
+    "type": "tog",
+    "tid": "2 t 14 min",
+    "pris": {
+     "fra": 250,
+     "valuta": "NOK",
+     "per": "person",
+     "original": {
+      "belop": 22.9,
+      "valuta": "EUR"
+     }
+    },
+    "selskap": "Trenitalia (Frecciarossa)",
+    "kilde": "https://www.lefrecce.it",
+    "grunnlag": "Trenitalia sitt bestillingssystem (lefrecce.it), søk 10.02.2027 og 12.03.2027, laveste pris blant tog innenfor 20 % av raskeste reisetid, direkte tog"
+   },
+   "forslag": "3 netter Firenze, 3 netter Venezia",
+   "netter": [
+    3,
+    3
+   ],
+   "typer": [
+    "kultur",
+    "storby"
+   ],
+   "sesong": [
+    1,
+    2,
+    2,
+    3,
+    3,
+    2,
+    1,
+    1,
+    3,
+    3,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "bologna-firenze",
+   "fra": "bologna",
+   "til": "firenze",
+   "inn": "BLQ",
+   "ut": "FLR",
+   "transport": {
+    "type": "tog",
+    "tid": "37 min",
+    "pris": {
+     "fra": 130,
+     "valuta": "NOK",
+     "per": "person",
+     "original": {
+      "belop": 11.9,
+      "valuta": "EUR"
+     }
+    },
+    "selskap": "Trenitalia (Frecciarossa)",
+    "kilde": "https://www.lefrecce.it",
+    "grunnlag": "Trenitalia sitt bestillingssystem (lefrecce.it), søk 10.02.2027 og 12.03.2027, laveste pris blant tog innenfor 20 % av raskeste reisetid, direkte tog"
+   },
+   "forslag": "2 netter Bologna, 3 netter Firenze",
+   "netter": [
+    2,
+    3
+   ],
+   "typer": [
+    "kultur",
+    "storby"
+   ],
+   "sesong": [
+    1,
+    1,
+    2,
+    3,
+    3,
+    2,
+    1,
+    1,
+    3,
+    3,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "palermo-sicilia",
+   "fra": "palermo",
+   "til": "sicilia",
+   "inn": "PMO",
+   "ut": "CTA",
+   "transport": {
+    "type": "tog",
+    "tid": "2 t 57 min",
+    "pris": {
+     "fra": 180,
+     "valuta": "NOK",
+     "per": "person",
+     "original": {
+      "belop": 17.2,
+      "valuta": "EUR"
+     }
+    },
+    "selskap": "Trenitalia (Regionale veloce)",
+    "kilde": "https://www.lefrecce.it",
+    "grunnlag": "Trenitalia sitt bestillingssystem (lefrecce.it), søk 10.02.2027 og 12.03.2027, laveste pris blant tog innenfor 20 % av raskeste reisetid, direkte tog",
+    "merknad": "Toget går Palermo Centrale–Catania Centrale."
+   },
+   "forslag": "3 netter Palermo, 4 netter Catania/Taormina",
+   "netter": [
+    3,
+    4
+   ],
+   "typer": [
+    "kultur",
+    "natur",
+    "storby",
+    "strand"
+   ],
+   "sesong": [
+    1,
+    1,
+    2,
+    3,
+    3,
+    3,
+    2,
+    2,
+    3,
+    3,
+    2,
+    1
+   ]
+  },
+  {
+   "id": "split-dubrovnik",
+   "fra": "split",
+   "til": "dubrovnik",
+   "inn": "SPU",
+   "ut": "DBV",
+   "transport": {
+    "type": "buss",
+    "tid": "ca. 4 t",
+    "pris": {
+     "fra": 120,
+     "valuta": "NOK",
+     "per": "person",
+     "original": {
+      "belop": 10.99,
+      "valuta": "EUR"
+     }
+    },
+    "selskap": "FlixBus",
+    "kilde": "https://www.flixbus.no",
+    "grunnlag": "FlixBus sitt bestillingssystem, søk 10.02., 12.03. og 12.05.2027, laveste pris blant direkte avganger; tid er typisk (median) reisetid",
+    "merknad": "Raskeste avgang 3 t 45 min. Bussen krysser kort Bosnia-Hercegovina ved Neum (ta med pass)."
+   },
+   "forslag": "4 netter Split, 3 netter Dubrovnik",
+   "netter": [
+    4,
+    3
+   ],
+   "typer": [
+    "kultur",
+    "strand"
+   ],
+   "sesong": [
+    0,
+    1,
+    1,
+    2,
+    3,
+    3,
+    2,
+    2,
+    3,
+    2,
+    1,
+    0
+   ]
+  },
+  {
+   "id": "dubrovnik-kotor",
+   "fra": "dubrovnik",
+   "til": "kotor",
+   "inn": "DBV",
+   "ut": "TIV",
+   "transport": {
+    "type": "buss",
+    "tid": "ca. 2 t 20 min",
+    "pris": {
+     "fra": 390,
+     "valuta": "NOK",
+     "per": "person",
+     "original": {
+      "belop": 36.0,
+      "valuta": "EUR"
+     }
+    },
+    "selskap": "FlixBus (partnerselskap)",
+    "kilde": "https://www.flixbus.no",
+    "grunnlag": "FlixBus sitt bestillingssystem, søk 10.02., 12.03. og 12.05.2027, laveste pris blant direkte avganger; tid er typisk (median) reisetid",
+    "merknad": "Bussen krysser grensen mellom Kroatia og Montenegro."
+   },
+   "forslag": "3 netter Dubrovnik, 3 netter Kotor",
+   "netter": [
+    3,
+    3
+   ],
+   "typer": [
+    "kultur",
+    "natur",
+    "strand"
+   ],
+   "sesong": [
+    0,
+    1,
+    1,
+    2,
+    3,
+    3,
+    2,
+    2,
+    3,
+    2,
+    1,
+    0
+   ]
+  },
+  {
+   "id": "tallinn-riga",
+   "fra": "tallinn",
+   "til": "riga",
+   "inn": "TLL",
+   "ut": "RIX",
+   "transport": {
+    "type": "buss",
+    "tid": "ca. 4 t 35 min",
+    "pris": {
+     "fra": 70,
+     "valuta": "NOK",
+     "per": "person",
+     "original": {
+      "belop": 6.99,
+      "valuta": "EUR"
+     }
+    },
+    "selskap": "FlixBus",
+    "kilde": "https://www.flixbus.no",
+    "grunnlag": "FlixBus sitt bestillingssystem, søk 10.02., 12.03. og 12.05.2027, laveste pris blant direkte avganger; tid er typisk (median) reisetid",
+    "merknad": "Lux Express kjører også strekningen, men prisen der er ikke sjekket."
+   },
+   "forslag": "2 netter Tallinn, 3 netter Riga",
+   "netter": [
+    2,
+    3
+   ],
+   "typer": [
+    "kultur",
+    "storby"
+   ],
+   "sesong": [
+    1,
+    1,
+    1,
+    2,
+    3,
+    3,
+    3,
+    3,
+    2,
+    1,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "riga-vilnius",
+   "fra": "riga",
+   "til": "vilnius",
+   "inn": "RIX",
+   "ut": "VNO",
+   "transport": {
+    "type": "buss",
+    "tid": "ca. 4 t 10 min",
+    "pris": {
+     "fra": 80,
+     "valuta": "NOK",
+     "per": "person",
+     "original": {
+      "belop": 7.49,
+      "valuta": "EUR"
+     }
+    },
+    "selskap": "FlixBus",
+    "kilde": "https://www.flixbus.no",
+    "grunnlag": "FlixBus sitt bestillingssystem, søk 10.02., 12.03. og 12.05.2027, laveste pris blant direkte avganger; tid er typisk (median) reisetid"
+   },
+   "forslag": "3 netter Riga, 2 netter Vilnius",
+   "netter": [
+    3,
+    2
+   ],
+   "typer": [
+    "kultur",
+    "storby"
+   ],
+   "sesong": [
+    1,
+    1,
+    1,
+    2,
+    3,
+    3,
+    3,
+    3,
+    2,
+    1,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "helsinki-tallinn",
+   "fra": "helsinki",
+   "til": "tallinn",
+   "inn": "HEL",
+   "ut": "TLL",
+   "transport": {
+    "type": "ferje",
+    "tid": "ca. 2 t 30 min",
+    "pris": {
+     "fra": 150,
+     "valuta": "NOK",
+     "per": "person",
+     "original": {
+      "belop": 14.0,
+      "valuta": "EUR"
+     }
+    },
+    "selskap": "Viking Line",
+    "kilde": "https://www.sales.vikingline.com/find-trip/regular-trips/helsinki-tallinn/one-way/",
+    "grunnlag": "Viking Line sin eksempelpris for enveisbillett, reise 21.12.2026–28.02.2027, bestilt innen 10.01.2027",
+    "merknad": "Prisen varierer med avgang og belegg. Tallink og Eckerö Line kjører også (rundt 2 t)."
+   },
+   "forslag": "2 netter Helsinki, 3 netter Tallinn",
+   "netter": [
+    2,
+    3
+   ],
+   "typer": [
+    "kultur",
+    "storby"
+   ],
+   "sesong": [
+    1,
+    1,
+    1,
+    2,
+    3,
+    3,
+    3,
+    3,
+    2,
+    1,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "edinburgh-london",
+   "fra": "edinburgh",
+   "til": "london",
+   "inn": "EDI",
+   "ut": "LHR",
+   "transport": {
+    "type": "tog",
+    "tid": "4 t 11 min–4 t 30 min",
+    "pris": {
+     "fra": 440,
+     "valuta": "NOK",
+     "per": "person",
+     "original": {
+      "belop": 34.4,
+      "valuta": "GBP"
+     }
+    },
+    "selskap": "LNER",
+    "kilde": "https://www.lner.co.uk/routes/edinburgh-to-london-kings-cross-trains/",
+    "grunnlag": "LNER sine sider: «Advance»-billett Edinburgh–London King's Cross fra £34.40 (11.01.2027)",
+    "merknad": "Advance-billetter er bundet til avgang og selges i begrenset antall."
+   },
+   "forslag": "3 netter Edinburgh, 3 netter London",
+   "netter": [
+    3,
+    3
+   ],
+   "typer": [
+    "kultur",
+    "natur",
+    "storby"
+   ],
+   "sesong": [
+    1,
+    1,
+    2,
+    2,
+    3,
+    3,
+    2,
+    2,
+    2,
+    2,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "london-paris",
+   "fra": "london",
+   "til": "paris",
+   "inn": "LHR",
+   "ut": "CDG",
+   "transport": {
+    "type": "tog",
+    "tid": "2 t 16 min",
+    "pris": {
+     "fra": null,
+     "valuta": "NOK",
+     "per": "person",
+     "original": null
+    },
+    "selskap": "Eurostar",
+    "kilde": "https://www.eurostar.com/uk-en/train/london-to-paris",
+    "grunnlag": "Eurostar sine sider: reisetid 2 t 16 min",
+    "merknad": "Ingen enveispris: Eurostar oppgir «fra £39» bare når billetten kjøpes som tur-retur."
+   },
+   "forslag": "3 netter London, 3 netter Paris",
+   "netter": [
+    3,
+    3
+   ],
+   "typer": [
+    "kultur",
+    "storby"
+   ],
+   "sesong": [
+    1,
+    2,
+    2,
+    3,
+    3,
+    3,
+    2,
+    2,
+    3,
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "id": "praha-wien",
+   "fra": "praha",
+   "til": "wien",
+   "inn": "PRG",
+   "ut": "VIE",
+   "transport": {
+    "type": "tog",
+    "tid": "4 t 13 min",
+    "pris": {
+     "fra": 200,
+     "valuta": "NOK",
+     "per": "person",
+     "original": {
+      "belop": 18.5,
+      "valuta": "EUR"
+     }
+    },
+    "selskap": "ČD/ÖBB (railjet)",
+    "kilde": "https://www.cd.cz/en/typy-jizdenek/mezinarodni-jizdenky/-28875/",
+    "grunnlag": "Pris: ČD «First Minute Europe» Praha–Wien 2. klasse fra EUR 18.50 (kvote, bundet til tog). Tid: ÖBB rutesøk 13.01.2027 (fahrplan.oebb.at), direkte railjet"
+   },
+   "forslag": "3 netter Praha, 3 netter Wien",
+   "netter": [
+    3,
+    3
+   ],
+   "typer": [
+    "kultur",
+    "storby"
+   ],
+   "sesong": [
+    1,
+    1,
+    2,
+    3,
+    3,
+    3,
+    2,
+    2,
+    3,
+    2,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "wien-budapest",
+   "fra": "wien",
+   "til": "budapest",
+   "inn": "VIE",
+   "ut": "BUD",
+   "transport": {
+    "type": "tog",
+    "tid": "2 t 49 min",
+    "pris": {
+     "fra": null,
+     "valuta": "NOK",
+     "per": "person",
+     "original": null
+    },
+    "selskap": "ÖBB/MÁV (railjet og EuroCity)",
+    "kilde": "https://fahrplan.oebb.at/",
+    "grunnlag": "Tid: ÖBB rutesøk Wien Hbf–Budapest-Keleti 13.01.2027, raskeste direkte tog",
+    "merknad": "Ingen pris: ÖBB viser Sparschiene-priser bare i billettbestillingen, og sidene oppgir ingen fra-pris."
+   },
+   "forslag": "3 netter Wien, 3 netter Budapest",
+   "netter": [
+    3,
+    3
+   ],
+   "typer": [
+    "kultur",
+    "storby"
+   ],
+   "sesong": [
+    1,
+    1,
+    2,
+    3,
+    3,
+    3,
+    2,
+    2,
+    3,
+    2,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "krakow-warszawa",
+   "fra": "krakow",
+   "til": "warszawa",
+   "inn": "KRK",
+   "ut": "WAW",
+   "transport": {
+    "type": "tog",
+    "tid": "2 t 15 min",
+    "pris": {
+     "fra": null,
+     "valuta": "NOK",
+     "per": "person",
+     "original": null
+    },
+    "selskap": "PKP Intercity (EIP)",
+    "kilde": "https://www.intercity.pl/warszawa-krakow-z-pociagami-pkp-intercity!",
+    "grunnlag": "Tid: ÖBB rutesøk Kraków Główny–Warszawa Centralna 13.01.2027 (EIP), PKP oppgir 2 t 21 min",
+    "merknad": "Ingen pris: PKP Intercity har dynamiske priser i bestillingen, og prislisten gir ikke en entydig pris for strekningen."
+   },
+   "forslag": "3 netter Kraków, 2 netter Warszawa",
+   "netter": [
+    3,
+    2
+   ],
+   "typer": [
+    "kultur",
+    "storby"
+   ],
+   "sesong": [
+    1,
+    1,
+    2,
+    2,
+    3,
+    3,
+    2,
+    2,
+    3,
+    2,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "lisboa-porto",
+   "fra": "lisboa",
+   "til": "porto",
+   "inn": "LIS",
+   "ut": "OPO",
+   "transport": {
+    "type": "tog",
+    "tid": "ca. 3 t",
+    "pris": {
+     "fra": 380,
+     "valuta": "NOK",
+     "per": "person",
+     "original": {
+      "belop": 35.7,
+      "valuta": "EUR"
+     }
+    },
+    "selskap": "CP (Alfa Pendular)",
+    "kilde": "https://www.cp.pt/info/documents/d/cp/precos-alfa-pendular-lisboa-porto-braga",
+    "grunnlag": "CP sin prisliste Alfa Pendular, Lisboa–Porto Campanhã, Turística, gyldig fra 01.01.2026. Tid fra CP sine rutetabeller (ca. 3 t Santa Apolónia–Campanhã)",
+    "merknad": "CP selger kampanjebilletter med opptil 65–80 % rabatt i perioder."
+   },
+   "forslag": "3 netter Lisboa, 3 netter Porto",
+   "netter": [
+    3,
+    3
+   ],
+   "typer": [
+    "kultur",
+    "storby",
+    "strand"
+   ],
+   "sesong": [
+    1,
+    1,
+    2,
+    3,
+    3,
+    3,
+    2,
+    2,
+    3,
+    2,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "lisboa-algarve",
+   "fra": "lisboa",
+   "til": "algarve",
+   "inn": "LIS",
+   "ut": "FAO",
+   "transport": {
+    "type": "tog",
+    "tid": "ca. 3 t",
+    "pris": {
+     "fra": 260,
+     "valuta": "NOK",
+     "per": "person",
+     "original": {
+      "belop": 24.0,
+      "valuta": "EUR"
+     }
+    },
+    "selskap": "CP (Intercidades)",
+    "kilde": "https://www.cp.pt/info/documents/d/cp/precos-intercidades-lisboa-faro",
+    "grunnlag": "CP sin prisliste Intercidades Lisboa Oriente–Faro, 2. klasse. Tid: CP sin rutetabell fra 13.12.2026 (Lisboa Oriente 08:23–Faro 11:27)"
+   },
+   "forslag": "3 netter Lisboa, 4 netter Algarve",
+   "netter": [
+    3,
+    4
+   ],
+   "typer": [
+    "kultur",
+    "natur",
+    "storby",
+    "strand"
+   ],
+   "sesong": [
+    1,
+    1,
+    2,
+    3,
+    3,
+    3,
+    2,
+    2,
+    3,
+    3,
+    2,
+    1
+   ]
+  },
+  {
+   "id": "madrid-barcelona",
+   "fra": "madrid",
+   "til": "barcelona",
+   "inn": "MAD",
+   "ut": "BCN",
+   "transport": {
+    "type": "tog",
+    "tid": "3 t 2 min",
+    "pris": {
+     "fra": 1330,
+     "valuta": "NOK",
+     "per": "person",
+     "original": {
+      "belop": 124.5,
+      "valuta": "EUR"
+     }
+    },
+    "selskap": "Renfe (AVE)",
+    "kilde": "https://horarios.renfe.com/HIRRenfeWeb/",
+    "grunnlag": "Renfe «Horarios y precios» (horarios.renfe.com) for 13.01.2027, laveste Turista-pris for raskeste togtype",
+    "merknad": "iryo og Ouigo kjører også strekningen, ofte billigere, men er ikke sjekket."
+   },
+   "forslag": "3 netter Madrid, 4 netter Barcelona",
+   "netter": [
+    3,
+    4
+   ],
+   "typer": [
+    "kultur",
+    "storby",
+    "strand"
+   ],
+   "sesong": [
+    1,
+    2,
+    2,
+    3,
+    3,
+    2,
+    1,
+    1,
+    3,
+    3,
+    2,
+    1
+   ]
+  },
+  {
+   "id": "madrid-sevilla",
+   "fra": "madrid",
+   "til": "sevilla",
+   "inn": "MAD",
+   "ut": "SVQ",
+   "transport": {
+    "type": "tog",
+    "tid": "2 t 38 min",
+    "pris": {
+     "fra": 900,
+     "valuta": "NOK",
+     "per": "person",
+     "original": {
+      "belop": 84.4,
+      "valuta": "EUR"
+     }
+    },
+    "selskap": "Renfe (AVE)",
+    "kilde": "https://horarios.renfe.com/HIRRenfeWeb/",
+    "grunnlag": "Renfe «Horarios y precios» (horarios.renfe.com) for 13.01.2027, laveste Turista-pris for raskeste togtype"
+   },
+   "forslag": "3 netter Madrid, 3 netter Sevilla",
+   "netter": [
+    3,
+    3
+   ],
+   "typer": [
+    "kultur",
+    "storby"
+   ],
+   "sesong": [
+    1,
+    2,
+    3,
+    3,
+    3,
+    1,
+    0,
+    0,
+    2,
+    3,
+    2,
+    1
+   ]
+  },
+  {
+   "id": "barcelona-valencia",
+   "fra": "barcelona",
+   "til": "valencia",
+   "inn": "BCN",
+   "ut": "VLC",
+   "transport": {
+    "type": "tog",
+    "tid": "2 t 47 min",
+    "pris": {
+     "fra": 610,
+     "valuta": "NOK",
+     "per": "person",
+     "original": {
+      "belop": 57.2,
+      "valuta": "EUR"
+     }
+    },
+    "selskap": "Renfe (Euromed)",
+    "kilde": "https://horarios.renfe.com/HIRRenfeWeb/",
+    "grunnlag": "Renfe «Horarios y precios» (horarios.renfe.com) for 13.01.2027, laveste Turista-pris for raskeste togtype"
+   },
+   "forslag": "4 netter Barcelona, 3 netter Valencia",
+   "netter": [
+    4,
+    3
+   ],
+   "typer": [
+    "kultur",
+    "storby",
+    "strand"
+   ],
+   "sesong": [
+    1,
+    2,
+    2,
+    3,
+    3,
+    3,
+    2,
+    2,
+    3,
+    3,
+    2,
+    1
+   ]
+  },
+  {
+   "id": "sevilla-malaga",
+   "fra": "sevilla",
+   "til": "malaga",
+   "inn": "SVQ",
+   "ut": "AGP",
+   "transport": {
+    "type": "tog",
+    "tid": "2 t",
+    "pris": {
+     "fra": 500,
+     "valuta": "NOK",
+     "per": "person",
+     "original": {
+      "belop": 46.7,
+      "valuta": "EUR"
+     }
+    },
+    "selskap": "Renfe (Avant)",
+    "kilde": "https://horarios.renfe.com/HIRRenfeWeb/",
+    "grunnlag": "Renfe «Horarios y precios» (horarios.renfe.com) for 13.01.2027, laveste Turista-pris for raskeste togtype"
+   },
+   "forslag": "3 netter Sevilla, 4 netter Málaga",
+   "netter": [
+    3,
+    4
+   ],
+   "typer": [
+    "kultur",
+    "storby",
+    "strand"
+   ],
+   "sesong": [
+    2,
+    2,
+    3,
+    3,
+    3,
+    1,
+    0,
+    0,
+    2,
+    3,
+    2,
+    2
+   ]
+  },
+  {
+   "id": "kobenhavn-stockholm",
+   "fra": "kobenhavn",
+   "til": "stockholm",
+   "inn": "CPH",
+   "ut": "ARN",
+   "transport": {
+    "type": "tog",
+    "tid": "ca. 5 t 10 min",
+    "pris": {
+     "fra": null,
+     "valuta": "NOK",
+     "per": "person",
+     "original": null
+    },
+    "selskap": "SJ",
+    "kilde": "https://www.sj.se/inspiration-och-kampanjer/strackor/stockholm-kopenhamn",
+    "grunnlag": "SJ sine sider: direkte tog København H–Stockholm C, ca. 5 t 10 min, fra 20.01.2027",
+    "merknad": "Ingen pris: SJ oppgir ingen fra-pris for strekningen, bare i bestillingen."
+   },
+   "forslag": "2 netter København, 3 netter Stockholm",
+   "netter": [
+    2,
+    3
+   ],
+   "typer": [
+    "kultur",
+    "storby"
+   ],
+   "sesong": [
+    1,
+    1,
+    1,
+    2,
+    3,
+    3,
+    3,
+    3,
+    2,
+    1,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "nice-provence",
+   "fra": "nice",
+   "til": "provence",
+   "inn": "NCE",
+   "ut": "MRS",
+   "transport": {
+    "type": "tog",
+    "tid": "ca. 2 t 30 min",
+    "pris": {
+     "fra": 450,
+     "valuta": "NOK",
+     "per": "person",
+     "original": {
+      "belop": 42.5,
+      "valuta": "EUR"
+     }
+    },
+    "selskap": "SNCF (TER Sud)",
+    "kilde": "https://www.ter.sncf.com/sud-provence-alpes-cote-d-azur/trajet-nice-marseille",
+    "grunnlag": "TER Sud sine sider: fullpris enveis Nice–Marseille 42,50 €, snitt reisetid ca. 2 t 30 min",
+    "merknad": "TGV INOUI og OUIGO kjører også strekningen, ofte billigere ved tidlig bestilling."
+   },
+   "forslag": "3 netter Nice, 4 netter Provence",
+   "netter": [
+    3,
+    4
+   ],
+   "typer": [
+    "kultur",
+    "natur",
+    "storby",
+    "strand"
+   ],
+   "sesong": [
+    1,
+    1,
+    2,
+    2,
+    3,
+    3,
+    2,
+    2,
+    3,
+    2,
+    1,
+    1
+   ]
+  }
+ ]
+}

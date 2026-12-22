@@ -49,6 +49,10 @@ VALG: dict[str, str] = {
     "sardinia": "File:Costa Smeralda 1.jpg",
 }
 
+# Ekstra bilder (2–3 per sted) etter hovedbildet: id -> [("File:...", "norsk alt-tekst")].
+# Valgt for hånd etter visuell kontroll 2026-12-21, se bilder_ekstra.py.
+from bilder_ekstra import EKSTRA  # noqa: E402
+
 # Filer som aldri skal velges (funnet ved kontroll).
 UTELAT: set[str] = {"File:São Miguel, Azores ESA399763.jpg"}  # satellittbilde
 
@@ -211,27 +215,23 @@ def velg_bilder(steder: list[dict], logg=print) -> tuple[dict, dict]:
         kandidater.sort(reverse=True)
         valgt[s["id"]] = (kandidater[0][1], alt)
 
-    filer = sorted({f for f, _ in valgt.values()})
+    ekstra = {s["id"]: EKSTRA.get(s["id"], []) for s in steder}
+    filer = sorted({f for f, _ in valgt.values()} | {f for liste in ekstra.values() for f, _ in liste})
     stor = _bildeinfo(filer, 1280)
     liten = _bildeinfo(filer, 640)
 
-    resultat, feil = {}, 0
-    for sid, (fil, alt) in valgt.items():
+    def bilde(fil: str, alt: str) -> dict | None:
         a, b = stor.get(fil), liten.get(fil)
         if not a or not b:
-            logg(f"  fant ikke {fil} på Commons")
-            feil += 1
-            continue
+            return None
         ii, ii_l = a["imageinfo"][0], b["imageinfo"][0]
         meta = ii.get("extmetadata", {})
         url = _uten_sporing(ii.get("thumburl") or ii["url"])
         thumb = _uten_sporing(ii_l.get("thumburl") or ii_l["url"])
         if SJEKK_URL and not (_sjekk(url) and _sjekk(thumb)):
-            logg(f"  URL svarer ikke 200 for {sid}: {url}")
-            feil += 1
-            continue
+            return None
         fotograf = _tekst(meta.get("Artist", {}).get("value")) or _tekst(meta.get("Credit", {}).get("value"))
-        resultat[sid] = [{
+        return {
             "url": url,
             "thumb": thumb,
             "credit": (fotograf or "Ukjent fotograf")[:120],
@@ -239,5 +239,23 @@ def velg_bilder(steder: list[dict], logg=print) -> tuple[dict, dict]:
             "source": ii["descriptionurl"],
             "alt": alt,
             "file": fil,
-        }]
-    return resultat, {"valgt": len(resultat), "feil": feil, "uten_bilde": len(steder) - len(resultat)}
+        }
+
+    resultat, feil, ekstra_feil = {}, 0, 0
+    for sid, (fil, alt) in valgt.items():
+        hoved = bilde(fil, alt)
+        if not hoved:
+            logg(f"  fant ikke {fil} på Commons ({sid})")
+            feil += 1
+            continue
+        resultat[sid] = [hoved]
+        for efil, ealt in ekstra[sid]:
+            b = bilde(efil, ealt)
+            if b and FRI_LISENS.match(b["license"]) and not UFRI.search(b["license"]):
+                resultat[sid].append(b)
+            else:
+                logg(f"  ekstrabilde mangler eller har ufri lisens: {efil} ({sid})")
+                ekstra_feil += 1
+    return resultat, {"valgt": len(resultat), "feil": feil, "ekstraFeil": ekstra_feil,
+                      "bilder": sum(len(v) for v in resultat.values()),
+                      "uten_bilde": len(steder) - len(resultat)}

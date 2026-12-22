@@ -102,7 +102,42 @@ Tyrkia: bare den europeiske delen er strengt Europa, men Antalya/Istanbul tas me
 - `season`: 0 = frarådes, 1 = greit, 2 = bra, 3 = best. Nøkkel er månedsnummer som streng.
 - `climate`: månedsnormaler (Open-Meteo, 2015–2024). `sea` (havtemperatur °C) er `null` for innlandssteder.
 - `dailySpend`: kroner **per person per døgn** til mat, lokaltransport og inngang (ikke hotell). `low` = nøktern, `mid` = vanlig.
-- `images`: 3–5 bilder, liggende format, `url` 1280 px og `thumb` 640 px bredde. Første bilde er hovedbilde.
+- `images`: 3–4 bilder per sted (fra 2026-12-21; før det ett), liggende format, `url` 1280 px og `thumb` 960 px bredde (Wikimedia gir bare faste bredder; 330 px finnes også ved å bytte `/960px-` med `/330px-` i `thumb`). Første bilde er hovedbilde og endres ikke uten visuell kontroll. De ekstra bildene viser noe annet enn hovedbildet (høydepunkter, natur, gatebilde) og står i `EKSTRA` i `kode/katalog/bilder_ekstra.py`. De fleste er valgt for hånd etter visuell kontroll; de som er merket «automatisk» der er valgt bare ut fra filnavn og metadata (lisens, ikke kart/logo/flagg/våpen/diagram/svart-hvitt/arkiv) med alt-tekst skrevet fra filtittel og Commons-beskrivelse. Alle har fri lisens (CC BY/BY-SA/CC0/PD), `credit`, `license`, `source` og norsk `alt` som beskriver det som faktisk vises.
+
+## data/rundreiser.json  (skrives av kode/katalog/rundreiser.py)
+
+Åpen kjeve: fly inn til ett sted og hjem fra et annet, med tog/buss/ferje imellom. Begge ender er steder i katalogen (`fra`/`til` = katalog-id), `inn` er flyplassen man lander på ved `fra`, `ut` flyplassen man reiser hjem fra ved `til` (begge finnes i stedets `airports`).
+
+```json
+{
+  "oppdatert": "2026-12-21",
+  "rundreiser": [
+    {
+      "id": "roma-amalfi",
+      "fra": "roma", "til": "amalfi", "inn": "FCO", "ut": "NAP",
+      "transport": {
+        "type": "tog",
+        "tid": "1 t 10 min",
+        "pris": {"fra": 200, "valuta": "NOK", "per": "person", "original": {"belop": 18.9, "valuta": "EUR"}},
+        "selskap": "Trenitalia (Frecciarossa)",
+        "kilde": "https://www.lefrecce.it",
+        "grunnlag": "Hvordan tallet er funnet (søkedato, billettype)",
+        "merknad": "Valgfri: forbehold, f.eks. hvorfor pris mangler"
+      },
+      "forslag": "3 netter Roma, 4 netter Amalfikysten",
+      "netter": [3, 4],
+      "typer": ["kultur", "natur", "storby", "strand"],
+      "sesong": [0, 1, 1, 3, 3, 2, 1, 1, 3, 2, 1, 0]
+    }
+  ]
+}
+```
+
+- `transport.type`: `tog`, `buss` eller `ferje`. `tid` er tekst (raskeste eller typiske direkte avgang).
+- `transport.pris.fra`: laveste enveispris **per person i NOK** (avrundet til 10 kr), regnet om med Norges Banks kurs (`kode/felles/valuta.py`). `original` er beløpet slik selskapet oppga det. Tid og pris kommer bare fra transportselskapets egne sider/bestillingssystem eller offisielle ruteopplysninger. Finnes ingen pris der, er `pris.fra` og `original` `null` og `merknad` sier hvorfor.
+- `netter`: forslag til netter på [`fra`, `til`]; `forslag` er samme forslag som tekst.
+- `typer`: unionen av de to stedenes typer. `sesong`: 12 tall (jan–des, 0–3), laveste av de to stedenes sesongverdi hver måned.
+- Prisene er øyeblikksbilder (sjekket 2026-12-21) og oppdateres ikke daglig.
 
 ## data/fly.json  (skrives av kode/fly/)
 
