@@ -53,7 +53,7 @@ const sumBelop = (liste) => (liste ?? []).reduce((s, r) => s + r.belop, 0);
 
 function naarTekst(p, sok) {
   const deler = [];
-  if (p.fly) deler.push(`Fra ${FLYPLASSER[p.fly.fra] ?? p.fly.fra}`);
+  if (p.fly) deler.push(`Fra ${FLYPLASSER[p.fly.fra] ?? p.fly.fra}${p.fly.via ? " via Oslo" : ""}`);
   if (p.ut) deler.push(`${ukedag(p.ut)} ${periode(p.ut, p.hjem)}`);
   else deler.push(mndLang(delMnd(p.mnd).mnd));
   deler.push(`${p.netter} netter`);
@@ -115,7 +115,7 @@ export function kort(t, nr, lagret) {
         <p class="kort-linje">${esc(s.tagline ?? "")}</p>
         <p class="kort-pris">${belop(p)}</p>
         ${fordeling(p)}
-        <p class="kort-naar">${esc(naarTekst(p))}${p.fly?.stopp >= 2 ? ` <span class="merke merke-stopp">2 stopp</span>` : ""}${p.sesong === 3 ? ` <span class="merke">Beste sesong</span>` : ""}</p>
+        <p class="kort-naar">${esc(naarTekst(p))}${p.fly?.via ? ` <span class="merke merke-via">egne billetter</span>` : ""}${p.fly?.stopp >= 2 && !p.fly?.via ? ` <span class="merke merke-stopp">2 stopp</span>` : ""}${p.sesong === 3 ? ` <span class="merke">Beste sesong</span>` : ""}</p>
       </div>
     </a>
     <button type="button" class="hjerte${paa ? " paa" : ""}" data-lagre="${esc(s.id)}" aria-pressed="${paa}">${hjerte(paa)}</button>
@@ -147,8 +147,77 @@ function ferskLinje(p, sok, fersk) {
   return "";
 }
 
-function flyLinje(p, sted, sok, fersk) {
+// ---------- Via Oslo på egne billetter ----------
+
+const VIA_ADVARSEL = `<p class="via-advarsel"><strong>To separate billetter.</strong> Mister dere flyet videre fra Oslo, dekker ikke flyselskapet ny billett. Sett av minst 2–3 timer, og helst samme bagasjeregler.</p>`;
+const klokke = (t) => (typeof t === "string" && t.length >= 16 ? t.slice(11, 16).replace(":", ".") : "");
+
+function viaBen(l) {
+  const dato = typeof l.departure === "string" ? l.departure.slice(0, 10) : null;
+  const info = [l.airline, l.stops ? `${l.stops} stopp` : "direkte"].filter(Boolean).join(", ");
+  const nesteDag = l.arrival && dato && l.arrival.slice(0, 10) !== dato ? " (+1)" : "";
+  return `<li><span class="via-rute">${esc(l.from)}–${esc(l.to)}</span><span class="via-tid">${dato ? `${ukedag(dato)} ${periode(dato)} ` : ""}kl. ${klokke(l.departure)}–${klokke(l.arrival)}${nesteDag}</span><span class="via-info">${esc(info)}</span></li>`;
+}
+
+// via: status for tidssjekken {status: "henter"|"feil"} (ok gir fly.via.legs)
+function viaLinje(p, sted, sok, via) {
+  const f = p.fly, v = f.via, R = sok.reisende;
+  const til = sted.airports?.[0] ?? "";
+  const overskrift = `Via Oslo: ${esc(f.fra)}–OSL (${esc(v.innland.selskap || "?")}) + OSL–${esc(til)} (${esc(v.utland.selskap || "?")})`;
+  const deler = `${esc(f.fra)}–OSL tur–retur ${kr(v.innland.pris)} + OSL–${esc(til)} tur–retur ${kr(v.utland.pris)} per person`;
+  let sjekk;
+  if (v.legs) {
+    const [a, b, c, d] = v.legs;
+    const lenker = [...new Set(v.legs.map((l) => l.url).filter((u) => /^https:\/\//.test(u ?? "")))];
+    const navn = [`${f.fra}–OSL`, `OSL–${til} tur–retur`, `OSL–${f.fra}`];
+    sjekk = `<p class="fersk fersk-ok"><strong>Tidene er sjekket nå: ${kr(f.pris)} per person</strong>${f.lagretPris ? ` · ${f.pris === f.lagretPris ? "samme som anslaget" : `${f.pris > f.lagretPris ? "+" : "−"}${kr(Math.abs(f.pris - f.lagretPris) * R)} mot anslaget`}` : ""}</p>
+      <ol class="via-ben">
+        ${viaBen(a)}
+        <li class="via-bytte">${v.bufferUt ? `${varighet(v.bufferUt)} i Oslo` : "bytte i Oslo"}</li>
+        ${viaBen(b)}
+        ${viaBen(c)}
+        <li class="via-bytte">${v.bufferHjem ? `${varighet(v.bufferHjem)} i Oslo` : "bytte i Oslo"}</li>
+        ${viaBen(d)}
+      </ol>
+      ${lenker.length ? `<p class="post-regn">Billetter: ${lenker.slice(0, 3).map((u, i) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(navn[i] ?? "billett")}</a>`).join(" · ")}${f.ferskKilde ? ` (${esc(f.ferskKilde)})` : ""}</p>` : ""}`;
+  } else if (via?.status === "henter") {
+    sjekk = `<p class="fersk">Sjekker flytider og overgang i Oslo …</p>`;
+  } else if (via?.status === "feil") {
+    sjekk = `<p class="fersk">Fikk ikke sjekket tidene nå. Prisen er et anslag fra lagrede priser.</p>`;
+  } else {
+    sjekk = `<p class="fersk">Prisen er et anslag til tidene er sjekket.</p>`;
+  }
+  const vanlig = f.vanligPris != null ? ` · vanlig billett fra ${esc(FLYPLASSER[f.fra] ?? f.fra)}: ${kr(f.vanligPris)} per person` : ` · ingen vanlig billett funnet fra ${esc(FLYPLASSER[f.fra] ?? f.fra)}`;
+  const alt = p.flyAlternativer.length
+    ? `<p class="post-alt">Andre: ${p.flyAlternativer.map((x) => `${FLYPLASSER[x.fra] ?? x.fra}${x.via ? " via Oslo" : ""} ${tall(x.pris * R)}`).join(" · ")}</p>`
+    : "";
+  return `<div class="post post-via">
+    <div class="post-hode"><h4>Fly <span>${esc(f.fra)} – OSL – ${esc(til)}</span> <span class="merke merke-via">egne billetter</span></h4><span class="post-sum">${p.flyCa ? "ca. " : ""}${tall(p.deler.fly)}</span></div>
+    <p class="post-info">${p.ut ? `${ukedag(p.ut)} ${periode(p.ut, p.hjem)} · ` : ""}${overskrift}</p>
+    <p class="post-regn">${R} × ${kr(f.pris)} · ${deler}${f.fersk ? "" : ` · <span class="alder">${alder(f.sjekket)}</span>`}${f.fersk ? "" : vanlig}</p>
+    ${sjekk}
+    ${VIA_ADVARSEL}
+    ${alt}
+  </div>`;
+}
+
+// Merknad når via Oslo ikke gikk (ingen kombinasjon med nok tid) og pakken bruker vanlig tilbud
+function viaIngen(via, sok) {
+  if (via?.status === "dyrere") {
+    return `<p class="via-ingen">Via Oslo med sjekkede tider ble ${kr(via.viaPris)} per person, dyrere enn vanlig billett fra ${esc(FLYPLASSER[via.fra] ?? via.fra)} (${kr(via.vanligPris)} i lagret pris). Viser vanlig billett i stedet.</p>`;
+  }
+  if (via?.status !== "ingen") return "";
+  const grunn = via.grunn === "tid"
+    ? "ingen kombinasjon med minst 2 t 30 min i Oslo begge veier"
+    : via.grunn === "utland" ? "flyet fra Oslo finnes ikke lenger for de datoene"
+    : via.grunn === "innland" ? `ingen direktefly ${esc(via.fra)}–Oslo de dagene`
+    : "fant ingen kombinasjon";
+  return `<p class="via-ingen">Via Oslo (ca. ${kr(via.viaPris)} per person) gikk ikke: ${grunn}. Viser vanlig billett i stedet.</p>`;
+}
+
+function flyLinje(p, sted, sok, fersk, via = null) {
   const f = p.fly;
+  if (f?.via) return viaLinje(p, sted, sok, via);
   if (!f) return `<div class="post"><div class="post-hode"><h4>Fly</h4><span class="post-sum">–</span></div><p class="post-info">${flyStatusTekst(p)}.</p><p class="post-regn">${flyStatusForklaring(p)}</p></div>`;
   const stopp = f.stopp === 0 ? "direkte" : f.stopp == null ? "" : `${f.stopp} stopp`;
   const info = [f.selskap, stopp, varighet(f.minutter)].filter(Boolean).join(" · ");
@@ -177,7 +246,7 @@ function bagasjeLinje(p, sok) {
   const kilde = b.kilde ? ` · <a href="${esc(b.kilde)}" target="_blank" rel="noopener">kilde</a>` : "";
   return `<div class="post post-bagasje">
     <div class="post-hode"><h4>Innsjekket bagasje</h4><span class="post-sum">${tall(b.belop)}</span></div>
-    <p class="post-regn">${b.brukte === "fra" ? "fra " : "typisk "}${kr(b.perVei)} × 2 veier × ${sok.reisende} pers.${hvem}${kilde}</p>
+    <p class="post-regn">${b.brukte === "fra" ? "fra " : "typisk "}${kr(b.perVei)} × 2 veier × ${sok.reisende} pers.${b.via ? ` · egne billetter, betales hos begge: ${esc(b.via.innland.selskap)} ${kr(b.via.innland.perVei)} + ${esc(b.via.utland.selskap)} ${kr(b.via.utland.perVei)} per vei` : hvem}${kilde}</p>
     ${b.notat ? `<p class="post-regn">${esc(b.notat)}</p>` : ""}
   </div>`;
 }
@@ -311,7 +380,7 @@ function prisnivaa(p) {
 function lenker(p, sted, sok) {
   const ut = [];
   if (p.fly && p.ut && p.hjem) {
-    const q = `Flights from ${p.fly.fra} to ${sted.airports[0]} on ${p.ut} through ${p.hjem}`;
+    const q = `Flights from ${p.fly.via ? "OSL" : p.fly.fra} to ${sted.airports[0]} on ${p.ut} through ${p.hjem}`;
     ut.push(`<a class="ut-lenke" href="https://www.google.com/travel/flights?q=${encodeURIComponent(q)}&curr=NOK&hl=no" target="_blank" rel="noopener">Fly på Google Flights ${pil}</a>`);
   }
   if (p.ut && p.hjem) {
@@ -376,7 +445,8 @@ export function detalj(sted, p, aar, sok, data, lagret, fersk = null, ekstra = {
     <aside class="pakken" aria-label="Pakken">
       <p class="pakken-hode"><span>Pakken</span><span>${m} ${aarTall} · ${sok.reisende} ${sok.reisende === 1 ? "person" : "pers."} · ${sok.rom} rom · ${p.netter} netter</span></p>
       ${kalenderValgtLinje(p)}
-      ${flyLinje(p, sted, sok, fersk)}
+      ${viaIngen(ekstra.via, sok)}
+      ${flyLinje(p, sted, sok, fersk, ekstra.via)}
       ${bagasjeLinje(p, sok)}
       ${hotellLinje(p, sted, sok)}
       ${oppholdLinje(p, sok)}

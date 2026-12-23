@@ -103,6 +103,33 @@ function flyTilbud(fly, fra, sted, mnd, flyLengde, bareDirekte, tillat2 = false)
   };
 }
 
+// «Via Oslo på egne billetter»: innenlands tur–retur avreise ↔ OSL (fly.json `domestic`, eksakt datopar)
+// + OSL→mål-tilbudet for samme måned og turlengde. Bare når begge finnes for nøyaktig de samme datoene.
+function viaTilbud(fly, fra, sted, mnd, flyLengde, tillat2) {
+  if (fra === "OSL" || !fly?.domestic?.[fra]) return null;
+  const osl = flyTilbud(fly, "OSL", sted, mnd, flyLengde, false, tillat2);
+  if (!osl || osl.ca || !osl.ut || !osl.hjem) return null;
+  const inn = fly.domestic[fra][`${osl.ut}|${osl.hjem}`];
+  if (!(Number(inn?.price) > 0)) return null;
+  const eldst = [inn.checked, osl.sjekket].filter(Boolean).sort()[0] ?? null;
+  return {
+    ...osl,
+    fra,
+    pris: osl.pris + Number(inn.price),
+    // et bytte i Oslo kommer i tillegg til eventuelle stopp på utenlandsbilletten
+    stopp: (osl.stopp ?? 0) + 1,
+    selskap: [inn.airline, osl.selskap].filter(Boolean).join(" + "),
+    minutter: null,
+    sjekket: eldst,
+    nivaa: null,
+    typisk: null,
+    via: {
+      innland: { fra, pris: Number(inn.price), selskap: inn.airline ?? "", sjekket: inn.checked ?? null },
+      utland: { pris: osl.pris, selskap: osl.selskap, stopp: osl.stopp, minutter: osl.minutter, sjekket: osl.sjekket, nivaa: osl.nivaa, typisk: osl.typisk },
+    },
+  };
+}
+
 // Hvorfor et sted mangler flypris: «ingen-rute» når flyplassen er søkt mot og
 // avreise × måned × lengde er sjekket uten treff (maks 1 stopp), «ikke-direkte» når
 // det bare finnes fly med stopp og «bare direkte» er valgt, «bare-2-stopp» når måneden
@@ -234,6 +261,26 @@ export function hotellPris(hotell, sted, mnd, nivaa, vekt = null) {
 // Pris per person per vei. Kombinerte selskaper («SAS + TAP»): høyeste kjente pris av selskapene.
 export function bagasjePris(fly, R, bagasje) {
   if (!fly) return null;
+  if (fly.via) {
+    // Egne billetter: bagasjen betales hos begge selskapene (innenlands + utenlands), summen per vei
+    const a = bagasjePris({ selskap: fly.via.innland.selskap }, R, bagasje);
+    const b = bagasjePris({ selskap: fly.via.utland.selskap }, R, bagasje);
+    if (!a?.kjent || !b?.kjent) {
+      return { kjent: false, selskaper: [...(a?.kjent ? [] : a?.selskaper ?? []), ...(b?.kjent ? [] : b?.selskaper ?? [])] };
+    }
+    return {
+      kjent: true,
+      perVei: a.perVei + b.perVei,
+      belop: a.belop + b.belop,
+      selskap: `${a.selskap} + ${b.selskap}`,
+      kombinert: true,
+      alleKjent: a.alleKjent && b.alleKjent,
+      brukte: a.brukte === "fra" && b.brukte === "fra" ? "fra" : "typisk",
+      notat: "",
+      kilde: b.kilde ?? a.kilde ?? null,
+      via: { innland: a, utland: b },
+    };
+  }
   const deler = (fly.selskap ?? "").split("+").map((s) => s.trim()).filter(Boolean);
   const kjente = [];
   for (const d of deler) {
@@ -276,6 +323,7 @@ export function regnPakke(sted, mnd, sok, data) {
 // fersk: {price, out, back, stops, airline, durationMin}
 export function medFerskFly(sted, pakke, sok, data, fersk) {
   if (!pakke?.fly || !fersk?.price) return pakke;
+  if (pakke.fly.via) return pakke; // via Oslo sjekkes med medViaFersk
   const f = {
     ...pakke.fly,
     pris: fersk.price,
@@ -290,6 +338,39 @@ export function medFerskFly(sted, pakke, sok, data, fersk) {
     lagretPris: pakke.fly.pris,
     ferskUrl: /^https:\/\//.test(fersk.url ?? "") ? fersk.url : null,
     ferskKilde: fersk.source ?? null,
+  };
+  return regnEn(sted, pakke.mnd, sok, data, pakke.helg, true, f);
+}
+
+// Samme pakke med sjekkede tider via Oslo (Worker /viaoslo). svar: {price, legs[4], tickets[3],
+// bufferOutMin, bufferHomeMin, stops, source}. Prisen er ikke lenger «ca.».
+export function medViaFersk(sted, pakke, sok, data, svar) {
+  const v = pakke?.fly?.via;
+  if (!v || !(Number(svar?.price) > 0) || !Array.isArray(svar.legs) || svar.legs.length !== 4) return pakke;
+  const t = Array.isArray(svar.tickets) ? svar.tickets : [];
+  const innPris = (Number(t[0]?.price) || 0) + (Number(t[2]?.price) || 0);
+  const utPris = Number(t[1]?.price) || Number(svar.price) - innPris;
+  const innSelskap = [...new Set([svar.legs[0].airline, svar.legs[3].airline].filter(Boolean))].join(" + ");
+  const utSelskap = t[1]?.airline || [...new Set([svar.legs[1].airline, svar.legs[2].airline].filter(Boolean))].join(" + ");
+  const f = {
+    ...pakke.fly,
+    pris: Number(svar.price),
+    stopp: (Number(svar.stops) || 0) + 1,
+    selskap: [innSelskap, utSelskap].filter(Boolean).join(" + "),
+    sjekket: isoDato(new Date()),
+    ca: false,
+    fersk: true,
+    lagretPris: pakke.fly.pris,
+    ferskUrl: null,
+    ferskKilde: svar.source ?? null,
+    via: {
+      innland: { ...v.innland, pris: innPris, selskap: innSelskap || v.innland.selskap },
+      utland: { ...v.utland, pris: utPris, selskap: utSelskap || v.utland.selskap },
+      legs: svar.legs,
+      bufferUt: Number(svar.bufferOutMin) || null,
+      bufferHjem: Number(svar.bufferHomeMin) || null,
+      sjekket: true,
+    },
   };
   return regnEn(sted, pakke.mnd, sok, data, pakke.helg, true, f);
 }
@@ -318,7 +399,7 @@ export function medKalenderFly(sted, sok, data, flyLengde, uke) {
     ca: false,
     fersk: true,
     kalender: true,
-    lagretPris: base.fly && base.fly.fra === uke.fra && !base.fly.ca && base.flyLengde === flyLengde ? base.fly.pris : null,
+    lagretPris: base.fly && base.fly.fra === uke.fra && !base.fly.ca && !base.fly.via && base.flyLengde === flyLengde ? base.fly.pris : null,
     ferskUrl: /^https:\/\//.test(uke.url ?? "") ? uke.url : null,
     ferskKilde: uke.source ?? null,
     nivaa: base.fly?.fra === uke.fra ? base.fly.nivaa : null,
@@ -381,15 +462,22 @@ function regnEn(sted, mnd, sok, data, helg, laan, ferskFly = null) {
   const R = sok.reisende, K = sok.rom;
 
   const fraListe = sok.fra.length ? sok.fra : Object.keys(FLYPLASSER);
-  const finn = (lengde) => fraListe
-    .map((f) => flyTilbud(data.fly, f, sted, mnd, lengde, sok.direkte, !!sok.stopp2))
+  // Via Oslo (egne billetter) brukes når det er billigere enn vanlig tilbud fra samme flyplass, eller vanlig mangler.
+  // Ikke med «Bare direktefly» (bytte i Oslo), egne datoer eller lånt helgepris (datoene må stemme eksakt).
+  const medVia = !!sok.viaosl && !sok.direkte && !egneDatoer(sok);
+  const finn = (lengde, via = medVia) => fraListe
+    .map((f) => {
+      const vanlig = flyTilbud(data.fly, f, sted, mnd, lengde, sok.direkte, !!sok.stopp2);
+      const v = via ? viaTilbud(data.fly, f, sted, mnd, lengde, !!sok.stopp2) : null;
+      return v && (!vanlig || v.pris < vanlig.pris) ? { ...v, vanligPris: vanlig?.pris ?? null } : vanlig;
+    })
     .filter(Boolean)
     .sort((a, b) => a.pris - b.pris);
   let tilbud = finn(flyLengde);
   let laant = false;
   // Tor–søn / fre–man er ikke hentet ennå for alle ruter: lån fre–søn-prisen, merket «ca.»
   if (!tilbud.length && laan && flyLengde !== "helg" && flyLengde.startsWith("helg")) {
-    tilbud = finn("helg");
+    tilbud = finn("helg", false);
     laant = tilbud.length > 0;
   }
   if (ferskFly) {
@@ -468,7 +556,7 @@ function regnEn(sted, mnd, sok, data, helg, laan, ferskFly = null) {
     maksStopp: sok.stopp2 ? 2 : 1,
     flyLengde: fly && laant ? "helg" : flyLengde, // nøkkel i fly.json/historikk.json
     rabatt,
-    flyCa: !!fly && !fly.fersk && (fly.ca || laant || datoCa || (!H && L.fly !== sok.lengde)),
+    flyCa: !!fly && !fly.fersk && (fly.ca || laant || datoCa || !!fly.via || (!H && L.fly !== sok.lengde)),
     bagasje,
     hotell: h,
     opphold: { perDag: dag, nivaa, lav: sted.dailySpend?.low ?? null, vanlig: sted.dailySpend?.mid ?? null },
@@ -476,7 +564,8 @@ function regnEn(sted, mnd, sok, data, helg, laan, ferskFly = null) {
     total: sum,
     perPerson: sum != null ? sum / R : null,
     hotellMangler: delHotell == null,
-    ca: !!fly && (fly.ca || laant || !!h?.ca),
+    // via Oslo er «ca.» til tidene er sjekket (Worker /viaoslo)
+    ca: !!fly && (fly.ca || laant || !!h?.ca || (!!fly.via && !fly.fersk)),
     sesong: Number(sted.season?.[String(delMnd(mnd).mnd)] ?? 1),
     klima: sted.climate?.[String(delMnd(mnd).mnd)] ?? null,
   };

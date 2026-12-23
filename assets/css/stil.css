@@ -564,6 +564,18 @@ body.eksempel .topp-status::before { content: ""; display: inline-block; width: 
 .leaflet-marker-icon:focus-visible .kart-etikett { outline: 2px solid var(--aksent); outline-offset: 2px; }
 
 .merke-stopp { background: var(--linje-2); color: var(--blekk-2); }
+.merke-via { background: var(--linje-2); color: var(--blekk); font-weight: 600; }
+.post-hode h4 .merke-via { margin-left: 4px; vertical-align: 2px; letter-spacing: .04em; }
+.via-advarsel { margin-top: 8px; padding: 8px 10px; border-left: 3px solid var(--aksent); background: rgba(20, 20, 20, .035); font-size: 12.5px; line-height: 1.45; color: var(--blekk-2); }
+.via-advarsel strong { color: var(--blekk); }
+.via-ingen { margin: 4px 0 10px; padding: 8px 10px; background: var(--aksent-lys); font-size: 13px; color: var(--blekk); }
+.via-ben { list-style: none; margin: 8px 0 4px; padding: 0; font-size: 13px; }
+.via-ben li { display: grid; grid-template-columns: 74px 1fr; column-gap: 8px; padding: 3px 0; }
+.via-ben .via-rute { font-weight: 600; font-variant-numeric: tabular-nums; }
+.via-ben .via-info { grid-column: 2; color: var(--graa); font-size: 12px; }
+.via-ben .via-bytte { display: block; margin: 2px 0 2px 74px; padding: 2px 8px; border-left: 2px dotted var(--linje); color: var(--aksent); font-size: 12px; font-weight: 600; }
+.bryter.dempet { opacity: .5; }
+.bryter small { color: var(--graa); font-size: 12px; }
 .fersk { margin-top: 6px; font-size: 12.5px; color: var(--graa); }
 .fersk-ok { padding: 8px 10px; margin: 8px -10px 0; background: var(--aksent-lys); color: var(--blekk); font-size: 13px; }
 .fersk-ok strong { color: var(--aksent); }

@@ -9,6 +9,9 @@
 //       Billigste reise per ISO-uke de neste `uker` ukene (helg/helg-tor/helg-man/uke). Cache 3 t.
 //   GET /rundreise?fra=OSL&til=FCO&hjemFra=NAP&ut=…&hjem=…&maksStopp=1&fleks=0
 //       Åpen kjeve som to enveissøk (Kiwi MCP har ikke åpen kjeve). Cache 30 min.
+//   GET /viaoslo?fra=SVG&til=VNO&ut=…&hjem=…&maksStopp=1
+//       Egne billetter via Oslo: innenlands fra→OSL + OSL→til tur–retur + OSL→fra, minst 2 t 30 min
+//       i Oslo begge veier (samme dag). Cache 10 min.
 //   POST /assistent {"sporsmal","kontekst"} -> Gemini-svar (secret GEMINI_API_KEY). Spørsmål logges ikke.
 //
 // CORS: https://ckoomen01.github.io, http://localhost:*, http://127.0.0.1:*
@@ -530,6 +533,179 @@ async function rundreise(req, url, ctx, env) {
   return json(req, data, status, { "X-Cache": "MISS" });
 }
 
+// --- /viaoslo (egne billetter via Oslo) -------------------------------------------------
+// Tre billetter: innenlands fra→OSL (enveis, direkte), OSL→til tur–retur, OSL→fra (enveis, direkte).
+// Gyldig bare når innenlandsflyet lander minst 2 t 30 min før utreisen fra OSL, og hjemreisen til
+// fra går samme dag minst 2 t 30 min etter landing i OSL. Alle tider er lokale (Oslo) fra Kiwi.
+
+const VIA_BUFFER_MIN = 150;
+
+// "2027-02-05T07:20:00" (lokal tid) -> minutter siden epoke, regnet som UTC (bare til differanser)
+const minutter = (t) => Math.round(Date.parse(String(t).slice(0, 19) + "Z") / 60_000);
+
+function viaBen(it, leg, pris, billett) {
+  const o = leg || {};
+  return {
+    from: (o.route || [])[0] || o.from || null,
+    to: (o.route || []).slice(-1)[0] || o.to || null,
+    departure: o.departureTime || null,
+    arrival: o.arrivalTime || null,
+    price: pris,          // prisen for billetten benet hører til (tur–retur-billetten står på begge sine ben)
+    ticket: billett,      // 0 = innenlands ut, 1 = OSL tur–retur, 2 = innenlands hjem
+    airline: (() => {
+      const navn = [];
+      for (const seg of o.segments || []) {
+        const n = FLYSELSKAP[seg.carrierName] || seg.carrierName || seg.carrier;
+        if (n && !navn.includes(n)) navn.push(n);
+      }
+      return navn.length ? navn.slice(0, 2).join(" + ") : flyselskap(it);
+    })(),
+    stops: o.stops || 0,
+    durationMin: Math.round((o.durationSeconds || 0) / 60) || null,
+    url: it.bookingUrl || null,
+  };
+}
+
+async function viaoslo(req, url, ctx, env) {
+  const p = url.searchParams;
+  const fra = (p.get("fra") || "").toUpperCase();
+  const til = (p.get("til") || "").toUpperCase();
+  const ut = p.get("ut") || "", hjem = p.get("hjem") || "";
+  const maksStopp = p.has("maksStopp") ? p.get("maksStopp") : "1";
+
+  if (!/^[A-Z]{3}$/.test(fra) || fra === "OSL") return json(req, { error: "fra må være en IATA-kode (3 bokstaver) og ikke OSL" }, 400);
+  if (!IATA_LISTE.test(til) || til.split(",").some((x) => x === fra || x === "OSL"))
+    return json(req, { error: "til må være IATA-kode(r) (3 bokstaver, maks 3 kommaseparert, ikke OSL)" }, 400);
+  if (!/^[0-2]$/.test(maksStopp)) return json(req, { error: "maksStopp må være 0, 1 eller 2" }, 400);
+  const dUt = gyldigDato(ut), dHjem = gyldigDato(hjem);
+  if (!dUt || !dHjem) return json(req, { error: "ut og hjem må være datoer (ÅÅÅÅ-MM-DD)" }, 400);
+  const iDag = iDagUtc();
+  if (dUt < iDag || dUt - iDag > 366 * DAG_MS) return json(req, { error: "ut må være fra i dag og inntil ett år fram" }, 400);
+  if (dHjem < dUt || dHjem - dUt > 30 * DAG_MS) return json(req, { error: "hjem må være 0–30 dager etter ut" }, 400);
+  const ukjent = ukjentParameter(p, ["fra", "til", "ut", "hjem", "maksStopp"]);
+  if (ukjent) return json(req, { error: `ukjent parameter: ${ukjent}` }, 400);
+
+  const nokkelUrl = `https://cache.reisescreener/viaoslo?fra=${fra}&til=${til}&ut=${ut}&hjem=${hjem}&s=${maksStopp}`;
+  const c = await fraCache(nokkelUrl);
+  if (c) return json(req, c.data, c.status, { "X-Cache": "HIT" });
+
+  const ip = req.headers.get("CF-Connecting-IP") || "ukjent";
+  if (await forMange(env, ip)) return json(req, { error: "for mange søk – vent litt" }, 429, { "Retry-After": "60" });
+
+  const ms = Number(maksStopp);
+  const tilListe = til.split(",");
+  const utland = (ekstra = {}) => kiwiSok({
+    ...KIWI_GRUNN, flyFrom: "OSL", flyTo: til,
+    departureDate: kiwidato(ut), departureDateTo: kiwidato(ut),
+    returnDate: kiwidato(hjem), returnDateTo: kiwidato(hjem), max_sector_stopovers: ms, ...ekstra,
+  });
+  const enVei = (a, b, dato) => kiwiSok({
+    ...KIWI_GRUNN, flyFrom: a, flyTo: b,
+    departureDate: kiwidato(dato), departureDateTo: kiwidato(dato), max_sector_stopovers: 0,
+  });
+
+  let intl, domUt, domHjem;
+  try {
+    [intl, domUt, domHjem] = await Promise.all([utland(), enVei(fra, "OSL", ut), enVei("OSL", fra, hjem)]);
+  } catch (e) {
+    return json(req, { error: `fikk ikke svar fra Kiwi.com (${e.message})` }, 502);
+  }
+
+  const godIntl = (it) => {
+    const o = it.outbound || {}, i = it.inbound || {};
+    return (o.route || [])[0] === "OSL" && (i.route || []).slice(-1)[0] === "OSL"
+      && tilListe.includes((o.route || []).slice(-1)[0])
+      && (o.departureTime || "").slice(0, 10) === ut && (i.departureTime || "").slice(0, 10) === hjem
+      && Math.max(o.stops || 0, i.stops || 0) <= ms;
+  };
+  const godDom = (it, a, b, dato) => {
+    const o = it.outbound || {};
+    return (o.route || []).join("-") === `${a}-${b}` && !(o.stops) && (o.departureTime || "").slice(0, 10) === dato
+      && (o.arrivalTime || "").slice(0, 10) === dato;
+  };
+  // Kiwi gir av og til et tomt svar; prøv innenlandssøket én gang til før vi sier «ingen fly»
+  try {
+    if (!domUt.length) domUt = await enVei(fra, "OSL", ut);
+    if (!domHjem.length) domHjem = await enVei("OSL", fra, hjem);
+  } catch { /* behold det vi har */ }
+  domUt = domUt.filter((it) => godDom(it, fra, "OSL", ut));
+  domHjem = domHjem.filter((it) => godDom(it, "OSL", fra, hjem));
+
+  const kombiner = (liste) => {
+    let best = null;
+    for (const I of liste.filter(godIntl)) {
+      const avgang = minutter(I.outbound.departureTime), landing = minutter(I.inbound.arrivalTime);
+      // innenlands hjem må gå samme dag som landingen i OSL
+      const landDato = (I.inbound.arrivalTime || "").slice(0, 10);
+      // Billigste innenlandsfly som rekker, med et lite påslag for lang venting (1 kr per 10 min over 3 t),
+      // så noen få kroner ikke gir en hel dag på Gardermoen.
+      const vent = (min) => Math.max(0, min - 180) / 10;
+      const a = domUt.filter((x) => minutter(x.outbound.arrivalTime) <= avgang - VIA_BUFFER_MIN)
+        .map((x) => ({ x, v: Number(x.price) + vent(avgang - minutter(x.outbound.arrivalTime)) }))
+        .sort((p1, p2) => p1.v - p2.v)[0]?.x;
+      const b = domHjem.filter((x) => x.outbound.departureTime.slice(0, 10) === landDato
+        && minutter(x.outbound.departureTime) >= landing + VIA_BUFFER_MIN)
+        .map((x) => ({ x, v: Number(x.price) + vent(minutter(x.outbound.departureTime) - landing) }))
+        .sort((p1, p2) => p1.v - p2.v)[0]?.x;
+      if (!a || !b) continue;
+      const sum = Number(a.price) + Number(I.price) + Number(b.price);
+      const verdi = sum + vent(avgang - minutter(a.outbound.arrivalTime)) + vent(minutter(b.outbound.departureTime) - landing);
+      if (!best || verdi < best.verdi) best = { sum, verdi, a, I, b };
+    }
+    return best;
+  };
+
+  let best = kombiner(intl);
+  // De 15 billigste utenlandskombinasjonene kan alle ha for tidlig avgang / for sen landing.
+  // Da ett søk til, avgrenset til tider som rekker innenlandsflyene.
+  if (!best && domUt.length && domHjem.length) {
+    const tidligst = Math.min(...domUt.map((x) => minutter(x.outbound.arrivalTime) - minutter(ut + "T00:00:00") + VIA_BUFFER_MIN));
+    const senest = Math.max(...domHjem.map((x) => minutter(x.outbound.departureTime) - minutter(hjem + "T00:00:00") - VIA_BUFFER_MIN));
+    const fraTime = Math.ceil(tidligst / 60), tilTime = Math.floor(senest / 60);
+    if (fraTime <= 23 && tilTime >= 0) {
+      try {
+        const ekstra = await utland({ dtime_from: Math.max(0, fraTime), ret_atime_to: Math.min(23, tilTime) });
+        best = kombiner(ekstra);
+      } catch { /* behold «ingen» */ }
+    }
+  }
+
+  let data, status = 200;
+  const checked = new Date().toISOString();
+  if (!best) {
+    const grunn = !intl.some(godIntl) ? "utland" : !domUt.length || !domHjem.length ? "innland" : "tid";
+    data = {
+      error: grunn === "utland" ? `fant ingen fly OSL–${til} for de datoene`
+        : grunn === "innland" ? `fant ingen direktefly ${fra}–OSL / OSL–${fra} for de datoene`
+        : `ingen kombinasjon med minst 2 t 30 min i Oslo begge veier`,
+      reason: grunn, checked, source: "Kiwi.com",
+    };
+    status = 404;
+  } else {
+    const { a, I, b } = best;
+    const pa = Math.round(Number(a.price)), pi = Math.round(Number(I.price)), pb = Math.round(Number(b.price));
+    const legs = [viaBen(a, a.outbound, pa, 0), viaBen(I, I.outbound, pi, 1), viaBen(I, I.inbound, pi, 1), viaBen(b, b.outbound, pb, 2)];
+    data = {
+      price: pa + pi + pb,
+      out: ut, back: hjem,
+      legs,
+      tickets: [
+        { price: pa, airline: legs[0].airline, url: legs[0].url, what: `${fra}–OSL` },
+        { price: pi, airline: flyselskap(I), url: legs[1].url, what: `OSL–${legs[1].to} tur–retur` },
+        { price: pb, airline: legs[3].airline, url: legs[3].url, what: `OSL–${fra}` },
+      ],
+      bufferOutMin: minutter(I.outbound.departureTime) - minutter(a.outbound.arrivalTime),
+      bufferHomeMin: minutter(b.outbound.departureTime) - minutter(I.inbound.arrivalTime),
+      stops: Math.max(I.outbound.stops || 0, I.inbound.stops || 0),
+      separate: true,
+      checked, source: "Kiwi.com",
+    };
+  }
+  // «Ingen» caches kort (2 min) i tilfelle det var et tomt svar fra Kiwi
+  tilCache(ctx, nokkelUrl, data, status, status === 200 ? CACHE_SEK : 120);
+  return json(req, data, status, { "X-Cache": "MISS" });
+}
+
 // --- /assistent (Gemini) ---------------------------------------------------------------
 // Modell: gemini-3.8-flash (nyeste stabile Flash med gratisnivå i Gemini-dokumentasjonen, des. 2026).
 // Kan overstyres med Worker-variabelen GEMINI_MODEL. Faller tilbake til Flash-Lite hvis modellen er borte.
@@ -683,8 +859,9 @@ export default {
           return json(req, { error: "bare GET og PUT" }, 405, { Allow: "GET, PUT, OPTIONS" });
         return await liste(req, m[1], env);
       }
-      if (url.pathname === "/kalender" || url.pathname === "/rundreise") {
+      if (url.pathname === "/kalender" || url.pathname === "/rundreise" || url.pathname === "/viaoslo") {
         if (req.method !== "GET") return json(req, { error: "bare GET" }, 405, { Allow: "GET, OPTIONS" });
+        if (url.pathname === "/viaoslo") return await viaoslo(req, url, ctx, env);
         return url.pathname === "/kalender" ? await kalender(req, url, ctx, env) : await rundreise(req, url, ctx, env);
       }
       if (url.pathname === "/assistent") {
@@ -692,7 +869,7 @@ export default {
         return await assistent(req, env);
       }
       if (url.pathname === "/")
-        return json(req, { ok: true, endepunkter: ["/fly", "/liste/:id", "/kalender", "/rundreise", "/assistent"] });
+        return json(req, { ok: true, endepunkter: ["/fly", "/liste/:id", "/kalender", "/rundreise", "/viaoslo", "/assistent"] });
       return json(req, { error: "finnes ikke" }, 404);
     } catch (e) {
       return json(req, { error: "intern feil" }, 500);

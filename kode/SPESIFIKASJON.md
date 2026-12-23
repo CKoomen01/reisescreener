@@ -161,6 +161,11 @@ Pris er **per person, tur–retur, NOK**, økonomi, 1 håndbagasje.
         }
       }
     }
+  },
+  "domestic": {
+    "SVG": {
+      "2027-02-05|2027-02-07": {"price": 2017, "airline": "Norwegian", "checked": "2026-12-22"}
+    }
   }
 }
 ```
@@ -173,6 +178,14 @@ Pris er **per person, tur–retur, NOK**, økonomi, 1 håndbagasje.
   Mål som ikke fikk treff i en enhet (avreise × måned × turlengde) søkes på nytt med maks 2 stopp per vei,
   og treffet lagres som vanlig (da med `stops` = 2, eller 1). **Siden skjuler `stops` ≥ 2 som standard**
   og viser dem bare når bryteren «Tillat 2 stopp» er på (URL `stopp2=1`). Uten bryteren regnes ruten som «ingen pris».
+- `domestic` (fra 2026-12-22): billigste **direkte** tur–retur avreise ↔ OSL per person, NOK, for `SVG`, `BGO`, `TRD`, `TOS`,
+  lagret per **eksakt datopar** `"ut|hjem"` med samme ukedager og netter som turlengdene (fre–søn, tor–søn, fre–man,
+  lør/søn → lør/søn 7 netter). Brukes av «Via Oslo på egne billetter» i siden. Ett kall per avreise × måned × lengde for hele
+  måneden, så ett kall med eksakte datoer per datopar som mangler (Kiwi gir maks 15 reiseruter, og ett datopar har mange
+  kombinasjoner av avgangstider). målt 4,4 kall per enhet i snitt (387 kall for 87 enheter); ≈ 850 kall (≈ 35 min) for en full
+  runde (4 × 12 × 4 = 192 enheter). Enhetene går i samme rotasjon og tidsgrense som rutene, med nøkkel
+  `innland:SVG|YYYY-MM|lengde` i `lastChecked` og litt lavere prioritet. Datopar som sjekkes uten treff fjernes; passerte
+  datoer og verdier eldre enn 30 dager ryddes bort. `--bare-innland` henter bare dette (rutene står urørt), `--uten-innland` dropper det.
 - Kjøretid: hver kjøring stopper pent etter `--maks-minutter` (75 i `daglig.py`) og tar enhetene i prioritert
   rekkefølge (eldst sjekket først, OSL/BGO og nære måneder foran). Med ~90 mål trengs ≈ 2400 kall ≈ 100 min
   for alt; jobben går 2× i døgnet, så resten tas i neste kjøring. `--uten-2stopp` dropper ekstrasøket.
@@ -205,6 +218,16 @@ URL i `assets/js/config.js` (`export const WORKER_URL = "…"`).
 - `GET /fly?fra=BGO&til=LIS&ut=2027-03-12&hjem=2027-03-14&maksStopp=1` → søker Kiwi for nøyaktig de datoene
   (1 voksen, 1 håndbagasje, NOK) og gir `{"price","out","back","stops","airline","durationMin","checked","source"}`
   eller `{"error": "…"}` (HTTP 404 hvis ingen reise). `maksStopp` 0–2 (standard 1). Svar caches 10 min.
+- `GET /viaoslo?fra=SVG&til=VNO&ut=2027-02-05&hjem=2027-02-07&maksStopp=1` → egne billetter via Oslo: søker OSL→`til`
+  tur–retur på eksakte datoer (`maksStopp` gjelder denne), innenlands enveis `fra`→OSL på `ut` og OSL→`fra` på `hjem` (direkte).
+  Gyldig kombinasjon: innenlandsflyet lander minst 2 t 30 min før avgang fra OSL, og hjemreisen til `fra` går **samme dag**
+  minst 2 t 30 min etter landing i OSL. Billigste kombinasjon, med et lite påslag for ventetid over 3 t (1 kr per 10 min) så
+  noen få kroner ikke gir en hel dag på Gardermoen. Svar `{"price" (sum per person), "out","back",
+  "legs":[{"from","to","departure","arrival","price","ticket","airline","stops","durationMin","url"} × 4 i rekkefølge],
+  "tickets":[{"price","airline","url","what"} × 3], "bufferOutMin","bufferHomeMin","stops","separate":true,"checked","source"}`.
+  `legs[i].price` er prisen for billetten benet hører til (`ticket` 0 = innenlands ut, 1 = OSL tur–retur, 2 = innenlands hjem).
+  404 `{"error","reason": "utland"|"innland"|"tid"}` når ingen kombinasjon finnes. Samme validering, CORS og rate-limit som `/fly`;
+  cache 10 min (404 i 2 min). 3–4 Kiwi-kall.
 - `GET /liste/:id` → `{"ids": [...], "updated": ISO}` (tom liste hvis ukjent). `PUT /liste/:id` med `{"ids": [...]}`
   lagrer (Workers KV). `id`: 12–32 tegn `[a-z0-9]`; maks 200 id-er à ≤ 40 tegn `[a-z0-9_-]`.
 - CORS: `https://ckoomen01.github.io`, `http://localhost:*`, `http://127.0.0.1:*`. Maks 30 kall per minutt per IP.
@@ -316,6 +339,21 @@ for hverdag (nivå `budsjett`/`middels`/`hoy`; nøkler med stjerner `…|2`–`�
 ```json
 {"updated": "…", "sources": {"fly": {"ok": true, "routes": 412, "checked": 1600, "errors": 12}, "hotell": {…}, "katalog": {…}}}
 ```
+
+## Via Oslo på egne billetter (bryter i siden, URL `viaosl=1`)
+
+Under «Mer». Bare relevant når avreise ≠ Oslo (bryteren dempes når bare Oslo er valgt). Når den er på, regnes for hvert
+sted, måned og turlengde og hver valgte avreise X ≠ OSL også: `routes["OSL-DEST"]` for samme måned og lengde (bare eksakt måned)
++ `domestic[X]["ut|hjem"]` for **nøyaktig** de datoene. Mangler innenlandspris for datoparet, brukes ikke alternativet. Er det
+billigere enn vanlig tilbud fra X (eller vanlig mangler), brukes det: flylinjen viser «Via Oslo: X–OSL (selskap) + OSL–DEST
+(selskap)» med per person-beløp for hver del, merket «egne billetter», og en kort advarsel om separate billetter. Totalen er
+«ca.» til tidene er sjekket. Ikke med «Bare direktefly», egne datoer eller lånt helgepris (datoene må stemme). Et bytte i Oslo
+teller som ett stopp. Kort, kart og sortering bruker den valgte prisen. Bagasje via Oslo = innenlandsselskapets + utenlandsselskapets
+pris per vei. Prisloggen i detaljvisningen viser OSL-ruten.
+
+Detaljvisningen henter `/viaoslo` i stedet for `/fly` og viser de fire flyene med tider og overgangstid («2 t 55 min i Oslo»);
+da fjernes «ca.». Finnes ingen kombinasjon med nok tid, eller blir sjekket pris høyere enn vanlig billett fra X, sier siden det
+og faller tilbake til vanlig tilbud (som så sjekkes med `/fly` som før).
 
 ## Pakkeregning i siden (regelbasert)
 

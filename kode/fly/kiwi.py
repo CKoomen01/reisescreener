@@ -65,7 +65,16 @@ class Kiwi:
             self._vent()
             t0 = time.monotonic()
             try:
-                r = self.s.post(URL, json=body, timeout=self.timeout)
+                # timeout i requests gjelder hver lesing, ikke hele svaret: les selv og gi opp etter
+                # self.timeout sekunder totalt, så et svar som drypper inn ikke henger kjøringen i timevis
+                r = self.s.post(URL, json=body, timeout=(15, self.timeout), stream=True)
+                deler = []
+                for bit in r.iter_content(16384):
+                    deler.append(bit)
+                    if time.monotonic() - t0 > self.timeout:
+                        r.close()
+                        raise requests.Timeout(f"svaret tok over {self.timeout:.0f} s")
+                r._content = b"".join(deler)
                 status = r.status_code
             except requests.RequestException as e:
                 r, status = None, f"nettverk: {e.__class__.__name__}"
