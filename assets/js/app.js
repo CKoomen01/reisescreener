@@ -179,7 +179,7 @@ function visSkjema() {
   $("#bagasje").checked = sok.bagasje;
   $("#viaosl").checked = sok.viaosl;
   // Bare relevant når minst én avreise ikke er Oslo
-  const bareOslo = sok.fra.every((f) => f === "OSL");
+  const bareOslo = sok.fra.every((f) => f === "OSL" || f === "TRF");
   $("#viaosl").closest(".bryter").classList.toggle("dempet", bareOslo);
   $("#viaosl-hint").hidden = !bareOslo;
   const sammendrag = [
@@ -190,7 +190,7 @@ function visSkjema() {
     sok.direkte ? "direkte" : null,
     sok.stopp2 ? "inntil 2 stopp" : null,
     sok.bagasje ? "med bagasje" : null,
-    sok.viaosl && !sok.fra.every((f) => f === "OSL") ? "via Oslo" : null,
+    sok.viaosl && !sok.fra.every((f) => f === "OSL" || f === "TRF") ? "via Oslo" : null,
   ].filter(Boolean).join(" · ");
   $("#flere-sammendrag").textContent = sammendrag;
   $$(".sortering button").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.sort === sok.sort)));
@@ -420,7 +420,7 @@ function visDetalj() {
   if (kal && valgtUke?.nokkel === kal.nokkel) {
     const st = kalender.get(kal.nokkel);
     const u = st?.uker?.find((x) => (x.week || x.out) === valgtUke.id);
-    if (u) kalPakke = medKalenderFly(sted, sok, data, kal.flyLengde, { ...u, fra: kal.fra, checked: st.checked, source: st.source });
+    if (u) kalPakke = medKalenderFly(sted, sok, data, kal.flyLengde, { ...u, fra: kal.fra, til: kal.til, checked: st.checked, source: st.source });
   }
   // Via Oslo: sjekk tidene (Worker /viaoslo). Finnes ingen kombinasjon med nok tid i Oslo,
   // regnes pakken på nytt uten via Oslo (vanlig tilbud), med en merknad.
@@ -542,10 +542,11 @@ function kalenderInfo(sted, p) {
   const fra = p?.fly?.fra ?? sok.fra[0];
   const flyLengde = KAL_LENGDER.includes(p?.flyLengde) ? p.flyLengde : sok.lengde === "helg" ? "helg" : "uke";
   const maksStopp = sok.stopp2 ? 2 : 1;
-  const nokkel = [fra, sted.airports[0], flyLengde, maksStopp].join("|");
+  const til = p?.fly?.til ?? sted.airports[0];
+  const nokkel = [fra, til, flyLengde, maksStopp].join("|");
   const st = kalender.get(nokkel);
   return {
-    nokkel, fra, til: sted.airports[0], flyLengde, maksStopp,
+    nokkel, fra, til, flyLengde, maksStopp,
     status: st?.status ?? "venter", uker: st?.uker ?? [], checked: st?.checked ?? null, source: st?.source ?? null,
     valgt: valgtUke?.nokkel === nokkel ? valgtUke.id : null,
   };
@@ -650,7 +651,7 @@ async function hentRundreise(id) {
 
 function ferskNokkel(sted, pakke) {
   if (!WORKER || !pakke?.fly || !pakke.ut || !pakke.hjem || !sted.airports?.[0]) return null;
-  return [pakke.fly.fra, sted.airports[0], pakke.ut, pakke.hjem, sok.stopp2 ? 2 : 1].join("|");
+  return [pakke.fly.fra, pakke.fly.til ?? sted.airports[0], pakke.ut, pakke.hjem, sok.stopp2 ? 2 : 1].join("|");
 }
 
 async function hentFersk(nokkel, sted, pakke) {
@@ -679,7 +680,7 @@ async function hentFersk(nokkel, sted, pakke) {
 
 function viaNokkel(sted, pakke) {
   if (!WORKER || !pakke?.fly?.via || !pakke.ut || !pakke.hjem || !sted.airports?.[0]) return null;
-  return ["via", pakke.fly.fra, sted.airports[0], pakke.ut, pakke.hjem, sok.stopp2 ? 2 : 1].join("|");
+  return ["via", pakke.fly.fra, pakke.fly.til ?? sted.airports[0], pakke.ut, pakke.hjem, sok.stopp2 ? 2 : 1].join("|");
 }
 
 async function hentVia(nokkel, sted) {
@@ -951,7 +952,7 @@ function assistentKontekst() {
       fly: p.deler.fly != null ? Math.round(p.deler.fly) : null,
       hotell: p.deler.hotell != null ? Math.round(p.deler.hotell) : null,
       maaned: p.mnd, ut: p.ut, hjem: p.hjem, netter: p.netter,
-      fraFlyplass: p.fly?.fra ?? null, stopp: p.fly?.stopp ?? null, flytid: p.fly?.minutter ?? null,
+      fraFlyplass: p.fly?.fra ?? null, tilFlyplass: p.fly?.til ?? null, stopp: p.fly?.stopp ?? null, flytid: p.fly?.minutter ?? null,
       viaOslo: p.fly?.via ? "egne billetter, bytte i Oslo" : undefined,
       temp: p.klima?.tmax != null ? Math.round(p.klima.tmax) : null,
       sol: p.klima?.sunHours != null ? Math.round(p.klima.sunHours * 10) / 10 : null,

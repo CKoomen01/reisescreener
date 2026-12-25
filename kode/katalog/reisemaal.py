@@ -62,7 +62,7 @@ REISEMAAL = [
     ),
     dict(
         id="lofoten", navn="Lofoten", land="Norge", cc="NO", region="Norden",
-        lat=68.23, lon=14.56, fly=["SVJ", "LKN", "EVE", "BOO"], typer=["natur"], turer=["helg", "uke"], pris=1.1,
+        lat=68.23, lon=14.56, fly=["SVJ", "LKN", "EVE"], typer=["natur"], turer=["helg", "uke"], pris=1.1,
         tagline="Spisse tinder rett opp fra havet, rorbuer i Reine og surfing på Unstad.",
         om="Svolvær og Leknes har kortbanefly fra Bodø, og ferjen går fra Bodø til Moskenes. Fra Svolvær til Å er det rundt 130 km langs E10. Midnattssola står over horisonten fra slutten av mai til midten av juli.",
         hoydepunkt=["Reinebringen", "Kvalvika", "Henningsvær", "Unstad", "Nusfjord"],
@@ -82,7 +82,7 @@ REISEMAAL = [
     # ---------------- Britiske øyer ----------------
     dict(
         id="london", navn="London", land="Storbritannia", cc="GB", region="Britiske øyer",
-        lat=51.51, lon=-0.13, fly=["LHR", "LGW", "STN"], typer=["storby", "kultur"], turer=["helg", "uke"], pris=1.25,
+        lat=51.51, lon=-0.13, fly=["LHR", "LGW", "STN", "LTN"], typer=["storby", "kultur"], turer=["helg", "uke"], pris=1.25,
         tagline="Gratis museer, West End og markeder. To timer fra Oslo med fly.",
         om="British Museum, National Gallery og Tate Modern har gratis inngang. Gatwick og Stansted har ofte de billigste flyene fra Norge, med tog til sentrum på 30–50 minutter. Teaterbilletter til West End er billigst samme dag på TKTS-luken på Leicester Square.",
         hoydepunkt=["British Museum", "Borough Market", "South Bank og Tate Modern", "West End", "Greenwich"],
@@ -110,7 +110,7 @@ REISEMAAL = [
     # ---------------- Vest-Europa ----------------
     dict(
         id="paris", navn="Paris", land="Frankrike", cc="FR", region="Vest-Europa",
-        lat=48.86, lon=2.35, fly=["CDG", "ORY"], typer=["storby", "kultur"], turer=["helg", "uke"], pris=1.15,
+        lat=48.86, lon=2.35, fly=["CDG", "ORY", "BVA"], typer=["storby", "kultur"], turer=["helg", "uke"], pris=1.15,
         tagline="Louvre, kafeer i Le Marais og kveldstur langs Seinen.",
         om="Metroen når det meste innen 20 minutter, og RER B går fra Charles de Gaulle til sentrum på rundt 35 minutter. Musée d'Orsay har kveldsåpent på torsdager. I august stenger mange små restauranter for ferie.",
         hoydepunkt=["Louvre og Tuileriene", "Montmartre", "Le Marais", "Musée d'Orsay", "Versailles (dagstur)"],
@@ -176,7 +176,7 @@ REISEMAAL = [
     ),
     dict(
         id="wien", navn="Wien", land="Østerrike", cc="AT", region="Sentral-Europa",
-        lat=48.21, lon=16.37, fly=["VIE"], typer=["storby", "kultur"], turer=["helg"], pris=1.05,
+        lat=48.21, lon=16.37, fly=["VIE", "BTS"], typer=["storby", "kultur"], turer=["helg"], pris=1.05,
         tagline="Kaffehus, Schönbrunn og ståplasser i operaen til lav pris.",
         om="Ståplasser i Staatsoper selges rimelig samme dag som forestillingen. Schönbrunn ligger 20 minutter fra sentrum med T-bane. I desember er det julemarked på Rathausplatz og foran Schönbrunn.",
         hoydepunkt=["Schönbrunn", "Stephansdom", "Kaffehus som Café Central", "Naschmarkt", "Belvedere og Klimt"],
@@ -225,7 +225,7 @@ REISEMAAL = [
     ),
     dict(
         id="krakow", navn="Kraków", land="Polen", cc="PL", region="Øst-Europa",
-        lat=50.06, lon=19.94, fly=["KRK"], typer=["storby", "kultur"], turer=["helg"], pris=1.1,
+        lat=50.06, lon=19.94, fly=["KRK", "KTW"], typer=["storby", "kultur"], turer=["helg"], pris=1.1,
         tagline="Rynek Główny, Wawel og det jødiske kvarteret Kazimierz.",
         om="Markedsplassen Rynek Główny er rundt 200 × 200 meter og blant de største middelaldertorgene i Europa. Auschwitz-Birkenau ligger 70 km unna og må bookes på forhånd. Saltgruva i Wieliczka er en halvdagstur.",
         hoydepunkt=["Rynek Główny", "Wawel", "Kazimierz", "Wieliczka saltgruve", "Auschwitz-Birkenau"],
@@ -363,7 +363,7 @@ REISEMAAL = [
     ),
     dict(
         id="firenze", navn="Firenze", land="Italia", cc="IT", region="Italia og Malta",
-        lat=43.77, lon=11.26, fly=["FLR", "PSA"], typer=["storby", "kultur"], turer=["helg"], pris=1.15,
+        lat=43.77, lon=11.26, fly=["FLR", "PSA", "BLQ"], typer=["storby", "kultur"], turer=["helg"], pris=1.15,
         tagline="Uffizi, domkirken og utsikten fra Piazzale Michelangelo.",
         om="Sentrum er lite, og det meste ligger innenfor 20 minutters gange fra domkirken. Uffizi og Accademia med Michelangelos David må bookes på forhånd. Om sommeren blir det over 35 grader, så vår og høst er best.",
         hoydepunkt=["Uffizi", "Domkirken", "Piazzale Michelangelo", "Ponte Vecchio", "Mercato Centrale"],

@@ -56,6 +56,7 @@ sys.path.insert(0, str(HER))
 from felles import lagring, valuta  # noqa: E402
 import kilder  # noqa: E402
 import koble  # noqa: E402
+import moms  # noqa: E402
 
 CACHE = HER / "cache.json"
 OBS = HER / "observasjoner.json"            # helgeprøver (fre–søn)
@@ -398,6 +399,22 @@ def velg_hverdag(pool: list[dict], nivaa: dict[str, str], mob_hv: dict, mob_helg
     return valgt
 
 
+def historikk_med_moms(landkoder: dict[str, str]) -> None:
+    """Engangsjobb: prisloggen før 2026-12-25 var uten moms. Regnes om så kurven ikke får et falskt hopp."""
+    hist = lagring.les_json("historikk.json")
+    if not hist or hist.get("hotelsInclTax"):
+        return
+    for nokkel, rekke in (hist.get("hotels") or {}).items():
+        by_id = nokkel.split("|")[0]
+        if by_id in landkoder:
+            f = 1 + moms.sats(by_id, landkoder[by_id]) / 100
+            for punkt in rekke:
+                punkt[1] = round(punkt[1] * f)
+    hist["hotelsInclTax"] = True
+    lagring.skriv_json("historikk.json", hist, kompakt=True)
+    logg("Prisloggen for hotell er regnet om til pris med moms")
+
+
 def main() -> int:
     try:
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -609,19 +626,29 @@ def main() -> int:
             alle_ider.append(b["id"])
     byer_ut = {}
     historikk = {}
+    landkoder = {b["id"]: b.get("countryCode") for b in (lagring.les_json("destinasjoner.json") or {}).get("destinations", [])}
+    historikk_med_moms(landkoder)
+
+    def med_moms(priser: dict, sats: float) -> dict:
+        # observasjonsfilene har prisene slik Xotelo gir dem (uten moms); alt som vises er med moms
+        return {k: {m: round(p * (1 + sats / 100)) for m, p in pr.items()} for k, pr in priser.items()}
+
     for by_id in alle_ider:
         post = cache.get(by_id, {})
         if post.get("format") != FORMAT:
             continue
         pool = {h["key"]: h for h in post.get("hoteller") or []}
         mob = obs.get(by_id, {})
-        priser = priser_per_hotell(pool, mob)
+        if by_id not in landkoder:
+            continue
+        sats = moms.sats(by_id, landkoder[by_id])
+        priser = med_moms(priser_per_hotell(pool, mob), sats)
         if not priser:
             continue
         nivaa, indeks = beregn_nivaaer(priser)
         # hverdagspriser bare for hoteller som har nivå (dvs. helgepris)
         mob_hv = obs_hv.get(by_id, {})
-        priser_hv = {k: pr for k, pr in priser_per_hotell(pool, mob_hv).items() if k in nivaa}
+        priser_hv = {k: pr for k, pr in med_moms(priser_per_hotell(pool, mob_hv), sats).items() if k in nivaa}
 
         def per_maaned(pr_dict: dict, mo_dict: dict, typ: str):
             months, checked = {}, {}
@@ -657,7 +684,7 @@ def main() -> int:
                 h["pricesWeekday"] = dict(sorted(priser_hv[k].items()))
             hotels.append(h)
         hotels.sort(key=lambda h: (NIVAAER.index(h["level"]), h["index"]))
-        byer_ut[by_id] = {"byLevel": by_level, "months": months, "checked": checked,
+        byer_ut[by_id] = {"taxPct": sats, "byLevel": by_level, "months": months, "checked": checked,
                           "monthsWeekday": months_hv, "checkedWeekday": checked_hv,
                           # minst 5 par, og faktoren holdes mellom 0,6 og 1,4 så én dyr helg ikke drar alt
                           "weekdayFactor": (round(min(1.4, max(0.6, statistics.median(forhold))), 2)
@@ -672,6 +699,7 @@ def main() -> int:
         lagring.skriv_json("hotell.json", {
             "updated": lagring.naa_iso(),
             "currency": "NOK",
+            "taxIncluded": True,   # moms lagt til per land (kode/hotell/moms.py); faste byskatter er ikke med
             "source": "Xotelo (TripAdvisor)",
             "levels": {"budsjett": "nederste tredjedel", "middels": "midterste tredjedel", "hoy": "øverste tredjedel"},
             "levelMethod": "Tertiler av hotellets prisindeks i byen: hotellets pris delt på medianen blant byens "

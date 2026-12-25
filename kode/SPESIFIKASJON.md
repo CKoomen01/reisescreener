@@ -5,7 +5,7 @@ Alle agenter/skript følger den. Endringer i formatet skal skrives inn her førs
 
 ## Brukerens valg (låst)
 
-- Avreise: alle store norske flyplasser – `OSL`, `BGO`, `SVG`, `TRD`, `TOS`. Velges i filter.
+- Avreise: alle store norske flyplasser – `OSL`, `TRF` (Torp, fra 2026-12-25), `BGO`, `SVG`, `TRD`, `TOS`. Velges i filter.
 - Reisemål: **bare Europa** (inkl. Kanariøyene, Madeira, Azorene, Kypros, Island). Rundt 50 steder i første versjon, 93 fra 2026-12-20 (runde 2, bl.a. Finland om vinteren).
 - Første versjon (kuttet 2026-12-20 for fart): ett bilde per sted, `sea` = null, ingen graf for prisutvikling ennå.
 - Antall reisende og rom velges i siden (1–6 voksne, 1–3 rom). Standard: 2 voksne, 1 rom.
@@ -148,7 +148,7 @@ Pris er **per person, tur–retur, NOK**, økonomi, 1 håndbagasje.
   "updated": "2026-12-20T05:10:00Z",
   "currency": "NOK",
   "source": "Kiwi.com",
-  "origins": ["OSL", "BGO", "SVG", "TRD", "TOS"],
+  "origins": ["OSL", "TRF", "BGO", "SVG", "TRD", "TOS"],
   "routes": {
     "OSL-LIS": {
       "direct": true,
@@ -170,7 +170,10 @@ Pris er **per person, tur–retur, NOK**, økonomi, 1 håndbagasje.
 }
 ```
 
-- Ruten er nøkkel `ORIGIN-DEST` med destinasjonens primære flyplass (`airports[0]`).
+- Ruten er nøkkel `ORIGIN-DEST`. Alle flyplassene i `airports` søkes og lagres hver for seg (London: `OSL-LHR`, `OSL-LGW`, `OSL-STN`, `OSL-LTN`).
+  Siden velger billigste, der hver km lenger fra stedet (luftlinje, `airportInfo[kode].km` i destinasjoner.json) teller som 3 kr per person
+  **bare i valget**, ikke i prisen. Alternative flyplasser over 150 km unna tas ikke med (`kode/katalog/flyplasser.py`).
+- Torp (`TRF`) søkes ikke med 2 stopp, og reisen til Torp er ikke med i totalen (siden sier det).
 - `months` dekker de neste 12 månedene der data finnes. Manglende måned = ikke sjekket ennå.
 - `level`: `lav` / `normal` / `høy` eller `null` (dagens pris mot egen historikk, se over).
 - `checked`: dato prisen sist ble bekreftet. Siden viser alder.
@@ -186,8 +189,8 @@ Pris er **per person, tur–retur, NOK**, økonomi, 1 håndbagasje.
   runde (4 × 12 × 4 = 192 enheter). Enhetene går i samme rotasjon og tidsgrense som rutene, med nøkkel
   `innland:SVG|YYYY-MM|lengde` i `lastChecked` og litt lavere prioritet. Datopar som sjekkes uten treff fjernes; passerte
   datoer og verdier eldre enn 30 dager ryddes bort. `--bare-innland` henter bare dette (rutene står urørt), `--uten-innland` dropper det.
-- Kjøretid: hver kjøring stopper pent etter `--maks-minutter` (75 i `daglig.py`) og tar enhetene i prioritert
-  rekkefølge (eldst sjekket først, OSL/BGO og nære måneder foran). Med ~90 mål trengs ≈ 2400 kall ≈ 100 min
+- Kjøretid: hver kjøring stopper pent etter `--maks-minutter` (90 i `daglig.py`) og tar enhetene i prioritert
+  rekkefølge (eldst sjekket først, OSL/BGO og nære måneder foran). Med 110 flyplasser og 6 avreiser trengs ≈ 165–180 min
   for alt; jobben går 2× i døgnet, så resten tas i neste kjøring. `--uten-2stopp` dropper ekstrasøket.
 
 ## data/bagasje.json  (skrives for hånd, kode/fly/)
@@ -246,6 +249,10 @@ URL i `assets/js/config.js` (`export const WORKER_URL = "…"`).
   (KV-teller). Spørsmål logges ikke.
 
 ## data/hotell.json  (skrives av kode/hotell/)
+
+**Prisene er med moms** (`taxIncluded: true`, `taxPct` per by). Xotelo gir pris uten moms; satsen per land legges til i
+`kode/hotell/moms.py` (målingen og kildene står der). `observasjoner*.json` har fortsatt prisene uten moms. Faste byskatter er ikke med.
+Prisloggen er regnet om én gang (`hotelsInclTax` i historikk.json).
 
 Pris er **per rom per natt, NOK**, for 2 voksne, laveste pris blant bookingsidene (Xotelo).
 To prøver per by og måned:

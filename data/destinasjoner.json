@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-22",
+ "generated": "2026-12-25",
  "destinations": [
   {
    "id": "stockholm",
@@ -166,7 +166,17 @@
      "source": "https://commons.wikimedia.org/wiki/File:Vaxholm_fortress.jpg",
      "alt": "Vaxholm festning på en holme i skjærgården"
     }
-   ]
+   ],
+   "airportInfo": {
+    "ARN": {
+     "name": "Arlanda",
+     "km": 37
+    },
+    "BMA": {
+     "name": "Bromma",
+     "km": 8
+    }
+   }
   },
   {
    "id": "kobenhavn",
@@ -512,8 +522,7 @@
    "airports": [
     "SVJ",
     "LKN",
-    "EVE",
-    "BOO"
+    "EVE"
    ],
    "types": [
     "natur"
@@ -668,7 +677,21 @@
      "source": "https://commons.wikimedia.org/wiki/File:Hamn%C3%B8ya,_Topp%C3%B8ya,_Olenils%C3%B8ya_and_other_islands_of_Reinefjorden_in_Moskenes,_Nordland,_Norway,_2022_June.jpg",
      "alt": "Rorbuene på Hamnøy med fjellene bak i kveldssol"
     }
-   ]
+   ],
+   "airportInfo": {
+    "SVJ": {
+     "name": "Svolvær",
+     "km": 5
+    },
+    "LKN": {
+     "name": "Leknes",
+     "km": 40
+    },
+    "EVE": {
+     "name": "Harstad/Narvik, Evenes",
+     "km": 92
+    }
+   }
   },
   {
    "id": "are",
@@ -836,6 +859,16 @@
      "alt": "Gondolheis over en preparert bakke i Åre"
     }
    ],
+   "airportInfo": {
+    "OSD": {
+     "name": "Östersund",
+     "km": 75
+    },
+    "TRD": {
+     "name": "Trondheim",
+     "km": 108
+    }
+   },
    "liftPass": 600
   },
   {
@@ -849,7 +882,8 @@
    "airports": [
     "LHR",
     "LGW",
-    "STN"
+    "STN",
+    "LTN"
    ],
    "types": [
     "storby",
@@ -1005,7 +1039,25 @@
      "source": "https://commons.wikimedia.org/wiki/File:Palace_of_Westminster_as_seen_from_Westminster_Bridge.jpg",
      "alt": "Parlamentet og Big Ben sett fra Westminster Bridge"
     }
-   ]
+   ],
+   "airportInfo": {
+    "LHR": {
+     "name": "Heathrow",
+     "km": 23
+    },
+    "LGW": {
+     "name": "Gatwick",
+     "km": 40
+    },
+    "STN": {
+     "name": "Stansted",
+     "km": 49
+    },
+    "LTN": {
+     "name": "Luton",
+     "km": 44
+    }
+   }
   },
   {
    "id": "edinburgh",
@@ -1350,7 +1402,8 @@
    "lon": 2.35,
    "airports": [
     "CDG",
-    "ORY"
+    "ORY",
+    "BVA"
    ],
    "types": [
     "storby",
@@ -1506,7 +1559,21 @@
      "source": "https://commons.wikimedia.org/wiki/File:Sous_la_Tour_Eiffel_1.jpg",
      "alt": "Jernkonstruksjonen i Eiffeltårnet sett nedenfra"
     }
-   ]
+   ],
+   "airportInfo": {
+    "CDG": {
+     "name": "Charles de Gaulle",
+     "km": 22
+    },
+    "ORY": {
+     "name": "Orly",
+     "km": 16
+    },
+    "BVA": {
+     "name": "Beauvais",
+     "km": 68
+    }
+   }
   },
   {
    "id": "amsterdam",
@@ -2340,6 +2407,20 @@
      "alt": "Lac de la Portette ved Val Thorens"
     }
    ],
+   "airportInfo": {
+    "GVA": {
+     "name": "Genève",
+     "km": 111
+    },
+    "CMF": {
+     "name": "Chambéry",
+     "km": 66
+    },
+    "LYS": {
+     "name": "Lyon",
+     "km": 125
+    }
+   },
    "liftPass": 850
   },
   {
@@ -2517,7 +2598,8 @@
    "lat": 48.21,
    "lon": 16.37,
    "airports": [
-    "VIE"
+    "VIE",
+    "BTS"
    ],
    "types": [
     "storby",
@@ -2672,7 +2754,17 @@
      "source": "https://commons.wikimedia.org/wiki/File:Otto_Wagner_Pavillon_-_Karlsplatz.jpg",
      "alt": "Otto Wagners jugendpaviljong på Karlsplatz"
     }
-   ]
+   ],
+   "airportInfo": {
+    "VIE": {
+     "name": "Wien",
+     "km": 19
+    },
+    "BTS": {
+     "name": "Bratislava",
+     "km": 62
+    }
+   }
   },
   {
    "id": "interlaken",
@@ -2841,6 +2933,20 @@
      "alt": "Sphinx-observatoriet på Jungfraujoch med Jungfrau"
     }
    ],
+   "airportInfo": {
+    "ZRH": {
+     "name": "Zürich",
+     "km": 100
+    },
+    "BSL": {
+     "name": "Basel",
+     "km": 103
+    },
+    "GVA": {
+     "name": "Genève",
+     "km": 143
+    }
+   },
    "liftPass": 900
   },
   {
@@ -3009,6 +3115,16 @@
      "alt": "Kirken St. Mauritius midt i Zermatt"
     }
    ],
+   "airportInfo": {
+    "ZRH": {
+     "name": "Zürich",
+     "km": 171
+    },
+    "GVA": {
+     "name": "Genève",
+     "km": 129
+    }
+   },
    "liftPass": 1100
   },
   {
@@ -3021,8 +3137,7 @@
    "lon": 10.27,
    "airports": [
     "INN",
-    "ZRH",
-    "MUC"
+    "ZRH"
    ],
    "types": [
     "ski"
@@ -3176,6 +3291,16 @@
      "alt": "Valluga sett fra Almajurtal"
     }
    ],
+   "airportInfo": {
+    "INN": {
+     "name": "Innsbruck",
+     "km": 82
+    },
+    "ZRH": {
+     "name": "Zürich",
+     "km": 135
+    }
+   },
    "liftPass": 850
   },
   {
@@ -3353,7 +3478,8 @@
    "lat": 50.06,
    "lon": 19.94,
    "airports": [
-    "KRK"
+    "KRK",
+    "KTW"
    ],
    "types": [
     "storby",
@@ -3508,7 +3634,17 @@
      "source": "https://commons.wikimedia.org/wiki/File:%CE%91%CE%BB%CE%B1%CF%84%CF%89%CF%81%CF%85%CF%87%CE%B5%CE%AF%CE%B1_%CE%92%CE%B9%CE%B5%CE%BB%CE%AF%CF%84%CF%83%CE%BA%CE%B1_5021.jpg",
      "alt": "Det underjordiske kapellet i saltgruva i Wieliczka"
     }
-   ]
+   ],
+   "airportInfo": {
+    "KRK": {
+     "name": "Kraków",
+     "km": 12
+    },
+    "KTW": {
+     "name": "Katowice",
+     "km": 76
+    }
+   }
   },
   {
    "id": "budapest",
@@ -5343,7 +5479,17 @@
      "source": "https://commons.wikimedia.org/wiki/File:La_Laguna_BW_5.JPG",
      "alt": "Trær og fontene på et torg i La Laguna"
     }
-   ]
+   ],
+   "airportInfo": {
+    "TFS": {
+     "name": "Tenerife sør",
+     "km": 15
+    },
+    "TFN": {
+     "name": "Tenerife nord",
+     "km": 61
+    }
+   }
   },
   {
    "id": "madeira",
@@ -5841,7 +5987,17 @@
      "source": "https://commons.wikimedia.org/wiki/File:Fontana_di_Trevi_di_notte.JPG",
      "alt": "Trevifontenen opplyst om kvelden"
     }
-   ]
+   ],
+   "airportInfo": {
+    "FCO": {
+     "name": "Fiumicino",
+     "km": 24
+    },
+    "CIA": {
+     "name": "Ciampino",
+     "km": 13
+    }
+   }
   },
   {
    "id": "firenze",
@@ -5853,7 +6009,8 @@
    "lon": 11.26,
    "airports": [
     "FLR",
-    "PSA"
+    "PSA",
+    "BLQ"
    ],
    "types": [
     "storby",
@@ -6008,7 +6165,21 @@
      "source": "https://commons.wikimedia.org/wiki/File:Piazza_Signoria_-_Firenze.jpg",
      "alt": "Palazzo Vecchio på Piazza della Signoria"
     }
-   ]
+   ],
+   "airportInfo": {
+    "FLR": {
+     "name": "Firenze",
+     "km": 7
+    },
+    "PSA": {
+     "name": "Pisa",
+     "km": 71
+    },
+    "BLQ": {
+     "name": "Bologna",
+     "km": 85
+    }
+   }
   },
   {
    "id": "toscana",
@@ -6175,7 +6346,17 @@
      "source": "https://commons.wikimedia.org/wiki/File:1_montepulciano_aerial_2024.jpg",
      "alt": "Montepulciano på åsen sett fra lufta"
     }
-   ]
+   ],
+   "airportInfo": {
+    "PSA": {
+     "name": "Pisa",
+     "km": 86
+    },
+    "FLR": {
+     "name": "Firenze",
+     "km": 55
+    }
+   }
   },
   {
    "id": "venezia",
@@ -6342,7 +6523,17 @@
      "source": "https://commons.wikimedia.org/wiki/File:Venice_Ponte_dell%27Accademia_Grand_Canal_santa_Maria_della_Salute_2.jpg",
      "alt": "Canal Grande med kirken Santa Maria della Salute"
     }
-   ]
+   ],
+   "airportInfo": {
+    "VCE": {
+     "name": "Venezia Marco Polo",
+     "km": 7
+    },
+    "TSF": {
+     "name": "Treviso",
+     "km": 26
+    }
+   }
   },
   {
    "id": "amalfi",
@@ -6844,6 +7035,20 @@
      "alt": "Ortisei i Val Gardena med fjelltoppene bak"
     }
    ],
+   "airportInfo": {
+    "INN": {
+     "name": "Innsbruck",
+     "km": 81
+    },
+    "VRN": {
+     "name": "Verona",
+     "km": 143
+    },
+    "VCE": {
+     "name": "Venezia Marco Polo",
+     "km": 130
+    }
+   },
    "liftPass": 800
   },
   {
@@ -7012,7 +7217,17 @@
      "source": "https://commons.wikimedia.org/wiki/File:Monterosso_al_Mare-panorama-paese.jpg",
      "alt": "Utsikt over Monterosso al Mare"
     }
-   ]
+   ],
+   "airportInfo": {
+    "PSA": {
+     "name": "Pisa",
+     "km": 74
+    },
+    "GOA": {
+     "name": "Genova",
+     "km": 76
+    }
+   }
   },
   {
    "id": "malta",
@@ -7514,7 +7729,17 @@
      "source": "https://commons.wikimedia.org/wiki/File:Elafonissos_R01.jpg",
      "alt": "Stranda og øya Elafonisi på Kreta"
     }
-   ]
+   ],
+   "airportInfo": {
+    "CHQ": {
+     "name": "Chania",
+     "km": 12
+    },
+    "HER": {
+     "name": "Heraklion",
+     "km": 107
+    }
+   }
   },
   {
    "id": "santorini",
@@ -8349,7 +8574,17 @@
      "source": "https://commons.wikimedia.org/wiki/File:Kotor-Montenegro-Scurda.jpg",
      "alt": "Elva Škurda langs bymuren i Kotor"
     }
-   ]
+   ],
+   "airportInfo": {
+    "TIV": {
+     "name": "Tivat",
+     "km": 5
+    },
+    "DBV": {
+     "name": "Dubrovnik",
+     "km": 44
+    }
+   }
   },
   {
    "id": "istanbul",
@@ -8517,7 +8752,17 @@
      "source": "https://commons.wikimedia.org/wiki/File:GALATA_KULES%C4%B0.jpg",
      "alt": "Galatatårnet i Istanbul"
     }
-   ]
+   ],
+   "airportInfo": {
+    "IST": {
+     "name": "Istanbul",
+     "km": 34
+    },
+    "SAW": {
+     "name": "Sabiha Gökçen",
+     "km": 30
+    }
+   }
   },
   {
    "id": "antalya",
@@ -10011,7 +10256,17 @@
      "source": "https://commons.wikimedia.org/wiki/File:Graslei_gent_avondlicht.jpg",
      "alt": "Laugshusene langs Graslei i Gent speiler seg i elva"
     }
-   ]
+   ],
+   "airportInfo": {
+    "BRU": {
+     "name": "Brussel",
+     "km": 11
+    },
+    "CRL": {
+     "name": "Charleroi",
+     "km": 44
+    }
+   }
   },
   {
    "id": "bordeaux",
@@ -10503,7 +10758,17 @@
      "source": "https://commons.wikimedia.org/wiki/File:Corsica_Ajaccio_Golfe_Plage_du_Ricanto.jpg",
      "alt": "Lang sandstrand i Ajaccio-bukta"
     }
-   ]
+   ],
+   "airportInfo": {
+    "AJA": {
+     "name": "Ajaccio",
+     "km": 5
+    },
+    "BIA": {
+     "name": "Bastia",
+     "km": 93
+    }
+   }
   },
   {
    "id": "munchen",
@@ -11171,6 +11436,16 @@
      "alt": "Renessanseslottet Ambras med hagen foran"
     }
    ],
+   "airportInfo": {
+    "INN": {
+     "name": "Innsbruck",
+     "km": 4
+    },
+    "MUC": {
+     "name": "München",
+     "km": 124
+    }
+   },
    "liftPass": 700
   },
   {
@@ -11183,7 +11458,6 @@
    "lon": 14.51,
    "airports": [
     "LJU",
-    "VCE",
     "ZAG"
    ],
    "types": [
@@ -11341,7 +11615,17 @@
      "source": "https://commons.wikimedia.org/wiki/File:Up_on_the_Castle_(18056458349).jpg",
      "alt": "Borggården i Ljubljana slott"
     }
-   ]
+   ],
+   "airportInfo": {
+    "LJU": {
+     "name": "Ljubljana",
+     "km": 19
+    },
+    "ZAG": {
+     "name": "Zagreb",
+     "km": 126
+    }
+   }
   },
   {
    "id": "riga",
@@ -11840,7 +12124,17 @@
      "source": "https://commons.wikimedia.org/wiki/File:Warszawa,_ul._Nowomiejska,_Barbakan_20170516_007.jpg",
      "alt": "Barbakanen i bymuren rundt gamlebyen"
     }
-   ]
+   ],
+   "airportInfo": {
+    "WAW": {
+     "name": "Chopin",
+     "km": 7
+    },
+    "WMI": {
+     "name": "Modlin",
+     "km": 35
+    }
+   }
   },
   {
    "id": "gdansk",
@@ -12174,7 +12468,17 @@
      "source": "https://commons.wikimedia.org/wiki/File:Bratislava_-_Most_SNP_(b).JPG",
      "alt": "Most SNP med UFO-tårnet over Donau"
     }
-   ]
+   ],
+   "airportInfo": {
+    "VIE": {
+     "name": "Wien",
+     "km": 40
+    },
+    "BTS": {
+     "name": "Bratislava",
+     "km": 8
+    }
+   }
   },
   {
    "id": "madrid",
@@ -13324,7 +13628,21 @@
      "source": "https://commons.wikimedia.org/wiki/File:Naviglio_Grande,_Milano.jpg",
      "alt": "Kanalen Naviglio Grande i Milano"
     }
-   ]
+   ],
+   "airportInfo": {
+    "MXP": {
+     "name": "Malpensa",
+     "km": 41
+    },
+    "LIN": {
+     "name": "Linate",
+     "km": 7
+    },
+    "BGY": {
+     "name": "Bergamo",
+     "km": 46
+    }
+   }
   },
   {
    "id": "bologna",
@@ -13501,8 +13819,7 @@
    "lat": 40.92,
    "lon": 9.5,
    "airports": [
-    "OLB",
-    "CAG"
+    "OLB"
    ],
    "types": [
     "strand",
@@ -13986,7 +14303,21 @@
      "source": "https://commons.wikimedia.org/wiki/File:Monte_San_Primo_-_lago_di_Como.jpg",
      "alt": "Monte San Primo mellom de to armene av Comosjøen"
     }
-   ]
+   ],
+   "airportInfo": {
+    "MXP": {
+     "name": "Malpensa",
+     "km": 34
+    },
+    "LIN": {
+     "name": "Linate",
+     "km": 43
+    },
+    "BGY": {
+     "name": "Bergamo",
+     "km": 51
+    }
+   }
   },
   {
    "id": "puglia",
@@ -14153,7 +14484,17 @@
      "source": "https://commons.wikimedia.org/wiki/File:Monopoli_Cathedral_the_Basilica_of_the_Madonna_della_Madia_Dec062021_02.jpg",
      "alt": "Katedralen i Monopoli"
     }
-   ]
+   ],
+   "airportInfo": {
+    "BRI": {
+     "name": "Bari",
+     "km": 42
+    },
+    "BDS": {
+     "name": "Brindisi",
+     "km": 72
+    }
+   }
   },
   {
    "id": "korfu",
@@ -14829,8 +15170,7 @@
    "lat": 39.87,
    "lon": 20.0,
    "airports": [
-    "CFU",
-    "TIA"
+    "CFU"
    ],
    "types": [
     "strand",

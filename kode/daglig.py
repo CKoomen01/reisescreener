@@ -15,7 +15,7 @@ ROT = Path(__file__).resolve().parents[1]
 
 # (navn, kommando, tidsgrense i minutter)
 STEG = [
-    ("fly", [sys.executable, "kode/fly/hent_fly.py", "--maks-minutter", "75"], 85),
+    ("fly", [sys.executable, "kode/fly/hent_fly.py", "--maks-minutter", "90"], 100),
     ("hotell", [sys.executable, "kode/hotell/hent_hotell.py"], 60),
 ]
 

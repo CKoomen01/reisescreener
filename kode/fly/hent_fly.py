@@ -7,11 +7,12 @@ ceil(antall mål / 15) kall, fordi ett kall gir billigste tur per by for opptil 
 over en hel måned (maks 1 stopp per vei). Mål uten treff får deretter ett nytt søk med maks
 2 stopp per vei (ceil(mål uten treff / 15) kall); treffet lagres med `stops` = 2 (eller 1).
 
+Alle flyplassene i `airports` søkes (London: LHR, LGW, STN, LTN) og lagres som egne ruter (OSL-STN).
+Siden velger den billigste, med et påslag for lang vei til byen. Torp (TRF) er egen avreise.
+
 Kjøretid (målt 2026-12-20: 1052 kall på 43 min = 2,45 s per kall inkl. 1,5 s pause):
-  5 × 12 × 4 = 240 enheter. Med ~90 mål: 6 vanlige kall + ~0,7 ekstra (feil avreiseflyplass)
-  + ~3 kall med 2 stopp (≈ 45 % av målene mangler treff per enhet) ≈ 10 kall per enhet
-  ≈ 2400 kall ≈ 100 min for alt. Hver kjøring stopper etter --maks-minutter (75 i daglig.py);
-  jobben går 2× i døgnet, så alt rekker å bli sjekket hver dag (2 × 75 = 150 min kapasitet).
+  6 × 12 × 4 = 288 enheter × ≈ 11 kall ≈ 3200 kall + innenlands ≈ 850 = ≈ 165 min for alt.
+  Hver kjøring stopper etter --maks-minutter (90 i daglig.py); jobben går 2× i døgnet (180 min kapasitet).
 
 Innenlands til Oslo («Via Oslo på egne billetter» i siden): for SVG/BGO/TRD/TOS hentes også
 direkte tur–retur til OSL per måned × turlengde, og billigste pris lagres per eksakt datopar
@@ -52,8 +53,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # kode/
 from felles import lagring  # noqa: E402
 from kiwi import MAKS_PER_KALL, Kiwi, KiwiFeil  # noqa: E402
 
-ALLE_OPPHAV = ["OSL", "BGO", "SVG", "TRD", "TOS"]
-PRIORITERT = {"OSL", "BGO"}
+ALLE_OPPHAV = ["OSL", "TRF", "BGO", "SVG", "TRD", "TOS"]
+PRIORITERT = {"OSL", "TRF", "BGO"}
+UTEN_2STOPP = {"TRF"}   # Torp velges for direkteflyene; 2 stopp derfra er ikke verdt kallene
 INNLAND_OPPHAV = ["SVG", "BGO", "TRD", "TOS"]   # innenlands til/fra OSL for «via Oslo»
 INNLAND = "innland:"                            # prefiks i lastChecked
 LENGDER = {
@@ -153,13 +155,30 @@ def les_mal(bruk_test: bool, filter_mal: list[str] | None) -> tuple[list[list[st
         mal, kilde = TESTMAL, "testliste"
     if filter_mal:
         mal = [a for a in mal if a[0] in filter_mal]
-    # fjern duplikater på primær flyplass
-    sett, unike = set(), []
-    for a in mal:
-        if a[0] not in sett:
-            sett.add(a[0])
-            unike.append(a)
-    return unike, kilde
+    return mal, kilde
+
+
+def flyplassliste(steder: list[list[str]]) -> list[str]:
+    """Alle flyplassene det søkes mot, uten duplikater. Hovedflyplassene først."""
+    return list(dict.fromkeys([a[0] for a in steder] + [fp for a in steder for fp in a[1:]]))
+
+
+def grupper(flyplasser: list[str], steder: list[list[str]]) -> list[list[str]]:
+    """Deler i grupper på maks MAKS_PER_KALL der to flyplasser for samme sted aldri er i samme kall.
+
+    `one_for_city` gir bare én reise per by, så LHR og STN i samme kall ville gitt pris for bare én av dem.
+    """
+    nabo: dict[str, set] = {}
+    for a in steder:
+        for fp in a:
+            nabo.setdefault(fp, set()).update(a)
+    ut: list[list[str]] = [[] for _ in range(math.ceil(len(flyplasser) / MAKS_PER_KALL))]
+    for fp in flyplasser:
+        g = next((g for g in ut if len(g) < MAKS_PER_KALL and not nabo.get(fp, set()) & set(g)), None)
+        if g is None:
+            ut.append(g := [])
+        g.append(fp)
+    return [g for g in ut if g]
 
 
 # --- planlegging ------------------------------------------------------------
@@ -188,10 +207,10 @@ def prioriter(enheter, sist_sjekket: dict, i_dag: date) -> list:
 
 # --- kjøring ----------------------------------------------------------------
 
-def _sok_mal(kiwi: Kiwi, grunn: dict, opphav: str, mal: list[list[str]], dag: str, stat: dict,
+def _sok_mal(kiwi: Kiwi, grunn: dict, opphav: str, mal: list[str], steder: list[list[str]], dag: str, stat: dict,
              merke: str = "") -> dict:
-    """Søker billigste tur for en liste mål (15 per kall). Returnerer {primær_flyplass: oppføring}."""
-    tilbake = {fp: a[0] for a in mal for fp in a}   # alle flyplasser -> primær
+    """Søker billigste tur for en liste flyplasser (15 per kall). Returnerer {flyplass: oppføring}."""
+    gyldige = set(mal)
     funnet: dict[str, dict] = {}
     feil_opphav: list[str] = []
 
@@ -209,13 +228,13 @@ def _sok_mal(kiwi: Kiwi, grunn: dict, opphav: str, mal: list[list[str]], dag: st
         stat["feil_pa_rad"] = 0
         return itins
 
-    for i in range(0, len(mal), MAKS_PER_KALL):
-        gruppe = mal[i:i + MAKS_PER_KALL]
-        itins = kall(flyTo=",".join(a[0] for a in gruppe), one_for_city=True)
+    for gruppe in grupper(mal, steder):
+        itins = kall(flyTo=",".join(gruppe), one_for_city=True)
         for it in itins or []:
             ut = it.get("outbound") or {}
-            dest = tilbake.get((ut.get("route") or [None])[-1]) or tilbake.get(((it.get("inbound") or {}).get("route") or [None])[0])
-            if not dest:
+            dest = (ut.get("route") or [None])[-1]
+            # hjemreisen må gå fra samme flyplass (ellers er det en annen tur enn den siden viser)
+            if dest not in gyldige or ((it.get("inbound") or {}).get("route") or [None])[0] != dest:
                 continue
             if riktig_opphav(it, opphav):
                 if dest not in funnet or it["price"] < funnet[dest]["price"]:
@@ -229,29 +248,30 @@ def _sok_mal(kiwi: Kiwi, grunn: dict, opphav: str, mal: list[list[str]], dag: st
             continue
         stat["ekstra"] += 1
         for it in kall(flyTo=dest) or []:  # sortert på pris
-            if riktig_opphav(it, opphav):
+            if riktig_opphav(it, opphav) and it["outbound"]["route"][-1] == dest and it["inbound"]["route"][0] == dest:
                 funnet[dest] = til_oppforing(it, dag)
                 break
     return funnet
 
 
-def kjor_enhet(kiwi: Kiwi, opphav, mnd, lengde, mal, i_dag: date, stat: dict, to_stopp: bool = True) -> dict:
-    """Returnerer {primær_flyplass: oppføring} for én enhet.
+def kjor_enhet(kiwi: Kiwi, opphav, mnd, lengde, steder, i_dag: date, stat: dict, to_stopp: bool = True) -> dict:
+    """Returnerer {flyplass: oppføring} for én enhet.
 
-    Først vanlig søk (maks 1 stopp per vei). Deretter, for mål uten treff, et nytt søk med
-    maks 2 stopp per vei (`stops` blir da 1 eller 2; siden skjuler 2 som standard).
+    Først vanlig søk mot alle flyplassene (maks 1 stopp per vei). Deretter, for steder uten treff på
+    noen av flyplassene sine, et nytt søk mot hovedflyplassen med maks 2 stopp per vei (`stops` blir da 1 eller 2; siden skjuler 2 som standard).
     """
     grunn = lag_soketekst(opphav, mnd, lengde, i_dag)
     if grunn is None:
         return {}
-    mal = [a for a in mal if opphav not in a]
+    # steder der avreiseflyplassen selv er en av flyplassene (Åre fra Trondheim) trenger ikke fly
+    steder = [a for a in steder if opphav not in a]
     dag = i_dag.isoformat()
-    funnet = _sok_mal(kiwi, grunn, opphav, mal, dag, stat)
-    if to_stopp:
-        mangler = [a for a in mal if a[0] not in funnet]
+    funnet = _sok_mal(kiwi, grunn, opphav, flyplassliste(steder), steder, dag, stat)
+    if to_stopp and opphav not in UTEN_2STOPP:
+        mangler = list(dict.fromkeys(a[0] for a in steder if not any(fp in funnet for fp in a)))
         if mangler:
             n_for = len(funnet)
-            funnet.update(_sok_mal(kiwi, {**grunn, "max_sector_stopovers": 2}, opphav, mangler, dag, stat, " (2 stopp)"))
+            funnet.update(_sok_mal(kiwi, {**grunn, "max_sector_stopovers": 2}, opphav, mangler, steder, dag, stat, " (2 stopp)"))
             stat["to_stopp_kall"] += math.ceil(len(mangler) / MAKS_PER_KALL)
             stat["to_stopp_funnet"] += len(funnet) - n_for
     return funnet
@@ -398,14 +418,14 @@ def main() -> int:
     lengder = [l for l in a.lengder.split(",") if l in LENGDER]
     mal, kilde = les_mal(a.test, [m.strip().upper() for m in a.maal.split(",") if m.strip()] or None)
     mnder = maaneder(a.maaneder, i_dag)
-    print(f"Fly: {len(opphav)} avreiser × {len(mal)} mål ({kilde}) × {len(mnder)} mnd × {len(lengder)} lengder", flush=True)
+    print(f"Fly: {len(opphav)} avreiser × {len(flyplassliste(mal))} flyplasser ({kilde}) × {len(mnder)} mnd × {len(lengder)} lengder", flush=True)
 
     gammel = lagring.les_json("fly.json") or {}
     ruter: dict = gammel.get("routes") or {}
     sist_sjekket: dict = gammel.get("lastChecked") or {}
     innland: dict = gammel.get("domestic") or {}
     # Nye mål i katalogen: enhetene må sjekkes på nytt selv om de ble sjekket i dag (gjelder ikke innenlands)
-    maal_naa = sorted({m[0] for m in mal})
+    maal_naa = sorted(flyplassliste(mal))
     if not a.bare_innland and not set(maal_naa) <= set(gammel.get("targets") or []):
         print("Nye mål siden sist – sjekker alle enheter på nytt", flush=True)
         sist_sjekket = {k: v for k, v in sist_sjekket.items() if k.startswith(INNLAND)}
@@ -415,7 +435,7 @@ def main() -> int:
         enheter += [(o, m, l, idx, "innland") for o in opphav if o in INNLAND_OPPHAV
                     for idx, m in enumerate(mnder) for l in lengder]
     enheter = prioriter(enheter, sist_sjekket, i_dag)
-    kall_per_enhet = math.ceil(len(mal) / MAKS_PER_KALL)
+    kall_per_enhet = len(grupper(flyplassliste(mal), mal))
 
     kiwi = Kiwi(pause=a.pause)
     stat = {"ok": 0, "feil": 0, "feil_pa_rad": 0, "ekstra": 0, "enheter": 0, "to_stopp_kall": 0, "to_stopp_funnet": 0,

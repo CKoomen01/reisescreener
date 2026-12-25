@@ -14,6 +14,7 @@ sys.path.insert(0, str(HER))
 sys.path.insert(0, str(HER.parent))
 
 import bilder  # noqa: E402
+import flyplasser  # noqa: E402
 import klima  # noqa: E402
 from reisemaal import GRUNN_NOKTERN, GRUNN_VANLIG, PRISNIVAA, REISEMAAL  # noqa: E402
 
@@ -62,6 +63,7 @@ def main() -> None:
         if klimadata is None:
             uten_klima.append(s["id"])
         aar_brukt.update(aar)
+        fly, flyinfo = flyplasser.for_sted(s["fly"], s["lat"], s["lon"])
         d = {
             "id": s["id"],
             "name": s["navn"],
@@ -70,7 +72,7 @@ def main() -> None:
             "region": s["region"],
             "lat": s["lat"],
             "lon": s["lon"],
-            "airports": s["fly"],
+            "airports": fly,
             "types": s["typer"],
             "tripLengths": s["turer"],
             "tagline": s["tagline"],
@@ -81,6 +83,8 @@ def main() -> None:
             "dailySpend": dognforbruk(s),
             "images": [{k: v for k, v in b.items() if k != "file"} for b in bildesett.get(s["id"], [])],
         }
+        if flyinfo:
+            d["airportInfo"] = flyinfo  # navn og km i luftlinje, bare for steder med flere flyplasser
         if "heiskort" in s:
             d["liftPass"] = s["heiskort"]  # NOK per person per dag, ikke med i dailySpend
         ut.append(d)

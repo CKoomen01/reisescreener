@@ -1,7 +1,7 @@
 // HTML for forside, kort og detaljvisning.
 
 import { esc, kr, tall, desimal, periode, ukedag, alder, mndLang, mndKort, delMnd, varighet, tidspunkt } from "./format.js";
-import { FLYPLASSER, LENGDER, AARSTIDER, HOTELLNIVAA, egneDatoer } from "./pakke.js";
+import { flyplassInfo, FLYPLASSER, LENGDER, AARSTIDER, HOTELLNIVAA, egneDatoer } from "./pakke.js";
 import { aarsgraf } from "./graf.js";
 import { kalenderBlokk, kalenderValgtLinje, prisutvikling, rundreiseBlokk } from "./tillegg.js";
 
@@ -162,7 +162,7 @@ function viaBen(l) {
 // via: status for tidssjekken {status: "henter"|"feil"} (ok gir fly.via.legs)
 function viaLinje(p, sted, sok, via) {
   const f = p.fly, v = f.via, R = sok.reisende;
-  const til = sted.airports?.[0] ?? "";
+  const til = f.til ?? sted.airports?.[0] ?? "";
   const overskrift = `Via Oslo: ${esc(f.fra)}–OSL (${esc(v.innland.selskap || "?")}) + OSL–${esc(til)} (${esc(v.utland.selskap || "?")})`;
   const deler = `${esc(f.fra)}–OSL tur–retur ${kr(v.innland.pris)} + OSL–${esc(til)} tur–retur ${kr(v.utland.pris)} per person`;
   let sjekk;
@@ -195,6 +195,7 @@ function viaLinje(p, sted, sok, via) {
     <div class="post-hode"><h4>Fly <span>${esc(f.fra)} – OSL – ${esc(til)}</span> <span class="merke merke-via">egne billetter</span></h4><span class="post-sum">${p.flyCa ? "ca. " : ""}${tall(p.deler.fly)}</span></div>
     <p class="post-info">${p.ut ? `${ukedag(p.ut)} ${periode(p.ut, p.hjem)} · ` : ""}${overskrift}</p>
     <p class="post-regn">${R} × ${kr(f.pris)} · ${deler}${f.fersk ? "" : ` · <span class="alder">${alder(f.sjekket)}</span>`}${f.fersk ? "" : vanlig}</p>
+    ${flyplassLinje(f, sted)}
     ${sjekk}
     ${VIA_ADVARSEL}
     ${alt}
@@ -215,6 +216,16 @@ function viaIngen(via, sok) {
   return `<p class="via-ingen">Via Oslo (ca. ${kr(via.viaPris)} per person) gikk ikke: ${grunn}. Viser vanlig billett i stedet.</p>`;
 }
 
+// Hvilken flyplass prisen gjelder når stedet har flere, og reisevei til Torp
+function flyplassLinje(f, sted) {
+  const i = flyplassInfo(sted, f.til);
+  const deler = [
+    i ? `Lander på ${esc(i.name)} (${esc(f.til)}), ca. ${i.km} km fra ${esc(sted.name)} i luftlinje.` : "",
+    f.fra === "TRF" ? "Fra Torp ved Sandefjord, rundt 110 km sør for Oslo. Reisen dit er ikke med i totalen." : "",
+  ].filter(Boolean);
+  return deler.length ? `<p class="post-regn">${deler.join(" ")}</p>` : "";
+}
+
 function flyLinje(p, sted, sok, fersk, via = null) {
   const f = p.fly;
   if (f?.via) return viaLinje(p, sted, sok, via);
@@ -225,9 +236,10 @@ function flyLinje(p, sted, sok, fersk, via = null) {
     ? `<p class="post-alt">Andre: ${p.flyAlternativer.map((a) => `${FLYPLASSER[a.fra] ?? a.fra} ${tall(a.pris * sok.reisende)}`).join(" · ")}</p>`
     : "";
   return `<div class="post">
-    <div class="post-hode"><h4>Fly <span>${esc(f.fra)} – ${esc(sted.airports?.[0] ?? "")}</span></h4><span class="post-sum">${p.flyCa ? "ca. " : ""}${tall(p.deler.fly)}</span></div>
+    <div class="post-hode"><h4>Fly <span>${esc(f.fra)} – ${esc(f.til ?? sted.airports?.[0] ?? "")}</span></h4><span class="post-sum">${p.flyCa ? "ca. " : ""}${tall(p.deler.fly)}</span></div>
     <p class="post-info">${p.ut ? `${ukedag(p.ut)} ${periode(p.ut, p.hjem)}` : ""}${info ? ` · ${esc(info)}` : ""}</p>
     <p class="post-regn">${sok.reisende} × ${kr(f.pris)} · ${f.fersk ? `<span class="alder">fersk pris</span>` : `<span class="alder">${alder(f.sjekket)}</span>`}${f.ca ? ` · pris fra ${mndLang(delMnd(f.mndBrukt).mnd)}` : ""}</p>
+    ${flyplassLinje(f, sted)}
     ${ferskLinje(p, sok, fersk)}
     ${alt}
   </div>`;
@@ -380,7 +392,7 @@ function prisnivaa(p) {
 function lenker(p, sted, sok) {
   const ut = [];
   if (p.fly && p.ut && p.hjem) {
-    const q = `Flights from ${p.fly.via ? "OSL" : p.fly.fra} to ${sted.airports[0]} on ${p.ut} through ${p.hjem}`;
+    const q = `Flights from ${p.fly.via ? "OSL" : p.fly.fra} to ${p.fly.til ?? sted.airports[0]} on ${p.ut} through ${p.hjem}`;
     ut.push(`<a class="ut-lenke" href="https://www.google.com/travel/flights?q=${encodeURIComponent(q)}&curr=NOK&hl=no" target="_blank" rel="noopener">Fly på Google Flights ${pil}</a>`);
   }
   if (p.ut && p.hjem) {

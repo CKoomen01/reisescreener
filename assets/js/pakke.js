@@ -29,7 +29,7 @@ export const HELG = {
 };
 
 export const FLYPLASSER = {
-  OSL: "Oslo", BGO: "Bergen", SVG: "Stavanger", TRD: "Trondheim", TOS: "Tromsø",
+  OSL: "Oslo", TRF: "Torp", BGO: "Bergen", SVG: "Stavanger", TRD: "Trondheim", TOS: "Tromsø",
 };
 
 const SESONGVEKT = { 0: 0.4, 1: 0.7, 2: 0.85, 3: 1 };
@@ -78,9 +78,26 @@ function naermeste(obj, key, ok = () => true) {
   return best ? { key: best.key, verdi: best.verdi, eksakt: false } : null;
 }
 
-// Flytilbud for én avreiseflyplass. Tilbud med 2 stopp tas bare med når «Tillat 2 stopp» er på.
+// Navn og avstand (km i luftlinje) for steder med flere flyplasser (destinasjoner.json `airportInfo`).
+export const flyplassInfo = (sted, kode) => sted.airportInfo?.[kode] ?? null;
+
+// En flyplass lenger unna må være så mye billigere (kr per person per ekstra km tur–retur) for å bli valgt.
+// Påslaget brukes bare i valget, aldri i prisen som vises.
+const KR_PER_KM = 3;
+
+// Beste flytilbud for én avreiseflyplass, blant alle flyplassene ved stedet.
 function flyTilbud(fly, fra, sted, mnd, flyLengde, bareDirekte, tillat2 = false) {
-  const rute = fly?.routes?.[`${fra}-${sted.airports?.[0]}`];
+  const km = (t) => flyplassInfo(sted, t.til)?.km ?? 0;
+  const verdi = (t) => t.pris + km(t) * KR_PER_KM;
+  return (sted.airports ?? [])
+    .map((til) => flyTilbudTil(fly, fra, til, mnd, flyLengde, bareDirekte, tillat2))
+    .filter(Boolean)
+    .sort((a, b) => a.ca - b.ca || verdi(a) - verdi(b))[0] ?? null;
+}
+
+// Tilbud mellom to flyplasser. Tilbud med 2 stopp tas bare med når «Tillat 2 stopp» er på.
+function flyTilbudTil(fly, fra, til, mnd, flyLengde, bareDirekte, tillat2) {
+  const rute = fly?.routes?.[`${fra}-${til}`];
   if (!rute?.months) return null;
   const funn = naermeste(rute.months, mnd, (m) => m[flyLengde]?.price != null && (tillat2 || !((m[flyLengde].stops ?? 0) >= 2)));
   if (!funn) return null;
@@ -89,6 +106,7 @@ function flyTilbud(fly, fra, sted, mnd, flyLengde, bareDirekte, tillat2 = false)
   if (bareDirekte && !direkte) return null;
   return {
     fra,
+    til,
     pris: t.price,
     ut: t.out,
     hjem: t.back,
@@ -136,7 +154,7 @@ function viaTilbud(fly, fra, sted, mnd, flyLengde, tillat2) {
 // bare har fly med 2 stopp og det ikke er tillatt, ellers «hentes».
 function flyStatus(data, sted, fra, mnd, lengder, bareDirekte, tillat2) {
   if (bareDirekte && fra.some((f) => lengder.some((l) => flyTilbud(data.fly, f, sted, mnd, l, false, tillat2)))) return "ikke-direkte";
-  if (!tillat2 && fra.some((f) => lengder.some((l) => (data.fly?.routes?.[`${f}-${sted.airports?.[0]}`]?.months?.[mnd]?.[l]?.stops ?? 0) >= 2))) return "bare-2-stopp";
+  if (!tillat2 && fra.some((f) => lengder.some((l) => (sted.airports ?? []).some((til) => (data.fly?.routes?.[`${f}-${til}`]?.months?.[mnd]?.[l]?.stops ?? 0) >= 2)))) return "bare-2-stopp";
   const maal = data.fly?.targets, sjekket = data.fly?.lastChecked;
   if (!maal || !sjekket || !maal.includes(sted.airports?.[0])) return "hentes";
   return lengder.some((l) => fra.every((f) => sjekket[`${f}|${mnd}|${l}`])) ? "ingen-rute" : "hentes";
@@ -388,6 +406,7 @@ export function medKalenderFly(sted, sok, data, flyLengde, uke) {
   const base = regnEn(sted, mnd, s, data, helg, true);
   const f = {
     fra: uke.fra,
+    til: uke.til,
     pris: Number(uke.price),
     ut: uke.out,
     hjem: uke.back,

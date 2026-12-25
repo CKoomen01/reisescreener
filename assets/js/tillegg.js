@@ -88,14 +88,15 @@ export function prisutvikling(p, sted, data) {
   const mnd = p.fly.mndBrukt ?? p.mnd;
   // via Oslo: prisloggen for flyet fra Oslo (innenlandsdelen logges ikke)
   const fra = p.fly.via ? "OSL" : p.fly.fra;
-  const flyNokkel = `${fra}-${sted.airports[0]}|${mnd}|${p.flyLengde ?? "helg"}`;
+  const til = p.fly.til ?? sted.airports[0];
+  const flyNokkel = `${fra}-${til}|${mnd}|${p.flyLengde ?? "helg"}`;
   const fly = h.flights?.[flyNokkel];
   const hn = p.hotell?.nivaa;
   const hotellMnd = p.hotell?.mndBrukt ?? p.mnd;
   const hotell = hn ? h.hotels?.[`${sted.id}|${hotellMnd}|${hn}`] : null;
   const m = mndLang(delMnd(mnd).mnd);
   const deler = [
-    serie(fly, `Fly ${esc(fra)}–${esc(sted.airports[0])}, ${m}, ${LENGDENAVN[p.flyLengde] ?? ""}`, " per person", p.fly.ca ? null : p.fly.via ? p.fly.via.utland.pris : p.fly.pris),
+    serie(fly, `Fly ${esc(fra)}–${esc(til)}, ${m}, ${LENGDENAVN[p.flyLengde] ?? ""}`, " per person", p.fly.ca ? null : p.fly.via ? p.fly.via.utland.pris : p.fly.pris),
     hotell?.length ? serie(hotell, `Hotell, typisk helgepris, ${esc((HOTELLNIVAA[hn]?.navn ?? "").toLowerCase())}, ${mndLang(delMnd(hotellMnd).mnd)}`, " per natt") : "",
   ].filter(Boolean);
   if (!deler.length) {
