@@ -1,0 +1,330 @@
+{
+ "oppdatert": "2026-12-27",
+ "kilde": "Kiwi.com",
+ "selskaper": {
+  "Norwegian|1": {
+   "kr": 1301,
+   "lav": 1251,
+   "hoy": 1356,
+   "n": 33
+  },
+  "SAS + Norwegian|1": {
+   "kr": 1223,
+   "lav": 1180,
+   "hoy": 1372,
+   "n": 32
+  },
+  "SAS + KLM|1": {
+   "kr": 1109,
+   "lav": 1109,
+   "hoy": 1109,
+   "n": 31
+  },
+  "SAS|1": {
+   "kr": 776,
+   "lav": 555,
+   "hoy": 998,
+   "n": 27
+  },
+  "KLM + Norwegian|1": {
+   "kr": 1677,
+   "lav": 1627,
+   "hoy": 1677,
+   "n": 26
+  },
+  "Finnair|1": {
+   "kr": 499,
+   "lav": 499,
+   "hoy": 749,
+   "n": 23
+  },
+  "KLM + SAS|1": {
+   "kr": 1109,
+   "lav": 1109,
+   "hoy": 1109,
+   "n": 19
+  },
+  "KLM|1": {
+   "kr": 1663,
+   "lav": 0,
+   "hoy": 1663,
+   "n": 18
+  },
+  "Norwegian + Widerøe|1": {
+   "kr": 1277,
+   "lav": 1277,
+   "hoy": 1277,
+   "n": 14
+  },
+  "Norwegian + Lufthansa|1": {
+   "kr": 1304,
+   "lav": 1304,
+   "hoy": 1304,
+   "n": 12
+  },
+  "Norwegian + LOT Polish Airlines|1": {
+   "kr": 696,
+   "lav": 696,
+   "hoy": 736,
+   "n": 12
+  },
+  "Turkish|1": {
+   "kr": 0,
+   "lav": 0,
+   "hoy": 0,
+   "n": 12
+  },
+  "Norwegian + SAS|1": {
+   "kr": 1246,
+   "lav": 1123,
+   "hoy": 1265,
+   "n": 11
+  },
+  "Widerøe|1": {
+   "kr": 390,
+   "lav": 390,
+   "hoy": 390,
+   "n": 11
+  },
+  "KLM + ITA Airways|1": {
+   "kr": 1178,
+   "lav": 1178,
+   "hoy": 1663,
+   "n": 11
+  },
+  "KLM + Turkish|1": {
+   "kr": 846,
+   "lav": 846,
+   "hoy": 1053,
+   "n": 10
+  },
+  "SAS + Lufthansa|1": {
+   "kr": 846,
+   "lav": 624,
+   "hoy": 846,
+   "n": 9
+  },
+  "SAS + Widerøe|1": {
+   "kr": 720,
+   "lav": 554,
+   "hoy": 886,
+   "n": 9
+  },
+  "Ryanair|0": {
+   "kr": 442,
+   "lav": 417,
+   "hoy": 475,
+   "n": 9
+  },
+  "Norwegian + KLM|1": {
+   "kr": 1677,
+   "lav": 1627,
+   "hoy": 1677,
+   "n": 9
+  },
+  "KLM + LOT Polish Airlines|1": {
+   "kr": 832,
+   "lav": 832,
+   "hoy": 832,
+   "n": 9
+  },
+  "SAS + ITA Airways|1": {
+   "kr": 1039,
+   "lav": 970,
+   "hoy": 1234,
+   "n": 9
+  },
+  "Widerøe + Norwegian|1": {
+   "kr": 1118,
+   "lav": 897,
+   "hoy": 1364,
+   "n": 8
+  },
+  "Norwegian|0": {
+   "kr": 832,
+   "lav": 658,
+   "hoy": 958,
+   "n": 8
+  },
+  "SAS + Air France|1": {
+   "kr": 1330,
+   "lav": 1109,
+   "hoy": 1524,
+   "n": 7
+  },
+  "LOT Polish Airlines + Norwegian|1": {
+   "kr": 696,
+   "lav": 526,
+   "hoy": 796,
+   "n": 7
+  },
+  "SAS + Turkish|1": {
+   "kr": 832,
+   "lav": 444,
+   "hoy": 1053,
+   "n": 7
+  },
+  "Ryanair + Norwegian|0": {
+   "kr": 467,
+   "lav": 454,
+   "hoy": 480,
+   "n": 7
+  },
+  "SAS + Wizz Air|1": {
+   "kr": 774,
+   "lav": 555,
+   "hoy": 812,
+   "n": 6
+  },
+  "Ryanair + SAS|1": {
+   "kr": 515,
+   "lav": 478,
+   "hoy": 590,
+   "n": 6
+  },
+  "Finnair + SAS|1": {
+   "kr": 582,
+   "lav": 582,
+   "hoy": 874,
+   "n": 6
+  },
+  "Lufthansa + Air France|1": {
+   "kr": 1247,
+   "lav": 1178,
+   "hoy": 1524,
+   "n": 6
+  },
+  "ITA Airways|1": {
+   "kr": 970,
+   "lav": 693,
+   "hoy": 1351,
+   "n": 6
+  },
+  "ITA Airways + KLM|1": {
+   "kr": 1420,
+   "lav": 1178,
+   "hoy": 1663,
+   "n": 6
+  },
+  "Widerøe + SAS|1": {
+   "kr": 499,
+   "lav": 417,
+   "hoy": 860,
+   "n": 5
+  },
+  "Wizz Air|0": {
+   "kr": 944,
+   "lav": 608,
+   "hoy": 1024,
+   "n": 5
+  },
+  "SAS + Finnair|1": {
+   "kr": 749,
+   "lav": 527,
+   "hoy": 776,
+   "n": 5
+  },
+  "SAS + LOT Polish Airlines|1": {
+   "kr": 278,
+   "lav": 278,
+   "hoy": 388,
+   "n": 5
+  },
+  "Norwegian + Finnair|1": {
+   "kr": 1265,
+   "lav": 1092,
+   "hoy": 1303,
+   "n": 5
+  },
+  "Lufthansa|1": {
+   "kr": 693,
+   "lav": 0,
+   "hoy": 693,
+   "n": 5
+  },
+  "Ethiopian Airlines + Norwegian|0": {
+   "kr": 372,
+   "lav": 372,
+   "hoy": 372,
+   "n": 5
+  },
+  "Finnair + Norwegian|1": {
+   "kr": 967,
+   "lav": 965,
+   "hoy": 1371,
+   "n": 5
+  },
+  "SAS + Austrian Airlines|1": {
+   "kr": 1077,
+   "lav": 680,
+   "hoy": 1308,
+   "n": 4
+  },
+  "Lufthansa + Norwegian|1": {
+   "kr": 1304,
+   "lav": 1248,
+   "hoy": 1379,
+   "n": 4
+  },
+  "Norwegian + LOT Polish Airlines|0": {
+   "kr": 438,
+   "lav": 438,
+   "hoy": 438,
+   "n": 4
+  },
+  "Wizz Air + LOT Polish Airlines|0": {
+   "kr": 667,
+   "lav": 667,
+   "hoy": 667,
+   "n": 4
+  },
+  "LOT Polish Airlines + SAS|1": {
+   "kr": 388,
+   "lav": 278,
+   "hoy": 499,
+   "n": 4
+  },
+  "Lufthansa + KLM|1": {
+   "kr": 1247,
+   "lav": 1247,
+   "hoy": 1455,
+   "n": 4
+  },
+  "Ryanair UK|0": {
+   "kr": 589,
+   "lav": 577,
+   "hoy": 629,
+   "n": 4
+  },
+  "SAS + Swiss|1": {
+   "kr": 874,
+   "lav": 874,
+   "hoy": 915,
+   "n": 4
+  },
+  "Norwegian + Ryanair|0": {
+   "kr": 447,
+   "lav": 447,
+   "hoy": 482,
+   "n": 4
+  },
+  "Lufthansa + Turkish|1": {
+   "kr": 568,
+   "lav": 568,
+   "hoy": 568,
+   "n": 4
+  },
+  "Norwegian + SAS|0": {
+   "kr": 925,
+   "lav": 510,
+   "hoy": 925,
+   "n": 4
+  },
+  "Wizz Air + Norwegian|1": {
+   "kr": 784,
+   "lav": 780,
+   "hoy": 787,
+   "n": 4
+  }
+ }
+}

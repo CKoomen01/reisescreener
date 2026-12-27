@@ -19,7 +19,8 @@
           "hjem": "2027-03-19",
           "egen": 1797,
           "kiwi": 1854,
-          "avvik": 3
+          "avvik": 3,
+          "avvikVeske": -9
         },
         {
           "fra": "BGO",
@@ -28,7 +29,8 @@
           "hjem": "2027-02-25",
           "egen": 1123,
           "kiwi": 1120,
-          "avvik": 0
+          "avvik": 0,
+          "avvikVeske": -21
         },
         {
           "fra": "TRF",
@@ -37,7 +39,8 @@
           "hjem": "2027-04-09",
           "egen": 1378,
           "kiwi": 1552,
-          "avvik": 13
+          "avvik": 13,
+          "avvikVeske": -12
         },
         {
           "fra": "SVG",
@@ -46,7 +49,8 @@
           "hjem": "2027-04-20",
           "egen": 1123,
           "kiwi": 1121,
-          "avvik": 0
+          "avvik": 0,
+          "avvikVeske": -21
         }
       ],
       "lenke": "https://www.norwegian.com/no/lavpriskalender/?D_City={FRA}&A_City={TIL}&D_Month={utMnd}&D_Day={utDag}&D_SelectedDay={utDag}&R_Month={hjemMnd}&R_Day={hjemDag}&R_SelectedDay={hjemDag}&AdultCount={n}&CurrencyCode=NOK",
@@ -71,7 +75,8 @@
           "hjem": "2027-04-24",
           "egen": 2016,
           "kiwi": 2057,
-          "avvik": 2
+          "avvik": 2,
+          "avvikVeske": 4
         },
         {
           "fra": "TRF",
@@ -80,7 +85,8 @@
           "hjem": "2027-04-05",
           "egen": 2033,
           "kiwi": 2229,
-          "avvik": 10
+          "avvik": 10,
+          "avvikVeske": 6
         },
         {
           "fra": "HAU",
@@ -89,7 +95,8 @@
           "hjem": "2027-03-01",
           "egen": 2120,
           "kiwi": 2350,
-          "avvik": 11
+          "avvik": 11,
+          "avvikVeske": 8
         }
       ],
       "lenke": "https://www.wideroe.no/bestill-flybillett/flygning?d_city={fra}&a_city={til}&pax={adt}&triptype=2&d_day={utDag}&d_month={utMnd}&r_day={hjemDag}&r_month={hjemMnd}",
@@ -115,7 +122,8 @@
           "hjem": "2027-01-22",
           "egen": 324,
           "kiwi": 396,
-          "avvik": 22
+          "avvik": 22,
+          "avvikVeske": 22
         },
         {
           "fra": "OSL",
@@ -124,7 +132,8 @@
           "hjem": "2027-02-05",
           "egen": 712,
           "kiwi": 795,
-          "avvik": 12
+          "avvik": 12,
+          "avvikVeske": 12
         },
         {
           "fra": "TRF",
@@ -133,7 +142,8 @@
           "hjem": "2027-02-01",
           "egen": 415,
           "kiwi": 457,
-          "avvik": 10
+          "avvik": 10,
+          "avvikVeske": 10
         }
       ],
       "lenke": "https://www.ryanair.com/no/no/trip/flights/select?adults={n}&teens=0&children=0&infants=0&dateOut={ut}&dateIn={hjem}&isConnectedFlight=false&discount=0&isReturn=true&promoCode=&originIata={FRA}&destinationIata={TIL}"

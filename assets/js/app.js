@@ -1,7 +1,7 @@
 // Reisescreener – tilstand, URL og hendelser.
 
 import { lastAlt, workerUrl, hentApi } from "./data.js";
-import { HELG, UKEDAG_VALG, BOTYPER, HOTELLNIVAA, AARSTIDER, LENGDER, vurderSted, sorter, regnPakke, aaret, maanederISok, tolvMnd, egneDatoer, FLYPLASSER, medFerskFly, medViaFersk, medKalenderFly, rundreiseAnslag, standardUt } from "./pakke.js";
+import { HELG, UKEDAG_VALG, BOTYPER, HOTELLNIVAA, AARSTIDER, LENGDER, vurderSted, sorter, regnPakke, aaret, maanederISok, tolvMnd, egneDatoer, FLYPLASSER, medFerskFly, medViaFersk, medKalenderFly, medLitenVeske, rundreiseAnslag, standardUt } from "./pakke.js";
 import { visKart } from "./kart.js";
 import { forside, kort, detalj, statusTekst, bunnStatus, tomtilstand, kreditering, gyldigeBilder } from "./visning.js";
 import { rundreiseKort } from "./tillegg.js";
@@ -31,6 +31,7 @@ const STANDARD = {
   opphold: false, // false = totalpris er fly + hotell
   ung: true,      // Under 26 / student (data/rabatter.json); på fra start, brukerne er studenter
   stopp2: false,  // true = ta med fly med 2 stopp
+  veske: false,   // true = flypris uten kabinkoffert, bare liten veske (data/litenveske.json + Worker veske=1)
   bagasje: false, // true = legg til innsjekket bagasje (data/bagasje.json)
   viaosl: false,  // true = ta med «via Oslo på egne billetter» når det er billigere
   buss: true,     // ta med buss/tog til en annen avreiseflyplass når det lønner seg
@@ -40,6 +41,12 @@ const STANDARD = {
 };
 
 let data = null;
+let dataMed = null, dataVeske = null; // flypriser med kabinkoffert, og anslått uten
+// Bytter mellom prisene med og uten kabinkoffert
+function velgData() {
+  if (!dataMed) return;
+  data = sok.veske ? (dataVeske ??= medLitenVeske(dataMed)) : dataMed;
+}
 let sok = { ...STANDARD };
 let aapen = null;      // id for stedet i detaljvisning
 let detaljMnd = null;  // valgt måned i detaljvisning
@@ -82,6 +89,7 @@ function tilUrl() {
   if (sok.budsjett) q.set("maks", sok.budsjett);
   if (sok.direkte) q.set("direkte", "1");
   if (sok.stopp2) q.set("stopp2", "1");
+  if (sok.veske) q.set("veske", "1");
   if (sok.bagasje) q.set("bagasje", "1");
   if (sok.viaosl) q.set("viaosl", "1");
   if (sok.vis !== "liste") q.set("vis", sok.vis);
@@ -126,6 +134,7 @@ function fraUrl() {
     budsjett: q.get("maks") ? heltall("maks", 1000, 10000000, null) : null,
     direkte: q.get("direkte") === "1",
     stopp2: q.get("stopp2") === "1",
+    veske: q.get("veske") === "1",
     bagasje: q.get("bagasje") === "1",
     viaosl: q.get("viaosl") === "1",
     vis: ["kart", "rundreiser"].includes(q.get("vis")) ? q.get("vis") : "liste",
@@ -188,6 +197,7 @@ function visSkjema() {
   if (document.activeElement !== $("#budsjett")) $("#budsjett").value = sok.budsjett ? tall(sok.budsjett) : "";
   $("#direkte").checked = sok.direkte;
   $("#stopp2").checked = sok.stopp2;
+  $("#veske").checked = sok.veske;
   $("#bagasje").checked = sok.bagasje;
   $("#viaosl").checked = sok.viaosl;
   $("#buss").checked = sok.buss;
@@ -203,6 +213,7 @@ function visSkjema() {
     sok.budsjett ? `maks ${tall(sok.budsjett)} kr` : null,
     sok.direkte ? "direkte" : null,
     sok.stopp2 ? "inntil 2 stopp" : null,
+    sok.veske ? "bare liten veske" : null,
     sok.bagasje ? "med bagasje" : null,
     sok.viaosl && !sok.fra.every((f) => f === "OSL" || f === "TRF") ? "via Oslo" : null,
   ].filter(Boolean).join(" · ");
@@ -292,6 +303,7 @@ function koblSkjema() {
   $("#budsjett").addEventListener("blur", visSkjema);
   $("#direkte").addEventListener("change", (e) => { sok.direkte = e.target.checked; oppdater(); });
   $("#stopp2").addEventListener("change", (e) => { sok.stopp2 = e.target.checked; oppdater(); });
+  $("#veske").addEventListener("change", (e) => { sok.veske = e.target.checked; valgtUke = null; oppdater(); });
   $("#bagasje").addEventListener("change", (e) => { sok.bagasje = e.target.checked; oppdater(); });
   $("#viaosl").addEventListener("change", (e) => { sok.viaosl = e.target.checked; oppdater(); });
   $("#buss").addEventListener("change", (e) => { sok.buss = e.target.checked; oppdater(); });
@@ -308,6 +320,7 @@ function koblSkjema() {
 // ---------- Resultater ----------
 
 function beregn() {
+  velgData();
   const grunnlag = visLagret ? { ...sok, typer: [], regioner: [], budsjett: null } : sok;
   let treff = data.steder.map((s) => vurderSted(s, grunnlag, data)).filter(Boolean);
   if (visLagret) {
@@ -418,6 +431,7 @@ function visForside(treff) {
 // ---------- Detalj ----------
 
 function visDetalj() {
+  velgData();
   const boks = $("#detalj");
   const sted = aapen && data.steder.find((s) => s.id === aapen);
   if (!sted) {
@@ -576,7 +590,7 @@ function kalenderInfo(sted, p) {
   const flyLengde = KAL_LENGDER.includes(p?.flyLengde) ? p.flyLengde : sok.lengde === "helg" ? "helg" : "uke";
   const maksStopp = sok.stopp2 ? 2 : 1;
   const til = p?.fly?.til ?? sted.airports[0];
-  const nokkel = [fra, til, flyLengde, maksStopp].join("|");
+  const nokkel = [fra, til, flyLengde, maksStopp, veskeKode()].join("|");
   const st = kalender.get(nokkel);
   return {
     nokkel, fra, til, flyLengde, maksStopp,
@@ -585,6 +599,7 @@ function kalenderInfo(sted, p) {
   };
 }
 
+const veskeKode = () => (sok.veske ? "1" : "0");
 const gyldigDato = (d) => (typeof d === "string" && /^\d{4}-\d{2}-\d{2}/.test(d) ? d.slice(0, 10) : null);
 
 const gyldigTid = (t) => (typeof t === "string" && /^\d{2}:\d{2}$/.test(t) ? t : null);
@@ -608,7 +623,7 @@ function normUke(u) {
 async function hentKalender(k) {
   if (!k || kalender.get(k.nokkel)?.status === "henter") return;
   kalender.set(k.nokkel, { status: "henter" });
-  const q = new URLSearchParams({ fra: k.fra, til: k.til, lengde: k.flyLengde, uker: "12", maksStopp: String(k.maksStopp) });
+  const q = new URLSearchParams({ fra: k.fra, til: k.til, lengde: k.flyLengde, uker: "12", maksStopp: String(k.maksStopp), ...(k.nokkel.endsWith("|1") ? { veske: "1" } : {}) });
   const r = await hentApi(`${WORKER}/kalender?${q}`, { timeout: 12000 });
   const j = r.json;
   const raa = Array.isArray(j?.weeks) ? j.weeks : Array.isArray(j?.uker) ? j.uker : null;
@@ -662,7 +677,7 @@ function rundreiserFor(sted, p) {
     const ut = p?.ut && p.ut >= grense ? p.ut : standardUt(p?.mnd ?? maanederISok(sok)[0]);
     const a = rundreiseAnslag(r, data, sok, ut);
     if (!a.A || !a.B) return null;
-    const nokkel = [r.id, fra, r.inn, r.ut, a.ut, a.hjem, maks].join("|");
+    const nokkel = [r.id, fra, r.inn, r.ut, a.ut, a.hjem, maks, veskeKode()].join("|");
     return { r, a, fra, nokkel, pris: rrPris.get(nokkel) };
   }).filter(Boolean);
   return sisteRundreiser;
@@ -673,8 +688,8 @@ async function hentRundreise(id) {
   if (!x || !WORKER || rrPris.get(x.nokkel)?.status === "henter") return;
   rrPris.set(x.nokkel, { status: "henter" });
   visDetalj();
-  const [, fra, inn, ut, utDato, hjemDato, maks] = x.nokkel.split("|");
-  const q = new URLSearchParams({ fra, til: inn, hjemFra: ut, ut: utDato, hjem: hjemDato, maksStopp: maks, fleks: "2" });
+  const [, fra, inn, ut, utDato, hjemDato, maks, veske] = x.nokkel.split("|");
+  const q = new URLSearchParams({ fra, til: inn, hjemFra: ut, ut: utDato, hjem: hjemDato, maksStopp: maks, fleks: "2", ...(veske === "1" ? { veske } : {}) });
   const r = await hentApi(`${WORKER}/rundreise?${q}`, { timeout: 20000 });
   const j = r.json;
   const pris = Number(j?.price ?? j?.pris);
@@ -687,13 +702,13 @@ async function hentRundreise(id) {
 
 function ferskNokkel(sted, pakke) {
   if (!WORKER || !pakke?.fly || !pakke.ut || !pakke.hjem || !sted.airports?.[0]) return null;
-  return [pakke.fly.fra, pakke.fly.til ?? sted.airports[0], pakke.ut, pakke.hjem, sok.stopp2 ? 2 : 1].join("|");
+  return [pakke.fly.fra, pakke.fly.til ?? sted.airports[0], pakke.ut, pakke.hjem, sok.stopp2 ? 2 : 1, veskeKode()].join("|");
 }
 
 async function hentFersk(nokkel, sted, pakke) {
   fersk.set(nokkel, { status: "henter" });
-  const [fra, til, ut, hjem, maks] = nokkel.split("|");
-  const q = new URLSearchParams({ fra, til, ut, hjem, maksStopp: maks });
+  const [fra, til, ut, hjem, maks, veske] = nokkel.split("|");
+  const q = new URLSearchParams({ fra, til, ut, hjem, maksStopp: maks, ...(veske === "1" ? { veske } : {}) });
   const ctl = new AbortController();
   const t = setTimeout(() => ctl.abort(), 8000);
   let svar = null;
@@ -716,13 +731,13 @@ async function hentFersk(nokkel, sted, pakke) {
 
 function viaNokkel(sted, pakke) {
   if (!WORKER || !pakke?.fly?.via || !pakke.ut || !pakke.hjem || !sted.airports?.[0]) return null;
-  return ["via", pakke.fly.fra, pakke.fly.til ?? sted.airports[0], pakke.ut, pakke.hjem, sok.stopp2 ? 2 : 1].join("|");
+  return ["via", pakke.fly.fra, pakke.fly.til ?? sted.airports[0], pakke.ut, pakke.hjem, sok.stopp2 ? 2 : 1, veskeKode()].join("|");
 }
 
 async function hentVia(nokkel, sted) {
   fersk.set(nokkel, { status: "henter" });
-  const [, fra, til, ut, hjem, maks] = nokkel.split("|");
-  const q = new URLSearchParams({ fra, til, ut, hjem, maksStopp: maks });
+  const [, fra, til, ut, hjem, maks, veske] = nokkel.split("|");
+  const q = new URLSearchParams({ fra, til, ut, hjem, maksStopp: maks, ...(veske === "1" ? { veske } : {}) });
   const r = await hentApi(`${WORKER}/viaoslo?${q}`, { timeout: 20000 });
   const j = r.json;
   if (r.ok && j && !j.error && Number(j.price) > 0 && Array.isArray(j.legs) && j.legs.length === 4) {
@@ -975,7 +990,7 @@ function assistentKontekst() {
     filtre: {
       naar: sok.naar, lengde: sok.lengde, helg: sok.lengde === "helg" ? sok.helg : null, ukedag: sok.lengde === "helg" ? null : sok.ukedag, buss: sok.buss, bo: sok.bo,
       typer: sok.typer, regioner: sok.regioner, fra: sok.fra, reisende: sok.reisende, rom: sok.rom,
-      hotell: sok.hotell, budsjett: sok.budsjett, direkte: sok.direkte, stopp2: sok.stopp2, viaosl: sok.viaosl,
+      hotell: sok.hotell, budsjett: sok.budsjett, direkte: sok.direkte, stopp2: sok.stopp2, viaosl: sok.viaosl, veske: sok.veske,
       opphold: sok.opphold, ung: sok.ung, sort: sok.sort, bareLagret: visLagret,
     },
     valg: {
@@ -1033,7 +1048,7 @@ function brukFiltre(f) {
   const maks = f.budsjett ?? f.maks;
   if (maks === null) sett("budsjett", null);
   else if (heltall(maks, 1000, 10000000) != null) sett("budsjett", heltall(maks, 1000, 10000000));
-  for (const k of ["direkte", "stopp2", "opphold", "ung", "viaosl", "buss"]) if (typeof f[k] === "boolean") sett(k, f[k]);
+  for (const k of ["direkte", "stopp2", "opphold", "ung", "viaosl", "buss", "veske"]) if (typeof f[k] === "boolean") sett(k, f[k]);
   if (["pris", "vaer", "verdi"].includes(f.sort)) sett("sort", f.sort);
   if (!n) return 0;
   visLagret = false;
@@ -1054,7 +1069,8 @@ async function start() {
   koblDetalj();
   koblFelles();
   const [d, w] = await Promise.all([lastAlt(), workerUrl()]);
-  data = d;
+  dataMed = d;
+  velgData();
   WORKER = /^https:\/\//.test(w) || /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(w) ? w : "";
   const fraLenke = new URLSearchParams(location.search).get("liste");
   if (gyldigId(fraLenke)) {

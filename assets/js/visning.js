@@ -130,23 +130,24 @@ export function kort(t, nr, lagret) {
 // Fersk pris fra Worker: fersk = {status: "henter"|"ok"|"feil"|"ingen"} (null = ingen Worker)
 function ferskLinje(p, sok, fersk) {
   const f = p.fly;
+  const lagretOrd = sok.veske ? "anslått pris" : "lagret pris";
   if (f?.kalender) {
     const lagret = f.lagretPris != null
-      ? ` · ${f.pris === f.lagretPris ? "samme som lagret pris" : `${f.pris > f.lagretPris ? "+" : "−"}${kr(Math.abs(f.pris - f.lagretPris) * sok.reisende)} mot lagret pris for måneden`}`
+      ? ` · ${f.pris === f.lagretPris ? `samme som ${lagretOrd}` : `${f.pris > f.lagretPris ? "+" : "−"}${kr(Math.abs(f.pris - f.lagretPris) * sok.reisende)} mot ${lagretOrd} for måneden`}`
       : "";
     const lenke = f.ferskUrl ? ` · <a href="${esc(f.ferskUrl)}" target="_blank" rel="noopener">se på ${esc(f.ferskKilde || "kilden")}</a>` : "";
     return `<p class="fersk fersk-ok"><strong>Fra priskalenderen: ${kr(f.pris)} per person</strong>${lagret}${lenke}</p>`;
   }
   if (f?.fersk) {
     const diff = (f.pris - f.lagretPris) * sok.reisende;
-    const forskjell = diff === 0 ? "samme som lagret pris" : `${diff > 0 ? "+" : "−"}${kr(Math.abs(diff))} mot lagret pris (${kr(f.lagretPris)} per person)`;
+    const forskjell = diff === 0 ? `samme som ${lagretOrd}` : `${diff > 0 ? "+" : "−"}${kr(Math.abs(diff))} mot ${lagretOrd} (${kr(f.lagretPris)} per person)`;
     const lenke = f.ferskUrl ? ` · <a href="${esc(f.ferskUrl)}" target="_blank" rel="noopener">se på ${esc(f.ferskKilde || "kilden")}</a>` : "";
     return `<p class="fersk fersk-ok"><strong>Fersk pris nå: ${kr(f.pris)} per person</strong> (oppdatert nå) · ${forskjell}${lenke}</p>`;
   }
   if (!fersk) return "";
   if (fersk.status === "henter") return `<p class="fersk">Henter fersk pris …</p>`;
-  if (fersk.status === "feil") return `<p class="fersk">Fikk ikke hentet fersk pris nå. Viser lagret pris.</p>`;
-  if (fersk.status === "ingen") return `<p class="fersk">Fant ingen fersk pris for disse datoene. Viser lagret pris.</p>`;
+  if (fersk.status === "feil") return `<p class="fersk">Fikk ikke hentet fersk pris nå. Viser ${lagretOrd}.</p>`;
+  if (fersk.status === "ingen") return `<p class="fersk">Fant ingen fersk pris for disse datoene. Viser ${lagretOrd}.</p>`;
   return "";
 }
 
@@ -198,6 +199,7 @@ function viaLinje(p, sted, sok, via) {
     <p class="post-regn">${R} × ${kr(f.pris)} · ${deler}${f.fersk ? "" : ` · <span class="alder">${alder(f.sjekket)}</span>`}${f.fersk ? "" : vanlig}</p>
     ${flyplassLinje(f, sted)}
     ${sjekk}
+    ${sok.veske ? `<p class="post-regn">${f.veske == null ? "Prisen er med bare liten veske under setet." : "Anslått pris med bare liten veske under setet."}</p>` : ""}
     ${VIA_ADVARSEL}
     ${alt}
   </div>`;
@@ -275,16 +277,21 @@ function flyplassLinje(f, sted) {
 // Lenke til flyselskapets eget søk, og hvor mye Kiwi avvek i stikkprøven (data/flysjekk.json)
 function selskapLinje(p, sted, sok, flysjekk) {
   const f = p.fly;
-  const med = "Kabinkoffert er med i prisen.";
+  const med = !sok.veske ? "Kabinkoffert er med i prisen."
+    : f.veske == null ? "Prisen er med bare liten veske under setet."
+    : f.veske > 0 ? `Anslått pris med bare liten veske: ${kr(f.veske)} under prisen med kabinkoffert.`
+    : "Vi har ikke noe sikkert anslag uten kabinkoffert for denne billetten. Prisen er med kabinkoffert og kan bli lavere.";
   const s = flysjekk?.selskaper.find((x) => x.matcher.includes(f.selskap));
   if (!s) return `<p class="post-regn">${med}</p>`;
   const ung = sok.ung ? s.ung : null; // egen ungdomspris hos selskapet
   let avvik = `Vi fikk ikke sammenlignet Kiwi med ${esc(s.selskap)} sine egne priser.`;
-  if (s.turer.length) {
-    const a = s.turer.map((t) => t.avvik), lav = Math.min(...a), hoy = Math.max(...a);
+  const liten = sok.veske || s.grunnlag === "liten veske";
+  const maalt = s.turer.map((t) => (liten ? t.avvikVeske : t.avvik)).filter((x) => x != null);
+  if (maalt.length) {
+    const a = maalt, lav = Math.min(...a), hoy = Math.max(...a);
     const d = delMnd(s.sjekket.slice(0, 7));
-    const hvor = lav === hoy ? `${Math.abs(hoy)} % ${hoy < 0 ? "under" : "over"}` : lav < 0 ? `mellom ${-lav} % under og ${Math.abs(hoy)} % ${hoy < 0 ? "under" : "over"}` : `${lav}–${hoy} % over`;
-    avvik = `Kiwi lå ${hvor} ${esc(s.selskap)} sin egen pris${s.grunnlag === "liten veske" ? " uten kabinkoffert" : ""} på ${s.turer.length} ${s.turer.length === 1 ? "tur" : "turer"} vi sjekket ${Number(s.sjekket.slice(8))}. ${mndLang(d.mnd)} ${d.aar}.`;
+    const hvor = lav === hoy ? `${Math.abs(hoy)} % ${hoy < 0 ? "under" : "over"}` : hoy < 0 ? `${-hoy}–${-lav} % under` : lav < 0 ? `mellom ${-lav} % under og ${hoy} % over` : `${lav}–${hoy} % over`;
+    avvik = `Kiwi lå ${hvor} ${esc(s.selskap)} sin egen pris${liten ? " uten kabinkoffert" : ""} på ${a.length} ${a.length === 1 ? "tur" : "turer"} vi sjekket ${Number(s.sjekket.slice(8))}. ${mndLang(d.mnd)} ${d.aar}.`;
   }
   const til = f.til ?? sted.airports?.[0];
   let lenke = "";

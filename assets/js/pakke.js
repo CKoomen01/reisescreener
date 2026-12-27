@@ -95,6 +95,32 @@ export const flyplassInfo = (sted, kode) => sted.airportInfo?.[kode] ?? null;
 // Påslaget brukes bare i valget, aldri i prisen som vises.
 const KR_PER_KM = 3;
 
+// «Bare liten veske»: samme data, med lagrede flypriser anslått uten kabinkoffert (data/litenveske.json,
+// målt per selskap hos Kiwi). Den ekte prisen hentes når et sted åpnes. Selskaper vi ikke har målt
+// beholder prisen med kabinkoffert (veske: 0). Prisnivået gjelder med kabinkoffert og tas derfor bort.
+export function medLitenVeske(data) {
+  if (!data?.fly?.routes) return data;
+  const fradrag = (t) => {
+    const s = (t.stops ?? 0) > 0 ? 1 : 0;
+    return (data.litenveske?.[`${t.airline}|${s}`] ?? data.litenveske?.[`${t.airline}|${1 - s}`])?.lav ?? 0; // nedre kvartil: heller litt for høy pris enn for lav
+  };
+  const ny = (t) => {
+    if (!(t?.price > 0)) return t;
+    const kr = Math.min(fradrag(t), Math.round(t.price / 2));
+    return { ...t, price: t.price - kr, veske: kr };
+  };
+  const kart = (o, f) => Object.fromEntries(Object.entries(o ?? {}).map(([k, v]) => [k, f(v)]));
+  return {
+    ...data,
+    utenKoffert: true,
+    fly: {
+      ...data.fly,
+      routes: kart(data.fly.routes, (r) => ({ ...r, level: null, typicalRange: null, months: kart(r.months, (m) => kart(m, ny)) })),
+      domestic: kart(data.fly.domestic, (d) => kart(d, ny)),
+    },
+  };
+}
+
 // Beste flytilbud for én avreiseflyplass, blant alle flyplassene ved stedet.
 function flyTilbud(fly, fra, sted, mnd, flyLengde, bareDirekte, tillat2 = false) {
   const km = (t) => flyplassInfo(sted, t.til)?.km ?? 0;
@@ -127,6 +153,7 @@ function flyTilbudTil(fly, fra, til, mnd, flyLengde, bareDirekte, tillat2) {
     sjekket: t.checked ?? null,
     mndBrukt: funn.key,
     ca: !funn.eksakt,
+    veske: t.veske ?? null, // anslått fradrag uten kabinkoffert (null = prisen er med kabinkoffert)
     nivaa: rute.level ?? null,
     typisk: rute.typicalRange ?? null,
   };
@@ -145,6 +172,7 @@ function viaTilbud(fly, fra, sted, mnd, flyLengde, tillat2) {
     ...osl,
     fra,
     pris: osl.pris + Number(inn.price),
+    veske: osl.veske == null ? null : osl.veske + (inn.veske ?? 0),
     // et bytte i Oslo kommer i tillegg til eventuelle stopp på utenlandsbilletten
     stopp: (osl.stopp ?? 0) + 1,
     selskap: [inn.airline, osl.selskap].filter(Boolean).join(" + "),
@@ -382,6 +410,7 @@ export function medFerskFly(sted, pakke, sok, data, fersk) {
     dep: fersk.dep ?? null, arr: fersk.arr ?? null, arrDay: fersk.arrDay ?? 0,
     sjekket: isoDato(new Date()),
     ca: false,
+    veske: null,
     fersk: true,
     lagretPris: pakke.fly.pris,
     ferskUrl: /^https:\/\//.test(fersk.url ?? "") ? fersk.url : null,
@@ -407,6 +436,7 @@ export function medViaFersk(sted, pakke, sok, data, svar) {
     selskap: [innSelskap, utSelskap].filter(Boolean).join(" + "),
     sjekket: isoDato(new Date()),
     ca: false,
+    veske: null,
     fersk: true,
     lagretPris: pakke.fly.pris,
     ferskUrl: null,
@@ -633,7 +663,7 @@ function regnEn(sted, mnd, sok, data, helg, laan, ferskFly = null) {
     maksStopp: sok.stopp2 ? 2 : 1,
     flyLengde: fly && laant ? "helg" : flyLengde, // nøkkel i fly.json/historikk.json
     rabatt,
-    flyCa: !!fly && !fly.fersk && (fly.ca || laant || datoCa || !!fly.via || (!H && L.fly !== sok.lengde)),
+    flyCa: !!fly && !fly.fersk && (fly.ca || fly.veske != null || laant || datoCa || !!fly.via || (!H && L.fly !== sok.lengde)),
     bagasje,
     hotell: h,
     bo, airbnb: ab, boSum: { hotell: hotellSum, airbnb: abSum },
@@ -646,7 +676,7 @@ function regnEn(sted, mnd, sok, data, helg, laan, ferskFly = null) {
     valgSum: sum != null ? sum + (fly?.bakke?.omvei ?? 0) * R : null,
     hotellMangler: delHotell == null,
     // via Oslo er «ca.» til tidene er sjekket (Worker /viaoslo)
-    ca: !!fly && (fly.ca || laant || bo === "airbnb" || !!h?.ca || (!!fly.bakke && (fly.bakke.tider !== "ok" || !!fly.bakke.lenke.pris?.fra)) || (!!fly.via && !fly.fersk)),
+    ca: !!fly && (fly.ca || fly.veske != null || laant || bo === "airbnb" || !!h?.ca || (!!fly.bakke && (fly.bakke.tider !== "ok" || !!fly.bakke.lenke.pris?.fra)) || (!!fly.via && !fly.fersk)),
     sesong: Number(sted.season?.[String(delMnd(mnd).mnd)] ?? 1),
     klima: sted.climate?.[String(delMnd(mnd).mnd)] ?? null,
   };

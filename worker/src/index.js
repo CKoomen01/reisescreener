@@ -140,6 +140,9 @@ async function kiwiSok(args) {
   return sc.itineraries || [];
 }
 
+// Antall kabinkofferter i prisen: 1 som standard, 0 med veske=1 (bare liten veske)
+const kofferter = (p) => (p.get("veske") === "1" ? 0 : 1);
+
 async function fly(req, url, ctx, env) {
   const p = url.searchParams;
   const fra = (p.get("fra") || "").toUpperCase();
@@ -152,17 +155,18 @@ async function fly(req, url, ctx, env) {
   if (!/^[A-Z]{3}(,[A-Z]{3}){0,2}$/.test(til) || til.split(",").includes(fra))
     return json(req, { error: "til må være IATA-kode(r) (3 bokstaver, maks 3 kommaseparert)" }, 400);
   if (!/^[0-2]$/.test(maksStopp)) return json(req, { error: "maksStopp må være 0, 1 eller 2" }, 400);
+  if (!/^[01]$/.test(p.get("veske") ?? "0")) return json(req, { error: "veske må være 0 eller 1" }, 400);
   const dUt = gyldigDato(ut), dHjem = gyldigDato(hjem);
   if (!dUt || !dHjem) return json(req, { error: "ut og hjem må være datoer (ÅÅÅÅ-MM-DD)" }, 400);
   const iDag = new Date(new Date().toISOString().slice(0, 10) + "T00:00:00Z");
   const dag = 86_400_000;
   if (dUt < iDag || dUt - iDag > 366 * dag) return json(req, { error: "ut må være fra i dag og inntil ett år fram" }, 400);
   if (dHjem < dUt || dHjem - dUt > 30 * dag) return json(req, { error: "hjem må være 0–30 dager etter ut" }, 400);
-  const ukjente = [...p.keys()].filter((k) => !["fra", "til", "ut", "hjem", "maksStopp"].includes(k));
+  const ukjente = [...p.keys()].filter((k) => !["fra", "til", "ut", "hjem", "maksStopp", "veske"].includes(k));
   if (ukjente.length) return json(req, { error: `ukjent parameter: ${ukjente[0]}` }, 400);
 
   // Cache (Cache API + minne i instansen, fordi Cache API ikke virker på alle workers.dev-oppsett)
-  const nokkel = new Request(`https://cache.reisescreener/fly?fra=${fra}&til=${til}&ut=${ut}&hjem=${hjem}&s=${maksStopp}`);
+  const nokkel = new Request(`https://cache.reisescreener/fly?fra=${fra}&til=${til}&ut=${ut}&hjem=${hjem}&s=${maksStopp}&b=${kofferter(p)}`);
   const cache = caches.default;
   const lagret = minne.get(nokkel.url);
   if (lagret && Date.now() - lagret.t < CACHE_SEK * 1000) return json(req, lagret.data, lagret.status, { "X-Cache": "HIT" });
@@ -181,7 +185,7 @@ async function fly(req, url, ctx, env) {
       flyFrom: fra, flyTo: til,
       departureDate: kiwidato(ut), departureDateTo: kiwidato(ut),
       returnDate: kiwidato(hjem), returnDateTo: kiwidato(hjem),
-      currency: "NOK", locale: "en", adults: 1, adults_hand_bags: [1],
+      currency: "NOK", locale: "en", adults: 1, adults_hand_bags: [kofferter(p)],
       cabinClass: "M", allow_self_transfer: false, max_sector_stopovers: Number(maksStopp),
       stopover_to: 6, sort: "price",
     });
@@ -257,8 +261,9 @@ async function liste(req, id, env) {
 // --- felles for /kalender og /rundreise -------------------------------------------
 
 const DAG_MS = 86_400_000;
+// adults_hand_bags settes per søk med kofferter(p)
 const KIWI_GRUNN = {
-  currency: "NOK", locale: "en", adults: 1, adults_hand_bags: [1],
+  currency: "NOK", locale: "en", adults: 1,
   cabinClass: "M", allow_self_transfer: false, stopover_to: 6, sort: "price",
 };
 const IATA_LISTE = /^[A-Z]{3}(,[A-Z]{3}){0,2}$/;
@@ -352,12 +357,13 @@ async function kalender(req, url, ctx, env) {
     return json(req, { error: `lengde må være en av ${Object.keys(KAL_LENGDER).join(", ")}` }, 400);
   if (!/^\d{1,2}$/.test(uker) || +uker < 1 || +uker > 16) return json(req, { error: "uker må være 1–16" }, 400);
   if (!/^[0-2]$/.test(maksStopp)) return json(req, { error: "maksStopp må være 0, 1 eller 2" }, 400);
-  const ukjent = ukjentParameter(p, ["fra", "til", "lengde", "uker", "maksStopp"]);
+  if (!/^[01]$/.test(p.get("veske") ?? "0")) return json(req, { error: "veske må være 0 eller 1" }, 400);
+  const ukjent = ukjentParameter(p, ["fra", "til", "lengde", "uker", "maksStopp", "veske"]);
   if (ukjent) return json(req, { error: `ukjent parameter: ${ukjent}` }, 400);
 
   const L = KAL_LENGDER[lengde];
   const iDag = iDagUtc();
-  const nokkelUrl = `https://cache.reisescreener/kalender?v=2&d=${iso(iDag)}&fra=${fra}&til=${til}&l=${lengde}&u=${uker}&s=${maksStopp}`;
+  const nokkelUrl = `https://cache.reisescreener/kalender?v=2&d=${iso(iDag)}&fra=${fra}&til=${til}&l=${lengde}&u=${uker}&s=${maksStopp}&b=${kofferter(p)}`;
   const c = await fraCache(nokkelUrl);
   if (c) return json(req, c.data, c.status, { "X-Cache": "HIT" });
 
@@ -383,7 +389,7 @@ async function kalender(req, url, ctx, env) {
     const dTil = plussDager(tilUke.mandag, maxOff);
     kall++;
     const itins = await kiwiSok({
-      ...KIWI_GRUNN, flyFrom: fra, flyTo: til,
+      ...KIWI_GRUNN, adults_hand_bags: [kofferter(p)], flyFrom: fra, flyTo: til,
       departureDate: kiwidato(iso(dFra)), departureDateTo: kiwidato(iso(dTil)),
       returnDate: kiwidato(iso(plussDager(dFra, L.netter[0]))), returnDateTo: kiwidato(iso(plussDager(dTil, L.netter[1]))),
       nights_in_dst_from: L.netter[0], nights_in_dst_to: L.netter[1],
@@ -475,16 +481,17 @@ async function rundreise(req, url, ctx, env) {
   if (!IATA_LISTE.test(hjemFra) || hjemFra.split(",").includes(fra))
     return json(req, { error: "hjemFra må være IATA-kode(r) (3 bokstaver, maks 3 kommaseparert)" }, 400);
   if (!/^[0-2]$/.test(maksStopp)) return json(req, { error: "maksStopp må være 0, 1 eller 2" }, 400);
+  if (!/^[01]$/.test(p.get("veske") ?? "0")) return json(req, { error: "veske må være 0 eller 1" }, 400);
   if (!/^[0-3]$/.test(fleks)) return json(req, { error: "fleks må være 0–3 (dager ±)" }, 400);
   const dUt = gyldigDato(ut), dHjem = gyldigDato(hjem);
   if (!dUt || !dHjem) return json(req, { error: "ut og hjem må være datoer (ÅÅÅÅ-MM-DD)" }, 400);
   const iDag = iDagUtc();
   if (dUt < iDag || dUt - iDag > 366 * DAG_MS) return json(req, { error: "ut må være fra i dag og inntil ett år fram" }, 400);
   if (dHjem < dUt || dHjem - dUt > 30 * DAG_MS) return json(req, { error: "hjem må være 0–30 dager etter ut" }, 400);
-  const ukjent = ukjentParameter(p, ["fra", "til", "hjemFra", "ut", "hjem", "maksStopp", "fleks"]);
+  const ukjent = ukjentParameter(p, ["fra", "til", "hjemFra", "ut", "hjem", "maksStopp", "fleks", "veske"]);
   if (ukjent) return json(req, { error: `ukjent parameter: ${ukjent}` }, 400);
 
-  const nokkelUrl = `https://cache.reisescreener/rundreise?fra=${fra}&til=${til}&hf=${hjemFra}&ut=${ut}&hjem=${hjem}&s=${maksStopp}&f=${fleks}`;
+  const nokkelUrl = `https://cache.reisescreener/rundreise?fra=${fra}&til=${til}&hf=${hjemFra}&ut=${ut}&hjem=${hjem}&s=${maksStopp}&f=${fleks}&b=${kofferter(p)}`;
   const c = await fraCache(nokkelUrl);
   if (c) return json(req, c.data, c.status, { "X-Cache": "HIT" });
 
@@ -499,7 +506,7 @@ async function rundreise(req, url, ctx, env) {
   // Søk og kombiner for et gitt stopptak. Finnes ingenting, prøves ett stopp mer (maks 2).
   const sok = async (ms) => {
     const enVei = (a, b, d1, d2) => kiwiSok({
-      ...KIWI_GRUNN, flyFrom: a, flyTo: b,
+      ...KIWI_GRUNN, adults_hand_bags: [kofferter(p)], flyFrom: a, flyTo: b,
       departureDate: kiwidato(iso(d1)), departureDateTo: kiwidato(iso(d2)), max_sector_stopovers: ms,
     });
     const [utItins, hjItins] = await Promise.all([enVei(fra, til, utFra, utTil), enVei(hjemFra, fra, hjFra, hjTil)]);
@@ -607,15 +614,16 @@ async function viaoslo(req, url, ctx, env) {
   if (!IATA_LISTE.test(til) || til.split(",").some((x) => x === fra || x === "OSL"))
     return json(req, { error: "til må være IATA-kode(r) (3 bokstaver, maks 3 kommaseparert, ikke OSL)" }, 400);
   if (!/^[0-2]$/.test(maksStopp)) return json(req, { error: "maksStopp må være 0, 1 eller 2" }, 400);
+  if (!/^[01]$/.test(p.get("veske") ?? "0")) return json(req, { error: "veske må være 0 eller 1" }, 400);
   const dUt = gyldigDato(ut), dHjem = gyldigDato(hjem);
   if (!dUt || !dHjem) return json(req, { error: "ut og hjem må være datoer (ÅÅÅÅ-MM-DD)" }, 400);
   const iDag = iDagUtc();
   if (dUt < iDag || dUt - iDag > 366 * DAG_MS) return json(req, { error: "ut må være fra i dag og inntil ett år fram" }, 400);
   if (dHjem < dUt || dHjem - dUt > 30 * DAG_MS) return json(req, { error: "hjem må være 0–30 dager etter ut" }, 400);
-  const ukjent = ukjentParameter(p, ["fra", "til", "ut", "hjem", "maksStopp"]);
+  const ukjent = ukjentParameter(p, ["fra", "til", "ut", "hjem", "maksStopp", "veske"]);
   if (ukjent) return json(req, { error: `ukjent parameter: ${ukjent}` }, 400);
 
-  const nokkelUrl = `https://cache.reisescreener/viaoslo?fra=${fra}&til=${til}&ut=${ut}&hjem=${hjem}&s=${maksStopp}`;
+  const nokkelUrl = `https://cache.reisescreener/viaoslo?fra=${fra}&til=${til}&ut=${ut}&hjem=${hjem}&s=${maksStopp}&b=${kofferter(p)}`;
   const c = await fraCache(nokkelUrl);
   if (c) return json(req, c.data, c.status, { "X-Cache": "HIT" });
 
@@ -625,12 +633,12 @@ async function viaoslo(req, url, ctx, env) {
   const ms = Number(maksStopp);
   const tilListe = til.split(",");
   const utland = (ekstra = {}) => kiwiSok({
-    ...KIWI_GRUNN, flyFrom: "OSL", flyTo: til,
+    ...KIWI_GRUNN, adults_hand_bags: [kofferter(p)], flyFrom: "OSL", flyTo: til,
     departureDate: kiwidato(ut), departureDateTo: kiwidato(ut),
     returnDate: kiwidato(hjem), returnDateTo: kiwidato(hjem), max_sector_stopovers: ms, ...ekstra,
   });
   const enVei = (a, b, dato) => kiwiSok({
-    ...KIWI_GRUNN, flyFrom: a, flyTo: b,
+    ...KIWI_GRUNN, adults_hand_bags: [kofferter(p)], flyFrom: a, flyTo: b,
     departureDate: kiwidato(dato), departureDateTo: kiwidato(dato), max_sector_stopovers: 0,
   });
 
@@ -752,7 +760,7 @@ Regler:
 - Priser er i NOK slik de står i konteksten; ikke regn om eller anslå nye priser.
 - Skriv stedsnavn, aldri id-er, i selve svarteksten. Id-ene hører bare hjemme i json-blokken til slutt.
 - Svar kort og konkret på norsk bokmål (helst under 150 ord), gjerne med en kort punktliste.
-- Filtrene skal bruke nøklene og verdiene i KONTEKST.valg. lengde "helg" er korttur (2–4 netter); helg velger dagene ("hverdag" = søn–fre, "alle-helg" = billigste helg), ukedag velger avreisedag for uketurer. bo = hotell/airbnb/billigst (Airbnb-tall er prisnivå, ikke ledige boliger). buss (true/false) = ta med buss til en billigere flyplass; feltet buss på et treff betyr at reisen starter med buss, og prisen er med i totalen.
+- Filtrene skal bruke nøklene og verdiene i KONTEKST.valg. lengde "helg" er korttur (2–4 netter); helg velger dagene ("hverdag" = søn–fre, "alle-helg" = billigste helg), ukedag velger avreisedag for uketurer. bo = hotell/airbnb/billigst (Airbnb-tall er prisnivå, ikke ledige boliger). veske (true/false) = flypris med bare liten veske, uten kabinkoffert. buss (true/false) = ta med buss til en billigere flyplass; feltet buss på et treff betyr at reisen starter med buss, og prisen er med i totalen.
 - Avslutt ALLTID med en egen kodeblokk som starter med \`\`\`json og inneholder {"steder": [inntil 5 id-er fra konteksten, beste først], "filtre": {valgfritt, bare hvis et filter bør endres, ellers null}}.`;
 
 async function aiForMange(env, ip) {

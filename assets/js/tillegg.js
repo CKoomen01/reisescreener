@@ -97,7 +97,7 @@ export function prisutvikling(p, sted, data) {
   const hotell = hn ? h.hotels?.[`${sted.id}|${hotellMnd}|${hn}`] : null;
   const m = mndLang(delMnd(mnd).mnd);
   const deler = [
-    serie(fly, `Fly ${esc(fra)}–${esc(til)}, ${m}, ${LENGDENAVN[p.flyLengde] ?? ""}`, " per person", p.fly.ca ? null : p.fly.via ? p.fly.via.utland.pris : p.fly.pris),
+    serie(fly, `Fly ${esc(fra)}–${esc(til)}, ${m}, ${LENGDENAVN[p.flyLengde] ?? ""}${data.utenKoffert ? ", med kabinkoffert" : ""}`, " per person", p.fly.ca || data.utenKoffert ? null : p.fly.via ? p.fly.via.utland.pris : p.fly.pris),
     hotell?.length ? serie(hotell, `Hotell, typisk helgepris, ${esc((HOTELLNIVAA[hn]?.navn ?? "").toLowerCase())}, ${mndLang(delMnd(hotellMnd).mnd)}`, " per natt") : "",
   ].filter(Boolean);
   if (!deler.length) {

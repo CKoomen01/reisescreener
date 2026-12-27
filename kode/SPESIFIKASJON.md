@@ -206,6 +206,12 @@ Stikkprøve av Kiwi-prisen mot flyselskapets egen side samme dag. Vises ved flye
 - `ung`: `tekst` og eventuelt egen `lenke` som brukes når «Under 26 / student» er på (kan mangle).
 - `lenke`: mal til selskapets søk. Felt: `{FRA}`, `{TIL}`, `{fra}`, `{til}`, `{n}`, `{adt}` og `{yth}` (Widerøes «adt_adt» og «yth_yth» for to), `{ut}`, `{utMnd}`, `{utDag}`, `{utKompakt}` og tilsvarende for `hjem`.
 
+`avvikVeske` er det samme avviket når begge prisene er uten kabinkoffert.
+
+## data/litenveske.json  (skrives av kode/fly/hent_litenveske.py, kjøres for hånd)
+
+Hvor mange kroner billigere reisene er hos Kiwi uten kabinkoffert, per person tur–retur. Nøkkel `selskap|stopp` (0 = direkte, 1 = med stopp), `kr` = median, `lav`/`hoy` = kvartiler, `n` = antall reiser. `lav` brukes i lista når «Bare liten veske» er på. Worker-kallene `/fly`, `/kalender`, `/rundreise` og `/viaoslo` tar `veske=1` og gir da ekte pris uten kabinkoffert.
+
 ## data/bagasje.json  (skrives for hånd, kode/fly/)
 
 Pris for **én innsjekket koffert (20–23 kg) per person per vei, NOK**, fra flyselskapenes egne sider.
