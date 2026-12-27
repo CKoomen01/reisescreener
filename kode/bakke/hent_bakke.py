@@ -103,10 +103,11 @@ LENKER = [
     _lenke("BGO", "SVG", "kystbussen", "buss", "Kystbussen", KYSTBUSSEN, "https://www.nor-way.no/ruter/kystbussen/"),
     _lenke("BGO", "SVG", "flixbus", "buss", "FlixBus", FLIX, "https://www.flixbus.no/bussruter/bergen-stavanger"),
     _lenke("BGO", "SVG", "vybuss", "buss", "Vy express", VY190, "https://www.vy.no/en/bus/stavanger-bergen"),
-    # Haugesund bare som bosted: flybussen til Haugesund lufthavn ble nedlagt i 2024. Kystbussen går også,
-    # men er utelatt til vi har en bekreftet pris.
+    # Haugesund bare som bosted: flybussen til Haugesund lufthavn ble nedlagt i 2024.
+    _lenke("HAU", "BGO", "kystbussen", "buss", "Kystbussen", KYSTBUSSEN, "https://www.nor-way.no/ruter/kystbussen/"),
     _lenke("HAU", "BGO", "flixbus", "buss", "FlixBus", FLIX, "https://www.flixbus.no/bussruter/haugesund-bergen"),
     _lenke("HAU", "BGO", "vybuss", "buss", "Vy express", VY190, VY_SOK),
+    _lenke("HAU", "SVG", "kystbussen", "buss", "Kystbussen", KYSTBUSSEN, "https://www.nor-way.no/ruter/kystbussen/"),
     _lenke("HAU", "SVG", "flixbus", "buss", "FlixBus", FLIX, "https://www.flixbus.no/bussruter/haugesund-stavanger"),
     _lenke("HAU", "SVG", "vybuss", "buss", "Vy express", VY190, VY_SOK),
     _lenke("SVG", "OSL", "tog", "tog", "Sørlandsbanen", SORLANDSBANEN, "https://go-aheadnordic.no/"),
