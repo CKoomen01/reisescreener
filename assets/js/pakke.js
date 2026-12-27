@@ -6,6 +6,7 @@
 // Nattprisen for hotellet blander helge- og hverdagspris etter hvilke netter turen har.
 
 import { mndNokkel, delMnd, dagerMellom, leggTilDager, isoDato, datoFra } from "./format.js";
+import { finnBakke } from "./bakke.js";
 
 export const AARSTIDER = {
   vinter: { navn: "Vinter", mnd: [12, 1, 2] },
@@ -15,18 +16,27 @@ export const AARSTIDER = {
 };
 
 export const LENGDER = {
-  helg: { navn: "Helgetur", kort: "Helg", netter: 2, fly: "helg" },
+  helg: { navn: "Korttur", kort: "Kort", netter: 2, fly: "helg" },
   uke: { navn: "Ukesferie", kort: "Uke", netter: 7, fly: "uke" },
   touker: { navn: "To uker", kort: "To uker", netter: 14, fly: "uke" },
 };
 
-// Helgevarianter. «billigst» velger den varianten som gir lavest totalpris per sted.
+// Varianter av korttur. «billigst» og «alle-helg» velger den varianten som gir lavest totalpris per sted.
 export const HELG = {
-  billigst: { navn: "Billigste helg" },
+  billigst: { navn: "Billigste dager", prov: ["fre-son", "tor-son", "fre-man", "hverdag"] },
+  "alle-helg": { navn: "Billigste helg", prov: ["fre-son", "tor-son", "fre-man"] },
   "fre-son": { navn: "Fre–søn", fly: "helg", netter: 2 },
   "tor-son": { navn: "Tor–søn", fly: "helg-tor", netter: 3 },
   "fre-man": { navn: "Fre–man", fly: "helg-man", netter: 3 },
+  hverdag: { navn: "Hverdager", fly: "hverdag", netter: 3 },
 };
+
+// Avreisedager for uketurer: lør/søn, hverdager eller den billigste av dem.
+export const UKEDAG_VALG = { alle: ["uke", "uke-hverdag"], helg: ["uke"], hverdag: ["uke-hverdag"] };
+const medUkefly = (sok, flyLengde) => (flyLengde?.startsWith("uke") ? { ...sok, ukefly: flyLengde } : sok);
+
+// Overnatting: hotell, Airbnb (typisk pris i byen) eller det billigste av dem.
+export const BOTYPER = { hotell: "Hotell", airbnb: "Airbnb", billigst: "Billigste" };
 
 export const FLYPLASSER = {
   OSL: "Oslo", TRF: "Torp", BGO: "Bergen", SVG: "Stavanger", TRD: "Trondheim", TOS: "Tromsø",
@@ -113,6 +123,7 @@ function flyTilbudTil(fly, fra, til, mnd, flyLengde, bareDirekte, tillat2) {
     stopp: t.stops ?? (rute.direct ? 0 : null),
     selskap: t.airline ?? "",
     minutter: t.durationMin ?? null,
+    dep: t.dep ?? null, arr: t.arr ?? null, arrDay: t.arrDay ?? 0,
     sjekket: t.checked ?? null,
     mndBrukt: funn.key,
     ca: !funn.eksakt,
@@ -219,6 +230,7 @@ export function nattVekt(ut, netter, helg, lengde) {
     }
     return { helg: h, hverdag: netter - h };
   }
+  if (helg === "hverdag") return { helg: 0, hverdag: netter || 3 };
   if (helg === "fre-son") return { helg: 2, hverdag: 0 };
   if (helg) return { helg: 2, hverdag: 1 };
   return lengde === "touker" ? { helg: 4, hverdag: 10 } : { helg: 2, hverdag: 5 };
@@ -275,6 +287,17 @@ export function hotellPris(hotell, sted, mnd, nivaa, vekt = null) {
   return null;
 }
 
+// ---------- Airbnb (data/airbnb.json) ----------
+// Typisk nattpris for en hel bolig som rommer alle, fra Inside Airbnb. Nivåene er kvartiler i byen.
+export function airbnbPris(airbnb, sted, R, nivaa) {
+  const a = airbnb?.places?.[sted.id];
+  const g = R <= 3 ? "2" : R <= 5 ? "4" : "6";
+  const k = { budsjett: "lav", middels: "middels", hoy: "hoy" }[nivaa] ?? "middels";
+  const t = a?.hele?.[g];
+  if (!(Number(t?.[k]) > 0)) return null;
+  return { pris: Number(t[k]), lav: t.lav, hoy: t.hoy, middels: t.middels, n: t.n, gjester: g, nivaa, dato: a.snapshot ?? null, rom: R <= 2 ? a.rom?.["2"] ?? null : null };
+}
+
 // ---------- Innsjekket bagasje (data/bagasje.json) ----------
 // Pris per person per vei. Kombinerte selskaper («SAS + TAP»): høyeste kjente pris av selskapene.
 export function bagasjePris(fly, R, bagasje) {
@@ -321,16 +344,22 @@ export function bagasjePris(fly, R, bagasje) {
   };
 }
 
-// Hele pakken for ett sted i én måned. Helgetur prøver de valgte helgevariantene
-// og beholder den som gir lavest totalpris.
+// Hele pakken for ett sted i én måned. Prøver de valgte dagene (korttur og uketur)
+// og beholder den varianten som gir lavest totalpris.
 export function regnPakke(sted, mnd, sok, data) {
-  if (sok.lengde !== "helg" || egneDatoer(sok)) return regnEn(sted, mnd, sok, data, null);
-  const valgt = HELG[sok.helg] ? sok.helg : "billigst";
-  if (valgt !== "billigst") return regnEn(sted, mnd, sok, data, valgt, true);
-  const forslag = ["fre-son", "tor-son", "fre-man"].map((v) => regnEn(sted, mnd, sok, data, v, false));
+  if (egneDatoer(sok)) return regnEn(sted, mnd, sok, data, null);
+  let forslag;
+  if (sok.lengde === "helg") {
+    const valgt = HELG[sok.helg] ? sok.helg : "billigst";
+    if (!HELG[valgt].prov) return regnEn(sted, mnd, sok, data, valgt, true);
+    forslag = HELG[valgt].prov.map((v) => regnEn(sted, mnd, sok, data, v, false));
+  } else {
+    forslag = (UKEDAG_VALG[sok.ukedag] ?? UKEDAG_VALG.alle).map((f) => regnEn(sted, mnd, medUkefly(sok, f), data, null));
+  }
   const inf = (x) => (x == null ? Infinity : x);
   const statuser = forslag.map((f) => f.flyStatus);
-  forslag.sort((a, b) => !!b.fly - !!a.fly || inf(a.total) - inf(b.total));
+  // Ekte priser for måneden går foran priser lånt fra en annen måned
+  forslag.sort((a, b) => !!b.fly - !!a.fly || !!a.fly?.ca - !!b.fly?.ca || inf(a.valgSum) - inf(b.valgSum));
   if (!forslag[0].fly) {
     forslag[0].flyStatus = ["ikke-direkte", "bare-2-stopp", "ingen-rute"].find((s) => statuser.includes(s)) ?? "hentes";
   }
@@ -350,6 +379,7 @@ export function medFerskFly(sted, pakke, sok, data, fersk) {
     stopp: fersk.stops ?? pakke.fly.stopp,
     selskap: fersk.airline || pakke.fly.selskap,
     minutter: fersk.durationMin ?? pakke.fly.minutter,
+    dep: fersk.dep ?? null, arr: fersk.arr ?? null, arrDay: fersk.arrDay ?? 0,
     sjekket: isoDato(new Date()),
     ca: false,
     fersk: true,
@@ -357,7 +387,7 @@ export function medFerskFly(sted, pakke, sok, data, fersk) {
     ferskUrl: /^https:\/\//.test(fersk.url ?? "") ? fersk.url : null,
     ferskKilde: fersk.source ?? null,
   };
-  return regnEn(sted, pakke.mnd, sok, data, pakke.helg, true, f);
+  return regnEn(sted, pakke.mnd, medUkefly(sok, pakke.flyLengde), data, pakke.helg, true, f);
 }
 
 // Samme pakke med sjekkede tider via Oslo (Worker /viaoslo). svar: {price, legs[4], tickets[3],
@@ -390,19 +420,19 @@ export function medViaFersk(sted, pakke, sok, data, svar) {
       sjekket: true,
     },
   };
-  return regnEn(sted, pakke.mnd, sok, data, pakke.helg, true, f);
+  return regnEn(sted, pakke.mnd, medUkefly(sok, pakke.flyLengde), data, pakke.helg, true, f);
 }
 
 // Pakke for bestemte datoer fra priskalenderen (Worker /kalender). uke: {fra, price, out, back,
 // stops, airline, durationMin, url, source, checked}. Hotellet regnes for måneden turen starter i.
-// flyLengde: helg | helg-tor | helg-man | uke.
-export const KALENDER_HELG = { helg: "fre-son", "helg-tor": "tor-son", "helg-man": "fre-man" };
+// flyLengde: helg | helg-tor | helg-man | hverdag | uke | uke-hverdag.
+export const KALENDER_HELG = { helg: "fre-son", "helg-tor": "tor-son", "helg-man": "fre-man", hverdag: "hverdag" };
 
 export function medKalenderFly(sted, sok, data, flyLengde, uke) {
   if (!uke?.out || !uke?.back || !(Number(uke.price) > 0)) return null;
   const mnd = uke.out.slice(0, 7);
   const helg = KALENDER_HELG[flyLengde] ?? null;
-  const s = { ...sok, naar: `mnd:${mnd}`, lengde: helg ? "helg" : sok.lengde === "touker" ? "touker" : "uke" };
+  const s = medUkefly({ ...sok, naar: `mnd:${mnd}`, lengde: helg ? "helg" : sok.lengde === "touker" ? "touker" : "uke" }, flyLengde);
   const base = regnEn(sted, mnd, s, data, helg, true);
   const f = {
     fra: uke.fra,
@@ -413,6 +443,7 @@ export function medKalenderFly(sted, sok, data, flyLengde, uke) {
     stopp: uke.stops ?? null,
     selskap: uke.airline ?? "",
     minutter: uke.durationMin ?? null,
+    dep: uke.dep ?? null, arr: uke.arr ?? null, arrDay: uke.arrDay ?? 0,
     sjekket: uke.checked ?? isoDato(new Date()),
     mndBrukt: mnd,
     ca: false,
@@ -473,11 +504,13 @@ export function rundreiseAnslag(r, data, sok, ut) {
   };
 }
 
+const flyOgBuss = (t) => t.pris + (t.bakke?.pris ?? 0);
+
 function regnEn(sted, mnd, sok, data, helg, laan, ferskFly = null) {
   const egne = egneDatoer(sok);
   const L = LENGDER[sok.lengde] ?? LENGDER.helg;
   const H = helg ? HELG[helg] : null;
-  let flyLengde = egne ? (egne.netter <= 4 ? "helg" : "uke") : H ? H.fly : L.fly;
+  let flyLengde = egne ? (egne.netter <= 4 ? "helg" : "uke") : H ? H.fly : sok.ukefly ?? L.fly;
   const R = sok.reisende, K = sok.rom;
 
   const fraListe = sok.fra.length ? sok.fra : Object.keys(FLYPLASSER);
@@ -488,20 +521,39 @@ function regnEn(sted, mnd, sok, data, helg, laan, ferskFly = null) {
     .map((f) => {
       const vanlig = flyTilbud(data.fly, f, sted, mnd, lengde, sok.direkte, !!sok.stopp2);
       const v = via ? viaTilbud(data.fly, f, sted, mnd, lengde, !!sok.stopp2) : null;
-      return v && (!vanlig || v.pris < vanlig.pris) ? { ...v, vanligPris: vanlig?.pris ?? null } : vanlig;
+      const beste = v && (!vanlig || v.pris < vanlig.pris) ? { ...v, vanligPris: vanlig?.pris ?? null } : vanlig;
+      return [beste, bussTilbud(f, beste, lengde)];
     })
+    .flat()
     .filter(Boolean)
-    .sort((a, b) => a.pris - b.pris);
+    .sort((a, b) => !!a.ca - !!b.ca || flyOgBuss(a) - flyOgBuss(b));
+  // Buss eller tog til en annen flyplass, når flyet derfra er så mye billigere at det lønner seg
+  const bussTilbud = (bosted, hjemmefra, lengde) => {
+    // Med egne datoer er ikke flytidene kjent, så bussen kan ikke sjekkes
+    if (sok.buss === false || egne) return null;
+    // Uten sjekket pris hjemmefra er det ingenting å sammenligne med ennå
+    if ((!hjemmefra || hjemmefra.ca) && !data.fly?.lastChecked?.[`${bosted}|${mnd}|${lengde}`]) return null;
+    const andre = [...new Set((data.bakke?.links ?? []).filter((l) => l.fra === bosted && !fraListe.includes(l.til)).map((l) => l.til))];
+    return andre.map((x) => {
+      const t = flyTilbud(data.fly, x, sted, mnd, lengde, sok.direkte, !!sok.stopp2);
+      if (!t || t.ca) return null;
+      const b = finnBakke(data.bakke, [bosted], t, !!sok.ung, !lengde.startsWith("uke"));
+      if (!b) return null;
+      if (hjemmefra && !hjemmefra.ca && t.pris + b.pris + b.omvei >= hjemmefra.pris) return null;
+      return { ...t, bakke: b, hjemmefra: hjemmefra && !hjemmefra.ca ? { pris: hjemmefra.pris, via: !!hjemmefra.via } : null };
+    }).filter(Boolean).sort((a, b) => (flyOgBuss(a) + a.bakke.omvei) - (flyOgBuss(b) + b.bakke.omvei))[0] ?? null;
+  };
   let tilbud = finn(flyLengde);
   let laant = false;
   // Tor–søn / fre–man er ikke hentet ennå for alle ruter: lån fre–søn-prisen, merket «ca.»
   if (!tilbud.length && laan && flyLengde !== "helg" && flyLengde.startsWith("helg")) {
-    tilbud = finn("helg", false);
+    tilbud = finn("helg", false).filter((t) => !t.bakke); // lånte datoer flyttes, så busstidene gjelder ikke
     laant = tilbud.length > 0;
   }
   if (ferskFly) {
     // Fersk pris gjelder akkurat disse datoene: ingen lån, ingen «ca.»
-    tilbud = [ferskFly, ...tilbud.filter((t) => t.fra !== ferskFly.fra)];
+    const b = finnBakke(data.bakke, fraListe, ferskFly, !!sok.ung, false, true);
+    tilbud = [{ ...ferskFly, bakke: b }, ...tilbud.filter((t) => t.fra !== ferskFly.fra)];
     laant = false;
   }
   const fly = tilbud[0] ?? null;
@@ -521,7 +573,7 @@ function regnEn(sted, mnd, sok, data, helg, laan, ferskFly = null) {
       hjem = leggTilDager(ut, netter);
       datoCa = true;
     } else if (sok.lengde === "helg" && fly.hjem) {
-      netter = Math.min(3, Math.max(2, dagerMellom(fly.ut, fly.hjem)));
+      netter = Math.min(4, Math.max(2, dagerMellom(fly.ut, fly.hjem)));
       hjem = fly.hjem;
     } else if (sok.lengde === "uke" && fly.hjem) {
       hjem = fly.hjem;
@@ -538,7 +590,13 @@ function regnEn(sted, mnd, sok, data, helg, laan, ferskFly = null) {
   const dag = sted.dailySpend?.[nivaa] ?? null;
 
   const delFly = fly ? fly.pris * R : null;
-  const delHotell = h ? h.pris * netter * K : null;
+  const delBakke = fly?.bakke ? fly.bakke.pris * R : null;
+  // Overnatting: Airbnb er én bolig for alle. Mangler byen Airbnb-tall, brukes hotellet.
+  const hotellSum = h ? h.pris * netter * K : null;
+  const ab = sok.bo === "airbnb" || sok.bo === "billigst" ? airbnbPris(data.airbnb, sted, R, sok.hotell) : null;
+  const abSum = ab ? Math.round(ab.pris * netter) : null;
+  const bo = ab && (sok.bo === "airbnb" || hotellSum == null || abSum < hotellSum) ? "airbnb" : "hotell";
+  const delHotell = bo === "airbnb" ? abSum : hotellSum;
   const delOpphold = dag != null ? dag * R * (netter + 1) : null;
   const medOpphold = !!sok.opphold;
   // Innsjekket bagasje: ukjent pris legges ikke til som 0, men merkes.
@@ -552,11 +610,11 @@ function regnEn(sted, mnd, sok, data, helg, laan, ferskFly = null) {
   if (sok.ung) {
     const idag = isoDato(new Date());
     const f = fly ? flyRabatter(fly, R, netter, data.rabatter, idag) : { trukket: [], info: [] };
-    const o = hotellRabatter(sted, delHotell, data.rabatter, idag);
+    const o = hotellRabatter(sted, bo === "hotell" ? delHotell : null, data.rabatter, idag);
     const trukket = [...f.trukket, ...o.trukket];
     rabatt = { fly: f.trukket, flyInfo: f.info, hotell: o.trukket, hotellInfo: o.info, sum: trukket.reduce((s, r) => s + r.belop, 0) };
   }
-  const sum = komplett ? delFly + (delBagasje ?? 0) + (delHotell ?? 0) + (medOpphold ? delOpphold : 0) - (rabatt?.sum ?? 0) : null;
+  const sum = komplett ? delFly + (delBakke ?? 0) + (delBagasje ?? 0) + (delHotell ?? 0) + (medOpphold ? delOpphold : 0) - (rabatt?.sum ?? 0) : null;
 
   let status = null;
   if (!fly) {
@@ -578,13 +636,17 @@ function regnEn(sted, mnd, sok, data, helg, laan, ferskFly = null) {
     flyCa: !!fly && !fly.fersk && (fly.ca || laant || datoCa || !!fly.via || (!H && L.fly !== sok.lengde)),
     bagasje,
     hotell: h,
+    bo, airbnb: ab, boSum: { hotell: hotellSum, airbnb: abSum },
+    airbnbMangler: sok.bo === "airbnb" && !ab,
     opphold: { perDag: dag, nivaa, lav: sted.dailySpend?.low ?? null, vanlig: sted.dailySpend?.mid ?? null },
-    deler: { fly: delFly, bagasje: delBagasje, hotell: delHotell, opphold: delOpphold, rabatt: rabatt?.sum ?? 0 },
+    deler: { fly: delFly, bakke: delBakke, bagasje: delBagasje, hotell: delHotell, opphold: delOpphold, rabatt: rabatt?.sum ?? 0 },
     total: sum,
     perPerson: sum != null ? sum / R : null,
+    // Bare til å velge mellom dager og måneder: lang reisevei til en annen flyplass teller som en kostnad
+    valgSum: sum != null ? sum + (fly?.bakke?.omvei ?? 0) * R : null,
     hotellMangler: delHotell == null,
     // via Oslo er «ca.» til tidene er sjekket (Worker /viaoslo)
-    ca: !!fly && (fly.ca || laant || !!h?.ca || (!!fly.via && !fly.fersk)),
+    ca: !!fly && (fly.ca || laant || bo === "airbnb" || !!h?.ca || (!!fly.bakke && (fly.bakke.tider !== "ok" || !!fly.bakke.lenke.pris?.fra)) || (!!fly.via && !fly.fersk)),
     sesong: Number(sted.season?.[String(delMnd(mnd).mnd)] ?? 1),
     klima: sted.climate?.[String(delMnd(mnd).mnd)] ?? null,
   };
@@ -606,7 +668,7 @@ export function vurderSted(sted, sok, data, idag = new Date()) {
   // «Bare direkte»: skjul steder som bevisst mangler direktefly, men ikke de som ikke er sjekket ennå.
   if (data.fly && sok.direkte && !pakker.some((p) => p.fly || p.flyStatus === "hentes")) return null;
 
-  pakker.sort((a, b) => (a.total ?? Infinity) - (b.total ?? Infinity) || b.sesong - a.sesong);
+  pakker.sort((a, b) => (a.valgSum ?? Infinity) - (b.valgSum ?? Infinity) || b.sesong - a.sesong);
   const beste = pakker[0];
   if (sok.budsjett && beste.total != null && beste.total > sok.budsjett) return null;
   return { sted, pakke: beste, verdi: beste.total != null ? beste.total / SESONGVEKT[beste.sesong] : null };

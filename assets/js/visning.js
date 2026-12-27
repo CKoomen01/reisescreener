@@ -53,7 +53,9 @@ const sumBelop = (liste) => (liste ?? []).reduce((s, r) => s + r.belop, 0);
 
 function naarTekst(p, sok) {
   const deler = [];
-  if (p.fly) deler.push(`Fra ${FLYPLASSER[p.fly.fra] ?? p.fly.fra}${p.fly.via ? " via Oslo" : ""}`);
+  const b = p.fly?.bakke;
+  if (b) deler.push(`${b.lenke.type === "tog" ? "Tog" : "Buss"} fra ${FLYPLASSER[b.bosted] ?? b.bosted}, fly fra ${FLYPLASSER[p.fly.fra] ?? p.fly.fra}`);
+  else if (p.fly) deler.push(`Fra ${FLYPLASSER[p.fly.fra] ?? p.fly.fra}${p.fly.via ? " via Oslo" : ""}`);
   if (p.ut) deler.push(`${ukedag(p.ut)} ${periode(p.ut, p.hjem)}`);
   else deler.push(mndLang(delMnd(p.mnd).mnd));
   deler.push(`${p.netter} netter`);
@@ -62,8 +64,9 @@ function naarTekst(p, sok) {
 
 function fordeling(p) {
   // Med ungdomsrabatt vises fly og hotell etter rabatt, så delene summerer til totalen.
-  // Innsjekket bagasje regnes inn i fly-delen.
-  const fly = p.deler.fly + (p.deler.bagasje ?? 0) - sumBelop(p.rabatt?.fly);
+  // Innsjekket bagasje og buss til flyplassen regnes inn i fly-delen.
+  const fly = p.deler.fly + (p.deler.bakke ?? 0) + (p.deler.bagasje ?? 0) - sumBelop(p.rabatt?.fly);
+  const flyNavn = ["Fly", p.deler.bakke ? (p.fly.bakke.lenke.type === "tog" ? "tog" : "buss") : "", p.deler.bagasje ? "bag." : ""].filter(Boolean).join(" + ");
   const hotell = p.deler.hotell == null ? null : p.deler.hotell - sumBelop(p.rabatt?.hotell);
   const opphold = p.deler.opphold;
   if (p.total == null) return "";
@@ -71,7 +74,7 @@ function fordeling(p) {
   const med = p.medOpphold;
   return `<div class="fordeling">
     <div class="fordeling-strek" aria-hidden="true"><i class="d-fly" style="width:${pst(fly)}%"></i><i class="d-hotell" style="width:${pst(hotell)}%"></i>${med ? `<i class="d-opphold" style="width:${pst(opphold)}%"></i>` : ""}</div>
-    <dl><div><dt>${p.deler.bagasje ? "Fly + bag." : "Fly"}</dt><dd>${tall(fly)}</dd></div><div><dt>Hotell</dt><dd>${hotell == null ? "mangler pris" : tall(hotell)}</dd></div>${med ? `<div><dt>Opphold</dt><dd>${tall(opphold)}</dd></div>` : ""}</dl>
+    <dl><div><dt>${flyNavn}</dt><dd>${tall(fly)}</dd></div><div><dt>${p.bo === "airbnb" ? "Airbnb" : "Hotell"}</dt><dd>${hotell == null ? "mangler pris" : tall(hotell)}</dd></div>${med ? `<div><dt>Opphold</dt><dd>${tall(opphold)}</dd></div>` : ""}</dl>
   </div>`;
 }
 
@@ -115,7 +118,7 @@ export function kort(t, nr, lagret) {
         <p class="kort-linje">${esc(s.tagline ?? "")}</p>
         <p class="kort-pris">${belop(p)}</p>
         ${fordeling(p)}
-        <p class="kort-naar">${esc(naarTekst(p))}${p.fly?.via ? ` <span class="merke merke-via">egne billetter</span>` : ""}${p.fly?.stopp >= 2 && !p.fly?.via ? ` <span class="merke merke-stopp">2 stopp</span>` : ""}${p.sesong === 3 ? ` <span class="merke">Beste sesong</span>` : ""}</p>
+        <p class="kort-naar">${esc(naarTekst(p))}${p.fly?.via ? ` <span class="merke merke-via">egne billetter</span>` : ""}${p.airbnbMangler ? ` <span class="merke merke-stopp">hotell, uten Airbnb-tall</span>` : ""}${p.fly?.stopp >= 2 && !p.fly?.via ? ` <span class="merke merke-stopp">2 stopp</span>` : ""}${p.sesong === 3 ? ` <span class="merke">Beste sesong</span>` : ""}</p>
       </div>
     </a>
     <button type="button" class="hjerte${paa ? " paa" : ""}" data-lagre="${esc(s.id)}" aria-pressed="${paa}">${hjerte(paa)}</button>
@@ -188,9 +191,7 @@ function viaLinje(p, sted, sok, via) {
     sjekk = `<p class="fersk">Prisen er et anslag til tidene er sjekket.</p>`;
   }
   const vanlig = f.vanligPris != null ? ` · vanlig billett fra ${esc(FLYPLASSER[f.fra] ?? f.fra)}: ${kr(f.vanligPris)} per person` : ` · ingen vanlig billett funnet fra ${esc(FLYPLASSER[f.fra] ?? f.fra)}`;
-  const alt = p.flyAlternativer.length
-    ? `<p class="post-alt">Andre: ${p.flyAlternativer.map((x) => `${FLYPLASSER[x.fra] ?? x.fra}${x.via ? " via Oslo" : ""} ${tall(x.pris * R)}`).join(" · ")}</p>`
-    : "";
+  const alt = andreAvreiser(p, R);
   return `<div class="post post-via">
     <div class="post-hode"><h4>Fly <span>${esc(f.fra)} – OSL – ${esc(til)}</span> <span class="merke merke-via">egne billetter</span></h4><span class="post-sum">${p.flyCa ? "ca. " : ""}${tall(p.deler.fly)}</span></div>
     <p class="post-info">${p.ut ? `${ukedag(p.ut)} ${periode(p.ut, p.hjem)} · ` : ""}${overskrift}</p>
@@ -216,6 +217,51 @@ function viaIngen(via, sok) {
   return `<p class="via-ingen">Via Oslo (ca. ${kr(via.viaPris)} per person) gikk ikke: ${grunn}. Viser vanlig billett i stedet.</p>`;
 }
 
+// ---------- Buss eller tog til en annen flyplass ----------
+
+const klokkeslett = (t) => t.replace(":", ".");
+const alternativNavn = (a) => `${FLYPLASSER[a.fra] ?? a.fra}${a.via ? " via Oslo" : ""}${a.bakke ? ` med ${a.bakke.lenke.type === "tog" ? "tog" : "buss"}` : ""}`;
+const andreAvreiser = (p, R) => p.flyAlternativer.length
+  ? `<p class="post-alt">Andre: ${p.flyAlternativer.map((a) => `${esc(alternativNavn(a))} ${tall((a.pris + (a.bakke?.pris ?? 0)) * R)}`).join(" · ")}</p>`
+  : "";
+
+function bakkeLinje(p, sok) {
+  const f = p.fly, b = f?.bakke;
+  if (!b) return "";
+  const l = b.lenke, R = sok.reisende;
+  const type = l.type === "tog" ? "Tog" : l.type === "blandet" ? "Buss og tog" : "Buss";
+  const hjemme = FLYPLASSER[b.bosted] ?? b.bosted;
+  const ben = (a, fra, til) => `<li><span class="via-rute">${a === b.utreise ? "Ut" : "Hjem"}</span><span class="via-tid">${ukedag(a.dato)} ${periode(a.dato)} kl. ${klokkeslett(a.ga)}–${klokkeslett(a.an)}${a.neste ? " (+1)" : ""}</span><span class="via-info">${esc(fra)} – ${esc(til)}${a.selskap ? `, ${esc(a.selskap)}` : ""}</span></li>`;
+  let tider;
+  if (b.tider === "ok") {
+    tider = `<ol class="via-ben">${ben(b.utreise, l.fraSted, l.tilSted)}<li class="via-bytte">flyet går kl. ${klokkeslett(f.dep)}</li><li class="via-bytte">flyet hjem lander kl. ${klokkeslett(f.arr)}${f.arrDay ? " dagen etter" : ""}</li>${ben(b.hjemreise, l.tilSted, l.fraSted)}</ol>
+    <p class="post-regn">Minst 2 timer på flyplassen før avgang og 45 min etter landing. Rutetidene er fra en vanlig uke, og på helligdager går det færre avganger, så sjekk dem for datoen deres.</p>`;
+  } else if (b.tider === "nei") {
+    tider = `<p class="via-advarsel"><strong>Tidene går ikke opp ${b.mangler === "ut" ? "på utreisen" : "på hjemreisen"}.</strong> Flyet går kl. ${klokkeslett(f.dep)} og lander hjemme kl. ${klokkeslett(f.arr)}. Dere må trolig overnatte ved flyplassen, og det er ikke med i prisen.</p>`;
+  } else {
+    tider = `<p class="post-regn">Rundt ${varighet(l.min)} hver vei. Flytidene er ikke sjekket mot rutetidene ennå.</p>`;
+  }
+  const spart = f.hjemmefra ? (f.hjemmefra.pris - f.pris - b.pris) * R : null;
+  const sammenlign = f.hjemmefra
+    ? `<p class="post-regn"><strong>${spart > 0 ? `Sparer ${l.pris.fra ? "rundt " : ""}${kr(spart)}` : `Koster ${kr(-spart)} mer`}</strong> mot fly fra ${esc(hjemme)}${f.hjemmefra.via ? " via Oslo" : ""} (${kr(f.hjemmefra.pris)} per person)${b.minutter ? `, for ${varighet(Math.round(b.minutter / 30) * 30)} reisevei til sammen` : ""}.</p>`
+    : `<p class="post-regn">Fant ingen vanlig billett fra ${esc(hjemme)} for denne måneden og turlengden.</p>`;
+  const lenke = /^https:\/\//.test(l.url ?? "") ? ` · <a href="${esc(l.url)}" target="_blank" rel="noopener">rutetider og billetter</a>` : "";
+  const kilde = /^https:\/\//.test(l.pris?.kilde ?? "") ? ` · <a href="${esc(l.pris.kilde)}" target="_blank" rel="noopener">priskilde</a>` : "";
+  return `<div class="post post-bakke">
+    <div class="post-hode"><h4>${type} <span>${esc(hjemme)} – ${esc(l.tilSted)}</span></h4><span class="post-sum">${l.pris.fra ? "fra " : ""}${tall(p.deler.bakke)}</span></div>
+    <p class="post-info">${esc(l.navn)}${l.bytter ? ` · ${l.bytter} ${l.bytter === 1 ? "bytte" : "bytter"}` : ""}</p>
+    <p class="post-regn">${R} × 2 × ${l.pris.fra ? "fra " : ""}${kr(b.enVei)}${b.student ? " (student/ungdom)" : ""}${lenke}${kilde}</p>
+    ${l.pris.notat ? `<p class="post-regn">${esc(l.pris.notat)}</p>` : ""}
+    ${sammenlign}
+    ${tider}
+  </div>`;
+}
+
+function bussIngen(b, sok) {
+  if (!b) return "";
+  return `<p class="via-ingen">Buss til ${esc(FLYPLASSER[b.fra] ?? b.fra)} ville gitt ${kr(b.pris * sok.reisende)} for flyet og bussen, men de ferske flytidene passer ikke med bussen. Viser det nest beste i stedet.</p>`;
+}
+
 // Hvilken flyplass prisen gjelder når stedet har flere, og reisevei til Torp
 function flyplassLinje(f, sted) {
   const i = flyplassInfo(sted, f.til);
@@ -232,9 +278,7 @@ function flyLinje(p, sted, sok, fersk, via = null) {
   if (!f) return `<div class="post"><div class="post-hode"><h4>Fly</h4><span class="post-sum">–</span></div><p class="post-info">${flyStatusTekst(p)}.</p><p class="post-regn">${flyStatusForklaring(p)}</p></div>`;
   const stopp = f.stopp === 0 ? "direkte" : f.stopp == null ? "" : `${f.stopp} stopp`;
   const info = [f.selskap, stopp, varighet(f.minutter)].filter(Boolean).join(" · ");
-  const alt = p.flyAlternativer.length
-    ? `<p class="post-alt">Andre: ${p.flyAlternativer.map((a) => `${FLYPLASSER[a.fra] ?? a.fra} ${tall(a.pris * sok.reisende)}`).join(" · ")}</p>`
-    : "";
+  const alt = andreAvreiser(p, sok.reisende);
   return `<div class="post">
     <div class="post-hode"><h4>Fly <span>${esc(f.fra)} – ${esc(f.til ?? sted.airports?.[0] ?? "")}</span></h4><span class="post-sum">${p.flyCa ? "ca. " : ""}${tall(p.deler.fly)}</span></div>
     <p class="post-info">${p.ut ? `${ukedag(p.ut)} ${periode(p.ut, p.hjem)}` : ""}${info ? ` · ${esc(info)}` : ""}</p>
@@ -270,7 +314,32 @@ function hotellRad(x, mnd) {
   return `<li><a href="${esc(x.url)}" target="_blank" rel="noopener"><span class="h-navn">${esc(x.name)}</span><span class="h-info">${hotellInfo(x)}</span><span class="h-pris">${kr(x.pris)}/natt${annenMnd}</span></a></li>`;
 }
 
+// Lenke til Airbnb sitt søk med sted, datoer og gjester fylt ut
+function airbnbLenke(p, sted, sok) {
+  const q = new URLSearchParams({ adults: sok.reisende, currency: "NOK" });
+  if (p.ut && p.hjem) { q.set("checkin", p.ut); q.set("checkout", p.hjem); }
+  q.append("room_types[]", "Entire home/apt");
+  const navn = sted.name.replace(/\s*\(.*?\)/g, "").trim();
+  const hvor = navn === sted.country ? navn : `${navn}--${sted.country}`;
+  return `https://www.airbnb.no/s/${encodeURIComponent(hvor)}/homes?${q}`;
+}
+
+function airbnbLinje(p, sted, sok) {
+  const a = p.airbnb, d = a.dato ? delMnd(a.dato.slice(0, 7)) : null;
+  const ord = { budsjett: "rimelig", middels: "middels", hoy: "dyrere" }[a.nivaa];
+  const hotell = p.boSum.hotell != null ? `<p class="post-alt">Hotell i samme nivå: ${p.hotell.ca ? "ca. " : ""}${kr(p.boSum.hotell)}</p>` : "";
+  return `<div class="post">
+    <div class="post-hode"><h4>Airbnb <span>hel bolig, ${ord}</span></h4><span class="post-sum">ca. ${tall(p.deler.hotell)}</span></div>
+    <p class="post-regn">ca. ${kr(a.pris)} per natt × ${p.netter} netter · typisk pris i ${esc(sted.name)} for ${tall(a.n)} boliger${d ? `, målt i ${mndLang(d.mnd)} ${d.aar}` : ""}</p>
+    <p class="post-regn">Vanlig ${tall(a.lav)}–${kr(a.hoy)} per natt. ${AIRBNB_FORBEHOLD}</p>
+    <p class="post-regn"><a href="${esc(airbnbLenke(p, sted, sok))}" target="_blank" rel="noopener">Se ledige boliger for datoene på Airbnb</a> · egne beregninger fra <a href="https://insideairbnb.com/get-the-data/" target="_blank" rel="noopener">Inside Airbnb</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>)</p>
+    ${hotell}
+  </div>`;
+}
+const AIRBNB_FORBEHOLD = "Dette er byens prisnivå, ikke en ledig bolig for datoene deres. Høysesong og helligdager koster ofte mer. Gebyrer er normalt med, men sjekk totalen hos Airbnb.";
+
 function hotellLinje(p, sted, sok) {
+  if (p.bo === "airbnb") return airbnbLinje(p, sted, sok);
   const h = p.hotell;
   if (!h) return `<div class="post"><div class="post-hode"><h4>Hotell</h4><span class="post-sum mangler-pris">mangler pris</span></div><p class="post-info">Hotell mangler pris. Totalen er ${p.medOpphold ? "fly + opphold" : "bare fly"}.</p></div>`;
   const nivaaTekst = `${HOTELLNIVAA[h.nivaa]?.navn ?? ""}${h.annetNivaa ? " (nærmeste nivå i byen)" : ""}`;
@@ -287,8 +356,10 @@ function hotellLinje(p, sted, sok) {
     <div class="post-hode"><h4>Hotell <span>${esc(nivaaTekst)}</span></h4><span class="post-sum">${h.ca ? "ca. " : ""}${tall(p.deler.hotell)}</span></div>
     <p class="post-regn">${regn}</p>
     ${nattSammensetning(h)}
+    ${p.airbnbMangler ? `<p class="via-ingen">Vi har ingen Airbnb-tall for ${esc(sted.name)}, så totalen bruker hotell. <a href="${esc(airbnbLenke(p, sted, sok))}" target="_blank" rel="noopener">Se Airbnb for datoene</a></p>` : ""}
     ${valgt}
     ${alt}
+    ${p.airbnb ? `<p class="post-alt">Airbnb, typisk pris: ca. ${kr(p.boSum.airbnb)}</p>` : ""}
   </div>`;
 }
 
@@ -398,6 +469,7 @@ function lenker(p, sted, sok) {
   if (p.ut && p.hjem) {
     const b = new URLSearchParams({ ss: `${sted.name}, ${sted.country}`, checkin: p.ut, checkout: p.hjem, group_adults: sok.reisende, no_rooms: sok.rom, group_children: 0, selected_currency: "NOK" });
     ut.push(`<a class="ut-lenke" href="https://www.booking.com/searchresults.no.html?${b}" target="_blank" rel="noopener">Hotell på Booking ${pil}</a>`);
+    ut.push(`<a class="ut-lenke" href="${esc(airbnbLenke(p, sted, sok))}" target="_blank" rel="noopener">Boliger på Airbnb ${pil}</a>`);
   }
   return ut.length ? `<div class="ut-lenker">${ut.join("")}</div>` : "";
 }
@@ -458,13 +530,15 @@ export function detalj(sted, p, aar, sok, data, lagret, fersk = null, ekstra = {
       <p class="pakken-hode"><span>Pakken</span><span>${m} ${aarTall} · ${sok.reisende} ${sok.reisende === 1 ? "person" : "pers."} · ${sok.rom} rom · ${p.netter} netter</span></p>
       ${kalenderValgtLinje(p)}
       ${viaIngen(ekstra.via, sok)}
+      ${bussIngen(ekstra.bussNei, sok)}
+      ${bakkeLinje(p, sok)}
       ${flyLinje(p, sted, sok, fersk, ekstra.via)}
       ${bagasjeLinje(p, sok)}
       ${hotellLinje(p, sted, sok)}
       ${oppholdLinje(p, sok)}
       ${rabattBlokk(p, sok)}
       <div class="pakken-total">
-        <span>Totalt${p.deler.rabatt > 0 ? " etter rabatt" : ""}${p.fly?.kalender ? `<small class="total-merke">valgt ${p.flyLengde === "uke" ? "uke" : "helg"}</small>` : ""}</span>
+        <span>Totalt${p.deler.rabatt > 0 ? " etter rabatt" : ""}${p.fly?.kalender ? `<small class="total-merke">valgt ${p.flyLengde?.startsWith("uke") ? "uke" : p.flyLengde === "hverdag" ? "tur" : "helg"}</small>` : ""}</span>
         <span class="pakken-belop">${p.total != null ? `${p.ca ? "<small>ca.</small>" : ""}${tall(p.total)}<span class="valuta">kr</span>` : "–"}</span>
       </div>
       ${p.perPerson != null && sok.reisende > 1 ? `<p class="pakken-pp">${kr(p.perPerson)} per person</p>` : ""}
@@ -497,6 +571,8 @@ export function bunnStatus(data) {
   const deler = [];
   if (data.fly?.updated) deler.push(`Fly: ${tidspunkt(data.fly.updated)}${data.fly.routes ? `, ${Object.keys(data.fly.routes).length} ruter` : ""}`);
   if (data.hotell?.updated) deler.push(`Hotell: ${tidspunkt(data.hotell.updated)}, ${Object.keys(data.hotell.cities).length} byer`);
+  if (data.bakke?.updated) deler.push(`Buss og tog: ${tidspunkt(data.bakke.updated)}`);
+  if (data.airbnb?.updated) deler.push(`Airbnb-nivå: ${Object.keys(data.airbnb.places).length} steder`);
   if (data.historikk?.since) deler.push(`Prislogg siden ${periode(data.historikk.since)} ${data.historikk.since.slice(0, 4)}`);
   if (data.eksempel) deler.push(`<strong>Eksempeldata – ikke ekte priser.</strong>`);
   return deler.join("<br>") || "Ingen prisdata ennå.";

@@ -750,3 +750,7 @@ button.uke:hover { background: var(--hvit); }
   .as-steder { grid-template-columns: 1fr; }
   body.assistent-aapen { overflow: hidden; }
 }
+
+/* Buss eller tog til en annen flyplass */
+.post-bakke .via-ben .via-bytte { color: var(--graa); font-weight: 500; }
+.post-bakke .post-regn strong { color: var(--blekk); }

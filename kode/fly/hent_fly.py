@@ -10,25 +10,35 @@ over en hel måned (maks 1 stopp per vei). Mål uten treff får deretter ett nyt
 Alle flyplassene i `airports` søkes (London: LHR, LGW, STN, LTN) og lagres som egne ruter (OSL-STN).
 Siden velger den billigste, med et påslag for lang vei til byen. Torp (TRF) er egen avreise.
 
-Kjøretid (målt 2026-12-20: 1052 kall på 43 min = 2,45 s per kall inkl. 1,5 s pause):
-  6 × 12 × 4 = 288 enheter × ≈ 11 kall ≈ 3200 kall + innenlands ≈ 850 = ≈ 165 min for alt.
-  Hver kjøring stopper etter --maks-minutter (90 i daglig.py); jobben går 2× i døgnet (180 min kapasitet).
+Turlengder (LENGDER): fire fra før (helg, helg-tor, helg-man, uke) og to med ukedager (fra 2026-12-27):
+  hverdag      3–4 netter, ut søn/man/tir, hjem ons/tor/fre
+  uke-hverdag  7 netter, ut man–fre, hjem man–fre
+Reiser med feil ukedag eller feil antall datoer mellom ut og hjem forkastes (Kiwi teller netter fra ankomst,
+så et fly som lander etter midnatt kan gi én dag for mye). De nye lengdene søkes bare med maks 1 stopp.
+
+Klokkeslett: `dep` = lokal avgang ut fra avreiseflyplassen, `arr` = lokal landing hjemme (HH:MM), `arrDay` = 1
+bare når hjemreisen lander dagen etter `back`. Brukes til å se om bussen til/fra flyplassen rekker.
+
+Kjøretid (målt 2026-12-26/27 i Actions: ≈ 2,6 s per kall inkl. 1,5 s pause; én enhet tar ≈ 50 s fra OSL,
+≈ 30 s fra BGO/SVG/TRD/TOS og ≈ 20 s fra TRF; OSL er dyrest fordi Torp-treff krever egne søk):
+  6 avreiser × 12 mnd × 6 lengder = 432 enheter + innenlands 4 × 12 × 6 = 288 enheter ≈ 300–330 min for alt
+  (anslag, de nye lengdene er bare målt på fire enheter).
+  Hver kjøring stopper etter --maks-minutter (90 i daglig.py); jobben går 2× i døgnet (180 min kapasitet), så
+  en full runde tar knapt to døgn. Simulert med prioriter(): nye enheter fylt på 1–2 døgn, ingen enhet eldre enn 2 dager.
 
 Innenlands til Oslo («Via Oslo på egne billetter» i siden): for SVG/BGO/TRD/TOS hentes også
-direkte tur–retur til OSL per måned × turlengde, og billigste pris lagres per eksakt datopar
-(`domestic` i fly.json). Kiwi gir maks 15 reiseruter per kall, og ett datopar har gjerne 10–40
-kombinasjoner av avgangstider, så ett månedskall dekker bare 1–3 datopar. Derfor: ett kall for
-hele måneden, så ett kall med eksakte datoer per datopar som mangler (en helg-variant har 4–5
-datopar i måneden, `uke` 8–9 fordi både lørdag og søndag er med). Målt 2026-12-22: 387 kall for
-87 enheter = 4,4 kall per enhet, altså ≈ 850 kall (≈ 35 min) for en full runde (4 avreiser ×
-12 mnd × 4 lengder = 192 enheter). Enhetene går i
-samme rotasjon (nøkkel `innland:SVG|YYYY-MM|lengde` i lastChecked) med litt lavere prioritet
-enn rutene, så samme --maks-minutter gjelder for alt.
+direkte tur–retur til OSL, og billigste pris lagres per eksakt datopar (`domestic` i fly.json).
+Bare datopar som en OSL-rute i fly.json faktisk bruker den måneden og lengden søkes, mest brukte
+først, maks INNLAND_TAK per enhet. Ett kall per datopar; for lengder med få mulige datopar først
+ett månedskall, som gjerne dekker 1–3 av dem (Kiwi gir maks 15 reiseruter per kall). Er OSL ikke
+sjekket for enheten ennå, venter den til neste kjøring. Datopar ingen OSL-rute bruker lenger,
+ryddes bort etter INNLAND_UBRUKT dager. Enhetene går i samme rotasjon (nøkkel
+`innland:SVG|YYYY-MM|lengde` i lastChecked) med litt lavere prioritet enn rutene.
 
-Rotasjon: enhetene sorteres etter hvor lenge siden de ble sjekket, hvor nær måneden er,
-og om avreisen er OSL/BGO. Med --maks-sok / --maks-minutter kjøres bare de viktigste;
-resten beholder forrige verdi (med `checked`-dato). Alt som ikke er sjekket på ≥ 6 dager
-går først, så hver enhet sjekkes minst ukentlig så lenge budsjettet rekker til ~1/6 av alt.
+Rotasjon: enheter som er sjekket før, sorteres etter alder (≥ FORFALT_DAGER dager går først, eldst
+foran), så hvor nær måneden er og om avreisen er OSL/TRF/BGO. Enheter som aldri er sjekket (ny måned eller
+ny turlengde) flettes inn annenhver gang, så de fylles raskt uten å stanse resten. Med --maks-sok /
+--maks-minutter kjøres bare de viktigste; resten beholder forrige verdi (med `checked`-dato).
 
 Bruk (fra repo-roten):
     python kode/fly/hent_fly.py                       # full daglig kjøring
@@ -46,7 +56,8 @@ import math
 import statistics
 import sys
 import time
-from datetime import date, datetime, timedelta
+from collections import Counter
+from datetime import date, timedelta
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # kode/
@@ -64,7 +75,10 @@ LENGDER = {
     "helg-tor": {"netter": (3, 3), "ut": "4", "hjem": "0"},    # torsdag → søndag
     "helg-man": {"netter": (3, 3), "ut": "5", "hjem": "1"},    # fredag → mandag
     "uke": {"netter": (7, 7), "ut": "6,0", "hjem": "6,0"},     # lør/søn → lør/søn
+    "hverdag": {"netter": (3, 4), "ut": "0,1,2", "hjem": "3,4,5"},              # søn/man/tir → ons/tor/fre
+    "uke-hverdag": {"netter": (7, 7), "ut": "1,2,3,4,5", "hjem": "1,2,3,4,5"},  # man–fre → man–fre
 }
+UKEDAGSLENGDER = {"hverdag", "uke-hverdag"}   # uten 2 stopp-søk, og utenfor level/typicalRange
 # Testliste brukt med --test eller hvis data/destinasjoner.json mangler
 TESTMAL = [["LIS"], ["BCN"], ["FCO", "CIA"], ["CDG", "ORY"], ["LPA"], ["AGP"], ["ATH"], ["PRG"],
            ["KRK"], ["GVA"], ["INN"], ["PMI"], ["NCE"], ["FLR"], ["DBV"]]
@@ -76,7 +90,9 @@ FLYSELSKAP = {
     "Swiss International Air Lines": "Swiss", "Aegean Airlines": "Aegean",
     "Turkish Airlines": "Turkish", "Finnair": "Finnair",
 }
-UKE_DAGER = 6        # eldre enn dette = «forfalt», kjøres først
+FORFALT_DAGER = 3    # så gammelt eller eldre = «forfalt», kjøres først
+INNLAND_TAK = 8      # maks datopar per innenlandsenhet
+INNLAND_UBRUKT = 10  # innenlands datopar som ingen OSL-rute bruker, slettes etter så mange dager
 MAKS_ALDER = 30      # verdier som ikke er bekreftet på så mange dager slettes
 
 
@@ -127,6 +143,44 @@ def flyselskap(itin: dict) -> str:
     return " + ".join(navn[:2]) if navn else None
 
 
+def ukedager(kiwi_dager: str) -> set[int]:
+    """Kiwi: 0 = søndag … 6 = lørdag. Python: 0 = mandag … 6 = søndag."""
+    return {(int(x) - 1) % 7 for x in kiwi_dager.split(",")}
+
+
+def riktige_datoer(ut: str | None, hjem: str | None, lengde: str) -> bool:
+    """Stemmer ukedagene og antall netter (datoer mellom avreise ut og avreise hjem) med LENGDER?"""
+    try:
+        d1, d2 = date.fromisoformat((ut or "")[:10]), date.fromisoformat((hjem or "")[:10])
+    except ValueError:
+        return False
+    le = LENGDER[lengde]
+    lo, hi = le["netter"]
+    return lo <= (d2 - d1).days <= hi and d1.weekday() in ukedager(le["ut"]) and d2.weekday() in ukedager(le["hjem"])
+
+
+def itin_datoer_ok(itin: dict, lengde: str) -> bool:
+    return riktige_datoer((itin.get("outbound") or {}).get("departureTime"),
+                          (itin.get("inbound") or {}).get("departureTime"), lengde)
+
+
+def klokkeslett(itin: dict) -> dict:
+    """dep/arr (lokal HH:MM) og arrDay når hjemreisen lander en senere dato enn den går."""
+    avgang = (itin.get("outbound") or {}).get("departureTime") or ""
+    hjem = itin.get("inbound") or {}
+    fra, til = hjem.get("departureTime") or "", hjem.get("arrivalTime") or ""
+    ut = {}
+    if len(avgang) >= 16:
+        ut["dep"] = avgang[11:16]
+    if len(til) >= 16:
+        ut["arr"] = til[11:16]
+        if len(fra) >= 10:
+            dager = (date.fromisoformat(til[:10]) - date.fromisoformat(fra[:10])).days
+            if dager > 0:
+                ut["arrDay"] = dager
+    return ut
+
+
 def til_oppforing(itin: dict, i_dag: str) -> dict:
     ut, hjem = itin["outbound"], itin.get("inbound") or {}
     return {
@@ -136,6 +190,7 @@ def til_oppforing(itin: dict, i_dag: str) -> dict:
         "stops": max(ut.get("stops", 0), hjem.get("stops", 0)),
         "airline": flyselskap(itin),
         "durationMin": round((ut.get("durationSeconds") or 0) / 60) or None,
+        **klokkeslett(itin),
         "checked": i_dag,
     }
 
@@ -190,25 +245,37 @@ def enhet_nokkel(e) -> str:
 
 
 def prioriter(enheter, sist_sjekket: dict, i_dag: date) -> list:
+    """Rekkefølgen enhetene kjøres i: kjente etter alder, med aldri sjekkede flettet inn annenhver gang."""
+    def ny_poeng(e):
+        opphav, _mnd, _lengde, idx, *type_ = e
+        # rutene før innenlands (som trenger OSL-rutene), nære måneder og prioriterte avreiser først
+        return (bool(type_) and type_[0] == "innland", idx + (0 if opphav in PRIORITERT else 1.5))
+
     def poeng(e):
         opphav, mnd, lengde, idx, *type_ = e
         innland = bool(type_) and type_[0] == "innland"
-        sist = sist_sjekket.get(enhet_nokkel(e))
-        alder = (i_dag - date.fromisoformat(sist)).days if sist else 99
+        alder = (i_dag - date.fromisoformat(sist_sjekket[enhet_nokkel(e)])).days
         if alder == 0:
-            return (3, 0)                      # allerede sjekket i dag
-        forfalt = 0 if alder >= UKE_DAGER else 1
-        verdi = alder * 1.0 - idx * 0.35 - (0 if opphav in PRIORITERT else 1.0) - (0 if lengde == "helg" else 0.1)
+            return (3, 0, 0)                   # allerede sjekket i dag
+        verdi = -idx * 0.1 - (0 if opphav in PRIORITERT else 0.4) - (0 if lengde == "helg" else 0.05)
         if innland:
-            verdi -= 1.5                       # innenlandspriser endres sjeldnere enn utenlandsrutene
-        return (forfalt, -verdi)
-    return sorted(enheter, key=poeng)
+            verdi -= 0.5                       # innenlandspriser endres sjeldnere enn utenlandsrutene
+        if alder >= FORFALT_DAGER:
+            return (0, -alder, -verdi)
+        return (1, -(alder + verdi), 0)
+
+    nye = sorted((e for e in enheter if enhet_nokkel(e) not in sist_sjekket), key=ny_poeng)
+    kjente = sorted((e for e in enheter if enhet_nokkel(e) in sist_sjekket), key=poeng)
+    ut = []
+    for i in range(max(len(nye), len(kjente))):
+        ut += kjente[i:i + 1] + nye[i:i + 1]
+    return ut
 
 
 # --- kjøring ----------------------------------------------------------------
 
 def _sok_mal(kiwi: Kiwi, grunn: dict, opphav: str, mal: list[str], steder: list[list[str]], dag: str, stat: dict,
-             merke: str = "") -> dict:
+             lengde: str, merke: str = "") -> dict:
     """Søker billigste tur for en liste flyplasser (15 per kall). Returnerer {flyplass: oppføring}."""
     gyldige = set(mal)
     funnet: dict[str, dict] = {}
@@ -236,19 +303,20 @@ def _sok_mal(kiwi: Kiwi, grunn: dict, opphav: str, mal: list[str], steder: list[
             # hjemreisen må gå fra samme flyplass (ellers er det en annen tur enn den siden viser)
             if dest not in gyldige or ((it.get("inbound") or {}).get("route") or [None])[0] != dest:
                 continue
-            if riktig_opphav(it, opphav):
+            if riktig_opphav(it, opphav) and itin_datoer_ok(it, lengde):
                 if dest not in funnet or it["price"] < funnet[dest]["price"]:
                     funnet[dest] = til_oppforing(it, dag)
             else:
                 feil_opphav.append(dest)
 
-    # Mål der billigste tur gikk fra feil flyplass (f.eks. Torp): eget søk uten one_for_city
+    # Mål der billigste tur gikk fra feil flyplass (f.eks. Torp) eller hadde feil datoer: eget søk uten one_for_city
     for dest in dict.fromkeys(feil_opphav):
         if dest in funnet:
             continue
         stat["ekstra"] += 1
         for it in kall(flyTo=dest) or []:  # sortert på pris
-            if riktig_opphav(it, opphav) and it["outbound"]["route"][-1] == dest and it["inbound"]["route"][0] == dest:
+            if (riktig_opphav(it, opphav) and itin_datoer_ok(it, lengde)
+                    and it["outbound"]["route"][-1] == dest and it["inbound"]["route"][0] == dest):
                 funnet[dest] = til_oppforing(it, dag)
                 break
     return funnet
@@ -266,12 +334,12 @@ def kjor_enhet(kiwi: Kiwi, opphav, mnd, lengde, steder, i_dag: date, stat: dict,
     # steder der avreiseflyplassen selv er en av flyplassene (Åre fra Trondheim) trenger ikke fly
     steder = [a for a in steder if opphav not in a]
     dag = i_dag.isoformat()
-    funnet = _sok_mal(kiwi, grunn, opphav, flyplassliste(steder), steder, dag, stat)
-    if to_stopp and opphav not in UTEN_2STOPP:
+    funnet = _sok_mal(kiwi, grunn, opphav, flyplassliste(steder), steder, dag, stat, lengde)
+    if to_stopp and opphav not in UTEN_2STOPP and lengde not in UKEDAGSLENGDER:
         mangler = list(dict.fromkeys(a[0] for a in steder if not any(fp in funnet for fp in a)))
         if mangler:
             n_for = len(funnet)
-            funnet.update(_sok_mal(kiwi, {**grunn, "max_sector_stopovers": 2}, opphav, mangler, steder, dag, stat, " (2 stopp)"))
+            funnet.update(_sok_mal(kiwi, {**grunn, "max_sector_stopovers": 2}, opphav, mangler, steder, dag, stat, lengde, " (2 stopp)"))
             stat["to_stopp_kall"] += math.ceil(len(mangler) / MAKS_PER_KALL)
             stat["to_stopp_funnet"] += len(funnet) - n_for
     return funnet
@@ -280,16 +348,26 @@ def kjor_enhet(kiwi: Kiwi, opphav, mnd, lengde, steder, i_dag: date, stat: dict,
 def datopar(mnd: str, lengde: str, i_dag: date) -> list[tuple[str, str]]:
     """Alle (ut, hjem) i måneden med samme ukedager og netter som LENGDER (ut fra i morgen)."""
     aar, m = map(int, mnd.split("-"))
-    netter = LENGDER[lengde]["netter"][0]
-    # Kiwi: 0 = søndag … 6 = lørdag; Python: 0 = mandag … 6 = søndag
-    dager = {(int(x) - 1) % 7 for x in LENGDER[lengde]["ut"].split(",")}
+    lo, hi = LENGDER[lengde]["netter"]
     ut = []
     d = max(date(aar, m, 1), i_dag + timedelta(days=1))
     while d.month == m and d.year == aar:
-        if d.weekday() in dager:
-            ut.append((d.isoformat(), (d + timedelta(days=netter)).isoformat()))
+        for netter in range(lo, hi + 1):
+            hjem = (d + timedelta(days=netter)).isoformat()
+            if riktige_datoer(d.isoformat(), hjem, lengde):
+                ut.append((d.isoformat(), hjem))
         d += timedelta(days=1)
     return ut
+
+
+def brukte_datopar(ruter: dict, mnd: str, lengde: str) -> Counter:
+    """Hvor mange OSL-ruter i fly.json som bruker hvert datopar («ut|hjem») i måneden og lengden."""
+    teller: Counter = Counter()
+    for navn, data in ruter.items():
+        o = data["months"].get(mnd, {}).get(lengde) if navn.startswith("OSL-") else None
+        if o and o.get("back"):
+            teller[f"{o['out']}|{o['back']}"] += 1
+    return teller
 
 
 def _innland_ok(it: dict, opphav: str) -> bool:
@@ -298,13 +376,14 @@ def _innland_ok(it: dict, opphav: str) -> bool:
             and not ut.get("stops") and not hjem.get("stops"))
 
 
-def kjor_innland(kiwi: Kiwi, opphav: str, mnd: str, lengde: str, i_dag: date, stat: dict) -> dict:
-    """Billigste direkte tur–retur opphav ↔ OSL per eksakt datopar i enheten.
+def kjor_innland(kiwi: Kiwi, opphav: str, mnd: str, lengde: str, i_dag: date, stat: dict, brukt: Counter) -> dict:
+    """Billigste direkte tur–retur opphav ↔ OSL per eksakt datopar OSL-rutene bruker (`brukt`, se brukte_datopar).
 
-    Returnerer {"ut|hjem": {"price", "airline", "checked"}} og None for datopar uten treff
-    (så gamle verdier kan fjernes). Ett månedskall, så ett eksakt kall per datopar som mangler.
+    Returnerer {"ut|hjem": {"price", "airline", "dep", "arr", "checked"}} og None for datopar uten treff
+    (så gamle verdier kan fjernes). Mest brukte datopar først, maks INNLAND_TAK.
     """
-    par = datopar(mnd, lengde, i_dag)
+    mulige = datopar(mnd, lengde, i_dag)
+    par = sorted((p for p in mulige if brukt["|".join(p)]), key=lambda p: (-brukt["|".join(p)], p))[:INNLAND_TAK]
     if not par:
         return {}
     dag = i_dag.isoformat()
@@ -333,14 +412,16 @@ def kjor_innland(kiwi: Kiwi, opphav: str, mnd: str, lengde: str, i_dag: date, st
             nokkel = f"{it['outbound']['departureTime'][:10]}|{it['inbound']['departureTime'][:10]}"
             pris = round(float(it["price"]))
             if nokkel in onsket and (not funnet.get(nokkel) or pris < funnet[nokkel]["price"]):
-                funnet[nokkel] = {"price": pris, "airline": flyselskap(it), "checked": dag}
+                funnet[nokkel] = {"price": pris, "airline": flyselskap(it), **klokkeslett(it), "checked": dag}
 
     grunn = lag_soketekst(opphav, mnd, lengde, i_dag)
     if grunn is None:
         return {}
     grunn.update(flyTo="OSL", max_sector_stopovers=0)
     feilet = set()
-    les(kall(grunn))
+    # Månedskallet lønner seg bare når det meste av det det kan treffe, er datopar vi trenger
+    if len(par) >= 3 and len(mulige) <= 2 * len(par):
+        les(kall(grunn))
     for ut, hjem in par:
         if f"{ut}|{hjem}" in funnet:
             continue
@@ -368,14 +449,19 @@ def rund50(x: float) -> int:
 
 
 def oppsummer_rute(rute: str, data: dict, historikk: dict, i_dag: str) -> None:
-    """Setter direct, typicalRange og level for en rute ut fra egne observasjoner."""
-    oppf = [o for m in data["months"].values() for o in m.values()]
-    data["direct"] = any(o.get("stops") == 0 for o in oppf)
+    """Setter direct, typicalRange og level for en rute ut fra egne observasjoner.
+
+    Ukedagslengdene er ikke med i typicalRange og level: de kom til 2026-12-27, så nivået ville sett
+    lavere eller høyere ut bare fordi utvalget endret seg.
+    """
+    data["direct"] = any(o.get("stops") == 0 for m in data["months"].values() for o in m.values())
+    oppf = [o for m in data["months"].values() for l, o in m.items() if l not in UKEDAGSLENGDER]
 
     # Egen historikk: per dag, median av alle måneder/lengder for ruten
     per_dag: dict[str, list[int]] = {}
     for nokkel, rekke in historikk.items():
-        if nokkel.split("|")[0] != rute:
+        navn, _mnd, lengde = nokkel.split("|")
+        if navn != rute or lengde in UKEDAGSLENGDER:
             continue
         for dag, pris in rekke:
             per_dag.setdefault(dag, []).append(pris)
@@ -400,13 +486,13 @@ def main() -> int:
     ap = argparse.ArgumentParser(description="Henter flypriser fra Kiwi.com til data/fly.json")
     ap.add_argument("--opphav", default=",".join(ALLE_OPPHAV), help="f.eks. OSL,BGO")
     ap.add_argument("--maal", default="", help="begrens til disse primærflyplassene, f.eks. LIS,BCN")
-    ap.add_argument("--lengder", default="helg,helg-tor,helg-man,uke")
+    ap.add_argument("--lengder", default=",".join(LENGDER))
     ap.add_argument("--maaneder", type=int, default=12)
     ap.add_argument("--maks-sok", type=int, default=0, help="maks antall søkekall (0 = ingen grense)")
     ap.add_argument("--maks-minutter", type=float, default=80, help="stopp pent etter så mange minutter")
     ap.add_argument("--pause", type=float, default=1.5, help="sekunder mellom kall")
     ap.add_argument("--test", action="store_true", help="bruk innebygd testliste med 15 mål")
-    ap.add_argument("--uten-2stopp", action="store_true", help="dropp ekstrasøket med maks 2 stopp for mål uten treff")
+    ap.add_argument("--uten-2stopp", action="store_true", help="dropp ekstrasøket med maks 2 stopp for mål uten treff (ukedagslengdene har det aldri)")
     ap.add_argument("--bare-innland", action="store_true", help="hent bare innenlands tur–retur til OSL (domestic)")
     ap.add_argument("--uten-innland", action="store_true", help="dropp innenlands tur–retur til OSL")
     a = ap.parse_args()
@@ -447,7 +533,7 @@ def main() -> int:
         er_innland = len(e) > 4 and e[4] == "innland"
         if sist_sjekket.get(enhet_nokkel(e)) == dag and not a.test:
             continue
-        if a.maks_sok and kiwi.kall + (2 if er_innland else kall_per_enhet) > a.maks_sok:
+        if a.maks_sok and kiwi.kall + (INNLAND_TAK if er_innland else kall_per_enhet) > a.maks_sok:
             avbrutt = "maks-sok nådd"
             break
         if (time.monotonic() - start) / 60 > a.maks_minutter:
@@ -455,8 +541,11 @@ def main() -> int:
             break
         t0 = time.monotonic()
         if er_innland:
+            brukt = brukte_datopar(ruter, mnd, lengde)
+            if not brukt and f"OSL|{mnd}|{lengde}" not in sist_sjekket:
+                continue                       # OSL er ikke sjekket ennå, så vi vet ikke hvilke datoer som trengs
             try:
-                par = kjor_innland(kiwi, opph, mnd, lengde, i_dag, stat)
+                par = kjor_innland(kiwi, opph, mnd, lengde, i_dag, stat, brukt)
             except KiwiFeil:
                 avbrutt = "for mange feil på rad – beholder forrige data"
                 break
@@ -484,6 +573,11 @@ def main() -> int:
             rute = ruter.setdefault(f"{opph}-{dest}", {"direct": False, "level": None, "typicalRange": None, "months": {}})
             rute["months"].setdefault(mnd, {})[lengde] = o
             historikk_nye[f"{opph}-{dest}|{mnd}|{lengde}"] = o["price"]
+        # gamle verdier med feil ukedag/netter som ikke ble erstattet nå, skal ikke bli liggende
+        for navn, data in ruter.items():
+            gml = data["months"].get(mnd, {}).get(lengde) if navn.startswith(opph + "-") else None
+            if gml and not riktige_datoer(gml.get("out"), gml.get("back"), lengde):
+                del data["months"][mnd][lengde]
         billigst = min(funnet.items(), key=lambda kv: kv[1]["price"]) if funnet else None
         print(f"{opph} {mnd} {lengde:4s}: {len(funnet):3d} mål, {time.monotonic() - t0:4.1f} s"
               + (f", billigst {billigst[0]} {billigst[1]['price']} kr" if billigst else ""), flush=True)
@@ -506,9 +600,12 @@ def main() -> int:
             del ruter[rute]
     sist_sjekket = {k: v for k, v in sist_sjekket.items() if k.split("|")[1] >= forste_mnd}
     i_morgen = (i_dag + timedelta(days=1)).isoformat()
+    i_bruk = {f"{o['out']}|{o['back']}" for navn, data in ruter.items() if navn.startswith("OSL-")
+              for m in data["months"].values() for o in m.values()}
+    grense_ubrukt = (i_dag - timedelta(days=INNLAND_UBRUKT)).isoformat()
     for o in list(innland):
         innland[o] = {k: v for k, v in sorted(innland[o].items())
-                      if k.split("|")[0] >= i_morgen and v.get("checked", "") >= grense}
+                      if k.split("|")[0] >= i_morgen and v.get("checked", "") >= (grense if k in i_bruk else grense_ubrukt)}
         if not innland[o]:
             del innland[o]
 

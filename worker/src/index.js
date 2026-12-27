@@ -6,7 +6,7 @@
 //   GET /liste/:id            -> {"ids": [...], "updated": ISO | null}
 //   PUT /liste/:id {"ids":[]} -> lagrer felles liste i Workers KV
 //   GET /kalender?fra=BGO&til=LIS&lengde=helg&uker=12&maksStopp=1
-//       Billigste reise per ISO-uke de neste `uker` ukene (helg/helg-tor/helg-man/uke). Cache 3 t.
+//       Billigste reise per ISO-uke de neste `uker` ukene (helg/helg-tor/helg-man/uke/hverdag/uke-hverdag). Cache 3 t.
 //   GET /rundreise?fra=OSL&til=FCO&hjemFra=NAP&ut=…&hjem=…&maksStopp=1&fleks=0
 //       Åpen kjeve som to enveissøk (Kiwi MCP har ikke åpen kjeve). Cache 30 min.
 //   GET /viaoslo?fra=SVG&til=VNO&ut=…&hjem=…&maksStopp=1
@@ -91,6 +91,21 @@ function flyselskap(itin) {
     }
   }
   return navn.length ? navn.slice(0, 2).join(" + ") : null;
+}
+
+// Lokale klokkeslett (HH:MM): dep = avgang ut fra avreiseflyplassen, arr = landing hjemme,
+// arrDay = 1 bare når hjemreisen lander dagen etter at den gikk. Som klokkeslett() i kode/fly/hent_fly.py.
+function klokkeslett(itin) {
+  const avgang = itin.outbound?.departureTime || "";
+  const fra = itin.inbound?.departureTime || "", til = itin.inbound?.arrivalTime || "";
+  const ut = {};
+  if (avgang.length >= 16) ut.dep = avgang.slice(11, 16);
+  if (til.length >= 16) {
+    ut.arr = til.slice(11, 16);
+    const dager = Math.round((Date.parse(til.slice(0, 10)) - Date.parse(fra.slice(0, 10))) / 86_400_000);
+    if (dager > 0) ut.arrDay = dager;
+  }
+  return ut;
 }
 
 // --- /fly -------------------------------------------------------------------
@@ -195,6 +210,7 @@ async function fly(req, url, ctx, env) {
       stops: Math.max(o.stops || 0, i.stops || 0),
       airline: flyselskap(it),
       durationMin: Math.round((o.durationSeconds || 0) / 60) || null,
+      ...klokkeslett(it),
       checked: new Date().toISOString(),
       source: "Kiwi.com",
       url: it.bookingUrl || null,
@@ -297,13 +313,26 @@ async function iTur(oppgaver, samtidig) {
 
 // --- /kalender ---------------------------------------------------------------------
 
-// Som LENGDER i kode/fly/hent_fly.py. utOff = avreisedag(er) som dager etter mandag.
+// Som LENGDER i kode/fly/hent_fly.py. netter = [min, maks]. utOff = avreisedag(er) som dager etter mandag;
+// −1 = søndagen før, som da hører til uka reisen faktisk er i.
 const KAL_LENGDER = {
-  "helg": { netter: 2, ut: "5", hjem: "0", utOff: [4] },        // fre → søn
-  "helg-tor": { netter: 3, ut: "4", hjem: "0", utOff: [3] },    // tor → søn
-  "helg-man": { netter: 3, ut: "5", hjem: "1", utOff: [4] },    // fre → man
-  "uke": { netter: 7, ut: "6,0", hjem: "6,0", utOff: [5, 6] },  // lør/søn → lør/søn
+  "helg": { netter: [2, 2], ut: "5", hjem: "0", utOff: [4] },        // fre → søn
+  "helg-tor": { netter: [3, 3], ut: "4", hjem: "0", utOff: [3] },    // tor → søn
+  "helg-man": { netter: [3, 3], ut: "5", hjem: "1", utOff: [4] },    // fre → man
+  "uke": { netter: [7, 7], ut: "6,0", hjem: "6,0", utOff: [5, 6] },  // lør/søn → lør/søn
+  "hverdag": { netter: [3, 4], ut: "0,1,2", hjem: "3,4,5", utOff: [-1, 0, 1] },                    // søn/man/tir → ons/tor/fre
+  "uke-hverdag": { netter: [7, 7], ut: "1,2,3,4,5", hjem: "1,2,3,4,5", utOff: [0, 1, 2, 3, 4] },   // man–fre → man–fre
 };
+
+// Uka (ISO) en reise med avreise `ut` og hjemreise `hjem` hører til, eller null hvis ukedager/netter ikke stemmer
+function kalenderUke(L, ut, hjem) {
+  const dUt = gyldigDato(ut), dHjem = gyldigDato(hjem);
+  if (!dUt || !dHjem) return null;
+  const netter = (dHjem - dUt) / DAG_MS;
+  if (netter < L.netter[0] || netter > L.netter[1]) return null;
+  if (!L.ut.split(",").includes(String(dUt.getUTCDay())) || !L.hjem.split(",").includes(String(dHjem.getUTCDay()))) return null;
+  return isoUke(L.utOff.includes(-1) && dUt.getUTCDay() === 0 ? plussDager(dUt, 1) : dUt);
+}
 const KAL_CACHE_SEK = 3 * 3600;
 const UKER_PER_KALL = 4;
 const MAKS_OPPFOLGING = 12;   // maks ett ekstra kall per uke (16 uker: 4 + 12)
@@ -319,7 +348,8 @@ async function kalender(req, url, ctx, env) {
   if (!/^[A-Z]{3}$/.test(fra)) return json(req, { error: "fra må være en IATA-kode (3 bokstaver)" }, 400);
   if (!IATA_LISTE.test(til) || til.split(",").includes(fra))
     return json(req, { error: "til må være IATA-kode(r) (3 bokstaver, maks 3 kommaseparert)" }, 400);
-  if (!KAL_LENGDER[lengde]) return json(req, { error: "lengde må være helg, helg-tor, helg-man eller uke" }, 400);
+  if (!Object.hasOwn(KAL_LENGDER, lengde))
+    return json(req, { error: `lengde må være en av ${Object.keys(KAL_LENGDER).join(", ")}` }, 400);
   if (!/^\d{1,2}$/.test(uker) || +uker < 1 || +uker > 16) return json(req, { error: "uker må være 1–16" }, 400);
   if (!/^[0-2]$/.test(maksStopp)) return json(req, { error: "maksStopp må være 0, 1 eller 2" }, 400);
   const ukjent = ukjentParameter(p, ["fra", "til", "lengde", "uker", "maksStopp"]);
@@ -327,7 +357,7 @@ async function kalender(req, url, ctx, env) {
 
   const L = KAL_LENGDER[lengde];
   const iDag = iDagUtc();
-  const nokkelUrl = `https://cache.reisescreener/kalender?d=${iso(iDag)}&fra=${fra}&til=${til}&l=${lengde}&u=${uker}&s=${maksStopp}`;
+  const nokkelUrl = `https://cache.reisescreener/kalender?v=2&d=${iso(iDag)}&fra=${fra}&til=${til}&l=${lengde}&u=${uker}&s=${maksStopp}`;
   const c = await fraCache(nokkelUrl);
   if (c) return json(req, c.data, c.status, { "X-Cache": "HIT" });
 
@@ -355,19 +385,18 @@ async function kalender(req, url, ctx, env) {
     const itins = await kiwiSok({
       ...KIWI_GRUNN, flyFrom: fra, flyTo: til,
       departureDate: kiwidato(iso(dFra)), departureDateTo: kiwidato(iso(dTil)),
-      returnDate: kiwidato(iso(plussDager(dFra, L.netter))), returnDateTo: kiwidato(iso(plussDager(dTil, L.netter))),
-      nights_in_dst_from: L.netter, nights_in_dst_to: L.netter,
+      returnDate: kiwidato(iso(plussDager(dFra, L.netter[0]))), returnDateTo: kiwidato(iso(plussDager(dTil, L.netter[1]))),
+      nights_in_dst_from: L.netter[0], nights_in_dst_to: L.netter[1],
       fly_days: L.ut, ret_fly_days: L.hjem, max_sector_stopovers: Number(maksStopp),
     });
     for (const it of itins) {
       const o = it.outbound || {}, i = it.inbound || {};
       const ut = (o.departureTime || "").slice(0, 10), hjem = (i.departureTime || "").slice(0, 10);
-      const dUt = gyldigDato(ut), dHjem = gyldigDato(hjem);
-      if (!dUt || !dHjem || dHjem - dUt !== L.netter * DAG_MS) continue;
+      const uke = kalenderUke(L, ut, hjem);
+      if (!uke) continue;
       if ((o.route || [])[0] !== fra || (i.route || []).slice(-1)[0] !== fra) continue;
       if (!tilListe.includes((o.route || []).slice(-1)[0])) continue;
       if (Math.max(o.stops || 0, i.stops || 0) > Number(maksStopp)) continue;
-      const uke = isoUke(dUt);
       if (!beste[uke] || it.price < beste[uke].price) beste[uke] = it;
     }
     return itins.length;   // 15 = svaret kan være avkortet
@@ -398,6 +427,7 @@ async function kalender(req, url, ctx, env) {
       price: Math.round(Number(it.price)),
       stops: Math.max(o.stops || 0, i.stops || 0),
       airline: flyselskap(it),
+      ...klokkeslett(it),
       url: it.bookingUrl || null,
     };
   });
@@ -722,6 +752,7 @@ Regler:
 - Priser er i NOK slik de står i konteksten; ikke regn om eller anslå nye priser.
 - Skriv stedsnavn, aldri id-er, i selve svarteksten. Id-ene hører bare hjemme i json-blokken til slutt.
 - Svar kort og konkret på norsk bokmål (helst under 150 ord), gjerne med en kort punktliste.
+- Filtrene skal bruke nøklene og verdiene i KONTEKST.valg. lengde "helg" er korttur (2–4 netter); helg velger dagene ("hverdag" = søn–fre, "alle-helg" = billigste helg), ukedag velger avreisedag for uketurer. bo = hotell/airbnb/billigst (Airbnb-tall er prisnivå, ikke ledige boliger). buss (true/false) = ta med buss til en billigere flyplass; feltet buss på et treff betyr at reisen starter med buss, og prisen er med i totalen.
 - Avslutt ALLTID med en egen kodeblokk som starter med \`\`\`json og inneholder {"steder": [inntil 5 id-er fra konteksten, beste først], "filtre": {valgfritt, bare hvis et filter bør endres, ellers null}}.`;
 
 async function aiForMange(env, ip) {

@@ -1,7 +1,7 @@
 // Reisescreener – tilstand, URL og hendelser.
 
 import { lastAlt, workerUrl, hentApi } from "./data.js";
-import { HELG, HOTELLNIVAA, AARSTIDER, LENGDER, vurderSted, sorter, regnPakke, aaret, maanederISok, tolvMnd, egneDatoer, FLYPLASSER, medFerskFly, medViaFersk, medKalenderFly, rundreiseAnslag, standardUt } from "./pakke.js";
+import { HELG, UKEDAG_VALG, BOTYPER, HOTELLNIVAA, AARSTIDER, LENGDER, vurderSted, sorter, regnPakke, aaret, maanederISok, tolvMnd, egneDatoer, FLYPLASSER, medFerskFly, medViaFersk, medKalenderFly, rundreiseAnslag, standardUt } from "./pakke.js";
 import { visKart } from "./kart.js";
 import { forside, kort, detalj, statusTekst, bunnStatus, tomtilstand, kreditering, gyldigeBilder } from "./visning.js";
 import { rundreiseKort } from "./tillegg.js";
@@ -33,6 +33,9 @@ const STANDARD = {
   stopp2: false,  // true = ta med fly med 2 stopp
   bagasje: false, // true = legg til innsjekket bagasje (data/bagasje.json)
   viaosl: false,  // true = ta med «via Oslo på egne billetter» når det er billigere
+  buss: true,     // ta med buss/tog til en annen avreiseflyplass når det lønner seg
+  bo: "hotell",   // hotell | airbnb | billigst
+  ukedag: "alle", // avreisedag for uketurer: alle | helg | hverdag
   vis: "liste",   // "liste" eller "kart"
 };
 
@@ -65,6 +68,9 @@ function tilUrl() {
   if (sok.naar !== S.naar) q.set("naar", sok.naar);
   if (sok.lengde !== S.lengde) q.set("lengde", sok.lengde);
   if (sok.lengde === "helg" && sok.helg !== S.helg) q.set("helg", sok.helg);
+  if (sok.lengde !== "helg" && sok.ukedag !== S.ukedag) q.set("ukedag", sok.ukedag);
+  if (!sok.buss) q.set("buss", "0");
+  if (sok.bo !== S.bo) q.set("bo", sok.bo);
   if (sok.opphold) q.set("medopphold", "1");
   if (sok.ung) q.set("ung", "1");
   if (sok.typer.length) q.set("type", sok.typer.join(","));
@@ -106,6 +112,9 @@ function fraUrl() {
     naar: q.get("naar") || STANDARD.naar,
     lengde: ["helg", "uke", "touker"].includes(q.get("lengde")) ? q.get("lengde") : STANDARD.lengde,
     helg: HELG[q.get("helg")] ? q.get("helg") : q.get("lengde") === "langhelg" ? "billigst" : STANDARD.helg,
+    ukedag: UKEDAG_VALG[q.get("ukedag")] ? q.get("ukedag") : STANDARD.ukedag,
+    buss: q.get("buss") !== "0",
+    bo: BOTYPER[q.get("bo")] ? q.get("bo") : STANDARD.bo,
     opphold: q.get("medopphold") === "1",
     ung: q.get("ung") === "1",
     typer: liste("type"),
@@ -165,6 +174,9 @@ function visSkjema() {
   $(`[data-felt="lengde"]`).classList.toggle("dempet", !!d);
   sett("helg", (v) => v === sok.helg);
   $(`[data-felt="helg"]`).hidden = sok.lengde !== "helg" || !!d;
+  sett("ukedag", (v) => v === sok.ukedag);
+  $(`[data-felt="ukedag"]`).hidden = sok.lengde === "helg" || !!d;
+  sett("bo", (v) => v === sok.bo);
   sett("pris", (v) => (v === "med") === sok.opphold);
   sett("ung", (v) => (v === "ja") === sok.ung);
   sett("typer", (v) => sok.typer.includes(v));
@@ -178,6 +190,7 @@ function visSkjema() {
   $("#stopp2").checked = sok.stopp2;
   $("#bagasje").checked = sok.bagasje;
   $("#viaosl").checked = sok.viaosl;
+  $("#buss").checked = sok.buss;
   // Bare relevant når minst én avreise ikke er Oslo
   const bareOslo = sok.fra.every((f) => f === "OSL" || f === "TRF");
   $("#viaosl").closest(".bryter").classList.toggle("dempet", bareOslo);
@@ -185,7 +198,8 @@ function visSkjema() {
   const sammendrag = [
     `${sok.reisende} ${sok.reisende === 1 ? "voksen" : "voksne"}`,
     `${sok.rom} rom`,
-    `hotell ${HOTELLNIVAA[sok.hotell].navn.toLowerCase()}`,
+    `${sok.bo === "airbnb" ? "Airbnb" : sok.bo === "billigst" ? "overnatting" : "hotell"} ${HOTELLNIVAA[sok.hotell].navn.toLowerCase()}`,
+    sok.buss ? null : "uten buss",
     sok.budsjett ? `maks ${tall(sok.budsjett)} kr` : null,
     sok.direkte ? "direkte" : null,
     sok.stopp2 ? "inntil 2 stopp" : null,
@@ -224,6 +238,10 @@ function koblSkjema() {
       if (sok.naar.startsWith("dato:")) sok.naar = `mnd:${sok.naar.slice(5, 12)}`;
     } else if (felt === "helg") {
       sok.helg = v;
+    } else if (felt === "ukedag") {
+      sok.ukedag = v;
+    } else if (felt === "bo") {
+      sok.bo = v;
     } else if (felt === "pris") {
       sok.opphold = v === "med";
     } else if (felt === "ung") {
@@ -276,6 +294,7 @@ function koblSkjema() {
   $("#stopp2").addEventListener("change", (e) => { sok.stopp2 = e.target.checked; oppdater(); });
   $("#bagasje").addEventListener("change", (e) => { sok.bagasje = e.target.checked; oppdater(); });
   $("#viaosl").addEventListener("change", (e) => { sok.viaosl = e.target.checked; oppdater(); });
+  $("#buss").addEventListener("change", (e) => { sok.buss = e.target.checked; oppdater(); });
   $$(".visning button").forEach((b) => b.addEventListener("click", () => { sok.vis = b.dataset.vis; oppdater(); }));
 
   $$(".sortering button").forEach((b) => b.addEventListener("click", () => { sok.sort = b.dataset.sort; oppdater(); }));
@@ -441,8 +460,8 @@ function visDetalj() {
     } else if (v) viaStatus = v;
   }
   // Fersk flypris fra Worker for akkurat disse datoene
-  let ferskStatus = null;
-  const nokkel = kalPakke || pakke.fly?.via ? null : ferskNokkel(sted, pakke);
+  let ferskStatus = null, bussNei = null;
+  let nokkel = kalPakke || pakke.fly?.via ? null : ferskNokkel(sted, pakke);
   if (kalPakke) pakke = kalPakke;
   const rundreiser = rundreiserFor(sted, pakke);
   if (!kalPakke && nokkel) {
@@ -450,7 +469,21 @@ function visDetalj() {
     if (!f) { hentFersk(nokkel, sted, pakke); ferskStatus = { status: "henter" }; }
     else {
       ferskStatus = f;
-      if (f.status === "ok") pakke = medFerskFly(sted, pakke, sok, data, f.svar);
+      if (f.status === "ok") {
+        const ny = medFerskFly(sted, pakke, sok, data, f.svar);
+        if (ny.fly?.bakke?.tider === "nei") {
+          // De ferske flytidene passer ikke med bussen: regn uten buss og hent fersk pris for den turen
+          bussNei = { fra: ny.fly.fra, pris: ny.fly.pris + ny.fly.bakke.pris };
+          pakke = regnPakke(sted, pakke.mnd, { ...sok, buss: false }, data);
+          nokkel = pakke.fly?.via ? null : ferskNokkel(sted, pakke);
+          const g = nokkel ? fersk.get(nokkel) : null;
+          if (nokkel && !g) { hentFersk(nokkel, sted, pakke); ferskStatus = { status: "henter" }; }
+          else {
+            ferskStatus = g;
+            if (g?.status === "ok") pakke = medFerskFly(sted, pakke, { ...sok, buss: false }, data, g.svar);
+          }
+        } else pakke = ny;
+      }
     }
   }
   const innhold = $("#detalj-innhold");
@@ -458,7 +491,7 @@ function visDetalj() {
   const rull = boks.scrollTop;
   const bilder = gyldigeBilder(sted);
   if (bildeNr >= bilder.length) bildeNr = 0;
-  innhold.innerHTML = detalj(sted, pakke, aar, sok, data, lagret, ferskStatus, { bildeNr, kalender: kal, rundreiser, workerPaa: !!WORKER, via: viaStatus });
+  innhold.innerHTML = detalj(sted, pakke, aar, sok, data, lagret, ferskStatus, { bildeNr, kalender: kal, rundreiser, workerPaa: !!WORKER, via: viaStatus, bussNei });
   observerKalender();
   if (!varAapen) {
     boks.hidden = false;
@@ -535,7 +568,7 @@ function visBilde(nr) {
 
 // ---------- Priskalender (Worker /kalender) ----------
 
-const KAL_LENGDER = ["helg", "helg-tor", "helg-man", "uke"];
+const KAL_LENGDER = ["helg", "helg-tor", "helg-man", "hverdag", "uke", "uke-hverdag"];
 
 function kalenderInfo(sted, p) {
   if (!WORKER || !sted.airports?.[0]) return null;
@@ -554,6 +587,8 @@ function kalenderInfo(sted, p) {
 
 const gyldigDato = (d) => (typeof d === "string" && /^\d{4}-\d{2}-\d{2}/.test(d) ? d.slice(0, 10) : null);
 
+const gyldigTid = (t) => (typeof t === "string" && /^\d{2}:\d{2}$/.test(t) ? t : null);
+
 function normUke(u) {
   if (!u || typeof u !== "object") return null;
   const out = gyldigDato(u.out ?? u.ut), back = gyldigDato(u.back ?? u.hjem);
@@ -565,6 +600,7 @@ function normUke(u) {
     stops: Number.isFinite(Number(u.stops)) && u.stops != null ? Number(u.stops) : null,
     airline: typeof u.airline === "string" ? u.airline : "",
     durationMin: Number(u.durationMin) > 0 ? Number(u.durationMin) : null,
+    dep: gyldigTid(u.dep), arr: gyldigTid(u.arr), arrDay: Number(u.arrDay) || 0,
     url: typeof u.url === "string" ? u.url : null,
   };
 }
@@ -619,7 +655,7 @@ function velgUke(knapp) {
 function rundreiserFor(sted, p) {
   const rr = (data.rundreiser ?? []).filter((r) => r.fra === sted.id || r.til === sted.id);
   if (!rr.length) { sisteRundreiser = []; return []; }
-  const fra = p?.fly?.fra ?? sok.fra[0];
+  const fra = p?.fly?.bakke?.bosted ?? p?.fly?.fra ?? sok.fra[0]; // rundreisen regnes hjemmefra, uten buss
   const grense = leggTilDager(isoDato(new Date()), 3);
   const maks = sok.stopp2 ? 2 : 1;
   sisteRundreiser = rr.map((r) => {
@@ -671,7 +707,7 @@ async function hentFersk(nokkel, sted, pakke) {
     clearTimeout(t);
   }
   const ok = svar && !svar.error && Number(svar.price) > 0;
-  fersk.set(nokkel, ok ? { status: "ok", svar: { ...svar, price: Number(svar.price) } } : { status: svar && !svar.error ? "ingen" : "feil" });
+  fersk.set(nokkel, ok ? { status: "ok", svar: { ...svar, price: Number(svar.price), dep: gyldigTid(svar.dep), arr: gyldigTid(svar.arr) } } : { status: svar && !svar.error ? "ingen" : "feil" });
   // Oppdater bare hvis samme pakke fortsatt vises
   if (aapen === sted.id) visDetalj();
 }
@@ -937,20 +973,21 @@ function assistentKontekst() {
   return {
     idag: isoDato(new Date()),
     filtre: {
-      naar: sok.naar, lengde: sok.lengde, helg: sok.lengde === "helg" ? sok.helg : null,
+      naar: sok.naar, lengde: sok.lengde, helg: sok.lengde === "helg" ? sok.helg : null, ukedag: sok.lengde === "helg" ? null : sok.ukedag, buss: sok.buss, bo: sok.bo,
       typer: sok.typer, regioner: sok.regioner, fra: sok.fra, reisende: sok.reisende, rom: sok.rom,
       hotell: sok.hotell, budsjett: sok.budsjett, direkte: sok.direkte, stopp2: sok.stopp2, viaosl: sok.viaosl,
       opphold: sok.opphold, ung: sok.ung, sort: sok.sort, bareLagret: visLagret,
     },
     valg: {
-      naar: [...Object.keys(AARSTIDER), "mnd:YYYY-MM"], lengde: Object.keys(LENGDER), typer: TYPER,
+      naar: [...Object.keys(AARSTIDER), "mnd:YYYY-MM"], lengde: Object.keys(LENGDER), helg: Object.keys(HELG), ukedag: Object.keys(UKEDAG_VALG), bo: Object.keys(BOTYPER), typer: TYPER,
       regioner: REGIONER, fra: Object.keys(FLYPLASSER), hotell: Object.keys(HOTELLNIVAA), sort: ["pris", "vaer", "verdi"],
     },
     treff: treff.map(({ sted: s, pakke: p }) => ({
       id: s.id, navn: s.name, land: s.country, region: s.region, typer: s.types,
       total: p.total != null ? Math.round(p.total) : null, ca: p.ca || undefined,
       fly: p.deler.fly != null ? Math.round(p.deler.fly) : null,
-      hotell: p.deler.hotell != null ? Math.round(p.deler.hotell) : null,
+      buss: p.fly?.bakke ? `${p.fly.bakke.bosted}–${p.fly.fra} ${Math.round(p.deler.bakke)} kr` : undefined,
+      hotell: p.deler.hotell != null ? Math.round(p.deler.hotell) : null, bo: p.bo,
       maaned: p.mnd, ut: p.ut, hjem: p.hjem, netter: p.netter,
       fraFlyplass: p.fly?.fra ?? null, tilFlyplass: p.fly?.til ?? null, stopp: p.fly?.stopp ?? null, flytid: p.fly?.minutter ?? null,
       viaOslo: p.fly?.via ? "egne billetter, bytte i Oslo" : undefined,
@@ -984,6 +1021,8 @@ function brukFiltre(f) {
   }
   if (["helg", "uke", "touker"].includes(f.lengde)) sett("lengde", f.lengde);
   if (HELG[f.helg]) sett("helg", f.helg);
+  if (UKEDAG_VALG[f.ukedag]) sett("ukedag", f.ukedag);
+  if (BOTYPER[f.bo]) sett("bo", f.bo);
   if (f.typer != null) { const t = liste(f.typer).filter((x) => TYPER.includes(x)); sett("typer", t); }
   if (f.regioner != null) { const r = liste(f.regioner).filter((x) => REGIONER.includes(x)); sett("regioner", r); }
   if (f.fra != null) { const fr = liste(f.fra).map((x) => x.toUpperCase()).filter((x) => FLYPLASSER[x]); if (fr.length) sett("fra", fr); }
@@ -994,7 +1033,7 @@ function brukFiltre(f) {
   const maks = f.budsjett ?? f.maks;
   if (maks === null) sett("budsjett", null);
   else if (heltall(maks, 1000, 10000000) != null) sett("budsjett", heltall(maks, 1000, 10000000));
-  for (const k of ["direkte", "stopp2", "opphold", "ung", "viaosl"]) if (typeof f[k] === "boolean") sett(k, f[k]);
+  for (const k of ["direkte", "stopp2", "opphold", "ung", "viaosl", "buss"]) if (typeof f[k] === "boolean") sett(k, f[k]);
   if (["pris", "vaer", "verdi"].includes(f.sort)) sett("sort", f.sort);
   if (!n) return 0;
   visLagret = false;

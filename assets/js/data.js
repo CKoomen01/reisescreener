@@ -14,11 +14,13 @@ async function hent(navn, mappe = MAPPE) {
 }
 
 export async function lastAlt() {
-  const [destinasjoner, fly, hotell, historikk, status, rabatter, bagasje, rundreiser] = await Promise.all([
+  const [destinasjoner, fly, hotell, historikk, status, rabatter, bagasje, rundreiser, bakke, airbnb] = await Promise.all([
     ...["destinasjoner", "fly", "hotell", "historikk", "status"].map((n) => hent(n)),
     hent("rabatter", "data/"), // rabattlista er lik for ekte data og eksempeldata
     hent("bagasje").then((b) => b ?? (EKSEMPEL ? hent("bagasje", "data/") : null)), // bagasjepriser per selskap (kan mangle)
     hent("rundreiser").then((r) => r ?? (EKSEMPEL ? hent("rundreiser", "data/") : null)), // kan mangle
+    hent("bakke"),  // buss og tog mellom avreiseflyplassene (kan mangle)
+    hent("airbnb"), // typiske Airbnb-priser per by (kan mangle)
   ]);
   const steder = destinasjoner?.destinations ?? [];
   const ids = new Set(steder.map((s) => s.id));
@@ -35,6 +37,8 @@ export async function lastAlt() {
     rabatter: rabatter ?? null,
     bagasje: bagasje?.selskaper ? bagasje : null,
     rundreiser: gyldigeRundreiser,
+    bakke: Array.isArray(bakke?.links) ? bakke : null,
+    airbnb: airbnb?.places ? airbnb : null,
   };
 }
 

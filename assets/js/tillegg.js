@@ -4,7 +4,7 @@ import { esc, kr, tall, periode, ukedag, mndLang, mndKort, delMnd, varighet, ald
 import { FLYPLASSER, HOTELLNIVAA } from "./pakke.js";
 import { prislinje } from "./graf.js";
 
-const LENGDENAVN = { helg: "fre–søn", "helg-tor": "tor–søn", "helg-man": "fre–man", uke: "7 netter" };
+const LENGDENAVN = { helg: "fre–søn", "helg-tor": "tor–søn", "helg-man": "fre–man", hverdag: "3–4 netter søn–fre", uke: "7 netter, lør/søn", "uke-hverdag": "7 netter, man–fre" };
 const pil = `<svg class="pil" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>`;
 
 // ---------- Priskalender (Worker /kalender) ----------
@@ -12,8 +12,9 @@ const pil = `<svg class="pil" viewBox="0 0 16 16" aria-hidden="true"><path d="M3
 // k: {fra, til, flyLengde, status: "venter"|"henter"|"ok"|"feil", uker: [{week, out, back, price, …}], valgt}
 export function kalenderBlokk(k) {
   if (!k) return "";
-  const erHelg = k.flyLengde !== "uke";
-  const tittel = erHelg ? "Billigste helger fremover" : "Billigste uker fremover";
+  // Navn på det en rad i kalenderen er: helg, tur på hverdager eller uke
+  const [en, flere] = k.flyLengde.startsWith("uke") ? ["en uke", "ukene"] : k.flyLengde === "hverdag" ? ["en tur", "ukene"] : ["en helg", "helgene"];
+  const tittel = `Billigste ${k.flyLengde.startsWith("uke") ? "uker" : k.flyLengde === "hverdag" ? "hverdagsturer" : "helger"} fremover`;
   const forklaring = `Fly tur–retur per person fra ${esc(FLYPLASSER[k.fra] ?? k.fra)}, ${LENGDENAVN[k.flyLengde] ?? ""}${k.maksStopp === 2 ? ", inntil 2 stopp" : ", maks 1 stopp"}`;
   let innhold;
   if (k.status === "ok" && k.uker.some((u) => u.price != null)) {
@@ -35,13 +36,13 @@ export function kalenderBlokk(k) {
         <span class="uke-pris">${tall(u.price)}${u === billigst ? ` <small>billigst</small>` : ""}</span>
       </button></li>`;
     }).join("")}</ol>
-    <p class="kalender-fot">Trykk på ${erHelg ? "en helg" : "en uke"} for å regne pakken for de datoene. ${k.checked ? `Priser ${esc(alder(k.checked))}` : "Priser hentet nå"}${k.source ? ` fra ${esc(k.source)}` : ""}.</p>`;
+    <p class="kalender-fot">Trykk på ${en} for å regne pakken for de datoene. ${k.checked ? `Priser ${esc(alder(k.checked))}` : "Priser hentet nå"}${k.source ? ` fra ${esc(k.source)}` : ""}.</p>`;
   } else if (k.status === "ok") {
-    innhold = `<p class="kalender-status">Fant ingen fly for de neste 12 ${erHelg ? "helgene" : "ukene"}.</p>`;
+    innhold = `<p class="kalender-status">Fant ingen fly for de neste 12 ${flere}.</p>`;
   } else if (k.status === "feil") {
     innhold = `<p class="kalender-status">Fikk ikke hentet kalenderen nå. <button type="button" class="lenkeknapp" data-kalender-igjen>Prøv igjen</button></p>`;
   } else {
-    innhold = `<p class="kalender-status">Henter priser for de neste 12 ${erHelg ? "helgene" : "ukene"} …</p>`;
+    innhold = `<p class="kalender-status">Henter priser for de neste 12 ${flere} …</p>`;
   }
   return `<section class="d-kalender" id="d-kalender" data-kalender="${esc(k.nokkel)}">
     <h3 class="seksjon-tittel">${tittel} <span>${forklaring}</span></h3>

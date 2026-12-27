@@ -47,6 +47,8 @@ Ingen filnavn med æøå. Ingen nøkler i koden.
 | `helg`     | Helg fre–søn | 2      | fredag → søndag                       |
 | `helg-tor` | Helg tor–søn | 3      | torsdag → søndag                      |
 | `helg-man` | Helg fre–man | 3      | fredag → mandag                       |
+| `hverdag`  | Korttur på hverdager | 3–4 | søn/man/tir → ons/tor/fre       |
+| `uke-hverdag` | Uke på hverdager | 7 | man–fre → man–fre                    |
 | `uke`    | Ukesferie    | 7      | lørdag/søndag → lørdag/søndag (7 n.)  |
 
 Helgetur har undervalg Billigste / Fre–søn / Tor–søn / Fre–man («Billigste» velger varianten med lavest total per sted). «To uker» (14 netter) bruker `uke`-flypris. Totalprisen er fly + hotell som standard; opphold legges til med en bryter (URL `medopphold=1`).
@@ -181,6 +183,8 @@ Pris er **per person, tur–retur, NOK**, økonomi, 1 håndbagasje.
   Mål som ikke fikk treff i en enhet (avreise × måned × turlengde) søkes på nytt med maks 2 stopp per vei,
   og treffet lagres som vanlig (da med `stops` = 2, eller 1). **Siden skjuler `stops` ≥ 2 som standard**
   og viser dem bare når bryteren «Tillat 2 stopp» er på (URL `stopp2=1`). Uten bryteren regnes ruten som «ingen pris».
+- `dep` / `arr` (fra 2026-12-27): klokkeslett hjemmefra og for landing hjemme, lokal tid. `arrDay: 1` når flyet lander dagen etter `back`. Kan mangle.
+- `domestic` hentes bare for datopar som OSL-rutene bruker, maks 8 per enhet (`INNLAND_TAK`).
 - `domestic` (fra 2026-12-22): billigste **direkte** tur–retur avreise ↔ OSL per person, NOK, for `SVG`, `BGO`, `TRD`, `TOS`,
   lagret per **eksakt datopar** `"ut|hjem"` med samme ukedager og netter som turlengdene (fre–søn, tor–søn, fre–man,
   lør/søn → lør/søn 7 netter). Brukes av «Via Oslo på egne billetter» i siden. Ett kall per avreise × måned × lengde for hele
@@ -234,7 +238,7 @@ URL i `assets/js/config.js` (`export const WORKER_URL = "…"`).
 - `GET /liste/:id` → `{"ids": [...], "updated": ISO}` (tom liste hvis ukjent). `PUT /liste/:id` med `{"ids": [...]}`
   lagrer (Workers KV). `id`: 12–32 tegn `[a-z0-9]`; maks 200 id-er à ≤ 40 tegn `[a-z0-9_-]`.
 - CORS: `https://ckoomen01.github.io`, `http://localhost:*`, `http://127.0.0.1:*`. Maks 30 kall per minutt per IP.
-- `GET /kalender?fra=BGO&til=LIS&lengde=helg|helg-tor|helg-man|uke&uker=12&maksStopp=1` → billigste reise per ISO-uke
+- `GET /kalender?fra=BGO&til=LIS&lengde=helg|helg-tor|helg-man|hverdag|uke|uke-hverdag&uker=12&maksStopp=1` → billigste reise per ISO-uke
   de neste `uker` (1–16) ukene, samme ukedager som `LENGDER` i hent_fly.py. Svar
   `{"weeks":[{"week":"2027-W03","out","back","price","stops","airline","url"} | {"week","price":null}],"lengde","checked","source","calls"}`
   (+ `"incomplete": true` hvis noen Kiwi-kall feilet). Ett Kiwi-kall per 4 uker + ett per uke som mangler i et avkortet svar
@@ -361,6 +365,24 @@ pris per vei. Prisloggen i detaljvisningen viser OSL-ruten.
 Detaljvisningen henter `/viaoslo` i stedet for `/fly` og viser de fire flyene med tider og overgangstid («2 t 55 min i Oslo»);
 da fjernes «ca.». Finnes ingen kombinasjon med nok tid, eller blir sjekket pris høyere enn vanlig billett fra X, sier siden det
 og faller tilbake til vanlig tilbud (som så sjekkes med `/fly` som før).
+
+## Buss og tog til en annen avreiseflyplass (bryter i siden, på som standard, URL `buss=0` slår av)
+
+`data/bakke.json` skrives av `kode/bakke/hent_bakke.py` (ukentlig i den daglige jobben): rutetider fra Entur som ukemønster, priser
+lagt inn for hånd med kilde. `assets/js/bakke.js` finner avgangene. Bosted = valgt avreise; `links` går fra byen til den andre flyplassen.
+
+- Foreslås når flypris + bussbillett tur–retur + 50 kr per time reisevei er lavere enn flyprisen hjemmefra (påslaget vises aldri).
+- Ut: fremme minst 2 t før avgang (høyst 5 t). Hjem: tidligst 45 min etter landing, høyst 4 t. Går det ikke, foreslås den ikke.
+- Kortturer: høyst 7 t reisevei hver vei. Uketurer har ingen grense utover timepåslaget. Ikke med egne datoer.
+- Uten `dep`/`arr` foreslås den ikke. «Fra»-priser gjør totalen «ca.». Passer de ferske tidene ikke, regnes pakken uten buss.
+- Kombineres ikke med «via Oslo». Forbindelser uten kjent pris brukes ikke.
+
+## Airbnb (URL `bo=airbnb|billigst`)
+
+`data/airbnb.json` skrives av `kode/airbnb/hent_airbnb.py`, som kjøres for hånd omtrent hvert kvartal (oppdater `DATASETT` først; ikke i den
+daglige jobben). Bare kvartiler lagres, aldri enkeltannonser. Lisens CC BY 4.0, kreditering står på siden. Prisnivå budsjett/middels/høy =
+nedre kvartil/median/øvre kvartil for hel bolig til 2–3, 4–5 eller 6–7 gjester. Ingen sesongjustering, så totalen er alltid «ca.».
+Mangler stedet tall, brukes hotell, og det merkes.
 
 ## Pakkeregning i siden (regelbasert)
 
