@@ -58,6 +58,7 @@ BY = {
     ("SVG", "tog"): ("NSR:StopPlace:59853", "Stavanger stasjon"),   # stasjonen ligger vegg i vegg
     ("BGO", "buss"): ("NSR:StopPlace:62356", "Bergen busstasjon"),
     ("BGO", "tog"): ("NSR:StopPlace:59983", "Bergen stasjon"),
+    ("HAU", "buss"): ("NSR:StopPlace:61355", "Haugesund bussterminal"),
     ("OSL", "buss"): ("NSR:StopPlace:58293", "Oslo bussterminal"),
     ("OSL", "tog"): ("NSR:StopPlace:59872", "Oslo S"),
     ("TRD", "tog"): ("NSR:StopPlace:59977", "Trondheim S"),
@@ -102,6 +103,12 @@ LENKER = [
     _lenke("BGO", "SVG", "kystbussen", "buss", "Kystbussen", KYSTBUSSEN, "https://www.nor-way.no/ruter/kystbussen/"),
     _lenke("BGO", "SVG", "flixbus", "buss", "FlixBus", FLIX, "https://www.flixbus.no/bussruter/bergen-stavanger"),
     _lenke("BGO", "SVG", "vybuss", "buss", "Vy express", VY190, "https://www.vy.no/en/bus/stavanger-bergen"),
+    # Haugesund bare som bosted: flybussen til Haugesund lufthavn ble nedlagt i 2024. Kystbussen går også,
+    # men er utelatt til vi har en bekreftet pris.
+    _lenke("HAU", "BGO", "flixbus", "buss", "FlixBus", FLIX, "https://www.flixbus.no/bussruter/haugesund-bergen"),
+    _lenke("HAU", "BGO", "vybuss", "buss", "Vy express", VY190, VY_SOK),
+    _lenke("HAU", "SVG", "flixbus", "buss", "FlixBus", FLIX, "https://www.flixbus.no/bussruter/haugesund-stavanger"),
+    _lenke("HAU", "SVG", "vybuss", "buss", "Vy express", VY190, VY_SOK),
     _lenke("SVG", "OSL", "tog", "tog", "Sørlandsbanen", SORLANDSBANEN, "https://go-aheadnordic.no/"),
     _lenke("SVG", "OSL", "vybuss", "blandet", "Vy express", VY190, VY_SOK),
     _lenke("SVG", "OSL", "flixbus", "blandet", "FlixBus", FLIX, "https://www.flixbus.no/bussruter/stavanger-oslo",

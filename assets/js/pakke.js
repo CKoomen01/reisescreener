@@ -39,7 +39,7 @@ const medUkefly = (sok, flyLengde) => (flyLengde?.startsWith("uke") ? { ...sok, 
 export const BOTYPER = { hotell: "Hotell", airbnb: "Airbnb", billigst: "Billigste" };
 
 export const FLYPLASSER = {
-  OSL: "Oslo", TRF: "Torp", BGO: "Bergen", SVG: "Stavanger", TRD: "Trondheim", TOS: "Tromsø",
+  OSL: "Oslo", TRF: "Torp", BGO: "Bergen", HAU: "Haugesund", SVG: "Stavanger", TRD: "Trondheim", TOS: "Tromsø",
 };
 
 const SESONGVEKT = { 0: 0.4, 1: 0.7, 2: 0.85, 3: 1 };

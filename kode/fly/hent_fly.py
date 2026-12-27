@@ -64,10 +64,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # kode/
 from felles import lagring  # noqa: E402
 from kiwi import MAKS_PER_KALL, Kiwi, KiwiFeil  # noqa: E402
 
-ALLE_OPPHAV = ["OSL", "TRF", "BGO", "SVG", "TRD", "TOS"]
+ALLE_OPPHAV = ["OSL", "TRF", "BGO", "HAU", "SVG", "TRD", "TOS"]
 PRIORITERT = {"OSL", "TRF", "BGO"}
-UTEN_2STOPP = {"TRF"}   # Torp velges for direkteflyene; 2 stopp derfra er ikke verdt kallene
-INNLAND_OPPHAV = ["SVG", "BGO", "TRD", "TOS"]   # innenlands til/fra OSL for «via Oslo»
+UTEN_2STOPP = {"TRF", "HAU"}   # små flyplasser: 2 stopp derfra er ikke verdt kallene
+INNLAND_OPPHAV = ["SVG", "BGO", "HAU", "TRD", "TOS"]   # innenlands til/fra OSL for «via Oslo»
 INNLAND = "innland:"                            # prefiks i lastChecked
 LENGDER = {
     # fly_days: 0 = søndag … 6 = lørdag (Kiwi sitt format)

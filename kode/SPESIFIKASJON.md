@@ -5,7 +5,7 @@ Alle agenter/skript følger den. Endringer i formatet skal skrives inn her førs
 
 ## Brukerens valg (låst)
 
-- Avreise: alle store norske flyplasser – `OSL`, `TRF` (Torp, fra 2026-12-25), `BGO`, `SVG`, `TRD`, `TOS`. Velges i filter.
+- Avreise: alle store norske flyplasser – `OSL`, `TRF` (Torp, fra 2026-12-25), `BGO`, `HAU` (Haugesund, fra 2026-12-27), `SVG`, `TRD`, `TOS`. Velges i filter.
 - Reisemål: **bare Europa** (inkl. Kanariøyene, Madeira, Azorene, Kypros, Island). Rundt 50 steder i første versjon, 93 fra 2026-12-20 (runde 2, bl.a. Finland om vinteren).
 - Første versjon (kuttet 2026-12-20 for fart): ett bilde per sted, `sea` = null, ingen graf for prisutvikling ennå.
 - Antall reisende og rom velges i siden (1–6 voksne, 1–3 rom). Standard: 2 voksne, 1 rom.
@@ -150,7 +150,7 @@ Pris er **per person, tur–retur, NOK**, økonomi, 1 håndbagasje.
   "updated": "2026-12-20T05:10:00Z",
   "currency": "NOK",
   "source": "Kiwi.com",
-  "origins": ["OSL", "TRF", "BGO", "SVG", "TRD", "TOS"],
+  "origins": ["OSL", "TRF", "BGO", "HAU", "SVG", "TRD", "TOS"],
   "routes": {
     "OSL-LIS": {
       "direct": true,
@@ -175,6 +175,7 @@ Pris er **per person, tur–retur, NOK**, økonomi, 1 håndbagasje.
 - Ruten er nøkkel `ORIGIN-DEST`. Alle flyplassene i `airports` søkes og lagres hver for seg (London: `OSL-LHR`, `OSL-LGW`, `OSL-STN`, `OSL-LTN`).
   Siden velger billigste, der hver km lenger fra stedet (luftlinje, `airportInfo[kode].km` i destinasjoner.json) teller som 3 kr per person
   **bare i valget**, ikke i prisen. Alternative flyplasser over 150 km unna tas ikke med (`kode/katalog/flyplasser.py`).
+- Haugesund (`HAU`) søkes ikke med 2 stopp. Flybussen dit ble nedlagt i oktober 2024, så ingen bussforbindelser går *til* `HAU`; bosted Haugesund har buss til `BGO` og `SVG`.
 - Torp (`TRF`) søkes ikke med 2 stopp, og reisen til Torp er ikke med i totalen (siden sier det).
 - `months` dekker de neste 12 månedene der data finnes. Manglende måned = ikke sjekket ennå.
 - `level`: `lav` / `normal` / `høy` eller `null` (dagens pris mot egen historikk, se over).
