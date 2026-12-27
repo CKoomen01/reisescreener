@@ -198,6 +198,14 @@ Pris er **per person, tur–retur, NOK**, økonomi, 1 håndbagasje.
   rekkefølge (eldst sjekket først, OSL/BGO og nære måneder foran). Med 110 flyplasser og 6 avreiser trengs ≈ 165–180 min
   for alt; jobben går 2× i døgnet, så resten tas i neste kjøring. `--uten-2stopp` dropper ekstrasøket.
 
+## data/flysjekk.json  (skrives for hånd)
+
+Stikkprøve av Kiwi-prisen mot flyselskapets egen side samme dag. Vises ved flyet når turen har ett selskap.
+- `turer`: `egen` og `kiwi` er kr per person tur–retur, `avvik` er prosent Kiwi ligger over (minus = under).
+- `grunnlag`: hva begge prisene inneholder, `kabinkoffert` eller `liten veske`. Tom `turer` = ikke sjekket.
+- `ung`: `tekst` og eventuelt egen `lenke` som brukes når «Under 26 / student» er på (kan mangle).
+- `lenke`: mal til selskapets søk. Felt: `{FRA}`, `{TIL}`, `{fra}`, `{til}`, `{n}`, `{adt}` og `{yth}` (Widerøes «adt_adt» og «yth_yth» for to), `{ut}`, `{utMnd}`, `{utDag}`, `{utKompakt}` og tilsvarende for `hjem`.
+
 ## data/bagasje.json  (skrives for hånd, kode/fly/)
 
 Pris for **én innsjekket koffert (20–23 kg) per person per vei, NOK**, fra flyselskapenes egne sider.

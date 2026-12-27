@@ -580,7 +580,7 @@ body.eksempel .topp-status::before { content: ""; display: inline-block; width: 
 .fersk-ok { padding: 8px 10px; margin: 8px -10px 0; background: var(--aksent-lys); color: var(--blekk); font-size: 13px; }
 .fersk-ok strong { color: var(--aksent); }
 .fersk-ok a { color: var(--aksent); }
-.post-bagasje .post-regn a { color: var(--aksent); }
+.post-bagasje .post-regn a, .post-selskap a { color: var(--aksent); }
 .natt-regn { color: var(--blekk-2); }
 
 @media (max-width: 760px) {

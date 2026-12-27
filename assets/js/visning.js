@@ -272,7 +272,35 @@ function flyplassLinje(f, sted) {
   return deler.length ? `<p class="post-regn">${deler.join(" ")}</p>` : "";
 }
 
-function flyLinje(p, sted, sok, fersk, via = null) {
+// Lenke til flyselskapets eget søk, og hvor mye Kiwi avvek i stikkprøven (data/flysjekk.json)
+function selskapLinje(p, sted, sok, flysjekk) {
+  const f = p.fly;
+  const med = "Kabinkoffert er med i prisen.";
+  const s = flysjekk?.selskaper.find((x) => x.matcher.includes(f.selskap));
+  if (!s) return `<p class="post-regn">${med}</p>`;
+  const ung = sok.ung ? s.ung : null; // egen ungdomspris hos selskapet
+  let avvik = `Vi fikk ikke sammenlignet Kiwi med ${esc(s.selskap)} sine egne priser.`;
+  if (s.turer.length) {
+    const a = s.turer.map((t) => t.avvik), lav = Math.min(...a), hoy = Math.max(...a);
+    const d = delMnd(s.sjekket.slice(0, 7));
+    const hvor = lav === hoy ? `${Math.abs(hoy)} % ${hoy < 0 ? "under" : "over"}` : lav < 0 ? `mellom ${-lav} % under og ${Math.abs(hoy)} % ${hoy < 0 ? "under" : "over"}` : `${lav}–${hoy} % over`;
+    avvik = `Kiwi lå ${hvor} ${esc(s.selskap)} sin egen pris${s.grunnlag === "liten veske" ? " uten kabinkoffert" : ""} på ${s.turer.length} ${s.turer.length === 1 ? "tur" : "turer"} vi sjekket ${Number(s.sjekket.slice(8))}. ${mndLang(d.mnd)} ${d.aar}.`;
+  }
+  const til = f.til ?? sted.airports?.[0];
+  let lenke = "";
+  if (p.ut && p.hjem && f.fra && til) {
+    const verdi = {
+      FRA: f.fra, TIL: til, fra: f.fra.toLowerCase(), til: til.toLowerCase(), n: sok.reisende, adt: Array(sok.reisende).fill("adt").join("_"), yth: Array(sok.reisende).fill("yth").join("_"),
+      ut: p.ut, utMnd: p.ut.slice(0, 7).replace("-", ""), utDag: p.ut.slice(8), utKompakt: p.ut.replaceAll("-", ""),
+      hjem: p.hjem, hjemMnd: p.hjem.slice(0, 7).replace("-", ""), hjemDag: p.hjem.slice(8), hjemKompakt: p.hjem.replaceAll("-", ""),
+    };
+    const url = (ung?.lenke ?? s.lenke).replace(/\{(\w+)\}/g, (_, k) => encodeURIComponent(verdi[k] ?? ""));
+    lenke = ` <a href="${esc(url)}" target="_blank" rel="noopener">Sjekk ${ung?.lenke ? "ungdomsprisen" : "prisen"} hos ${esc(s.selskap)}</a>`;
+  }
+  return `<p class="post-regn post-selskap">${med} ${avvik}${ung ? ` ${esc(ung.tekst)}` : ""}${lenke}</p>`;
+}
+
+function flyLinje(p, sted, sok, fersk, via = null, flysjekk = null) {
   const f = p.fly;
   if (f?.via) return viaLinje(p, sted, sok, via);
   if (!f) return `<div class="post"><div class="post-hode"><h4>Fly</h4><span class="post-sum">–</span></div><p class="post-info">${flyStatusTekst(p)}.</p><p class="post-regn">${flyStatusForklaring(p)}</p></div>`;
@@ -285,6 +313,7 @@ function flyLinje(p, sted, sok, fersk, via = null) {
     <p class="post-regn">${sok.reisende} × ${kr(f.pris)} · ${f.fersk ? `<span class="alder">fersk pris</span>` : `<span class="alder">${alder(f.sjekket)}</span>`}${f.ca ? ` · pris fra ${mndLang(delMnd(f.mndBrukt).mnd)}` : ""}</p>
     ${flyplassLinje(f, sted)}
     ${ferskLinje(p, sok, fersk)}
+    ${selskapLinje(p, sted, sok, flysjekk)}
     ${alt}
   </div>`;
 }
@@ -532,7 +561,7 @@ export function detalj(sted, p, aar, sok, data, lagret, fersk = null, ekstra = {
       ${viaIngen(ekstra.via, sok)}
       ${bussIngen(ekstra.bussNei, sok)}
       ${bakkeLinje(p, sok)}
-      ${flyLinje(p, sted, sok, fersk, ekstra.via)}
+      ${flyLinje(p, sted, sok, fersk, ekstra.via, data.flysjekk)}
       ${bagasjeLinje(p, sok)}
       ${hotellLinje(p, sted, sok)}
       ${oppholdLinje(p, sok)}

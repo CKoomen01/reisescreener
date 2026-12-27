@@ -1,0 +1,188 @@
+{
+  "oppdatert": "2026-12-27",
+  "merknad": "Stikkprøve for hånd: Kiwi-prisen mot prisen på flyselskapets egen side samme dag, per person tur-retur i NOK. avvik = hvor mange prosent Kiwi ligger over (minus = under).",
+  "selskaper": [
+    {
+      "selskap": "Norwegian",
+      "matcher": [
+        "Norwegian"
+      ],
+      "status": "sjekket",
+      "sjekket": "2026-12-27",
+      "grunnlag": "kabinkoffert",
+      "notat": "Lavpriskalenderen pluss laveste gebyr for kabinkoffert (169 kr per vei). Gebyret går opp til 319 kr.",
+      "turer": [
+        {
+          "fra": "OSL",
+          "til": "HEL",
+          "ut": "2027-03-15",
+          "hjem": "2027-03-19",
+          "egen": 1797,
+          "kiwi": 1854,
+          "avvik": 3
+        },
+        {
+          "fra": "BGO",
+          "til": "KRK",
+          "ut": "2027-02-21",
+          "hjem": "2027-02-25",
+          "egen": 1123,
+          "kiwi": 1120,
+          "avvik": 0
+        },
+        {
+          "fra": "TRF",
+          "til": "AGP",
+          "ut": "2027-04-05",
+          "hjem": "2027-04-09",
+          "egen": 1378,
+          "kiwi": 1552,
+          "avvik": 13
+        },
+        {
+          "fra": "SVG",
+          "til": "KRK",
+          "ut": "2027-04-13",
+          "hjem": "2027-04-20",
+          "egen": 1123,
+          "kiwi": 1121,
+          "avvik": 0
+        }
+      ],
+      "lenke": "https://www.norwegian.com/no/lavpriskalender/?D_City={FRA}&A_City={TIL}&D_Month={utMnd}&D_Day={utDag}&D_SelectedDay={utDag}&R_Month={hjemMnd}&R_Day={hjemDag}&R_SelectedDay={hjemDag}&AdultCount={n}&CurrencyCode=NOK",
+      "ung": {
+        "tekst": "Er dere under 26, prøv kampanjekoden UNDER26. Den ga ingen lavere pris på turen vi testet."
+      }
+    },
+    {
+      "selskap": "Widerøe",
+      "matcher": [
+        "Widerøe"
+      ],
+      "status": "sjekket",
+      "sjekket": "2026-12-27",
+      "grunnlag": "kabinkoffert",
+      "notat": "Mini-billett pluss laveste gebyr for kabinkoffert (150 kr innenlands, 170 kr utenlands per vei).",
+      "turer": [
+        {
+          "fra": "BGO",
+          "til": "FLR",
+          "ut": "2027-04-17",
+          "hjem": "2027-04-24",
+          "egen": 2016,
+          "kiwi": 2057,
+          "avvik": 2
+        },
+        {
+          "fra": "TRF",
+          "til": "TRD",
+          "ut": "2027-03-29",
+          "hjem": "2027-04-05",
+          "egen": 2033,
+          "kiwi": 2229,
+          "avvik": 10
+        },
+        {
+          "fra": "HAU",
+          "til": "TRD",
+          "ut": "2027-02-26",
+          "hjem": "2027-03-01",
+          "egen": 2120,
+          "kiwi": 2350,
+          "avvik": 11
+        }
+      ],
+      "lenke": "https://www.wideroe.no/bestill-flybillett/flygning?d_city={fra}&a_city={til}&pax={adt}&triptype=2&d_day={utDag}&d_month={utMnd}&r_day={hjemDag}&r_month={hjemMnd}",
+      "ung": {
+        "lenke": "https://www.wideroe.no/bestill-flybillett/flygning?d_city={fra}&a_city={til}&pax={yth}&triptype=2&d_day={utDag}&d_month={utMnd}&r_day={hjemDag}&r_month={hjemMnd}",
+        "tekst": "Ungdomsbilletten (under 26) var 300 kr billigere på én tur og 100 kr dyrere på en annen, så sammenlign med Mini."
+      }
+    },
+    {
+      "selskap": "Ryanair",
+      "matcher": [
+        "Ryanair"
+      ],
+      "status": "sjekket",
+      "sjekket": "2026-12-27",
+      "grunnlag": "liten veske",
+      "notat": "Sammenlignet uten kabinkoffert, fordi Ryanairs gebyr varierer fra tur til tur.",
+      "turer": [
+        {
+          "fra": "TRF",
+          "til": "GDN",
+          "ut": "2027-01-18",
+          "hjem": "2027-01-22",
+          "egen": 324,
+          "kiwi": 396,
+          "avvik": 22
+        },
+        {
+          "fra": "OSL",
+          "til": "VNO",
+          "ut": "2027-02-02",
+          "hjem": "2027-02-05",
+          "egen": 712,
+          "kiwi": 795,
+          "avvik": 12
+        },
+        {
+          "fra": "TRF",
+          "til": "KRK",
+          "ut": "2027-01-25",
+          "hjem": "2027-02-01",
+          "egen": 415,
+          "kiwi": 457,
+          "avvik": 10
+        }
+      ],
+      "lenke": "https://www.ryanair.com/no/no/trip/flights/select?adults={n}&teens=0&children=0&infants=0&dateOut={ut}&dateIn={hjem}&isConnectedFlight=false&discount=0&isReturn=true&promoCode=&originIata={FRA}&destinationIata={TIL}"
+    },
+    {
+      "selskap": "KLM",
+      "matcher": [
+        "KLM"
+      ],
+      "status": "sjekket",
+      "sjekket": "2026-12-27",
+      "grunnlag": "kabinkoffert",
+      "notat": "Light-billett, der kabinkoffert er med.",
+      "turer": [
+        {
+          "fra": "SVG",
+          "til": "LIN",
+          "ut": "2027-02-10",
+          "hjem": "2027-02-17",
+          "egen": 2345,
+          "kiwi": 2466,
+          "avvik": 5
+        }
+      ],
+      "lenke": "https://www.klm.no/search/advanced"
+    },
+    {
+      "selskap": "SAS",
+      "matcher": [
+        "SAS"
+      ],
+      "status": "ikke sjekket",
+      "sjekket": "2026-12-27",
+      "grunnlag": null,
+      "notat": "Nettsiden slipper ikke inn automatiske oppslag.",
+      "turer": [],
+      "lenke": "https://www.flysas.com/no-no/book/flights/?search=RT_{FRA}-{TIL}-{utKompakt}-{hjemKompakt}_a{n}c0i0y0&view=upsell&bookingFlow=revenue"
+    },
+    {
+      "selskap": "Wizz Air",
+      "matcher": [
+        "Wizz Air"
+      ],
+      "status": "ikke sjekket",
+      "sjekket": "2026-12-27",
+      "grunnlag": null,
+      "notat": "Nettsiden slipper ikke inn automatiske oppslag.",
+      "turer": [],
+      "lenke": "https://www.wizzair.com/en-gb/booking/select-flight/{FRA}/{TIL}/{ut}/{hjem}/{n}/0/0/null"
+    }
+  ]
+}
