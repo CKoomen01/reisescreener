@@ -29,7 +29,7 @@ const STANDARD = {
   naar: sesongNaa(), lengde: "helg", helg: "billigst", typer: [], regioner: [], fra: ["BGO"],
   reisende: 2, rom: 1, hotell: "middels", budsjett: null, direkte: false, sort: "pris", nivaa: "mid",
   opphold: false, // false = totalpris er fly + hotell
-  ung: false,     // true = Under 26 / student (data/rabatter.json)
+  ung: true,      // Under 26 / student (data/rabatter.json); på fra start, brukerne er studenter
   stopp2: false,  // true = ta med fly med 2 stopp
   bagasje: false, // true = legg til innsjekket bagasje (data/bagasje.json)
   viaosl: false,  // true = ta med «via Oslo på egne billetter» når det er billigere
@@ -72,7 +72,7 @@ function tilUrl() {
   if (!sok.buss) q.set("buss", "0");
   if (sok.bo !== S.bo) q.set("bo", sok.bo);
   if (sok.opphold) q.set("medopphold", "1");
-  if (sok.ung) q.set("ung", "1");
+  if (!sok.ung) q.set("ung", "0");
   if (sok.typer.length) q.set("type", sok.typer.join(","));
   if (sok.regioner.length) q.set("region", sok.regioner.join(","));
   if (sok.fra.join() !== S.fra.join()) q.set("fra", sok.fra.join(","));
@@ -116,7 +116,7 @@ function fraUrl() {
     buss: q.get("buss") !== "0",
     bo: BOTYPER[q.get("bo")] ? q.get("bo") : STANDARD.bo,
     opphold: q.get("medopphold") === "1",
-    ung: q.get("ung") === "1",
+    ung: q.get("ung") !== "0",
     typer: liste("type"),
     regioner: liste("region").filter((r) => REGIONER.includes(r)),
     fra: liste("fra").filter((f) => FLYPLASSER[f]),
