@@ -14,6 +14,8 @@ Ikke lag tidsplan for den, og hold deg til høyst seks ruter per gang.
    `https://www.norwegian.com/no/lavpriskalender/?D_City=BGO&A_City=AGP&D_Month=202702&D_Day=01&R_Month=202702&R_Day=08&AdultCount=1&CurrencyCode=NOK`
    - Velg bare nødvendige informasjonskapsler. Kommer det en CAPTCHA eller sperre som ikke går bort av seg selv,
      stopp og gi brukeren lenken. Ikke prøv å komme rundt den.
+   - Vent rundt 15 sekunder. Prisene kommer ikke med i `get_page_text`; les `document.body.innerText` i stedet.
+     Tallene kommer som «dato. pris», først utreise, så retur.
    - Legg sammen billigste ut + hjem for riktig antall netter. Kalenderprisen er uten kabinkoffert.
 3. **Ryanair** (mest fra Torp og Oslo): `python .claude/skills/prissjekk/ryanair.py TRF AGP 2027-02 --netter 3-7`
 4. **Koffert:** legg til midten av gebyret i `data/kabinkoffert.json`, per vei, og skriv «ca.».
