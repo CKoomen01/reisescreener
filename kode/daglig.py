@@ -17,7 +17,7 @@ ROT = Path(__file__).resolve().parents[1]
 # (navn, kommando, tidsgrense i minutter)
 STEG = [
     ("bakke", [sys.executable, "kode/bakke/hent_bakke.py"], 6),
-    ("fly", [sys.executable, "kode/fly/hent_fly.py", "--maks-minutter", "90"], 100),
+    ("fly", [sys.executable, "kode/fly/hent_fly.py", "--maks-minutter", "115", "--grundig-minutter", "30"], 160),
     ("hotell", [sys.executable, "kode/hotell/hent_hotell.py"], 60),
 ]
 TILLEGG = {"bakke"}

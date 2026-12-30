@@ -2,11 +2,11 @@
 
 Kilde: Xotelo (gratis, ingen nøkkel; TripAdvisor-lister og priser fra Booking.com, Expedia, Agoda m.fl.).
 Stedsnøkkel per by: satt manuelt i MANUELLE_STEDER, ellers TripAdvisor-ID fra Wikidata (P3134).
-Stjerner brukes ikke (OpenStreetMap ble droppet 2026-12-20: tregt og hullete).
+Bare hoteller med bekreftet 4 eller 5 stjerner brukes (kode/hotell/stjerner.json, laget av hent_stjerner.py).
 
 Hotellutvalg og prisnivå (se også kode/SPESIFIKASJON.md):
-  * Egnet hotell: TripAdvisor-vurdering ≥ 4,0, minst 30 anmeldelser (10 der færre enn 6 hoteller
-    klarer 30), ikke hostel/leilighet/camping, innen 25 km fra stedets koordinat.
+  * Egnet hotell: bekreftet minst 4 stjerner, TripAdvisor-vurdering ≥ 4,0, minst 30 anmeldelser (10 der færre enn 6 hoteller
+    klarer 30), ikke hostel/gjestehus/B&B/leilighet/camping, innen 25 km fra stedets koordinat.
   * Pool per by: opptil 12 egnede hoteller fra Xotelo /list (sortering «best_value»).
   * Prisnivå regnes fra egne observerte priser, aldri gjettet: for hver måned deles hvert hotells
     pris på medianen blant pool-hotellene med pris samme måned. Hotellets prisindeks er medianen av
@@ -59,10 +59,12 @@ import koble  # noqa: E402
 import moms  # noqa: E402
 
 CACHE = HER / "cache.json"
+STJERNER = HER / "stjerner.json"      # by -> {hotellnøkkel: stjerner}, bare bekreftet ≥ MIN_STJERNER
 OBS = HER / "observasjoner.json"            # helgeprøver (fre–søn)
 OBS_HV = HER / "observasjoner_hverdag.json"  # hverdagsprøver (tir–tor), samme format
 
-FORMAT = 2                  # cache-format; byer med eldre format (stjerner) klargjøres på nytt
+FORMAT = 3                  # cache-format; byer med eldre format (uten stjernekrav) klargjøres på nytt
+MIN_STJERNER = 4
 NIVAAER = ("budsjett", "middels", "hoy")
 MIN_VURDERING = 4.0
 MIN_ANMELDELSER = 30
@@ -76,7 +78,9 @@ LISTE_MAKS_ALDER = 30       # dager før hotell-lista per by hentes på nytt
 OBS_MAKS_ALDER = 60         # dager en enkeltpris beholdes uten ny sjekk
 MAKS_NATTPRIS = 30000       # NOK per rom per natt; høyere regnes som feil/avvik
 AVVIK_FAKTOR = 4            # pris over 4 × medianen av de andre samme måned regnes som avvik
-UTELAT_TYPER = ("hostel", "condominium", "campground", "vacation", "apartment")
+UTELAT_TYPER = ("hostel", "condominium", "campground", "vacation", "apartment", "guest house", "bed and breakfast",
+                "b&b", "farmhouse", "cottage")
+UTELAT_NAVN = ("hostel", "hostal", "guesthouse", "guest house", "bed & breakfast", "bed and breakfast")
 
 MANUELLE_STEDER: dict[str, str] = {
     # sjekket mot Xotelo 2026-12-20 (hotellene ligger nær katalogens koordinat)
@@ -109,8 +113,6 @@ MANUELLE_STEDER: dict[str, str] = {
     "rovaniemi": "g189922",     # Rovaniemi (1,2 km), 188 steder
     "levi": "g677549",          # Levi (1,2 km), 76 steder – Break Sokos Levi, Levi Hotel Spa
     "saariselka": "g667560",    # Saariselkä (0,7 km), 54 steder – Star Arctic Hotel
-    "ruka": "g2535598",         # Ruka (1,3 km), bare 15 steder; Kuusamo by ligger 25 km sør
-    "salen": "g729753",         # Sälen (13,6 km: TripAdvisor legger byen i dalen, bakkene ligger vest), 31 steder
     "goteborg": "g189894",      # Göteborg (1,8 km), 167 steder (Wikidata-ID-ene g615423/g237675 er tomme)
     "inverness": "g186543",     # Inverness (0,9 km), 412 steder
     "brussel": "g188644",       # Brussel (0,9 km), 849 steder
@@ -261,19 +263,27 @@ def egnet(h: dict, by: dict, min_anm: int) -> bool:
         return False
     naer = koble.avstand_m(by["lat"], by["lon"], geo["latitude"], geo["longitude"]) <= MAKS_AVSTAND_KM * 1000
     return ((rs.get("rating") or 0) >= MIN_VURDERING and (rs.get("count") or 0) >= min_anm
-            and not any(t in typ for t in UTELAT_TYPER) and naer)
+            and not any(t in typ for t in UTELAT_TYPER)
+            and not any(t in (h.get("name") or "").lower() for t in UTELAT_NAVN) and naer)
 
 
 def bygg_pool(by: dict, liste: list[dict], har_obs: set[str]) -> tuple[list[dict], int, int]:
     """Opptil POOL egnede hoteller. Hoteller med priser fra før går først (gjenbruk), så Xotelos rekkefølge."""
+    stjerner = les(STJERNER, {}).get(by["id"], {})
+    liste = [h for h in liste if stjerner.get(h.get("key"), 0) >= MIN_STJERNER]
     min_anm = MIN_ANMELDELSER
     kand = [dict(h, rank=i) for i, h in enumerate(liste) if egnet(h, by, min_anm)]
     if len(kand) < MIN_EGNET:
         min_anm = MIN_ANMELDELSER_SMAA
         kand = [dict(h, rank=i) for i, h in enumerate(liste) if egnet(h, by, min_anm)]
     kand.sort(key=lambda h: (h["key"] not in har_obs, h["rank"]))
+    # samme hotell kan ligge i lista under to nøkler
+    unike = {}
+    for h in kand:
+        unike.setdefault(h["name"], h)
+    kand = list(unike.values())
     pool = [{
-        "key": h["key"], "name": h["name"],
+        "key": h["key"], "name": h["name"], "stars": stjerner[h["key"]],
         "rating": h["review_summary"]["rating"], "reviews": h["review_summary"]["count"],
         "url": h["url"], "type": h.get("accommodation_type"), "rank": h["rank"],
     } for h in kand[:POOL]]
@@ -284,7 +294,7 @@ def klargjor_by(by: dict, post: dict, wd, xo, har_obs: set[str], idag: date) -> 
     iso = idag.isoformat()
     liste: list = []
     if manuell_endret(by["id"], post) or post.get("format") != FORMAT:
-        # ny/endret manuell stedsnøkkel eller gammelt format (stjerner): klargjøres på nytt
+        # ny/endret manuell stedsnøkkel eller gammelt format: klargjøres på nytt
         for k in ("wikidata", "hotellerHentet", "stjernerHentet", "hoteller", "dekning", "klasse0", "merknad"):
             post.pop(k, None)
         if manuell_endret(by["id"], post):
@@ -303,15 +313,20 @@ def klargjor_by(by: dict, post: dict, wd, xo, har_obs: set[str], idag: date) -> 
             logg(f"  {by['id']}: Xotelo svarte ikke; prøver igjen neste kjøring")
             return
         liste = res.get("list") or []
-    if len(liste) >= 100:
-        res2 = kilder.xotelo_liste(xo, post["locationKey"], 100, 100)
-        liste = liste + ((res2 or {}).get("list") or [])
+    for fra in (100, 200):
+        if len(liste) < fra:
+            break
+        res2 = kilder.xotelo_liste(xo, post["locationKey"], fra, 100)
+        if res2 is None:
+            logg(f"  {by['id']}: Xotelo svarte ikke; prøver igjen neste kjøring")
+            return
+        liste = liste + (res2.get("list") or [])
     pool, n_egnet, min_anm = bygg_pool(by, liste, har_obs)
     post.update(format=FORMAT, hotellerHentet=iso, hoteller=pool,
                 dekning={"iLista": len(liste), "egnet": n_egnet, "minAnmeldelser": min_anm})
     if not pool:
         post["merknad"] = "ingen hoteller funnet"
-        logg(f"  {by['id']}: ingen hoteller funnet (vurdering ≥ {MIN_VURDERING}, ≥ {min_anm} anmeldelser)")
+        logg(f"  {by['id']}: ingen hoteller funnet (minst {MIN_STJERNER} stjerner, vurdering ≥ {MIN_VURDERING}, ≥ {min_anm} anmeldelser)")
     else:
         post.pop("merknad", None)
         logg(f"  {by['id']}: {post['locationKey']}, {len(liste)} i lista, {n_egnet} egnet, pool {len(pool)}")
@@ -678,6 +693,7 @@ def main() -> int:
         hotels = []
         for k, pr in priser.items():
             h = {"name": pool[k]["name"], "level": nivaa[k], "index": round(indeks[k], 2),
+                 "stars": pool[k]["stars"],
                  "rating": pool[k]["rating"], "reviews": pool[k]["reviews"], "url": pool[k]["url"],
                  "prices": dict(sorted(pr.items()))}
             if k in priser_hv:
@@ -703,7 +719,7 @@ def main() -> int:
             "source": "Xotelo (TripAdvisor)",
             "levels": {"budsjett": "nederste tredjedel", "middels": "midterste tredjedel", "hoy": "øverste tredjedel"},
             "levelMethod": "Tertiler av hotellets prisindeks i byen: hotellets pris delt på medianen blant byens "
-                           "utvalgte hoteller samme måned, median over månedene. Utvalg: TripAdvisor-vurdering ≥ 4,0.",
+                           "utvalgte hoteller samme måned, median over månedene. Utvalg: bekreftet minst 4 stjerner og TripAdvisor-vurdering ≥ 4,0.",
             "sample": "Fredag–søndag midt i måneden, 2 voksne, 1 rom, laveste pris blant bookingsidene",
             "sampleWeekday": "Tirsdag–torsdag samme uke, 2 voksne, 1 rom, laveste pris blant bookingsidene",
             "cities": byer_ut,

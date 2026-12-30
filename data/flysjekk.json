@@ -1,5 +1,5 @@
 {
-  "oppdatert": "2026-12-27",
+  "oppdatert": "2026-12-29",
   "merknad": "Stikkprøve for hånd: Kiwi-prisen mot prisen på flyselskapets egen side samme dag, per person tur-retur i NOK. avvik = hvor mange prosent Kiwi ligger over (minus = under).",
   "selskaper": [
     {
@@ -8,7 +8,7 @@
         "Norwegian"
       ],
       "status": "sjekket",
-      "sjekket": "2026-12-27",
+      "sjekket": "2026-12-29",
       "grunnlag": "kabinkoffert",
       "notat": "Lavpriskalenderen pluss laveste gebyr for kabinkoffert (169 kr per vei). Gebyret går opp til 319 kr.",
       "turer": [
@@ -51,6 +51,66 @@
           "kiwi": 1121,
           "avvik": 0,
           "avvikVeske": -21
+        },
+        {
+          "fra": "SVG",
+          "til": "AGP",
+          "ut": "2027-01-23",
+          "hjem": "2027-01-30",
+          "egen": 1959,
+          "kiwi": 2627,
+          "avvik": 34,
+          "avvikVeske": 16
+        },
+        {
+          "fra": "OSL",
+          "til": "BCN",
+          "ut": "2027-01-24",
+          "hjem": "2027-01-31",
+          "egen": 2690,
+          "kiwi": 3787,
+          "avvik": 41,
+          "avvikVeske": 24
+        },
+        {
+          "fra": "OSL",
+          "til": "AGP",
+          "ut": "2027-01-24",
+          "hjem": "2027-01-28",
+          "egen": 1579,
+          "kiwi": 2350,
+          "avvik": 49,
+          "avvikVeske": 9
+        },
+        {
+          "fra": "OSL",
+          "til": "AGP",
+          "ut": "2027-01-24",
+          "hjem": "2027-01-31",
+          "egen": 2334,
+          "kiwi": 3921,
+          "avvik": 68,
+          "avvikVeske": 52
+        },
+        {
+          "fra": "BGO",
+          "til": "AGP",
+          "ut": "2027-01-16",
+          "hjem": "2027-01-23",
+          "egen": 2359,
+          "kiwi": 2860,
+          "avvik": 21,
+          "avvikVeske": 4
+        },
+        {
+          "fra": "OSL",
+          "til": "BCN",
+          "ut": "2027-01-28",
+          "hjem": "2027-01-31",
+          "egen": 2810,
+          "kiwi": 4053,
+          "avvik": 44,
+          "avvikVeske": 28
         }
       ],
       "lenke": "https://www.norwegian.com/no/lavpriskalender/?D_City={FRA}&A_City={TIL}&D_Month={utMnd}&D_Day={utDag}&D_SelectedDay={utDag}&R_Month={hjemMnd}&R_Day={hjemDag}&R_SelectedDay={hjemDag}&AdultCount={n}&CurrencyCode=NOK",

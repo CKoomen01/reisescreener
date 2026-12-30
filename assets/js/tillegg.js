@@ -58,6 +58,10 @@ export function kalenderValgtLinje(p) {
 
 // ---------- Prisutvikling (data/historikk.json) ----------
 
+// Eldre punkter er regnet på en annen måte (Kiwis koffertpris, hoteller under 4 stjerner) og kan ikke sammenlignes.
+// Samme dato som NY_REGNEMAATE i kode/felles/lagring.py.
+const NY_REGNEMAATE = "2026-12-30";
+
 function vurdering(punkter, naaPris = null) {
   const v = punkter.map((x) => Number(x[1]));
   if (v.length < 5) return `For få målinger ennå (${v.length})`;
@@ -69,7 +73,7 @@ function vurdering(punkter, naaPris = null) {
 
 // naa: prisen pakken bruker nå (fly), ellers siste måling.
 function serie(punkter, etikett, enhet, naa = null) {
-  const p = (punkter ?? []).filter((x) => Array.isArray(x) && Number(x[1]) > 0).slice().sort((a, b) => (a[0] < b[0] ? -1 : 1));
+  const p = (punkter ?? []).filter((x) => Array.isArray(x) && x[0] >= NY_REGNEMAATE && Number(x[1]) > 0).slice().sort((a, b) => (a[0] < b[0] ? -1 : 1));
   if (!p.length) return "";
   const dato = (d) => { const [, m, dd] = d.split("-").map(Number); return `${dd}. ${mndKort(m)}`; };
   const min = p.reduce((a, b) => (b[1] < a[1] ? b : a));
@@ -98,10 +102,10 @@ export function prisutvikling(p, sted, data) {
   const m = mndLang(delMnd(mnd).mnd);
   const deler = [
     serie(fly, `Fly ${esc(fra)}–${esc(til)}, ${m}, ${LENGDENAVN[p.flyLengde] ?? ""}${data.utenKoffert ? ", med kabinkoffert" : ""}`, " per person", p.fly.ca || data.utenKoffert ? null : p.fly.via ? p.fly.via.utland.pris : p.fly.pris),
-    hotell?.length ? serie(hotell, `Hotell, typisk helgepris, ${esc((HOTELLNIVAA[hn]?.navn ?? "").toLowerCase())}, ${mndLang(delMnd(hotellMnd).mnd)}`, " per natt") : "",
+    hotell ? serie(hotell, `Hotell, typisk helgepris, ${esc((HOTELLNIVAA[hn]?.navn ?? "").toLowerCase())}, ${mndLang(delMnd(hotellMnd).mnd)}`, " per natt") : "",
   ].filter(Boolean);
   if (!deler.length) {
-    return `<div class="post prisutv"><div class="post-hode"><h4>Prisutvikling</h4></div><p class="post-regn">Ingen målinger for denne ruten og måneden ennå.</p></div>`;
+    return `<div class="post prisutv"><div class="post-hode"><h4>Prisutvikling</h4></div><p class="post-regn">Ingen målinger ennå. Loggen startet på nytt 30. desember 2026, da prisene fikk ny regnemåte.</p></div>`;
   }
   return `<div class="post prisutv"><div class="post-hode"><h4>Prisutvikling <span>våre daglige målinger</span></h4></div>${deler.join("")}</div>`;
 }

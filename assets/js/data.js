@@ -14,7 +14,7 @@ async function hent(navn, mappe = MAPPE) {
 }
 
 export async function lastAlt() {
-  const [destinasjoner, fly, hotell, historikk, status, rabatter, bagasje, rundreiser, bakke, airbnb, flysjekk, litenveske] = await Promise.all([
+  const [destinasjoner, fly, hotell, historikk, status, rabatter, bagasje, rundreiser, bakke, airbnb, flysjekk, kabinkoffert, litenveske] = await Promise.all([
     ...["destinasjoner", "fly", "hotell", "historikk", "status"].map((n) => hent(n)),
     hent("rabatter", "data/"), // rabattlista er lik for ekte data og eksempeldata
     hent("bagasje").then((b) => b ?? (EKSEMPEL ? hent("bagasje", "data/") : null)), // bagasjepriser per selskap (kan mangle)
@@ -22,6 +22,7 @@ export async function lastAlt() {
     hent("bakke"),  // buss og tog mellom avreiseflyplassene (kan mangle)
     hent("airbnb"), // typiske Airbnb-priser per by (kan mangle)
     hent("flysjekk", "data/"), // stikkprøve av Kiwi mot flyselskapenes egne priser (kan mangle)
+    hent("kabinkoffert", "data/"), // flyselskapenes egne gebyr for kabinkoffert (kan mangle)
     hent("litenveske", "data/"), // målt prisforskjell med og uten kabinkoffert (kan mangle)
   ]);
   const steder = destinasjoner?.destinations ?? [];
@@ -41,6 +42,7 @@ export async function lastAlt() {
     rundreiser: gyldigeRundreiser,
     bakke: Array.isArray(bakke?.links) ? bakke : null,
     airbnb: airbnb?.places ? airbnb : null,
+    kabin: kabinkoffert?.selskaper ?? {},
     litenveske: litenveske?.selskaper ?? {},
     flysjekk: Array.isArray(flysjekk?.selskaper) ? flysjekk : null,
   };

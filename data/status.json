@@ -2,44 +2,48 @@
  "sources": {
   "fly": {
    "ok": true,
-   "routes": 549,
-   "checked": 12551,
+   "routes": 550,
+   "checked": 18575,
    "errors": 0,
-   "calls": 1884,
-   "units": 136,
-   "twoStopCalls": 213,
-   "twoStopFound": 245,
-   "minutes": 90.2,
-   "domesticCalls": 239,
+   "calls": 2002,
+   "units": 137,
+   "twoStopCalls": 211,
+   "twoStopFound": 336,
+   "minutes": 90.6,
+   "domesticCalls": 334,
    "domesticUnits": 63,
-   "domesticPairs": 1999,
+   "domesticPairs": 2015,
    "source": "Kiwi.com",
    "note": "tidsgrense nådd",
-   "at": "2026-12-29T14:13:10Z"
+   "at": "2026-12-29T23:46:02Z"
   },
   "hotell": {
    "ok": true,
-   "cities": 91,
-   "checked": 1613,
-   "checkedWeekend": 1160,
-   "checkedWeekday": 453,
-   "cityMonthsWeekday": 1073,
-   "noOffer": 356,
+   "cities": 88,
+   "checked": 1913,
+   "checkedWeekend": 1426,
+   "checkedWeekday": 487,
+   "cityMonthsWeekday": 947,
+   "noOffer": 242,
    "errors": 0,
-   "calls": 1969,
-   "minutes": 35.0,
-   "fullRoundCalls": 13008,
-   "missingCities": [],
-   "missingReasons": {},
+   "calls": 2405,
+   "minutes": 355.4,
+   "fullRoundCalls": 8736,
+   "missingCities": [
+    "dolomittene"
+   ],
+   "missingReasons": {
+    "dolomittene": "ingen pris funnet ennå"
+   },
    "stopped": false,
    "timeUp": true,
-   "at": "2026-12-29T14:48:13Z"
+   "at": "2026-12-30T02:21:12Z"
   },
   "katalog": {
    "ok": true,
-   "destinations": 91,
-   "withImages": 91,
-   "withClimate": 91,
+   "destinations": 89,
+   "withImages": 89,
+   "withClimate": 89,
    "climateYears": [
     2022,
     2023,
@@ -50,5 +54,5 @@
    "at": "2026-12-25T11:17:39Z"
   }
  },
- "updated": "2026-12-29T14:48:13Z"
+ "updated": "2026-12-30T02:21:12Z"
 }

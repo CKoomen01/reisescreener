@@ -40,6 +40,11 @@ def i_dag() -> str:
     return date.today().isoformat()
 
 
+# Fra denne dagen er flypriser med flyselskapets eget koffertgebyr og hoteller med minst 4 stjerner. Eldre punkter
+# i historikk.json beholdes, men sammenlignes ikke med nye. Samme dato som NY_REGNEMAATE i assets/js/tillegg.js.
+NY_REGNEMAATE = "2026-12-30"
+
+
 def logg_historikk(seksjon: str, verdier: dict[str, float]) -> None:
     """Legger til dagens laveste verdi per nøkkel i data/historikk.json.
 

@@ -288,16 +288,6 @@ EKSTRA: dict[str, list[tuple[str, str]]] = {
         ('File:Paratiisikuru waterfall.JPG', 'Foss i kløfta Paratiisikuru i Urho Kekkonens nasjonalpark'),
         ('File:Rumakurun Tupa.jpg', 'Ødestue av tømmer ved Rumakuru'),
     ],
-    'ruka': [
-        ('File:FI-Oulanka NP1.jpg', 'Stryk og en gammel mølle i Oulanka nasjonalpark'),
-        ('File:Ruka.JPG', 'Skibakke på Rukatunturi i solnedgang'),
-        ('File:Snow-covered fir trees.jpg', 'Snøkledde grantrær mot blå himmel'),
-    ],
-    'salen': [
-        ('File:Sunset and snow in Sälen.JPG', 'Rosa solnedgang over snø og fjell i Sälen'),
-        ('File:Northern lights in Lindvallen - Flickr - Joakim Berndes.jpg', 'Nordlys over Lindvallen i Sälen'),
-        ('File:Högfjället Sälen.JPG', 'Högfjället i Sälen'),
-    ],
     'goteborg': [
         ('File:Lisebergsportal kväll.jpg', 'Inngangsporten til Liseberg om kvelden'),
         ('File:Feskekôrka, 2019 (04).jpg', 'Fiskehallen Feskekôrka ved kanalen'),

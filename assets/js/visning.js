@@ -277,7 +277,8 @@ function flyplassLinje(f, sted) {
 // Lenke til flyselskapets eget søk, og hvor mye Kiwi avvek i stikkprøven (data/flysjekk.json)
 function selskapLinje(p, sted, sok, flysjekk) {
   const f = p.fly;
-  const med = !sok.veske ? "Kabinkoffert er med i prisen."
+  const med = f.koffert != null ? `Ca. ${kr(f.koffert)} av prisen er kabinkoffert tur–retur, regnet med flyselskapets eget gebyr (midt i spennet de oppgir). Kjøp billett og koffert hos selskapet; hos Kiwi er kofferten ofte dyrere.`
+    : !sok.veske ? "Kabinkoffert er med i prisen."
     : f.veske == null ? "Prisen er med bare liten veske under setet."
     : f.veske > 0 ? `Anslått pris med bare liten veske: ${kr(f.veske)} under prisen med kabinkoffert.`
     : "Vi har ikke noe sikkert anslag uten kabinkoffert for denne billetten. Prisen er med kabinkoffert og kan bli lavere.";
@@ -285,7 +286,7 @@ function selskapLinje(p, sted, sok, flysjekk) {
   if (!s) return `<p class="post-regn">${med}</p>`;
   const ung = sok.ung ? s.ung : null; // egen ungdomspris hos selskapet
   let avvik = `Vi fikk ikke sammenlignet Kiwi med ${esc(s.selskap)} sine egne priser.`;
-  const liten = sok.veske || s.grunnlag === "liten veske";
+  const liten = sok.veske || f.koffert != null || s.grunnlag === "liten veske";
   const maalt = s.turer.map((t) => (liten ? t.avvikVeske : t.avvik)).filter((x) => x != null);
   if (maalt.length) {
     const a = maalt, lav = Math.min(...a), hoy = Math.max(...a);
@@ -343,7 +344,7 @@ function bagasjeLinje(p, sok) {
   </div>`;
 }
 
-const hotellInfo = (x) => `${desimal(x.rating, 1)}/5 på TripAdvisor${x.reviews ? ` · ${tall(x.reviews)} omtaler` : ""}`;
+const hotellInfo = (x) => `${x.stars ? `${x.stars} stjerner · ` : ""}${desimal(x.rating, 1)}/5 på TripAdvisor${x.reviews ? ` · ${tall(x.reviews)} omtaler` : ""}`;
 
 function hotellRad(x, mnd) {
   const annenMnd = x.prisMnd && x.prisMnd !== mnd ? ` (${mndKort(delMnd(x.prisMnd).mnd)})` : "";
@@ -386,7 +387,7 @@ function hotellLinje(p, sted, sok) {
     ? `<p class="h-etikett">${h.hotell ? "Alternativer i samme nivå" : "Eksempler i nivået"}</p><ul class="hoteller">${h.alternativer.map((x) => hotellRad(x, p.mnd)).join("")}</ul>`
     : "";
   const regn = h.hotell
-    ? `${kr(h.pris)} per natt × ${p.netter} netter × ${sok.rom} rom · billigste med vurdering 4,0+ i nivået, ${mndLang(delMnd(p.mnd).mnd)}`
+    ? `${kr(h.pris)} per natt × ${p.netter} netter × ${sok.rom} rom · billigste med minst 4 stjerner og vurdering 4,0+ i nivået, ${mndLang(delMnd(p.mnd).mnd)}`
     : `ca. ${kr(h.pris)} per natt × ${p.netter} netter × ${sok.rom} rom · typisk pris i nivået${h.mndBrukt && h.mndBrukt !== p.mnd ? `, ${mndLang(delMnd(h.mndBrukt).mnd)}` : ""} (ingen hotellpris for denne måneden ennå)`;
   return `<div class="post">
     <div class="post-hode"><h4>Hotell <span>${esc(nivaaTekst)}</span></h4><span class="post-sum">${h.ca ? "ca. " : ""}${tall(p.deler.hotell)}</span></div>

@@ -9,7 +9,7 @@ Alle agenter/skript følger den. Endringer i formatet skal skrives inn her førs
 - Reisemål: **bare Europa** (inkl. Kanariøyene, Madeira, Azorene, Kypros, Island). Rundt 50 steder i første versjon, 93 fra 2026-12-20 (runde 2, bl.a. Finland om vinteren).
 - Første versjon (kuttet 2026-12-20 for fart): ett bilde per sted, `sea` = null, ingen graf for prisutvikling ennå.
 - Antall reisende og rom velges i siden (1–6 voksne, 1–3 rom). Standard: 2 voksne, 1 rom.
-- Hotell: ingen stjerner (droppet 2026-12-20). Filter «Hotell: Budsjett / Middels / Høy» (standard Middels). Totalen bruker et konkret hotell: billigste med TripAdvisor-vurdering ≥ 4,0 i valgt prisnivå som har pris for måneden.
+- Hotell: bare bekreftet 4–5 stjerner, aldri hostel/gjestehus/B&B (krav fra eier 2026-12-29). Stjernene ligger i `kode/hotell/stjerner.json`, laget med `hent_stjerner.py` (OpenStreetMap via QLever + oppslag for hånd). Steder uten bekreftet hotell vises «uten hotell». Filter «Hotell: Budsjett / Middels / Høy» (standard Middels). Totalen bruker et konkret hotell: billigste med TripAdvisor-vurdering ≥ 4,0 i valgt prisnivå som har pris for måneden.
 - Flypriser: **uten API-nøkler/kontoer**. Kilde: Kiwi.com sin åpne MCP-server (Google Flights krever signatur siden aug. 2026). `level`/`typicalRange` regnes av oss fra egen historikk (`level` er null de første 14 dagene). Fly må kjøres før hotell, ikke parallelt (felles historikk.json).
 - Ferier: årstider + egne datoer. Vinter = des–feb, vår = mar–mai, sommer = jun–aug, høst = sep–nov.
 - Pakker: regelbasert (ingen AI i siden).
@@ -198,6 +198,16 @@ Pris er **per person, tur–retur, NOK**, økonomi, 1 håndbagasje.
   rekkefølge (eldst sjekket først, OSL/BGO og nære måneder foran). Med 110 flyplasser og 6 avreiser trengs ≈ 165–180 min
   for alt; jobben går 2× i døgnet, så resten tas i neste kjøring. `--uten-2stopp` dropper ekstrasøket.
 
+## data/kabinkoffert.json  (skrives for hånd)
+
+Flyselskapenes egne gebyr for kabinkoffert (`fra`/`til` i NOK, `perFlyvning`). Flypriser i `fly.json` med `koffert` er
+billetten hos Kiwi (`bare`) + midten av gebyret tur-retur; `price` er summen. Mangler selskapet (SAS, KLM m.fl.), brukes
+Kiwis pris med kabinkoffert. `grundig: 1` = funnet i søket uke for uke. Regelen ligger likt i `kabingebyr` (hent_fly.py)
+og `kabinGebyr` (pakke.js).
+
+Priser fra Norwegian og Ryanair hentes ikke inn i siden: vilkårene deres tillater bare privat bruk, ikke gjengivelse på en
+offentlig side (lest 2026-12-29). Egen sjekk for privat bruk: `.claude/skills/prissjekk`.
+
 ## data/flysjekk.json  (skrives for hånd)
 
 Stikkprøve av Kiwi-prisen mot flyselskapets egen side samme dag. Vises ved flyet når turen har ett selskap.
@@ -312,7 +322,7 @@ Hotellutvalg (kode/hotell/hent_hotell.py):
 
 - Kilde for hotell-lista: Xotelo `/list` for byens TripAdvisor-sted (`MANUELLE_STEDER`, ellers Wikidata P3134). OpenStreetMap brukes ikke.
 - Egnet hotell: vurdering (`review_summary.rating`) ≥ 4,0, minst 30 anmeldelser (10 der færre enn 6 hoteller klarer 30),
-  ikke hostel/leilighet/camping, innen 25 km fra stedets koordinat.
+  bekreftet minst 4 stjerner, ikke hostel/gjestehus/B&B/leilighet/camping, innen 25 km fra stedets koordinat.
 - Pool: opptil 12 egnede hoteller per by (hoteller med priser fra før først, så Xotelos rekkefølge «best_value»).
 
 Prisnivå (`level`: `budsjett` / `middels` / `hoy`, vises som Budsjett / Middels / Høy):

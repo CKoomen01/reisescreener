@@ -1,0 +1,14 @@
+{
+ "oppdatert": "2026-12-29",
+ "merknad": "Kabinkoffert (hylla over setet) lagt til den billigste billetten, per person. fra/til = prisspennet selskapet selv oppgir ved bestilling, i NOK. Siden bruker midten av spennet og merker prisen «ca.». Selskaper som mangler her (SAS, KLM m.fl.) oppgir ikke et tall vi fikk bekreftet; da brukes Kiwis pris med kabinkoffert.",
+ "selskaper": {
+  "Norwegian": {"fra": 169, "til": 319, "perFlyvning": true, "kilde": "https://www.norwegian.com/no/booking/bestillingsinformasjon/tilleggstjenester/", "sjekket": "2026-12-27"},
+  "Widerøe": {"fra": 150, "til": 170, "perFlyvning": false, "kilde": "https://www.wideroe.no/reiseinformasjon/bagasje", "sjekket": "2026-12-27", "notat": "Fra 150 kr innenlands og 170 kr utenlands per vei."},
+  "Finnair": {"fra": 128, "til": 319, "perFlyvning": false, "kilde": "https://www.finnair.com/en/baggage-on-finnair-flights/extra-baggage-fees", "sjekket": "2026-12-29", "notat": "EUR 12–25 i Norden, 16–30 ellers i Europa, per vei. Omregnet med 10,64."},
+  "Ryanair": {"fra": 133, "til": 383, "perFlyvning": true, "kilde": "https://www.ryanair.com/gb/en/useful-info/help-centre/fees", "sjekket": "2026-12-29", "notat": "Priority og 2 kabinkolli: EUR 12,49–36 ved bestilling. Omregnet med 10,64."},
+  "Ryanair UK": {"fra": 133, "til": 383, "perFlyvning": true, "kilde": "https://www.ryanair.com/gb/en/useful-info/help-centre/fees", "sjekket": "2026-12-29"},
+  "Wizz Air": {"fra": 106, "til": 639, "perFlyvning": true, "kilde": "https://www.wizzair.com/en-gb/information-and-services/wizz-services/wizz-priority", "sjekket": "2026-12-29", "notat": "WIZZ Priority: EUR 10–60 på nett. Omregnet med 10,64."},
+  "Wizz Air Malta": {"fra": 106, "til": 639, "perFlyvning": true, "kilde": "https://www.wizzair.com/en-gb/information-and-services/wizz-services/wizz-priority", "sjekket": "2026-12-29"},
+  "Wizz Air UK": {"fra": 106, "til": 639, "perFlyvning": true, "kilde": "https://www.wizzair.com/en-gb/information-and-services/wizz-services/wizz-priority", "sjekket": "2026-12-29"}
+ }
+}

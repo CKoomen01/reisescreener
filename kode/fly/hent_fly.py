@@ -19,6 +19,13 @@ så et fly som lander etter midnatt kan gi én dag for mye). De nye lengdene sø
 Klokkeslett: `dep` = lokal avgang ut fra avreiseflyplassen, `arr` = lokal landing hjemme (HH:MM), `arrDay` = 1
 bare når hjemreisen lander dagen etter `back`. Brukes til å se om bussen til/fra flyplassen rekker.
 
+Kabinkoffert: hvert søk gjøres både med (Kiwis koffertpris) og uten. Uten koffert legges selskapets eget gebyr til
+(data/kabinkoffert.json, midt i prisspennet) når alle selskapene er kjent, og den billigste av de to lagres. Slike
+oppføringer har `bare` (billetten alene) og `koffert` (gebyret tur-retur), og vises som «ca.» i siden.
+
+Uke for uke: med --grundig-minutter søkes de 15 billigste stedene fra GRUNDIG_OPPHAV også én uke om gangen
+(`grundig`: 1), fordi månedssøket overser noen billige turer.
+
 Kjøretid (målt 2026-12-26/27 i Actions: ≈ 2,6 s per kall inkl. 1,5 s pause; én enhet tar ≈ 50 s fra OSL,
 ≈ 30 s fra BGO/SVG/TRD/TOS og ≈ 20 s fra TRF; OSL er dyrest fordi Torp-treff krever egne søk):
   6 avreiser × 12 mnd × 6 lengder = 432 enheter + innenlands 4 × 12 × 6 = 288 enheter ≈ 300–330 min for alt
@@ -68,6 +75,10 @@ ALLE_OPPHAV = ["OSL", "TRF", "BGO", "HAU", "SVG", "TRD", "TOS"]
 PRIORITERT = {"OSL", "TRF", "BGO"}
 UTEN_2STOPP = {"TRF", "HAU"}   # små flyplasser: 2 stopp derfra er ikke verdt kallene
 INNLAND_OPPHAV = ["SVG", "BGO", "HAU", "TRD", "TOS"]   # innenlands til/fra OSL for «via Oslo»
+GRUNDIG_OPPHAV = ["BGO", "HAU", "SVG"]           # søkes også uke for uke, de billigste målene
+GRUNDIG_MND = 6      # så mange måneder fram
+GRUNDIG_GYLDIG = 3   # dager et billigere uke for uke-treff står seg mot et dyrere månedssøk
+GRUNDIG = "grundig:"                            # prefiks i lastChecked
 INNLAND = "innland:"                            # prefiks i lastChecked
 LENGDER = {
     # fly_days: 0 = søndag … 6 = lørdag (Kiwi sitt format)
@@ -133,14 +144,44 @@ def lag_soketekst(opphav: str, mnd: str, lengde: str, i_dag: date) -> dict | Non
     }
 
 
-def flyselskap(itin: dict) -> str:
+def alle_selskaper(itin: dict) -> list[str]:
     navn = []
     for leg in (itin.get("outbound") or {}, itin.get("inbound") or {}):
         for seg in leg.get("segments") or []:
             n = FLYSELSKAP.get(seg.get("carrierName"), seg.get("carrierName") or seg.get("carrier"))
             if n and n not in navn:
                 navn.append(n)
+    return navn
+
+
+def flyselskap(itin: dict) -> str:
+    navn = alle_selskaper(itin)
     return " + ".join(navn[:2]) if navn else None
+
+
+KABIN = (lagring.les_json("kabinkoffert.json") or {}).get("selskaper", {})
+
+
+def kabingebyr(navn: list[str], stopp: int) -> int | None:
+    """Kabinkoffert tur-retur kjøpt hos selskapene selv: midt i prisspennet deres. None når et av dem er ukjent.
+
+    Samme regel som kabinGebyr i assets/js/pakke.js. Ett selskap flyr begge veier, to selskaper én vei hver
+    (eller deler på begge, som gir samme sum). Tas gebyret per flyvning, regnes det for hver mellomlanding også.
+    """
+    if not 1 <= len(navn) <= 2 or (len(navn) == 2 and stopp) or any(n not in KABIN for n in navn):
+        return None
+    sum_ = 0
+    for n in navn:
+        k = KABIN[n]
+        sum_ += (k["fra"] + k["til"]) / 2 * (2 // len(navn)) * (stopp + 1 if k["perFlyvning"] else 1)
+    return round(sum_)
+
+
+def med_eget_gebyr(itin: dict, i_dag: str) -> dict | None:
+    """Oppføring for en reise søkt uten kabinkoffert: price = billetten + selskapets eget koffertgebyr."""
+    o = til_oppforing(itin, i_dag)
+    gebyr = kabingebyr(alle_selskaper(itin), o["stops"])
+    return None if gebyr is None else {**o, "price": o["price"] + gebyr, "bare": o["price"], "koffert": gebyr}
 
 
 def ukedager(kiwi_dager: str) -> set[int]:
@@ -275,8 +316,9 @@ def prioriter(enheter, sist_sjekket: dict, i_dag: date) -> list:
 # --- kjøring ----------------------------------------------------------------
 
 def _sok_mal(kiwi: Kiwi, grunn: dict, opphav: str, mal: list[str], steder: list[list[str]], dag: str, stat: dict,
-             lengde: str, merke: str = "") -> dict:
+             lengde: str, merke: str = "", les=None) -> dict:
     """Søker billigste tur for en liste flyplasser (15 per kall). Returnerer {flyplass: oppføring}."""
+    les = les or til_oppforing
     gyldige = set(mal)
     funnet: dict[str, dict] = {}
     feil_opphav: list[str] = []
@@ -304,14 +346,15 @@ def _sok_mal(kiwi: Kiwi, grunn: dict, opphav: str, mal: list[str], steder: list[
             if dest not in gyldige or ((it.get("inbound") or {}).get("route") or [None])[0] != dest:
                 continue
             if riktig_opphav(it, opphav) and itin_datoer_ok(it, lengde):
-                if dest not in funnet or it["price"] < funnet[dest]["price"]:
-                    funnet[dest] = til_oppforing(it, dag)
+                o = les(it, dag)
+                if o and (dest not in funnet or o["price"] < funnet[dest]["price"]):
+                    funnet[dest] = o
             else:
                 feil_opphav.append(dest)
 
     # Mål der billigste tur gikk fra feil flyplass (f.eks. Torp) eller hadde feil datoer: eget søk uten one_for_city
     for dest in dict.fromkeys(feil_opphav):
-        if dest in funnet:
+        if dest in funnet or les is not til_oppforing:   # ekstrasøk bare for hovedsøket
             continue
         stat["ekstra"] += 1
         for it in kall(flyTo=dest) or []:  # sortert på pris
@@ -335,6 +378,8 @@ def kjor_enhet(kiwi: Kiwi, opphav, mnd, lengde, steder, i_dag: date, stat: dict,
     steder = [a for a in steder if opphav not in a]
     dag = i_dag.isoformat()
     funnet = _sok_mal(kiwi, grunn, opphav, flyplassliste(steder), steder, dag, stat, lengde)
+    behold_billigst(funnet, _sok_mal(kiwi, {**grunn, "adults_hand_bags": [0]}, opphav, flyplassliste(steder), steder,
+                                     dag, stat, lengde, " (eget gebyr)", med_eget_gebyr))
     if to_stopp and opphav not in UTEN_2STOPP and lengde not in UKEDAGSLENGDER:
         mangler = list(dict.fromkeys(a[0] for a in steder if not any(fp in funnet for fp in a)))
         if mangler:
@@ -342,6 +387,53 @@ def kjor_enhet(kiwi: Kiwi, opphav, mnd, lengde, steder, i_dag: date, stat: dict,
             funnet.update(_sok_mal(kiwi, {**grunn, "max_sector_stopovers": 2}, opphav, mangler, steder, dag, stat, lengde, " (2 stopp)"))
             stat["to_stopp_kall"] += math.ceil(len(mangler) / MAKS_PER_KALL)
             stat["to_stopp_funnet"] += len(funnet) - n_for
+    return funnet
+
+
+def behold_billigst(funnet: dict, nye: dict) -> None:
+    for dest, o in nye.items():
+        if dest not in funnet or o["price"] < funnet[dest]["price"]:
+            funnet[dest] = o
+
+
+def aktuelle_mal(ruter: dict, opphav: str, mnd: str, lengde: str, steder: list[list[str]]) -> list[str]:
+    """De billigste flyplassene fra avreisen denne måneden og lengden, én per sted, maks ett kall."""
+    pris = {}
+    for navn, data in ruter.items():
+        o = data["months"].get(mnd, {}).get(lengde) if navn.startswith(opphav + "-") else None
+        if o and (o.get("stops") or 0) < 2:
+            pris[navn[4:]] = o["price"]
+    ut: list[str] = []
+    brukt: set[str] = set()
+    for dest in sorted(pris, key=pris.get):
+        naboer = {fp for a in steder if dest in a for fp in a}
+        if naboer and not naboer & brukt:
+            ut.append(dest)
+            brukt |= naboer
+        if len(ut) == MAKS_PER_KALL:
+            break
+    return ut
+
+
+def kjor_grundig(kiwi: Kiwi, opphav: str, mnd: str, lengde: str, mal: list[str], steder: list[list[str]],
+                 i_dag: date, stat: dict) -> dict:
+    """Samme søk uke for uke i måneden, med og uten kabinkoffert. Månedssøket til Kiwi overser noen turer:
+    målt 2026-12-29 ble 10 av 30 ruter billigere uke for uke (som regel 2–17 %)."""
+    grunn = lag_soketekst(opphav, mnd, lengde, i_dag)
+    avreiser = sorted({date.fromisoformat(u) for u, _ in datopar(mnd, lengde, i_dag)})
+    if grunn is None or not avreiser or not mal:
+        return {}
+    lo, hi = LENGDER[lengde]["netter"]
+    funnet: dict = {}
+    fra = avreiser[0]
+    while fra <= avreiser[-1]:
+        til = min(fra + timedelta(days=6), avreiser[-1])
+        vindu = {**grunn, "departureDate": kiwidato(fra), "departureDateTo": kiwidato(til),
+                 "returnDate": kiwidato(fra + timedelta(days=lo)), "returnDateTo": kiwidato(til + timedelta(days=hi))}
+        for kofferter, les in ((1, til_oppforing), (0, med_eget_gebyr)):
+            behold_billigst(funnet, _sok_mal(kiwi, {**vindu, "adults_hand_bags": [kofferter]}, opphav, mal, steder,
+                                             i_dag.isoformat(), stat, lengde, " (uke for uke)", les))
+        fra = til + timedelta(days=1)
     return funnet
 
 
@@ -464,6 +556,8 @@ def oppsummer_rute(rute: str, data: dict, historikk: dict, i_dag: str) -> None:
         if navn != rute or lengde in UKEDAGSLENGDER:
             continue
         for dag, pris in rekke:
+            if dag < lagring.NY_REGNEMAATE:
+                continue
             per_dag.setdefault(dag, []).append(pris)
     alle = [p for ps in per_dag.values() for p in ps] or [o["price"] for o in oppf]
     if len(alle) >= 4:
@@ -490,6 +584,7 @@ def main() -> int:
     ap.add_argument("--maaneder", type=int, default=12)
     ap.add_argument("--maks-sok", type=int, default=0, help="maks antall søkekall (0 = ingen grense)")
     ap.add_argument("--maks-minutter", type=float, default=80, help="stopp pent etter så mange minutter")
+    ap.add_argument("--grundig-minutter", type=float, default=0, help="så mange minutter søkes uke for uke fra GRUNDIG_OPPHAV etterpå")
     ap.add_argument("--pause", type=float, default=1.5, help="sekunder mellom kall")
     ap.add_argument("--test", action="store_true", help="bruk innebygd testliste med 15 mål")
     ap.add_argument("--uten-2stopp", action="store_true", help="dropp ekstrasøket med maks 2 stopp for mål uten treff (ukedagslengdene har det aldri)")
@@ -571,7 +666,11 @@ def main() -> int:
         sist_sjekket[enhet_nokkel(e)] = dag
         for dest, o in funnet.items():
             rute = ruter.setdefault(f"{opph}-{dest}", {"direct": False, "level": None, "typicalRange": None, "months": {}})
-            rute["months"].setdefault(mnd, {})[lengde] = o
+            gml = rute["months"].setdefault(mnd, {}).get(lengde)
+            if gml and gml.get("grundig") and gml["price"] < o["price"] and gml["out"] > dag \
+                    and gml["checked"] >= (i_dag - timedelta(days=GRUNDIG_GYLDIG)).isoformat():
+                continue                       # nylig funnet billigere uke for uke
+            rute["months"][mnd][lengde] = o
             historikk_nye[f"{opph}-{dest}|{mnd}|{lengde}"] = o["price"]
         # gamle verdier med feil ukedag/netter som ikke ble erstattet nå, skal ikke bli liggende
         for navn, data in ruter.items():
@@ -581,6 +680,35 @@ def main() -> int:
         billigst = min(funnet.items(), key=lambda kv: kv[1]["price"]) if funnet else None
         print(f"{opph} {mnd} {lengde:4s}: {len(funnet):3d} mål, {time.monotonic() - t0:4.1f} s"
               + (f", billigst {billigst[0]} {billigst[1]['price']} kr" if billigst else ""), flush=True)
+
+    # Grundig søk uke for uke fra de viktigste avreisene, eldst sjekket først
+    grundige = 0
+    if a.grundig_minutter and not a.bare_innland and not (avbrutt or "").startswith("for mange feil"):
+        stopp = time.monotonic() + a.grundig_minutter * 60
+        ko = [(sist_sjekket.get(f"{GRUNDIG}{o}|{m}|{l}", ""), idx, o, m, l) for o in GRUNDIG_OPPHAV if o in opphav
+              for idx, m in enumerate(mnder[:GRUNDIG_MND]) for l in lengder]
+        bedre = 0
+        for sist, _idx, opph, mnd, lengde in sorted(ko):
+            if time.monotonic() > stopp:
+                break
+            if sist == dag:
+                continue
+            try:
+                funnet = kjor_grundig(kiwi, opph, mnd, lengde, aktuelle_mal(ruter, opph, mnd, lengde, mal), mal, i_dag, stat)
+            except KiwiFeil:
+                avbrutt = "for mange feil på rad – beholder forrige data"
+                break
+            grundige += 1
+            sist_sjekket[f"{GRUNDIG}{opph}|{mnd}|{lengde}"] = dag
+            for dest, o in funnet.items():
+                plass = ruter[f"{opph}-{dest}"]["months"][mnd]
+                gml = plass.get(lengde)
+                if gml and gml["price"] < o["price"] and gml.get("checked") == dag:
+                    continue                   # månedssøket fant like bra eller bedre i dag
+                bedre += bool(gml and o["price"] < gml["price"])
+                plass[lengde] = {**o, "grundig": 1}
+                historikk_nye[f"{opph}-{dest}|{mnd}|{lengde}"] = o["price"]
+        print(f"Uke for uke: {grundige} enheter, {bedre} priser ble lavere", flush=True)
 
     # Rydd: fjern passerte måneder og verdier som ikke er bekreftet på lenge
     forste_mnd = mnder[0]
@@ -646,6 +774,7 @@ def main() -> int:
         "routes": len(ruter), "checked": sjekket, "errors": stat["feil"],
         "calls": kiwi.kall, "units": stat["enheter"],
         "twoStopCalls": stat["to_stopp_kall"], "twoStopFound": stat["to_stopp_funnet"], "minutes": round(minutter, 1),
+        "thoroughUnits": grundige,
         "domesticCalls": stat["innland_kall"], "domesticUnits": stat["innland_enheter"],
         "domesticPairs": sum(len(v) for v in innland.values()),
         "source": "Kiwi.com", "note": avbrutt,

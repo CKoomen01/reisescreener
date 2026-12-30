@@ -7,13 +7,13 @@ compatibility_date = "2026-10-01"
 binding = "LISTER"
 id = "df546cdda56d417cbe1f2ae76797aded"
 
-# Rate-limit per IP: 30 kall per minutt (Cloudflare sin innebygde, gratis)
+# Rate-limit per IP: 60 kall per minutt (Cloudflare sin innebygde, gratis)
 [[ratelimits]]
 name = "BEGRENS"
 namespace_id = "2611"
 
   [ratelimits.simple]
-  limit = 30
+  limit = 60
   period = 60
 
 # Strengere rate-limit for /assistent: 10 spørsmål per minutt per IP

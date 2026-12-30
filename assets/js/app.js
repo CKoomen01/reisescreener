@@ -1,7 +1,7 @@
 // Reisescreener – tilstand, URL og hendelser.
 
 import { lastAlt, workerUrl, hentApi } from "./data.js";
-import { HELG, UKEDAG_VALG, BOTYPER, HOTELLNIVAA, AARSTIDER, LENGDER, vurderSted, sorter, regnPakke, aaret, maanederISok, tolvMnd, egneDatoer, FLYPLASSER, medFerskFly, medViaFersk, medKalenderFly, medLitenVeske, rundreiseAnslag, standardUt } from "./pakke.js";
+import { HELG, UKEDAG_VALG, BOTYPER, HOTELLNIVAA, AARSTIDER, LENGDER, vurderSted, sorter, regnPakke, aaret, maanederISok, tolvMnd, egneDatoer, FLYPLASSER, medFerskFly, medViaFersk, medKalenderFly, medLitenVeske, billigsteKoffert, rundreiseAnslag, standardUt } from "./pakke.js";
 import { visKart } from "./kart.js";
 import { forside, kort, detalj, statusTekst, bunnStatus, tomtilstand, kreditering, gyldigeBilder } from "./visning.js";
 import { rundreiseKort } from "./tillegg.js";
@@ -623,14 +623,18 @@ function normUke(u) {
 async function hentKalender(k) {
   if (!k || kalender.get(k.nokkel)?.status === "henter") return;
   kalender.set(k.nokkel, { status: "henter" });
-  const q = new URLSearchParams({ fra: k.fra, til: k.til, lengde: k.flyLengde, uker: "12", maksStopp: String(k.maksStopp), ...(k.nokkel.endsWith("|1") ? { veske: "1" } : {}) });
-  const r = await hentApi(`${WORKER}/kalender?${q}`, { timeout: 12000 });
+  const q = new URLSearchParams({ fra: k.fra, til: k.til, lengde: k.flyLengde, uker: "12", maksStopp: String(k.maksStopp) });
+  const uten = hentApi(`${WORKER}/kalender?${q}&veske=1`, { timeout: 12000 });
+  const bareVeske = k.nokkel.endsWith("|1");
+  const r = await (bareVeske ? uten : hentApi(`${WORKER}/kalender?${q}`, { timeout: 12000 }));
+  // Med kabinkoffert: samme uke uten koffert pluss selskapets eget gebyr, når det blir billigere
+  const utenUker = bareVeske ? [] : ((await uten).json?.weeks ?? []).map(normUke).filter(Boolean);
   const j = r.json;
   const raa = Array.isArray(j?.weeks) ? j.weeks : Array.isArray(j?.uker) ? j.uker : null;
   if (!r.ok || !raa) kalender.set(k.nokkel, { status: "feil" });
   else {
     const idag = isoDato(new Date());
-    const uker = raa.map(normUke).filter((u) => u && (u.week || u.out)).filter((u) => !u.out || u.out >= idag).slice(0, 12);
+    const uker = raa.map(normUke).map((u) => (u?.week ? billigsteKoffert(u, utenUker.find((x) => x.week === u.week && x.price), data.kabin) : u)).filter((u) => u && (u.week || u.out)).filter((u) => !u.out || u.out >= idag).slice(0, 12);
     kalender.set(k.nokkel, { status: "ok", uker, checked: gyldigDato(j.checked), source: typeof j.source === "string" ? j.source : null });
   }
   if (aapen && sisteKal?.nokkel === k.nokkel) visDetalj();
@@ -709,17 +713,25 @@ async function hentFersk(nokkel, sted, pakke) {
   fersk.set(nokkel, { status: "henter" });
   const [fra, til, ut, hjem, maks, veske] = nokkel.split("|");
   const q = new URLSearchParams({ fra, til, ut, hjem, maksStopp: maks, ...(veske === "1" ? { veske } : {}) });
-  const ctl = new AbortController();
-  const t = setTimeout(() => ctl.abort(), 8000);
-  let svar = null;
-  try {
-    const r = await fetch(`${WORKER}/fly?${q}`, { signal: ctl.signal });
-    // 404 = Kiwi fant ingen reise for datoene («ingen»), ikke en feil
-    svar = r.ok ? await r.json() : r.status === 404 ? { ingen: true } : { error: `HTTP ${r.status}` };
-  } catch {
-    svar = { error: "tidsavbrudd" };
-  } finally {
-    clearTimeout(t);
+  const hent = async (ekstra = "") => {
+    const ctl = new AbortController();
+    const t = setTimeout(() => ctl.abort(), 8000);
+    try {
+      const r = await fetch(`${WORKER}/fly?${q}${ekstra}`, { signal: ctl.signal });
+      // 404 = Kiwi fant ingen reise for datoene («ingen»), ikke en feil
+      return r.ok ? await r.json() : r.status === 404 ? { ingen: true } : { error: `HTTP ${r.status}` };
+    } catch {
+      return { error: "tidsavbrudd" };
+    } finally {
+      clearTimeout(t);
+    }
+  };
+  let svar;
+  if (veske === "1") svar = await hent();
+  else {
+    // Med kabinkoffert: også prisen uten, pluss selskapets eget gebyr. Den billigste vises
+    const [med, uten] = await Promise.all([hent(), hent("&veske=1")]);
+    svar = billigsteKoffert(med, uten, data.kabin);
   }
   const ok = svar && !svar.error && Number(svar.price) > 0;
   fersk.set(nokkel, ok ? { status: "ok", svar: { ...svar, price: Number(svar.price), dep: gyldigTid(svar.dep), arr: gyldigTid(svar.arr) } } : { status: svar && !svar.error ? "ingen" : "feil" });

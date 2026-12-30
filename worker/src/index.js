@@ -19,7 +19,7 @@
 const KIWI_URL = "https://mcp.kiwi.com";
 const USER_AGENT = "reisescreener/1.0 (privat hobbyprosjekt; +https://github.com/CKoomen01/reisescreener)";
 const CACHE_SEK = 600;
-const MAKS_PER_MIN = 30;
+const MAKS_PER_MIN = 60;
 
 const FLYSELSKAP = {
   "Norwegian Air Shuttle": "Norwegian", "Norwegian Air Sweden": "Norwegian",
