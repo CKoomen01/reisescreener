@@ -2,33 +2,33 @@
  "sources": {
   "fly": {
    "ok": true,
-   "routes": 552,
-   "checked": 10366,
+   "routes": 553,
+   "checked": 5874,
    "errors": 0,
-   "calls": 2791,
-   "units": 127,
-   "twoStopCalls": 180,
-   "twoStopFound": 261,
-   "minutes": 118.2,
-   "thoroughUnits": 8,
-   "domesticCalls": 282,
-   "domesticUnits": 48,
-   "domesticPairs": 2101,
+   "calls": 3256,
+   "units": 107,
+   "twoStopCalls": 143,
+   "twoStopFound": 206,
+   "minutes": 145.3,
+   "thoroughUnits": 96,
+   "domesticCalls": 453,
+   "domesticUnits": 96,
+   "domesticPairs": 2184,
    "source": "Kiwi.com",
    "note": "tidsgrense nådd",
-   "at": "2026-12-31T00:10:05Z"
+   "at": "2026-12-31T14:51:40Z"
   },
   "hotell": {
    "ok": true,
    "cities": 88,
-   "checked": 1721,
-   "checkedWeekend": 659,
-   "checkedWeekday": 1062,
-   "cityMonthsWeekday": 982,
-   "noOffer": 279,
+   "checked": 1509,
+   "checkedWeekend": 536,
+   "checkedWeekday": 973,
+   "cityMonthsWeekday": 996,
+   "noOffer": 405,
    "errors": 0,
-   "calls": 2000,
-   "minutes": 33.0,
+   "calls": 1914,
+   "minutes": 35.0,
    "fullRoundCalls": 11304,
    "missingCities": [
     "dolomittene"
@@ -37,8 +37,8 @@
     "dolomittene": "ingen pris funnet ennå"
    },
    "stopped": false,
-   "timeUp": false,
-   "at": "2026-12-31T00:43:04Z"
+   "timeUp": true,
+   "at": "2026-12-31T15:26:43Z"
   },
   "katalog": {
    "ok": true,
@@ -55,5 +55,5 @@
    "at": "2026-12-25T11:17:39Z"
   }
  },
- "updated": "2026-12-31T00:43:04Z"
+ "updated": "2026-12-31T15:26:43Z"
 }
