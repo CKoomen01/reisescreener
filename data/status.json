@@ -2,33 +2,33 @@
  "sources": {
   "fly": {
    "ok": true,
-   "routes": 556,
-   "checked": 4358,
+   "routes": 557,
+   "checked": 10786,
    "errors": 0,
-   "calls": 3270,
-   "units": 107,
-   "twoStopCalls": 220,
-   "twoStopFound": 198,
-   "minutes": 146.1,
-   "thoroughUnits": 76,
-   "domesticCalls": 526,
-   "domesticUnits": 100,
-   "domesticPairs": 2272,
+   "calls": 3058,
+   "units": 133,
+   "twoStopCalls": 162,
+   "twoStopFound": 347,
+   "minutes": 126.3,
+   "thoroughUnits": 32,
+   "domesticCalls": 131,
+   "domesticUnits": 22,
+   "domesticPairs": 2280,
    "source": "Kiwi.com",
    "note": "tidsgrense nådd",
-   "at": "2027-01-01T15:20:37Z"
+   "at": "2027-01-02T00:25:06Z"
   },
   "hotell": {
    "ok": true,
    "cities": 88,
-   "checked": 1821,
-   "checkedWeekend": 1003,
-   "checkedWeekday": 818,
+   "checked": 1695,
+   "checkedWeekend": 1155,
+   "checkedWeekday": 540,
    "cityMonthsWeekday": 1000,
-   "noOffer": 179,
+   "noOffer": 305,
    "errors": 0,
    "calls": 2000,
-   "minutes": 31.3,
+   "minutes": 34.0,
    "fullRoundCalls": 11304,
    "missingCities": [
     "dolomittene"
@@ -38,7 +38,7 @@
    },
    "stopped": false,
    "timeUp": false,
-   "at": "2027-01-01T15:51:54Z"
+   "at": "2027-01-02T00:59:06Z"
   },
   "katalog": {
    "ok": true,
@@ -55,5 +55,5 @@
    "at": "2026-12-25T11:17:39Z"
   }
  },
- "updated": "2027-01-01T15:51:54Z"
+ "updated": "2027-01-02T00:59:06Z"
 }
